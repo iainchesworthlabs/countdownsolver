@@ -1,6 +1,6 @@
 # Product specification
 
-Status: draft for the owner's approval. It describes the app the [roadmap](../roadmap.md) leads to, not the app
+Status: draft for the owner's approval; the [open questions](#decisions) are settled. It describes the app the [roadmap](../roadmap.md) leads to, not the app
 released today ([How to play](../how-to-play.md) describes that one). The library work it needs is listed in
 [Engine requirements](engine-requirements.md). It says what the app does, not what it looks like.
 
@@ -147,7 +147,7 @@ day to change, and a streak cannot break because of a time zone offset. With UTC
 mid-morning in much of the world. The cost is that friends far apart can be on different sets for some hours; the set's
 number on the share card makes that visible.
 
-Sets are numbered from #1 on a fixed first date, chosen at release.
+Sets are numbered by date. #1 is the day 1.0 is released.
 
 ### The same for everyone
 
@@ -201,7 +201,7 @@ It never contains letters, numbers, words or working, and no name or identifier.
 
 Everything works with no connection, including on the web once the page has loaded.
 
-### Leaderboard (optional, not required for 1.0)
+### Leaderboard (optional, after 1.0)
 
 A daily leaderboard through Game Center (iOS) and Play Games (Android), off until the player turns it on. Only the
 day's score is sent, and only for sets played entirely on the 30-second clock. It would require: a leaderboard set up
@@ -336,6 +336,9 @@ between 1 and 25 fill a rack. A list is **large enough** for Daily when it has a
 them of rack length, and a licence that allows store distribution. Play, Host and Solve use the language's own list
 whatever its size, say so when it is small, and relax difficulty when no round matches it.
 
+At 1.0 every language therefore plays the English Daily. The English list's sources are not confirmed, so it is
+replaced with an openly licensed list before Daily ships: replacing it later would change the sets.
+
 ## Platforms
 
 | | iOS and iPadOS | Android | Web | Windows | macOS | Linux |
@@ -379,25 +382,28 @@ These must never appear in the app, its assets, its store listings or its web pa
 - "official", "as seen on TV", or any wording that suggests a connection
 - the broadcaster's or producers' names, except in the statement above
 
-A fallback name is kept ready in case a store objects. The identifiers in
+The fallback name, in case a store objects, is **Sum & Spell**. The stores and trademark registers have not yet been
+checked for it. The identifiers in
 [Upgrading from the released app](#upgrading-from-the-released-app) stay as they are if it is used.
 
 ## Not in 1.0
 
-Online multiplayer, players joining from their own phones, accounts, cloud sync, a server, ads, purchases,
+Leaderboards, online multiplayer, players joining from their own phones, accounts, cloud sync, a server, ads, purchases,
 notifications, an archive of past Daily sets, streak freezes, achievements, a separate TV window, tvOS or watchOS apps,
 desktop store releases, definitions of words, and new languages.
 
-## Open questions for the owner
+## Decisions
 
-| # | Question | Recommendation |
+Settled by the owner on 2026-12-11.
+
+| # | Question | Decision |
 |---|---|---|
 | 1 | Does Daily change at local midnight or at UTC midnight? | Local. See [Which date](#which-date). |
-| 2 | Are leaderboards in 1.0? | No. Add them later; without them the privacy answer is simply "no data". |
-| 3 | The non-English word lists are too small for a game. What ships in 1.0? | Daily letters rounds in English everywhere, other modes as today. Add a language's own Daily when an openly licensed list meets the bar. |
-| 4 | Can the English list be distributed in the stores? Its sources are not yet confirmed. | Replace it with an openly licensed list before Daily ships, because changing it later changes the sets. |
-| 5 | In Host, does only the best answer score, or every valid answer? | Only the best, as specified. It makes declaring matter. |
-| 6 | May Daily be played on a 60-second or no clock? | Yes, marked on the share card. Locking it to 30 seconds would shut some people out. |
-| 7 | What is the fallback name? | "Sum & Spell", after checking the stores and trademark registers. |
-| 8 | Should generated numbers rounds always be solvable exactly? | Yes. An impossible target feels like a fault in Daily. Solve still handles any input. |
+| 2 | Are leaderboards in 1.0? | No. They may be added later; without them the privacy answer is simply "no data". |
+| 3 | The non-English word lists are too small for a game. What ships in 1.0? | Daily letters rounds in English everywhere, other modes as today. A language gets its own Daily when an openly licensed list is large enough. |
+| 4 | Can the English list be distributed in the stores? | It is replaced with an openly licensed list before Daily ships. |
+| 5 | In Host, does only the best answer score, or every valid answer? | Only the best. It makes declaring matter. |
+| 6 | May Daily be played on a 60-second or no clock? | Yes, marked on the share card. |
+| 7 | What is the fallback name? | "Sum & Spell", subject to checking the stores and trademark registers. |
+| 8 | Are generated numbers rounds always solvable exactly? | Yes. Solve still handles any input. |
 | 9 | What date is Daily #1? | The day 1.0 is released. |

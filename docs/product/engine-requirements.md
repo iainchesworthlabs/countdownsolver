@@ -218,3 +218,6 @@ new search. It lives beside the existing one.
 ## Order of work
 
 E1; then E7 and E8, which need nothing else; then E9 and E6; then E2 to E5; then E10 and E11. E12 applies throughout.
+
+The English word list is to be replaced before Daily ships ([decision 4](spec.md#decisions)). E10's golden files are
+made again with the new list.
