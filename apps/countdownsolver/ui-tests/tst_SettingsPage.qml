@@ -12,6 +12,7 @@ TestCase {
 
     function cleanup() {
         Metrics.formFactor = FormFactor.desktop
+        Motion.reduceSetting = false
     }
 
     function textsOf(item, out) {
@@ -120,6 +121,31 @@ TestCase {
         verify(page !== null)
         verify(findChild(page, "repoLink") !== null)
         compare(page.repositoryUrl.toString(), "https://github.com/iainchesworthlabs/countdownsolver")
+    }
+
+    function test_reduceMotionSwitchWritesTheSetting() {
+        if (Motion.systemPrefersReduced)
+            skip("The operating system asks for reduced motion, so the switch is disabled")
+        const page = createTemporaryObject(pageComponent, testCase)
+        verify(page !== null)
+        const sw = findChild(page, "reduceMotionSwitch")
+        verify(sw !== null)
+        compare(sw.checked, false)
+
+        // What a click does: flips the switch, then emits toggled().
+        sw.toggle()
+        sw.toggled()
+        compare(Motion.reduceSetting, true)
+        compare(preferences.reduceMotion, true)
+
+        sw.toggle()
+        sw.toggled()
+        compare(Motion.reduceSetting, false)
+        compare(preferences.reduceMotion, false)
+
+        // Still bound after being toggled.
+        Motion.reduceSetting = true
+        compare(sw.checked, true)
     }
 
     // The English word list's licences ask for their text to travel with the app.

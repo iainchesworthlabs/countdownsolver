@@ -164,13 +164,16 @@ Item {
             spacing: Metrics.pick(Metrics.cardSpacing.inner, 12)
             SectionLabel { text: qsTr("Your six numbers") }
             RowLayout {
-                Layout.fillWidth: true; spacing: 8
+                // Room between and below the tiles for their hard shadows.
+                Layout.fillWidth: true; spacing: 10
+                Layout.rightMargin: Theme.mirrored ? 0 : 2
+                Layout.leftMargin: Theme.mirrored ? 2 : 0
                 Repeater {
                     model: 6
                     delegate: Tile {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: Metrics.pick(Metrics.numberTile.size, 62)
-                        fontSize: Metrics.pick(Metrics.numberTile.font, 24)
+                        Layout.preferredHeight: Metrics.pick([80, 60, 46], 66)
+                        fontSize: Metrics.pick([52, 40, 34], 44)
                         label: index < root.numbers.length ? String(root.numbers[index])
                                : (index === root.numbers.length ? root.numberBuffer : "")
                         pending: index === root.numbers.length && root.numberBuffer.length > 0
@@ -184,7 +187,7 @@ Item {
                     delegate: PadButton {
                         Layout.fillWidth: true
                         implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.largePad.size, 46))
-                        fontSize: Metrics.pick(Metrics.largePad.font, 17)
+                        fontSize: Metrics.pick([30, 26, 23], 24)
                         accent: true; text: String(modelData)
                         enabled: root.remainingOf(modelData) > 0 && root.numbers.length < 6
                         onClicked: root.addNumber(modelData)
@@ -199,7 +202,7 @@ Item {
                     delegate: PadButton {
                         Layout.fillWidth: true
                         implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.smallPad.size, 42))
-                        fontSize: Metrics.pick(Metrics.smallPad.font, 16)
+                        fontSize: Metrics.pick([28, 24, 21], 22)
                         text: String(modelData)
                         enabled: root.remainingOf(modelData) > 0 && root.numbers.length < 6
                         onClicked: root.addNumber(modelData)
@@ -212,25 +215,49 @@ Item {
     component TargetCard: Card {
         Layout.fillWidth: true
         cornerRadius: Metrics.compactIndex < 0 ? Theme.radiusCard : Metrics.cardRadius.value[Metrics.compactIndex]
-        implicitHeight: tgtCol.implicitHeight + (Metrics.compactIndex < 0 ? 18 : Metrics.cardPadding.value[Metrics.compactIndex]) * 2
+        readonly property int inset: root.shortWindow ? 8 : (Metrics.compactIndex < 0 ? 18 : Metrics.cardPadding.value[Metrics.compactIndex])
+        implicitHeight: tgtCol.implicitHeight + inset * 2
         ColumnLayout {
             id: tgtCol
             anchors.fill: parent
-            anchors.margins: Metrics.compactIndex < 0 ? 18 : Metrics.cardPadding.value[Metrics.compactIndex]
-            spacing: Metrics.pick(Metrics.cardSpacing.inner, 14)
-            RowLayout {
-                Layout.fillWidth: true; spacing: 16
-                SectionLabel { text: qsTr("Target") }
-                Rectangle {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: Metrics.pick(Metrics.targetDisplay.size, 52)
-                    radius: 10; color: Theme.accent
+            anchors.margins: parent.inset
+            spacing: root.shortWindow ? 8 : Metrics.pick(Metrics.cardSpacing.inner, 14)
+            // The violet target field: huge numerals with an ink drop shadow.
+            ArcadeSurface {
+                id: targetField
+                Layout.fillWidth: true
+                Layout.preferredHeight: Metrics.pick([112, 76, 44], Theme.rtlScript ? 68 : 84)
+                fill: Theme.violet
+
+                SectionLabel {
+                    anchors.left: parent.left
+                    anchors.top: parent.top
+                    anchors.leftMargin: 12
+                    anchors.topMargin: root.shortWindow ? 4 : 8
+                    width: Math.min(implicitWidth, parent.width * 0.3)
+                    elide: Text.ElideRight
+                    text: qsTr("Target")
+                    color: Theme.violetInk
+                }
+                Text {
+                    id: targetText
+                    anchors.centerIn: parent
+                    text: root.target
+                    color: Theme.violetInk
+                    font.family: Theme.display
+                    font.pixelSize: Metrics.pick([104, 70, 42], Theme.rtlScript ? 66 : 80)
+                    font.weight: Font.Bold
+                    font.italic: true
+                    font.letterSpacing: Metrics.pick(Metrics.targetDisplay.letterSpacing, 3)
+
                     Text {
-                        anchors.centerIn: parent; text: root.target
-                        color: Theme.accentInk; font.family: Theme.mono
-                        font.pixelSize: Metrics.pick(Metrics.targetDisplay.font, 28)
-                        font.weight: Font.DemiBold
-                        font.letterSpacing: Metrics.pick(Metrics.targetDisplay.letterSpacing, 3)
+                        z: -1
+                        x: Theme.mirrored ? -Theme.shadowControl : Theme.shadowControl
+                        y: Theme.shadowControl
+                        text: targetText.text
+                        font: targetText.font
+                        color: Theme.brightInk
+                        Accessible.ignored: true
                     }
                 }
             }
@@ -242,7 +269,7 @@ Item {
                     delegate: PadButton {
                         Layout.fillWidth: true
                         implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.targetKey.size, 38))
-                        fontSize: Metrics.pick(Metrics.targetKey.font, 14)
+                        fontSize: Metrics.pick([28, 22, 20], 20)
                         text: String(modelData)
                         onClicked: root.targetDigit(String(modelData))
                     }
@@ -251,64 +278,84 @@ Item {
         }
     }
 
+    // Phone landscape has about 250px for the target, its keys and both rows of
+    // buttons, so everything closes up there.
+    readonly property bool shortWindow: Metrics.formFactor === FormFactor.phoneLandscape
+
     component ActionButtons: ColumnLayout {
-        spacing: 9
+        spacing: root.shortWindow ? 8 : 12
         RowLayout {
-            Layout.fillWidth: true; spacing: 9
+            Layout.fillWidth: true; spacing: 12
             FlatButton {
                 Layout.fillWidth: true
-                implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.actionButton.size, 42))
+                implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.actionButton.size, 44))
+                fontSize: 20
                 text: "↻ " + qsTr("Random game"); Accessible.name: qsTr("Random game"); onClicked: root.randomGame()
             }
             FlatButton {
-                implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.actionButton.size, 42))
+                implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.actionButton.size, 44))
                 text: "←"; Accessible.name: qsTr("Backspace"); onClicked: root.backspaceKey()
             }
             FlatButton {
-                implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.actionButton.size, 42))
+                implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.actionButton.size, 44))
+                fontSize: 20
                 text: qsTr("Clear"); onClicked: root.clearAll()
             }
         }
         FlatButton {
             objectName: "solveButton"
             Layout.fillWidth: true
-            implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.solveButton.size, 42))
+            implicitHeight: Metrics.touchSize(Metrics.pick([68, 60, 44], 56))
+            fontSize: Metrics.pick([34, 30, 26], 30)
             primary: true
+            iconName: "forward"
             text: root.busy ? qsTr("Solving…") : qsTr("Solve")
             enabled: root.numbers.length === 6 && root.targetIsValid() && !root.busy
             onClicked: { root.recalc(); root.view = "results" }
         }
     }
 
+    // A scrolling column, inset so the hard shadows of what it holds are not
+    // clipped.
+    component InsetFlickable: Flickable {
+        id: flick
+        default property alias items: column.data
+        clip: true
+        contentHeight: column.implicitHeight + 2 * Theme.shadowPanel
+        boundsBehavior: Flickable.StopAtBounds
+        ColumnLayout {
+            id: column
+            x: Theme.shadowPanel
+            y: Theme.shadowPanel
+            width: flick.width - 2 * Theme.shadowPanel
+            spacing: 16
+        }
+    }
+
     component ResultSummary: ColumnLayout {
-        spacing: 8
+        id: summary
+        // The banner's short form, so that a phone or a short pane still has
+        // room for the working below it.
+        property bool compact: Metrics.compactIndex >= 1
+        spacing: 10
         SectionLabel { text: qsTr("Best result") }
-        RowLayout {
+        ResultBanner {
+            id: verdict
             Layout.fillWidth: true
-            Text {
-                Layout.fillWidth: true
-                text: root.result ? String(root.result.value) : ""
-                color: Theme.ink; font.family: Theme.mono
-                font.pixelSize: 46; font.weight: Font.DemiBold
-            }
-            Rectangle {
-                Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                radius: 20
-                implicitHeight: 30; implicitWidth: badge.implicitWidth + 28
-                color: (root.result && root.result.exact) ? Theme.accent
-                       : (AppState.flagInexact ? Theme.warnBg : Theme.bg)
-                border.width: (root.result && root.result.exact) ? 0 : 1
-                border.color: Theme.border
-                Text {
-                    id: badge
-                    anchors.centerIn: parent
-                    text: root.result
-                          ? (root.result.exact ? qsTr("Exact") : qsTr("%1 away").arg(root.result.diff))
-                          : ""
-                    font.family: Theme.sans; font.pixelSize: 13; font.weight: Font.DemiBold
-                    color: (root.result && root.result.exact) ? Theme.accentInk
-                           : (AppState.flagInexact ? Theme.warnInk : Theme.muted)
-                }
+            Layout.minimumWidth: 0
+            compact: summary.compact
+            tone: !root.result ? "neutral"
+                  : root.result.exact ? "success"
+                  : (AppState.flagInexact ? "close" : "neutral")
+            kicker: root.result
+                    ? (root.result.exact ? qsTr("Exact") : qsTr("%1 away").arg(root.result.diff))
+                    : ""
+            value: root.result ? String(root.result.value) : ""
+        }
+        Connections {
+            target: root
+            function onResultChanged() {
+                if (root.result !== null) verdict.land()
             }
         }
     }
@@ -317,20 +364,78 @@ Item {
         spacing: 10
         SectionLabel { text: qsTr("Working") }
         ColumnLayout {
-            Layout.fillWidth: true; Layout.topMargin: 10; spacing: 7
+            Layout.fillWidth: true; spacing: 9
             Repeater {
                 model: root.result ? root.result.steps : []
-                delegate: Rectangle {
+                delegate: ArcadeSurface {
+                    id: stepRow
+                    // The step that makes the answer is lime, and bigger.
+                    readonly property bool last: root.result !== null
+                                                 && index === root.result.steps.length - 1
                     Layout.fillWidth: true
-                    implicitHeight: 44
-                    radius: 9; color: Theme.bg; border.width: 1; border.color: Theme.border
-                    RowLayout {
-                        anchors.fill: parent; anchors.leftMargin: 14; anchors.rightMargin: 14; spacing: 12
-                        Rectangle {
-                            width: 22; height: 22; radius: 6; color: Theme.accentSoft
-                            Text { anchors.centerIn: parent; text: index + 1; color: Theme.accent; font.family: Theme.mono; font.pixelSize: 12; font.weight: Font.DemiBold }
+                    implicitHeight: last ? 58 : 48
+                    fill: last ? Theme.lime : Theme.bg
+                    shadowOffset: Theme.shadowSmall
+
+                    SequentialAnimation {
+                        id: arrive
+                        PauseAnimation { duration: index * Motion.stagger }
+                        NumberAnimation {
+                            target: stepRow; property: "scale"; to: 1
+                            duration: Motion.slam
+                            easing.type: Easing.OutBack
+                            easing.overshoot: Motion.overshoot
                         }
-                        Text { Layout.fillWidth: true; text: modelData; color: Theme.ink; font.family: Theme.mono; font.pixelSize: 18; font.weight: Font.Medium }
+                    }
+                    Component.onCompleted: {
+                        if (Motion.enabled) {
+                            stepRow.scale = 0.85
+                            arrive.start()
+                        }
+                    }
+
+                    // Arithmetic reads left to right in every language.
+                    RowLayout {
+                        anchors.fill: parent; anchors.leftMargin: 14; anchors.rightMargin: 14; spacing: 14
+                        LayoutMirroring.enabled: false
+                        LayoutMirroring.childrenInherit: true
+                        Item {
+                            implicitWidth: 24; implicitHeight: 24
+                            // Only the block is sheared; the digit leans by
+                            // being italic.
+                            Rectangle {
+                                id: numberBlock
+                                readonly property real slope: -Math.tan(Theme.lean * Math.PI / 180)
+                                anchors.fill: parent
+                                color: stepRow.last ? Theme.brightInk : Theme.ink
+                                antialiasing: true
+                                transform: Matrix4x4 {
+                                    matrix: Qt.matrix4x4(1, numberBlock.slope, 0, -numberBlock.slope * numberBlock.height / 2,
+                                                         0, 1, 0, 0,
+                                                         0, 0, 1, 0,
+                                                         0, 0, 0, 1)
+                                }
+                            }
+                            Text {
+                                anchors.centerIn: parent; text: index + 1
+                                color: stepRow.last ? Theme.cream : Theme.bg
+                                font.family: Theme.display; font.pixelSize: 15
+                                font.weight: Font.Bold; font.italic: true
+                            }
+                        }
+                        Text {
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
+                            // The mark keeps a right-to-left paragraph from reordering it.
+                            text: "‎" + modelData
+                            horizontalAlignment: Text.AlignLeft
+                            color: stepRow.last ? Theme.brightInk : Theme.ink
+                            font.family: Theme.display
+                            font.pixelSize: stepRow.last ? 34 : 28
+                            font.weight: Font.Bold
+                            fontSizeMode: Text.HorizontalFit
+                            minimumPixelSize: 14
+                        }
                     }
                 }
             }
@@ -338,22 +443,25 @@ Item {
     }
 
     component ResultsBusyState: ColumnLayout {
-        spacing: 10
+        spacing: 12
         BusyIndicator { Layout.alignment: Qt.AlignHCenter; running: root.busy }
         Text {
             Layout.alignment: Qt.AlignHCenter
             text: qsTr("Solving…")
-            color: Theme.muted; font.family: Theme.sans; font.pixelSize: 15
+            color: Theme.ink; font.family: Theme.heading; font.pixelSize: 24
+            font.weight: Theme.headingWeight
+            font.italic: Theme.leanHeadings
+            font.capitalization: Font.AllUppercase
         }
     }
 
     component ResultsEmptyState: ColumnLayout {
-        spacing: 10
-        Rectangle {
+        spacing: 16
+        ArcadeSurface {
             Layout.alignment: Qt.AlignHCenter
-            width: 52; height: 52; radius: 12; color: "transparent"
-            border.width: 2; border.color: Theme.tileBorder
-            Text { anchors.centerIn: parent; text: "="; color: Theme.faint; font.family: Theme.mono; font.pixelSize: 20; font.weight: Font.DemiBold }
+            implicitWidth: 64; implicitHeight: 64
+            fill: Theme.bg
+            Icon { anchors.centerIn: parent; name: "solve"; size: 30; color: Theme.ink }
         }
         Text {
             Layout.alignment: Qt.AlignHCenter
@@ -367,7 +475,7 @@ Item {
                      : (!root.targetIsValid()
                         ? qsTr("Target must be between 100 and 999.")
                         : qsTr("Press Solve to see the best result.")))
-            color: Theme.muted; font.family: Theme.sans; font.pixelSize: 15
+            color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeBody
         }
     }
 
@@ -381,7 +489,7 @@ Item {
                         : desktopLayout
     }
 
-    // Desktop/tablet-landscape - byte-for-byte the original side-by-side layout.
+    // Desktop/tablet-landscape - input and results side by side.
     Component {
         id: desktopLayout
         RowLayout {
@@ -402,18 +510,17 @@ Item {
             }
 
             Card {
+                id: resultsCard
                 Layout.fillWidth: true
                 Layout.fillHeight: true
 
-                ColumnLayout {
-                    anchors.fill: parent; anchors.margins: 22
-                    spacing: 0
+                InsetFlickable {
+                    anchors.fill: parent
+                    anchors.margins: 22 - Theme.shadowPanel
                     visible: root.result !== null && !root.busy
 
-                    ResultSummary {}
-                    Rectangle { Layout.fillWidth: true; Layout.topMargin: 16; Layout.bottomMargin: 16; height: 1; color: Theme.border }
-                    WorkingSteps {}
-                    Item { Layout.fillHeight: true }
+                    ResultSummary { Layout.fillWidth: true; compact: resultsCard.height < 760 }
+                    WorkingSteps { Layout.fillWidth: true }
                 }
 
                 ResultsBusyState { anchors.centerIn: parent; visible: root.busy }
@@ -482,23 +589,13 @@ Item {
                 anchors.bottomMargin: Metrics.headerPadding.bottom[Metrics.compactIndex]
                 cornerRadius: Metrics.cardRadius.value[Metrics.compactIndex]
                 visible: root.view === "results"
-                clip: true
 
-                Flickable {
+                InsetFlickable {
                     anchors.fill: parent
-                    anchors.margins: Metrics.cardPadding.value[Metrics.compactIndex]
-                    contentHeight: resCol.implicitHeight
-                    clip: true
+                    anchors.margins: Metrics.cardPadding.value[Metrics.compactIndex] - Theme.shadowPanel
                     visible: root.result !== null && !root.busy
-                    boundsBehavior: Flickable.StopAtBounds
-                    ColumnLayout {
-                        id: resCol
-                        width: parent.width
-                        spacing: 16
-                        ResultSummary {}
-                        Rectangle { Layout.fillWidth: true; height: 1; color: Theme.border }
-                        WorkingSteps {}
-                    }
+                    ResultSummary { Layout.fillWidth: true }
+                    WorkingSteps { Layout.fillWidth: true }
                 }
                 ResultsBusyState { anchors.centerIn: parent; visible: root.busy }
                 ResultsEmptyState { anchors.centerIn: parent; visible: root.result === null && !root.busy }
@@ -524,15 +621,21 @@ Item {
                 // is wrapped in its own Flickable, since ~390px of window
                 // height in landscape doesn't always fit a pane's content -
                 // it scrolls instead of clipping under the bottom tab bar.
-                Flickable {
+                Item {
                     Layout.preferredWidth: 1; Layout.fillWidth: true; Layout.fillHeight: true
-                    clip: true
-                    contentHeight: leftCol.implicitHeight
-                    boundsBehavior: Flickable.StopAtBounds
-                    ColumnLayout {
-                        id: leftCol
-                        width: parent.width
-                        NumbersTileCard {}
+                    Flickable {
+                        anchors.fill: parent
+                        anchors.margins: -Theme.focusRingOutset
+                        clip: true
+                        contentHeight: leftCol.implicitHeight + 2 * Theme.focusRingOutset
+                        boundsBehavior: Flickable.StopAtBounds
+                        ColumnLayout {
+                            id: leftCol
+                            x: Theme.focusRingOutset
+                            y: Theme.focusRingOutset
+                            width: parent.width - 2 * Theme.focusRingOutset
+                            NumbersTileCard {}
+                        }
                     }
                 }
                 // The Flickable is wrapped in a plain Item, which is what the
@@ -553,7 +656,7 @@ Item {
                             x: Theme.focusRingOutset
                             y: Theme.focusRingOutset
                             width: parent.width - 2 * Theme.focusRingOutset
-                            spacing: 12
+                            spacing: 8
                             TargetCard {}
                             ActionButtons { Layout.fillWidth: true }
                         }
@@ -566,33 +669,23 @@ Item {
                 anchors.margins: Metrics.headerPadding.side[Metrics.compactIndex]
                 cornerRadius: Metrics.cardRadius.value[Metrics.compactIndex]
                 visible: root.view === "results"
-                clip: true
 
                 RowLayout {
                     anchors.fill: parent
-                    anchors.margins: Metrics.cardPadding.value[Metrics.compactIndex]
-                    spacing: 18
+                    anchors.margins: Metrics.cardPadding.value[Metrics.compactIndex] - Theme.shadowPanel
+                    spacing: 6
                     visible: root.result !== null && !root.busy
 
-                    ColumnLayout {
-                        Layout.preferredWidth: 220
+                    InsetFlickable {
+                        Layout.preferredWidth: 220 + 2 * Theme.shadowPanel
                         Layout.fillWidth: false
                         Layout.fillHeight: true
-                        spacing: 8
-                        ResultSummary {}
-                        Item { Layout.fillHeight: true }
+                        ResultSummary { Layout.fillWidth: true; compact: true }
                     }
-                    Rectangle { Layout.fillHeight: true; width: 1; color: Theme.border }
-                    Flickable {
+                    Rectangle { Layout.fillHeight: true; implicitWidth: Theme.outline; color: Theme.line }
+                    InsetFlickable {
                         Layout.fillWidth: true; Layout.fillHeight: true
-                        clip: true
-                        contentHeight: stepsCol.implicitHeight
-                        boundsBehavior: Flickable.StopAtBounds
-                        ColumnLayout {
-                            id: stepsCol
-                            width: parent.width
-                            WorkingSteps {}
-                        }
+                        WorkingSteps { Layout.fillWidth: true }
                     }
                 }
                 ResultsBusyState { anchors.centerIn: parent; visible: root.busy }

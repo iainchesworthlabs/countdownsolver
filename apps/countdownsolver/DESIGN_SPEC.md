@@ -204,7 +204,7 @@ In `qml/components/`. Each works on its own. A debug build shows them all in bot
 | `Tile` | Number or letter tile | `label`, `kind` (`number`, `letter`, `made`), `mono`, `fontSize`, `interactive`, `pending`, `selected`, `placed`, `revealed`; `filled`, `tileState`; `clicked` |
 | `RoundTimer` | The Stack: one block per second | `duration` (30), `remaining` (set by the caller), `urgentFrom`, `criticalFrom`, `showCount`; `secondsLeft`, `phase` (`ready`, `running`, `urgent`, `finished`); `finished` |
 | `ModeCard` | Home screen card for a mode | `heading`, `summary`, `tone` (`play`, `daily`, `host`, `solve`), `iconName`, `badgeText`, `headingSize`; children go above the heading; `clicked` |
-| `ResultBanner` | The verdict of a reveal | `kicker`, `value`, `unit`, `detail`, `tone` (`success`, `close`, `neutral`); children go below; `land()` |
+| `ResultBanner` | The verdict of a reveal | `kicker`, `value`, `unit`, `detail`, `tone` (`success`, `close`, `neutral`), `compact`; children go below; `land()` |
 | `Chip` | Word or tag | `text`, `detail`, `tone` (`neutral`, `best`, `accent`), `interactive`, `fontSize`; `clicked` |
 | `ScoreBadge` | Score as a number and blocks | `score`, `outOf`, `showBlocks`, `textColor` |
 | `StreakBadge` | Streak count and staircase | `days`, `milestone`, `inverted`, `textColor` |

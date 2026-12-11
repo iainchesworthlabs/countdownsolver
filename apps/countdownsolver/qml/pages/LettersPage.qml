@@ -82,19 +82,27 @@ Item {
             id: lc
             anchors.fill: parent
             anchors.margins: Metrics.compactIndex < 0 ? 18 : Metrics.cardPadding.value[Metrics.compactIndex]
+            // Nine tiles and their shadows share a phone's width, so the
+            // sides are tighter there than the top and bottom.
+            anchors.leftMargin: Metrics.compactIndex > 0 ? 12 : anchors.margins
+            anchors.rightMargin: Metrics.compactIndex > 0 ? 12 : anchors.margins
             spacing: 12
             SectionLabel {
                 text: qsTr("%1 letters").arg((solver.dictionariesReady, solver.rackSize()))
             }
             RowLayout {
-                Layout.fillWidth: true; spacing: 6
+                Layout.fillWidth: true
+                // Wider than the tiles' shadow, so each one stands apart.
+                spacing: Theme.shadowControl + 2
                 Repeater {
                     model: (solver.dictionariesReady, solver.rackSize())
                     delegate: Tile {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Metrics.compactIndex < 0 ? 58 : Metrics.rackTile.size[Metrics.compactIndex]
-                        fontSize: Metrics.compactIndex < 0 ? 24 : Metrics.rackTile.font[Metrics.compactIndex]
+                        fontSize: Metrics.compactIndex < 0 ? 36 : Metrics.rackTile.font[Metrics.compactIndex]
                         mono: false
+                        leftPadding: 2
+                        rightPadding: 2
                         label: index < root.letters.length ? root.letters[index] : ""
                     }
                 }
@@ -103,9 +111,12 @@ Item {
     }
 
     component ActionButtons: ColumnLayout {
-        spacing: 9
+        id: actions
+        // Phone landscape has no height to spare for a taller Solve.
+        readonly property bool roomy: Metrics.formFactor !== FormFactor.phoneLandscape
+        spacing: roomy ? 12 : 9
         RowLayout {
-            Layout.fillWidth: true; spacing: 9
+            Layout.fillWidth: true; spacing: 10
             FlatButton {
                 Layout.fillWidth: true
                 implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.actionButton.size, 42))
@@ -124,6 +135,8 @@ Item {
             objectName: "solveButton"
             Layout.fillWidth: true
             implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.solveButton.size, 42))
+                            + (actions.roomy ? 10 : 0)
+            fontSize: actions.roomy ? 28 : Theme.sizeButton
             primary: true
             text: qsTr("Solve")
             enabled: root.letters.length > 0
@@ -136,73 +149,132 @@ Item {
                ? qsTr("Longest words")
                : qsTr("Longest word"))
               + " · " + qsTr("%n letter(s)", "", root.result ? root.result.maxLen : 0)
-        color: Theme.faint; font.family: Theme.mono; font.pixelSize: 11; font.letterSpacing: 1.2
+        color: Theme.violetInk
+        font.family: Theme.heading
+        font.pixelSize: 22
+        font.weight: Theme.headingWeight
+        font.italic: Theme.leanHeadings
         font.capitalization: Font.AllUppercase
+        horizontalAlignment: Text.AlignLeft
+        wrapMode: Text.WordWrap
     }
 
-    // Stacked: label above a wrapping row of chips (desktop/tablet-landscape/
-    // tablet-portrait/phone-portrait).
-    component LongestWordsStacked: ColumnLayout {
-        spacing: 0
-        LongestWordsLabel {}
-        Flow {
-            Layout.fillWidth: true; Layout.topMargin: 12; spacing: 8
-            Repeater {
-                model: root.result ? root.result.longest : []
-                delegate: AccentChip {}
+    // Stacked: label above a wrapping row of chips, on the violet results
+    // field (desktop/tablet-landscape/tablet-portrait/phone-portrait).
+    component LongestWordsStacked: ArcadeSurface {
+        Layout.fillWidth: true
+        implicitHeight: stackedCol.implicitHeight + 2 * 14
+        fill: Theme.violet
+        ColumnLayout {
+            id: stackedCol
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.margins: 14
+            spacing: 12
+            LongestWordsLabel { Layout.fillWidth: true }
+            Flow {
+                Layout.fillWidth: true; spacing: 8
+                Repeater {
+                    model: root.result ? root.result.longest : []
+                    delegate: AccentChip {}
+                }
             }
         }
     }
 
-    // Packed into one row (phone-landscape only) - label, wrapping chips,
-    // and the letter-count all on one line to save vertical space.
-    component LongestWordsRow: RowLayout {
-        spacing: 14
-        LongestWordsLabel {}
-        Flow {
-            Layout.fillWidth: true; spacing: 8
-            Repeater {
-                model: root.result ? root.result.longest : []
-                delegate: AccentChip {}
+    // Packed into one row (phone-landscape only) - label and wrapping chips
+    // side by side to save vertical space.
+    component LongestWordsRow: ArcadeSurface {
+        Layout.fillWidth: true
+        implicitHeight: packedRow.implicitHeight + 2 * 10
+        fill: Theme.violet
+        RowLayout {
+            id: packedRow
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.margins: 10
+            spacing: 14
+            LongestWordsLabel { Layout.maximumWidth: 220; font.pixelSize: 18 }
+            Flow {
+                Layout.fillWidth: true; spacing: 8
+                Repeater {
+                    model: root.result ? root.result.longest : []
+                    delegate: AccentChip {}
+                }
             }
         }
     }
 
     component AllWordsHeader: RowLayout {
         Layout.fillWidth: true
-        SectionLabel { Layout.fillWidth: true; text: qsTr("All valid words") }
+        spacing: 10
+        SectionLabel {
+            Layout.fillWidth: true
+            text: qsTr("All valid words")
+            horizontalAlignment: Text.AlignLeft
+            wrapMode: Text.WordWrap
+        }
         Text {
             text: root.result ? (root.result.shown < root.result.total
                   ? qsTr("showing %1 of %2").arg(root.result.shown).arg(root.result.total)
                   : qsTr("%n found", "", root.result.total)) : ""
-            color: Theme.faint; font.family: Theme.mono; font.pixelSize: 12
+            color: Theme.muted; font.family: Theme.sans
+            font.pixelSize: Theme.sizeSmall; font.weight: Font.Bold
         }
     }
 
     component WordGroups: ColumnLayout {
-        Layout.fillWidth: true; Layout.topMargin: 12; spacing: 14
+        Layout.fillWidth: true; spacing: 18
         Repeater {
             model: root.result ? root.result.groups : []
             delegate: ColumnLayout {
-                Layout.fillWidth: true; spacing: 8
+                id: group
+                Layout.fillWidth: true; spacing: 10
                 property var grp: modelData
-                Text {
-                    text: qsTr("%n letter(s) (%1)", "", grp.len).arg(grp.count)
-                          + (grp.count > grp.words.length ? " · " + qsTr("showing %1").arg(grp.words.length) : "")
-                    color: Theme.muted; font.family: Theme.mono; font.pixelSize: 12; font.weight: Font.DemiBold
+                // The group's label: an ink block on a rule.
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 0
+                    Rectangle {
+                        Layout.preferredWidth: groupName.implicitWidth + 20
+                        Layout.maximumWidth: group.width
+                        implicitHeight: groupName.height + 8
+                        color: Theme.ink
+                        Text {
+                            id: groupName
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.leftMargin: 10
+                            anchors.rightMargin: 10
+                            text: qsTr("%n letter(s) (%1)", "", group.grp.len).arg(group.grp.count)
+                                  + (group.grp.count > group.grp.words.length
+                                     ? " · " + qsTr("showing %1").arg(group.grp.words.length) : "")
+                            color: Theme.panel
+                            font.family: Theme.heading
+                            font.pixelSize: Theme.sizeBody
+                            font.weight: Theme.headingWeight
+                            font.capitalization: Font.AllUppercase
+                            horizontalAlignment: Text.AlignLeft
+                            elide: Text.ElideRight
+                        }
+                    }
+                    Rectangle {
+                        Layout.fillWidth: true
+                        Layout.alignment: Qt.AlignBottom
+                        implicitHeight: Theme.outlineThin
+                        color: Theme.ink
+                    }
                 }
                 Flow {
-                    Layout.fillWidth: true; spacing: 7
+                    Layout.fillWidth: true; spacing: 8
                     Repeater {
-                        model: grp.words
-                        delegate: Rectangle {
-                            radius: 7; height: 30; width: cw.implicitWidth + 22
-                            color: Theme.bg; border.width: 1; border.color: Theme.border
-                            Text {
-                                id: cw; anchors.centerIn: parent; text: modelData
-                                color: Theme.ink; font.family: Theme.sans; font.pixelSize: 14
-                                font.capitalization: Font.AllUppercase; font.letterSpacing: 0.6
-                            }
+                        model: group.grp.words
+                        delegate: Chip {
+                            text: modelData
+                            implicitHeight: 34
                         }
                     }
                 }
@@ -210,13 +282,36 @@ Item {
         }
     }
 
+    // The scrolling results inside a results card. It reaches past `padding`
+    // by the room a shadow needs, and insets its content by as much, so the
+    // shadows are not clipped.
+    component ResultsList: Flickable {
+        id: scroller
+        property int padding: 22
+        property int rowSpacing: 16
+        default property alias rows: listColumn.data
+        anchors.fill: parent
+        anchors.margins: padding - Theme.shadowPanel
+        contentHeight: listColumn.implicitHeight + 2 * Theme.shadowPanel
+        clip: true
+        visible: root.result && root.result.total > 0
+        boundsBehavior: Flickable.StopAtBounds
+        ColumnLayout {
+            id: listColumn
+            x: Theme.shadowPanel
+            y: Theme.shadowPanel
+            width: scroller.width - 2 * Theme.shadowPanel
+            spacing: scroller.rowSpacing
+        }
+    }
+
     component ResultsEmptyState: ColumnLayout {
-        spacing: 10
-        Rectangle {
+        spacing: 16
+        ArcadeSurface {
             Layout.alignment: Qt.AlignHCenter
-            width: 52; height: 52; radius: 12; color: "transparent"
-            border.width: 2; border.color: Theme.tileBorder
-            Text { anchors.centerIn: parent; text: "Aa"; color: Theme.faint; font.family: Theme.sans; font.pixelSize: 20; font.weight: Font.DemiBold }
+            implicitWidth: 64; implicitHeight: 64
+            fill: Theme.accentSoft
+            Icon { anchors.centerIn: parent; name: "letters"; size: 34 }
         }
         Text {
             Layout.alignment: Qt.AlignHCenter
@@ -229,7 +324,7 @@ Item {
                      ? qsTr("Press Solve to find words.")
                      : qsTr("Type or tap %1 letters, then press Solve.").arg(
                          (solver.dictionariesReady, solver.rackSize())))
-            color: Theme.muted; font.family: Theme.sans; font.pixelSize: 15
+            color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeBody
         }
     }
 
@@ -269,23 +364,13 @@ Item {
             Card {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                clip: true
 
-                Flickable {
-                    anchors.fill: parent; anchors.margins: 22
-                    contentHeight: resCol.implicitHeight
-                    clip: true
-                    visible: root.result && root.result.total > 0
-                    boundsBehavior: Flickable.StopAtBounds
-                    ColumnLayout {
-                        id: resCol
-                        width: parent.width
-                        spacing: 0
-                        LongestWordsStacked {}
-                        Rectangle { Layout.fillWidth: true; Layout.topMargin: 16; Layout.bottomMargin: 16; height: 1; color: Theme.border }
-                        AllWordsHeader {}
-                        WordGroups {}
-                    }
+                ResultsList {
+                    padding: 22
+                    rowSpacing: 18
+                    LongestWordsStacked {}
+                    AllWordsHeader {}
+                    WordGroups {}
                 }
                 ResultsEmptyState { anchors.centerIn: parent; visible: !root.result || root.result.total === 0 }
             }
@@ -355,24 +440,12 @@ Item {
                 anchors.bottomMargin: Metrics.headerPadding.bottom[Metrics.compactIndex]
                 cornerRadius: Metrics.cardRadius.value[Metrics.compactIndex]
                 visible: root.view === "results"
-                clip: true
 
-                Flickable {
-                    anchors.fill: parent
-                    anchors.margins: Metrics.cardPadding.value[Metrics.compactIndex]
-                    contentHeight: resCol.implicitHeight
-                    clip: true
-                    visible: root.result && root.result.total > 0
-                    boundsBehavior: Flickable.StopAtBounds
-                    ColumnLayout {
-                        id: resCol
-                        width: parent.width
-                        spacing: 16
-                        LongestWordsStacked {}
-                        Rectangle { Layout.fillWidth: true; height: 1; color: Theme.border }
-                        AllWordsHeader {}
-                        WordGroups {}
-                    }
+                ResultsList {
+                    padding: Metrics.cardPadding.value[Metrics.compactIndex]
+                    LongestWordsStacked {}
+                    AllWordsHeader {}
+                    WordGroups {}
                 }
                 ResultsEmptyState { anchors.centerIn: parent; visible: !root.result || root.result.total === 0 }
             }
@@ -433,24 +506,13 @@ Item {
                 anchors.margins: Metrics.headerPadding.side[Metrics.compactIndex]
                 cornerRadius: Metrics.cardRadius.value[Metrics.compactIndex]
                 visible: root.view === "results"
-                clip: true
 
-                Flickable {
-                    anchors.fill: parent
-                    anchors.margins: Metrics.cardPadding.value[Metrics.compactIndex]
-                    contentHeight: resCol.implicitHeight
-                    clip: true
-                    visible: root.result && root.result.total > 0
-                    boundsBehavior: Flickable.StopAtBounds
-                    ColumnLayout {
-                        id: resCol
-                        width: parent.width
-                        spacing: 14
-                        LongestWordsRow {}
-                        Rectangle { Layout.fillWidth: true; height: 1; color: Theme.border }
-                        AllWordsHeader {}
-                        WordGroups {}
-                    }
+                ResultsList {
+                    padding: Metrics.cardPadding.value[Metrics.compactIndex]
+                    rowSpacing: 14
+                    LongestWordsRow {}
+                    AllWordsHeader {}
+                    WordGroups {}
                 }
                 ResultsEmptyState { anchors.centerIn: parent; visible: !root.result || root.result.total === 0 }
             }

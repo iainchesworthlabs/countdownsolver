@@ -26,13 +26,16 @@ Item {
         ColumnLayout {
             Layout.fillWidth: true
             Layout.minimumWidth: 0
-            spacing: 1
+            spacing: 0
             Text {
                 Layout.fillWidth: true
                 text: header.title
-                color: Theme.ink; font.family: Theme.sans
+                color: Theme.ink; font.family: Theme.heading
                 font.pixelSize: Metrics.headerTitle.font[Metrics.safeIndex]
-                font.weight: Font.Bold
+                font.weight: Theme.headingWeight
+                font.italic: Theme.leanHeadings
+                font.capitalization: Font.AllUppercase
+                horizontalAlignment: Text.AlignLeft
                 elide: Text.ElideRight
             }
             Text {

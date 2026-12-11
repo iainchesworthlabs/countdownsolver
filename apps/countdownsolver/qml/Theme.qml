@@ -90,6 +90,9 @@ QtObject {
     readonly property bool mirrored: Qt.application.layoutDirection === Qt.RightToLeft
     readonly property bool leanHeadings: !rtlScript
     readonly property real labelTracking: rtlScript ? 0 : 1.8
+    // Cairo and Noto Sans Hebrew have much taller line boxes than Barlow;
+    // headings and labels close them up so the screens keep their height.
+    readonly property real tightLine: rtlScript ? 0.75 : 1.0
     readonly property int headingWeight: rtlScript ? Font.ExtraBold : Font.Bold
 
     // Pixel sizes: [phone, desktop] where they differ.

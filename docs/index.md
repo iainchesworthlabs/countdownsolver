@@ -48,19 +48,19 @@ published from a release — see
 
 === "Tablet · landscape"
 
-    ![Numbers page on an Android tablet, landscape orientation](assets/screenshots/mobile-tablet-landscape.png)
+    ![Numbers page in the tablet layout, landscape orientation](assets/screenshots/mobile-tablet-landscape.png)
 
 === "Tablet · portrait"
 
-    ![Numbers page on an Android tablet, portrait orientation](assets/screenshots/mobile-tablet-portrait.png)
+    ![Numbers page in the tablet layout, portrait orientation](assets/screenshots/mobile-tablet-portrait.png)
 
 === "Phone · landscape"
 
-    ![Numbers page on an Android phone, landscape orientation](assets/screenshots/mobile-phone-landscape.png)
+    ![Numbers page in the phone layout, landscape orientation](assets/screenshots/mobile-phone-landscape.png)
 
 === "Phone · portrait"
 
-    ![Numbers page on an Android phone, portrait orientation](assets/screenshots/mobile-phone-portrait.png)
+    ![Numbers page in the phone layout, portrait orientation](assets/screenshots/mobile-phone-portrait.png)
 
 ## Under the hood
 

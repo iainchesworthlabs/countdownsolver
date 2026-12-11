@@ -28,9 +28,12 @@ Item {
     readonly property string shownValue: /^[0-9 +\-−×÷=.,\/()#]+$/.test(value)
                                          ? "‎" + value + "‎" : value
     readonly property bool landing: slamIn.running
+    // A shorter form, for a phone or a short pane that also has to show the
+    // working.
+    property bool compact: false
     // Wide enough to stack the unit under a bigger number.
-    readonly property bool wide: width >= 480
-    readonly property int pad: wide ? 32 : Theme.pad
+    readonly property bool wide: !compact && width >= 480
+    readonly property int pad: wide ? 32 : (compact ? 12 : Theme.pad)
 
     function land() {
         slamIn.stop()
@@ -69,7 +72,7 @@ Item {
             anchors.right: parent.right
             anchors.top: parent.top
             anchors.margins: banner.pad
-            spacing: 6
+            spacing: banner.compact ? 0 : 6
 
             Text {
                 visible: banner.kicker !== ""
@@ -77,7 +80,7 @@ Item {
                 text: banner.kicker
                 color: banner.inkColor
                 font.family: Theme.heading
-                font.pixelSize: banner.wide ? 44 : 24
+                font.pixelSize: banner.wide ? 44 : (banner.compact ? 20 : 24)
                 font.weight: Theme.headingWeight
                 font.capitalization: Font.AllUppercase
                 wrapMode: Text.WordWrap
@@ -107,7 +110,7 @@ Item {
                     text: banner.shownValue
                     color: banner.inkColor
                     font.family: Theme.display
-                    font.pixelSize: banner.wide ? 220 : 116
+                    font.pixelSize: banner.wide ? 220 : (banner.compact ? 68 : 116)
                     font.weight: Font.Bold
                     font.italic: true
                     font.capitalization: Font.AllUppercase
@@ -140,11 +143,11 @@ Item {
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
                     Layout.alignment: Qt.AlignBottom
-                    bottomPadding: banner.wide ? 0 : 8
+                    bottomPadding: banner.wide ? 0 : (banner.compact ? 4 : 8)
                     text: banner.unit
                     color: banner.inkColor
                     font.family: Theme.heading
-                    font.pixelSize: banner.wide ? 96 : 56
+                    font.pixelSize: banner.wide ? 96 : (banner.compact ? 34 : 56)
                     font.weight: Theme.headingWeight
                     font.italic: Theme.leanHeadings
                     font.capitalization: Font.AllUppercase

@@ -1,0 +1,1 @@
+**Redesigned screens.** The Numbers, Letters, Conundrum and Settings screens and the navigation are laid out in the new design: a large target, results that arrive as a verdict with its working below, and a side rail or bottom tabs with icons. Settings has a new "Reduce motion" switch.
