@@ -7,7 +7,7 @@ translated today versus what's still English-only.
 
 ## How it fits together
 
-Translation source files live at `src/app/translations/countdown_<code>.ts`
+Translation source files live at `apps/countdownsolver/translations/countdown_<code>.ts`
 (Qt Linguist XML), one per language:
 
 | Code | Language | File |
@@ -26,12 +26,12 @@ Japanese and Simplified Chinese have a single plural form, so each plural messag
 English dictionary and alphabet (see below). A native speaker has not yet reviewed either file.
 
 English has no `.ts` file — it's the literal `qsTr()`/`tr()` source text.
-`src/app/CMakeLists.txt`'s `qt_add_translations()` call wires these into
+`apps/countdownsolver/CMakeLists.txt`'s `qt_add_translations()` call wires these into
 the build: it scans every QML file already registered to the
 `countdownsolver_qml` target for translatable strings, plus `solver.cpp`
 (listed explicitly, since it lives in the separate `countdownsolver_core`
 target). At build time this compiles each `.ts` to a `.qm` and embeds it
-as a resource under `:/i18n`; `LanguageManager` (`src/app/language_manager.cpp`)
+as a resource under `:/i18n`; `LanguageManager` (`apps/countdownsolver/language_manager.cpp`)
 loads the matching `.qm` when a language is selected.
 
 ## Updating an existing translation
@@ -57,7 +57,7 @@ Before opening a PR, confirm nothing is left unfinished — this is exactly
 what CI checks:
 
 ```sh
-grep -rn 'type="unfinished"' src/app/translations/*.ts
+grep -rn 'type="unfinished"' apps/countdownsolver/translations/*.ts
 ```
 
 Two CI jobs enforce this: **"Check translations are up to date"** reruns
@@ -104,11 +104,11 @@ Translating the UI chrome is only part of it — a new language needs a few
 things wired up before it's selectable at all:
 
 1. Add `translations/countdown_<code>.ts` to the `TS_FILES` list in
-   `qt_add_translations()` (`src/app/CMakeLists.txt`), then run
+   `qt_add_translations()` (`apps/countdownsolver/CMakeLists.txt`), then run
    `update_translations` to generate the initial file and translate it as
    above.
 2. Add `{code, "Native name"}` to the `kLanguages` array in
-   `src/app/language_codes.cpp`. **This step is easy to miss** — without
+   `apps/countdownsolver/language_codes.cpp`. **This step is easy to miss** — without
    it, `LanguageManager::setLanguage()` rejects the code as unsupported
    and the language never appears in the Settings dropdown, even with a
    fully-translated `.ts`/`.qm`.
@@ -125,7 +125,7 @@ Spanish, Arabic, Hebrew, Yiddish — see
 [How to play → Languages](how-to-play.md#languages)): it needs a
 `letters::Alphabet` mapping in `alphabet_for_language()` and a bundled
 dictionary resource in `dictionary_resource_for_language()` (both in
-`src/app/solver.cpp`), registered as a Qt resource in `CMakeLists.txt`.
+`apps/countdownsolver/solver.cpp`), registered as a Qt resource in `CMakeLists.txt`.
 Japanese and Simplified Chinese are the two translated languages without one: they play the English
 rounds. Don't assume a translated UI alone implies a playable round in that
 language — check whether both of those are wired up too.

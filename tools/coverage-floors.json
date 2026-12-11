@@ -4,11 +4,11 @@
     "branch": 80
   },
   "components": {
-    "src/lib": {
+    "libs/solver": {
       "line": 91,
       "branch": 89
     },
-    "src/app": {
+    "apps/countdownsolver": {
       "line": 92,
       "branch": 83
     }

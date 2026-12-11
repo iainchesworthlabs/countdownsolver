@@ -8,7 +8,7 @@
                ".github/workflows/cflite_*.yml",
                ".github/workflows/codeql.yml", ".github/workflows/dependabot-auto-merge.yml",
                "requirements/docs.*", "REUSE.toml", ".editorconfig", ".gitattributes", ".git-blame-ignore-revs", "LICENSES/**", "AGENTS.md"],
-  "build": ["src/**", "tests/**", "CMakeLists.txt", "CMakePresets.json", "vcpkg.json", "cmake/**", "packaging/**", "ci/**", "requirements/gcovr.*", "requirements/qt.*",
+  "build": ["libs/**", "apps/**", "CMakeLists.txt", "CMakePresets.json", "vcpkg.json", "cmake/**", "ci/**", "requirements/gcovr.*", "requirements/qt.*",
             ".clang-format", ".clang-tidy", "**/.clang-tidy", ".clusterfuzzlite/**", "tools/coverage-floors.json"],
   "gui": [],
   "machinery": [".github/workflows/ci.yml", ".github/workflows/release.yml",

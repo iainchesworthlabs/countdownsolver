@@ -46,7 +46,7 @@ if(COUNTDOWN_BUILD_APP)
             set(CPACK_NSIS_ENABLE_UNINSTALL_BEFORE_INSTALL ON)
         endif()
     elseif(UNIX)
-        include("${PROJECT_SOURCE_DIR}/packaging/linux/Packaging.cmake")
+        include("${PROJECT_SOURCE_DIR}/apps/countdownsolver/packaging/linux/Packaging.cmake")
     endif()
 endif()
 
