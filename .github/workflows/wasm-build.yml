@@ -1,0 +1,60 @@
+name: WebAssembly build
+
+# Builds the browser version (docs/web.md) when something it reads changes. Not a required check: a
+# required check that a path filter keeps from running never reports. Run it by hand on any branch with
+#   gh workflow run wasm-build.yml --ref <branch>
+
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - "libs/**"
+      - "apps/**"
+      - "cmake/**"
+      - "CMakeLists.txt"
+      - "CMakePresets.json"
+      - ".github/toolchain-versions.json"
+      - ".github/actions/web-build/**"
+      - ".github/workflows/wasm-build.yml"
+  push:
+    branches: [develop]
+    paths:
+      - "libs/**"
+      - "apps/**"
+      - "cmake/**"
+      - "CMakeLists.txt"
+      - "CMakePresets.json"
+      - ".github/toolchain-versions.json"
+      - ".github/actions/web-build/**"
+      - ".github/workflows/wasm-build.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: wasm-build-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/develop' }}
+
+permissions: {}
+
+jobs:
+  wasm:
+    name: WebAssembly
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the web version
+        uses: ./.github/actions/web-build
+
+      - name: Upload the site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: countdownsolver-web
+          path: build/wasm-release/site
+          if-no-files-found: error
+          retention-days: 14
