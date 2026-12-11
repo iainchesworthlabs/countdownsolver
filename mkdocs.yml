@@ -65,3 +65,4 @@ nav:
       - Releasing: releasing.md
       - CI & dependencies: ci.md
       - Branch protection: branch-protection.md
+      - Template alignment: template-alignment.md
