@@ -49,6 +49,7 @@ target_sources(countdown_solver
         src/letters/alphabet.cpp
         src/letters/check.cpp
         src/letters/dictionary.cpp
+        src/scoring.cpp
         src/version.cpp)
 
 add_dependencies(countdown_solver countdown_version)

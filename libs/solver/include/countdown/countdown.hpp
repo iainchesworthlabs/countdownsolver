@@ -7,6 +7,7 @@
 
 #include <countdown/error.hpp>
 #include <countdown/random.hpp>
+#include <countdown/scoring.hpp>
 #include <countdown/version.hpp>
 
 #include <countdown/numbers/check.hpp>

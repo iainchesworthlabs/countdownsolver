@@ -77,6 +77,7 @@ same result on every platform.
 | `random.hpp` | `Random`, a seeded SplitMix64 generator with its own `below` and `shuffle`. The only source of randomness; standard distributions are not used because their output differs between standard libraries. |
 | `numbers/check.hpp` | `check_answer`: a player's working, move by move, against the tiles and the rules, with the first bad move and why. |
 | `letters/check.hpp`, `conundrum/check.hpp` | Whether a typed word counts, and if not which rule it breaks. Words are compared as folded letters (`letter_slots`). |
+| `scoring.hpp` | Points for each round type, and Host's rule that only the best answer scores: who has to show an answer next, and the points once settled. |
 
 ## Design decisions
 
