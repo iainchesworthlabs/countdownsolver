@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Countdown Solver</title>
+  <!-- Five, struck through: one gate of the tally clock. Full bleed; the platform applies its own mask. -->
+  <rect width="1024" height="1024" fill="#171714"/>
+  <g fill="#EDEDE5">
+    <path d="M205 232h112v26c-24 5-28 14-28 38v432c0 24 4 33 28 38v26H205v-26c24-5 28-14 28-38V296c0-24-4-33-28-38z"/>
+    <path d="M372 232h112v26c-24 5-28 14-28 38v432c0 24 4 33 28 38v26H372v-26c24-5 28-14 28-38V296c0-24-4-33-28-38z"/>
+    <path d="M539 232h112v26c-24 5-28 14-28 38v432c0 24 4 33 28 38v26H539v-26c24-5 28-14 28-38V296c0-24-4-33-28-38z"/>
+    <path d="M706 232h112v26c-24 5-28 14-28 38v432c0 24 4 33 28 38v26H706v-26c24-5 28-14 28-38V296c0-24-4-33-28-38z"/>
+  </g>
+  <path fill="#F2553A" d="M96 738C300 603 590 413 905 237c22-12 46 26 26 42C660 495 380 679 140 806c-35 18-74-47-44-68z"/>
+</svg>

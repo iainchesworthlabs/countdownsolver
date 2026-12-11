@@ -1,0 +1,268 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Iain Chesworth -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countdown Solver: three design directions</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#f4f5f7, #101318);
+    --panel: light-dark(#ffffff, #1a1f27);
+    --ink: light-dark(#14181d, #eceff3);
+    --muted: light-dark(#4a5361, #a9b3c1);
+    --line: light-dark(#d6dbe2, #2e3846);
+    --accent: light-dark(#3b3fb0, #aeb2ff);
+    --on-accent: light-dark(#ffffff, #14163a);
+    --tint: light-dark(#ecedfa, #22254a);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 40px 0 8px; }
+  h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.12; margin: 0 0 12px; }
+  h2 { font-size: 26px; margin: 48px 0 12px; }
+  h3 { font-size: 20px; margin: 0; }
+  p { max-width: 70ch; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .pick { background: var(--tint); border-inline-start: 6px solid var(--accent); border-radius: 8px; padding: 14px 20px; margin: 20px 0 0; }
+  .pick p { margin: 4px 0; }
+  .controls { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 0; margin-top: 28px; }
+  .controls .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  button { font: inherit; min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  button:disabled { opacity: .45; cursor: default; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+  .three.wide { grid-template-columns: minmax(0, 1fr); max-width: 900px; margin-inline: auto; }
+  article { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  article p { margin: 0; color: var(--muted); }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+  .open { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .open a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--accent); text-decoration: none; font-weight: 600; }
+  .open a:first-child { background: var(--accent); color: var(--on-accent); }
+  ul { padding-inline-start: 20px; margin: 4px 0; }
+  li { margin-bottom: 6px; }
+  .pc h4 { margin: 10px 0 2px; font-size: 15px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; background: var(--panel); }
+  th, td { text-align: start; vertical-align: top; padding: 10px 12px; border: 1px solid var(--line); }
+  thead th { background: var(--tint); }
+  footer { color: var(--muted); padding: 32px 0 48px; }
+  @media (max-width: 800px) {
+    .three { grid-template-columns: minmax(0, 1fr); }
+    .controls { position: static; }
+  }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Three directions for Countdown Solver</h1>
+  <p>The app is becoming a free puzzle game with four modes: Play, Daily, Host and Solve. Each direction below is a
+    clickable mock of the same screens with the same sample round. Open one, start a round and watch the timer.</p>
+  <div class="pick">
+    <p><strong>Recommendation: Tactile.</strong> It turns the utility into something that is plainly a game, its marble
+      run is a timer nobody could mistake for anyone else's, and its character lives in objects rather than in a Latin
+      typeface, so it survives Arabic and Hebrew best.</p>
+    <p>The price is artwork: its shadows and textures have to be made as images for Qt Quick, so budget for that in the
+      design system package. If that is too much, take Arcade, which is the cheapest to build.</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <fieldset id="screens">
+      <legend>Screen</legend>
+      <button data-screen="home" aria-pressed="true">Home</button>
+      <button data-screen="numbers" aria-pressed="false">Numbers</button>
+      <button data-screen="reveal" aria-pressed="false">Reveal</button>
+      <button data-screen="letters" aria-pressed="false">Letters</button>
+      <button data-screen="daily" aria-pressed="false">Daily</button>
+      <button data-screen="host" aria-pressed="false">Host</button>
+      <button data-screen="solve" aria-pressed="false">Solve</button>
+      <button data-screen="rtl" aria-pressed="false">Right to left</button>
+      <button data-screen="icon" aria-pressed="false">Icon</button>
+    </fieldset>
+    <fieldset id="sizes">
+      <legend>Size</legend>
+      <button data-size="phone" aria-pressed="true">Phone</button>
+      <button data-size="desktop" aria-pressed="false">Desktop</button>
+    </fieldset>
+    <fieldset id="themes">
+      <legend>Theme</legend>
+      <button data-theme-pick="light" aria-pressed="true">Light</button>
+      <button data-theme-pick="dark" aria-pressed="false">Dark</button>
+    </fieldset>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="three" id="three">
+    <article data-dir="tactile">
+      <h3>1. Tactile</h3>
+      <p>A tabletop game set you want to pick up. Resin tiles with thickness, brass, felt and wood. The timer is a
+        marble that rolls down a zig-zag, knocking down one peg a second until it rings a bell.</p>
+      <figure><a href="tactile/screenshots/home-phone-light.png"><img src="tactile/screenshots/home-phone-light.png" alt="Tactile: home, phone, light"></a></figure>
+      <div class="open"><a href="tactile/index.html">Try Tactile</a><a href="tactile/NOTES.md">Notes</a></div>
+    </article>
+    <article data-dir="arcade">
+      <h3>2. Arcade</h3>
+      <p>Loud, flat and fast. Coral, lime and violet, huge leaning numerals, hard shadows. The timer is a stack of 30
+        slabs; each second the top one is kicked off, and the tower thumps near the end.</p>
+      <figure><a href="arcade/screenshots/home-phone-light.png"><img src="arcade/screenshots/home-phone-light.png" alt="Arcade: home, phone, light"></a></figure>
+      <div class="open"><a href="arcade/index.html">Try Arcade</a><a href="arcade/NOTES.md">Notes</a></div>
+    </article>
+    <article data-dir="editorial">
+      <h3>3. Editorial</h3>
+      <p>A very good newspaper puzzle page. Serif type, ruled tables, one red pencil that marks your work. The timer is
+        30 tally strokes; the pencil strikes one out each second.</p>
+      <figure><a href="editorial/screenshots/home-phone-light.png"><img src="editorial/screenshots/home-phone-light.png" alt="Editorial: home, phone, light"></a></figure>
+      <div class="open"><a href="editorial/index.html">Try Editorial</a><a href="editorial/NOTES.md">Notes</a></div>
+    </article>
+  </div>
+  <p id="note" role="status"></p>
+
+  <h2>For and against</h2>
+  <div class="three pc">
+    <article>
+      <h3>Tactile</h3>
+      <h4>For</h4>
+      <ul>
+        <li>The most inviting to touch, and the easiest to understand for any age at a game night.</li>
+        <li>The most memorable timer: you can read the time left across a room without a number.</li>
+        <li>Arabic looks as finished as English.</li>
+        <li>The icon (a red marble on green) stands out on a home screen.</li>
+      </ul>
+      <h4>Against</h4>
+      <ul>
+        <li>The most work in Qt Quick: shadows and textures as 9-patch and tiled images, in light and dark.</li>
+        <li>Larger download, which matters on WebAssembly.</li>
+        <li>Wood-and-felt skeuomorphism can date, or drift into "children's toy".</li>
+        <li>Busiest layout: Host scrolls on a phone, and the icon's zig-zag can read as a Z.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Arcade</h3>
+      <h4>For</h4>
+      <ul>
+        <li>The most energy. The reveal and the streak feel like rewards.</li>
+        <li>Cheapest to build: flat rectangles, offset shadows and one shear transform.</li>
+        <li>Very readable on a TV, and the best share card.</li>
+        <li>One idea (slabs) carries time, score, streak and icon.</li>
+      </ul>
+      <h4>Against</h4>
+      <ul>
+        <li>Tiring over a long session; it would want a calm setting.</li>
+        <li>Closest to what other casual games look like.</li>
+        <li>The voice depends on a condensed, leaning face that Arabic and Hebrew do not really have.</li>
+        <li>The timer column takes width from the tiles on a phone.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Editorial</h3>
+      <h4>For</h4>
+      <ul>
+        <li>The most distinctive and grown-up; nothing else in puzzle apps quite marks your work like this.</li>
+        <li>The best coaching and Solve screens: working reads like annotated arithmetic.</li>
+        <li>Calm under time pressure, and light to download apart from the fonts.</li>
+      </ul>
+      <h4>Against</h4>
+      <ul>
+        <li>The least like a game. Little celebration, and a party may find it dry.</li>
+        <li>Depends on fine typography, which Qt Quick gives less control over than the browser.</li>
+        <li>The serif character is lost in Arabic unless a second face is bundled and tuned.</li>
+        <li>Tally marks in fives are not a convention everywhere.</li>
+      </ul>
+    </article>
+  </div>
+
+  <h2>Side by side</h2>
+  <p>Judgements from reviewing the mocks, not measurements. Nothing has been built in Qt yet.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Tactile</th><th scope="col">Arcade</th><th scope="col">Editorial</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Feels like a game</th><td>Strongly</td><td>Strongly</td><td>Quietly</td></tr>
+        <tr><th scope="row">Host mode on a TV</th><td>Good; test the warm colours on a projector</td><td>Best</td><td>Good; thin rules may vanish</td></tr>
+        <tr><th scope="row">Build cost in Qt Quick</th><td>High</td><td>Low</td><td>Medium</td></tr>
+        <tr><th scope="row">Right-to-left and other scripts</th><td>Strong</td><td>Weaker</td><td>Weaker</td></tr>
+        <tr><th scope="row">Long sessions</th><td>Comfortable</td><td>Tiring</td><td>Most comfortable</td></tr>
+        <tr><th scope="row">Fonts to bundle</th><td>Fredoka, Nunito, Baloo Bhaijaan 2</td><td>Barlow Condensed, Cairo</td><td>Newsreader, Amiri</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Worth borrowing, whichever wins</h2>
+  <ul>
+    <li>From Editorial: the red-pencil margin notes in the coaching reveal.</li>
+    <li>From Arcade: the share card built from the same shapes as the timer.</li>
+    <li>From Tactile: sockets left behind by used tiles, so you can see where a number came from.</li>
+  </ul>
+</main>
+
+<footer class="wrap">
+  <p>All artwork is original. Nothing here borrows the television show's clock, set, colours, logo, type or music.
+    Rules, scores and names are sample data; the product specification decides the rules. The mocks use system fonts,
+    so they look their intended best on Windows, and the Arabic needs a native speaker's check.</p>
+</footer>
+
+<script>
+  (function () {
+    var state = { screen: 'home', size: 'phone', theme: 'light' };
+    var names = { tactile: 'Tactile', arcade: 'Arcade', editorial: 'Editorial' };
+    // Screenshots that exist: every screen in light; these in dark.
+    var dark = {
+      phone: ['home', 'numbers', 'reveal', 'daily'],
+      desktop: ['home', 'numbers', 'reveal', 'daily', 'host']
+    };
+    function render() {
+      var hasDark = dark[state.size].indexOf(state.screen) !== -1;
+      var theme = hasDark ? state.theme : 'light';
+      document.querySelectorAll('article[data-dir]').forEach(function (card) {
+        var dir = card.dataset.dir;
+        var src = dir + '/screenshots/' + state.screen + '-' + state.size + '-' + theme + '.png';
+        var img = card.querySelector('img');
+        img.src = src;
+        img.alt = names[dir] + ': ' + state.screen + ', ' + state.size + ', ' + theme;
+        img.parentNode.href = src;
+        card.querySelector('.open a').href = dir + '/index.html?screen=' + state.screen +
+          (state.theme === 'dark' ? '&theme=dark' : '');
+      });
+      document.getElementById('three').classList.toggle('wide', state.size === 'desktop');
+      document.getElementById('note').textContent = !hasDark && state.theme === 'dark'
+        ? 'No dark screenshot of this screen. The mocks themselves show it: use "Try".' : '';
+      [['screens', 'screen', 'screen'], ['sizes', 'size', 'size'], ['themes', 'themePick', 'theme']].forEach(function (g) {
+        document.querySelectorAll('#' + g[0] + ' button').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset[g[1]] === state[g[2]]));
+        });
+      });
+    }
+    document.querySelector('.controls').addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.screen) state.screen = b.dataset.screen;
+      if (b.dataset.size) state.size = b.dataset.size;
+      if (b.dataset.themePick) state.theme = b.dataset.themePick;
+      render();
+    });
+    // The published site does not carry the Markdown notes, so there they are read on GitHub.
+    if (location.protocol.indexOf('http') === 0) {
+      document.querySelectorAll('a[href$="NOTES.md"]').forEach(function (a) {
+        a.href = 'https://github.com/iainchesworthlabs/countdownsolver/blob/develop/docs/design/directions/' +
+          a.getAttribute('href');
+      });
+    }
+    // index.html?screen=numbers&size=desktop&theme=dark opens that comparison.
+    var q = new URLSearchParams(location.search);
+    ['screen', 'size', 'theme'].forEach(function (k) { if (q.get(k)) state[k] = q.get(k); });
+    if (!dark[state.size]) state.size = 'phone';
+    render();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Countdown Solver</title>
+  <defs>
+    <clipPath id="tile"><rect width="1024" height="1024" rx="224"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="#5A2AD8"/>
+    <!-- speed band -->
+    <path d="M-40 760 L1064 360 L1064 1064 L-40 1064 Z" fill="#4A1FBA"/>
+    <g stroke="#180F2E" stroke-width="34" stroke-linejoin="miter">
+      <!-- bottom block -->
+      <path d="M214 744 H760 L732 900 H186 Z" fill="#180F2E" transform="translate(40 38)"/>
+      <path d="M214 744 H760 L732 900 H186 Z" fill="#FF5A45"/>
+      <!-- middle block -->
+      <path d="M248 500 H794 L766 656 H220 Z" fill="#180F2E" transform="translate(40 38)"/>
+      <path d="M248 500 H794 L766 656 H220 Z" fill="#FFF1DF"/>
+      <!-- the second that just got knocked off -->
+      <g transform="rotate(-19 545 280)">
+        <path d="M300 196 H846 L816 364 H270 Z" fill="#180F2E" transform="translate(40 38)"/>
+        <path d="M300 196 H846 L816 364 H270 Z" fill="#CBF53C"/>
+      </g>
+    </g>
+    <!-- impact chips -->
+    <g fill="#CBF53C" stroke="#180F2E" stroke-width="22">
+      <path d="M96 398 L226 358 L240 418 L110 458 Z"/>
+      <path d="M128 224 L212 262 L186 316 L102 278 Z"/>
+    </g>
+  </g>
+</svg>
