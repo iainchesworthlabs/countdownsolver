@@ -8,6 +8,7 @@
 #include <countdown/difficulty.hpp>
 #include <countdown/error.hpp>
 #include <countdown/random.hpp>
+#include <countdown/rounds.hpp>
 #include <countdown/scoring.hpp>
 #include <countdown/version.hpp>
 
@@ -19,6 +20,7 @@
 
 #include <countdown/letters/check.hpp>
 #include <countdown/letters/dictionary.hpp>
+#include <countdown/letters/draw.hpp>
 #include <countdown/letters/frequencies.hpp>
 #include <countdown/letters/letters_game.hpp>
 

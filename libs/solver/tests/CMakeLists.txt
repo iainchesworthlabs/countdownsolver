@@ -21,6 +21,8 @@ add_executable(countdown_unit_tests
     unit/scoring_test.cpp
     unit/numbers_search_test.cpp
     unit/difficulty_test.cpp
+    unit/draw_test.cpp
+    unit/rounds_test.cpp
     unit/utf8_test_support.hpp)
 
 target_link_libraries(countdown_unit_tests
@@ -47,10 +49,12 @@ catch_discover_tests(countdown_unit_tests
 
 # --- Integration tests: exercise several components together --------------
 add_executable(countdown_integration_tests
-    integration/solver_integration_test.cpp)
+    integration/solver_integration_test.cpp
+    integration/english_rounds_test.cpp)
 
 target_compile_definitions(countdown_integration_tests PRIVATE
-    "COUNTDOWN_TEST_DATA_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/data\"")
+    "COUNTDOWN_TEST_DATA_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/data\""
+    "COUNTDOWN_DICTIONARY_PATH=\"${CMAKE_SOURCE_DIR}/apps/countdownsolver/resources/dictionary/words_en.txt\"")
 
 target_link_libraries(countdown_integration_tests
     PRIVATE

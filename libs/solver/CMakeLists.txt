@@ -51,6 +51,8 @@ target_sources(countdown_solver
         src/letters/alphabet.cpp
         src/letters/check.cpp
         src/letters/dictionary.cpp
+        src/letters/draw.cpp
+        src/rounds.cpp
         src/scoring.cpp
         src/version.cpp)
 
