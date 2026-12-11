@@ -29,8 +29,8 @@ body:
         - Windows
         - macOS
         - Linux
-        - Android (build-only, unofficial)
-        - iOS (build-only, unofficial)
+        - Android
+        - iOS
         - Building from source / library only
     validations:
       required: true
