@@ -12,7 +12,8 @@ GitHub's private reporting instead:
 [Report a vulnerability](https://github.com/iainchesworthlabs/countdownsolver/security/advisories/new)
 (**Security** tab → **Report a vulnerability**). That opens a private
 advisory only maintainers can see, so it can be fixed before details go
-public.
+public. If you can't use that form, email
+[support@iainchesworthlabs.com](mailto:support@iainchesworthlabs.com).
 
 Include what you'd include in any good bug report: what you found, how to
 reproduce it, and what you think the impact is. A CVE-worthy finding versus
