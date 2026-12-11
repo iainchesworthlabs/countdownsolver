@@ -16,6 +16,14 @@ add_executable(countdown_unit_tests
     unit/alphabet_test.cpp
     unit/dictionary_i18n_test.cpp
     unit/random_test.cpp
+    unit/word_check_test.cpp
+    unit/numbers_check_test.cpp
+    unit/scoring_test.cpp
+    unit/statistics_test.cpp
+    unit/numbers_search_test.cpp
+    unit/difficulty_test.cpp
+    unit/draw_test.cpp
+    unit/rounds_test.cpp
     unit/utf8_test_support.hpp)
 
 target_link_libraries(countdown_unit_tests
@@ -42,10 +50,13 @@ catch_discover_tests(countdown_unit_tests
 
 # --- Integration tests: exercise several components together --------------
 add_executable(countdown_integration_tests
-    integration/solver_integration_test.cpp)
+    integration/solver_integration_test.cpp
+    integration/english_rounds_test.cpp
+    integration/daily_test.cpp)
 
 target_compile_definitions(countdown_integration_tests PRIVATE
-    "COUNTDOWN_TEST_DATA_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/data\"")
+    "COUNTDOWN_TEST_DATA_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/data\""
+    "COUNTDOWN_DICTIONARY_PATH=\"${CMAKE_SOURCE_DIR}/apps/countdownsolver/resources/dictionary/words_en.txt\"")
 
 target_link_libraries(countdown_integration_tests
     PRIVATE
@@ -75,8 +86,11 @@ catch_discover_tests(countdown_integration_tests
 # countdownsolver_tests slot rebuild this same dictionary 15 times over (see
 # app_tests_main.cpp's shared Solver instance, in apps/countdownsolver/tests/).
 # ---------------------------------------------------------------------------
+find_package(Threads REQUIRED)
+
 add_executable(countdown_benchmark_tests
-    ../bench/dictionary_benchmark.cpp)
+    ../bench/dictionary_benchmark.cpp
+    ../bench/engine_benchmark.cpp)
 
 target_compile_definitions(countdown_benchmark_tests PRIVATE
     "COUNTDOWN_DICTIONARY_PATH=\"${CMAKE_SOURCE_DIR}/apps/countdownsolver/resources/dictionary/words_en.txt\"")
@@ -85,4 +99,5 @@ target_link_libraries(countdown_benchmark_tests
     PRIVATE
         countdown::solver
         icl::warnings
+        Threads::Threads
         Catch2::Catch2WithMain)

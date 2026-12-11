@@ -70,11 +70,20 @@ game logic.
 The parts of the library that the game modes need, described in
 [Engine requirements](product/engine-requirements.md). None of them reads a clock, a file or any
 global state: the date, the seed and the word list are arguments, and the same arguments give the
-same result on every platform.
+same result on every platform. The long-running ones take a `std::stop_token`.
 
 | Header (under `countdown/`) | What it holds |
 | --- | --- |
 | `random.hpp` | `Random`, a seeded SplitMix64 generator with its own `below` and `shuffle`. The only source of randomness; standard distributions are not used because their output differs between standard libraries. |
+| `numbers/check.hpp` | `check_answer`: a player's working, move by move, against the tiles and the rules, with the first bad move and why. |
+| `letters/check.hpp`, `conundrum/check.hpp` | Whether a typed word counts, and if not which rule it breaks. Words are compared as folded letters (`letter_slots`). |
+| `scoring.hpp` | Points for each round type, and Host's rule that only the best answer scores: who has to show an answer next, and the points once settled. |
+| `numbers/search.hpp` | `best_solution`, `all_solutions` (every distinct one, shortest first) and `fewest_steps` for every target. A separate search from `NumbersGame::solve`, which keeps its own results: it builds the values each subset of tiles can make once, instead of trying every order of steps. |
+| `difficulty.hpp` | `Difficulty`, every threshold in one place, and one `rate_*` function per round type, used by the generators and by Solve. |
+| `letters/draw.hpp` | `draw_rack`, and `RackBuilder` for choosing vowel or consonant a tile at a time. |
+| `rounds.hpp` | `generate_letters`, `generate_numbers`, `generate_target` and `generate_conundrum` at a chosen difficulty. A generated numbers round can always be solved exactly. |
+| `daily.hpp` | `daily::make_set`: the five rounds for a date and language. The caller passes the player's local date. |
+| `statistics.hpp` | Current and best streak, and totals by round type, from a history the app keeps. |
 
 ## Design decisions
 

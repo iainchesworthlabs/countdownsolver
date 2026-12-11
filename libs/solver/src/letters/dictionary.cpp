@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <fstream>
 #include <optional>
 #include <ranges>
@@ -63,6 +64,19 @@ namespace {
     return display;
 }
 
+// One bit for each letter slot present. A word that uses a letter the rack
+// lacks can be passed over without comparing counts.
+[[nodiscard]] std::uint32_t slots_used(const Frequencies& frequencies) noexcept {
+    static_assert(kMaxAlphabetSize <= 32);
+    std::uint32_t used = 0;
+    for (std::size_t slot = 0; slot < frequencies.size(); ++slot) {
+        if (frequencies[slot] > 0) {
+            used |= std::uint32_t{1} << slot;
+        }
+    }
+    return used;
+}
+
 }  // namespace
 
 Dictionary Dictionary::from_words(const std::vector<std::string>& words, const Alphabet& alphabet) {
@@ -85,6 +99,16 @@ Dictionary Dictionary::from_words(const std::vector<std::string>& words, const A
                                   return frequencies_of(word, alphabet);
                               }) |
                               std::ranges::to<std::vector<Frequencies>>();
+
+    dictionary.used_ = dictionary.frequencies_ | std::views::transform(slots_used) |
+                       std::ranges::to<std::vector<std::uint32_t>>();
+
+    dictionary.spellings_.reserve(dictionary.words_.size());
+    for (const std::string& word : dictionary.words_) {
+        // normalise() has already refused any word the alphabet cannot spell.
+        dictionary.spellings_.push_back(letter_slots(word, alphabet).value_or(std::string{}));
+    }
+    std::ranges::sort(dictionary.spellings_);
 
     return dictionary;
 }
@@ -177,6 +201,23 @@ Result<std::vector<std::string>> Dictionary::find_matches(std::string_view lette
 
     return matches | std::views::transform([](auto& entry) { return std::move(entry.first); }) |
            std::ranges::to<std::vector<std::string>>();
+}
+
+std::vector<std::size_t> Dictionary::match_counts(std::string_view letters) const {
+    const Frequencies have = frequencies_of(letters, alphabet_);
+    const std::uint32_t have_used = slots_used(have);
+    std::vector<std::size_t> counts(static_cast<std::size_t>(letter_count(have)) + 1, 0);
+    for (std::size_t i = 0; i < used_.size(); ++i) {
+        if ((used_[i] & ~have_used) == 0 && covers(have, frequencies_[i])) {
+            ++counts[static_cast<std::size_t>(letter_count(frequencies_[i]))];
+        }
+    }
+    return counts;
+}
+
+bool Dictionary::contains(std::string_view word) const {
+    const std::optional<std::string> slots = letter_slots(word, alphabet_);
+    return slots && !slots->empty() && std::ranges::binary_search(spellings_, *slots);
 }
 
 std::vector<std::string> Dictionary::words_of_length(std::size_t length) const {
