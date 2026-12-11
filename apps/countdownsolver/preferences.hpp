@@ -22,7 +22,8 @@ namespace countdown::app {
 // a hand-edited settings file can never wedge the app.
 //
 // Keys follow the "group/name" style `language/code` already uses:
-// appearance/theme, solver/minLen, solver/maxResults, solver/flagInexact.
+// appearance/theme, appearance/reduceMotion, solver/minLen, solver/maxResults,
+// solver/flagInexact.
 //
 // The "use the full dictionary" choice is deliberately not persisted: it's
 // only meaningful once the deferred dictionary load has finished and a
@@ -34,6 +35,7 @@ class Preferences : public QObject {
     Q_PROPERTY(int minLen READ minLen WRITE setMinLen NOTIFY minLenChanged)
     Q_PROPERTY(int maxResults READ maxResults WRITE setMaxResults NOTIFY maxResultsChanged)
     Q_PROPERTY(bool flagInexact READ flagInexact WRITE setFlagInexact NOTIFY flagInexactChanged)
+    Q_PROPERTY(bool reduceMotion READ reduceMotion WRITE setReduceMotion NOTIFY reduceMotionChanged)
 
 public:
     // The defaults a fresh install starts with (also what AppState.qml and
@@ -52,6 +54,9 @@ public:
     [[nodiscard]] int minLen() const noexcept { return min_len_; }
     [[nodiscard]] int maxResults() const noexcept { return max_results_; }
     [[nodiscard]] bool flagInexact() const noexcept { return flag_inexact_; }
+    // Off by default; the operating system's own preference applies as well
+    // (Motion.qml).
+    [[nodiscard]] bool reduceMotion() const noexcept { return reduce_motion_; }
 
     // Each returns without changing anything if `value` isn't valid, or is
     // already the current value.
@@ -59,18 +64,21 @@ public:
     void setMinLen(int value);
     void setMaxResults(int value);
     void setFlagInexact(bool value);
+    void setReduceMotion(bool value);
 
 signals:
     void themeChanged();
     void minLenChanged();
     void maxResultsChanged();
     void flagInexactChanged();
+    void reduceMotionChanged();
 
 private:
     QString theme_;
     int min_len_;
     int max_results_;
     bool flag_inexact_;
+    bool reduce_motion_;
 };
 
 }  // namespace countdown::app

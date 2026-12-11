@@ -96,3 +96,9 @@ without uploading it; add `-f upload_testflight=true` to upload it.
 | iOS | `IOS_DIST_CERT_P12_BASE64`, `IOS_DIST_CERT_PASSWORD`, `APPSTORE_API_KEY_ID`, `APPSTORE_API_ISSUER_ID`, `APPSTORE_API_PRIVATE_KEY` (organisation); `IOS_PROVISIONING_PROFILE_BASE64` (repository) | secrets |
 | Windows test signing | `WIN_TESTSIGN_PFX_BASE64`, `WIN_TESTSIGN_PFX_PASSWORD` | organisation secrets |
 | Switches | `SIGN_WINDOWS`, `SIGN_MACOS`, `SIGN_IOS_UPLOAD` | repository variables, all `false` to start |
+
+## The website
+
+A final release (a tag without a `-` suffix) also moves the branch `site` to the tag, with the release bot's
+`RELEASE_BOT_APP_ID` and `RELEASE_BOT_PRIVATE_KEY`, which publishes the website and the web app
+([Web version](web.md#hosting)). A pre-release publishes nothing there.
