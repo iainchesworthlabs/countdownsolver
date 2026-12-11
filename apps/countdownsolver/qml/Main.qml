@@ -90,17 +90,27 @@ ApplicationWindow {
         active: win.galleryAvailable && win.galleryOpen
         sourceComponent: ComponentGallery { onCloseRequested: win.galleryOpen = false }
     }
+    // The places the navigation leads to. Home has its own heading; the rest get the title and
+    // subtitle below.
+    readonly property int homeIndex: 0
+    readonly property int playIndex: 1
+    readonly property int dailyIndex: 2
+    readonly property int hostIndex: 3
+    readonly property int solveIndex: 4
+    readonly property int settingsIndex: 5
     readonly property var pages: [
-        { title: qsTr("Numbers"),   sub: qsTr("Reach the target using each number at most once.") },
-        { title: qsTr("Letters"),   sub: qsTr("Find every word hiding in your nine letters.") },
-        { title: qsTr("Conundrum"), sub: qsTr("Unscramble the nine letters into one word.") },
-        { title: qsTr("Settings"),  sub: qsTr("Tune the solver and how results are shown.") }
+        { title: qsTr("Countdown Solver"), sub: qsTr("A word and numbers puzzle game, with a solver inside.") },
+        { title: qsTr("Play"),     sub: qsTr("Quick rounds, then the solver coaches you.") },
+        { title: qsTr("Daily"),    sub: qsTr("The same tiles for everyone, once a day.") },
+        { title: qsTr("Host"),     sub: qsTr("Game night for 2 to 8.") },
+        { title: qsTr("Solve"),    sub: qsTr("Every answer, step by step.") },
+        { title: qsTr("Settings"), sub: qsTr("Tune the game and how it looks and sounds.") }
     ]
     // Shared by the sidebar's NavItem repeater and the mobile BottomTabBar,
     // so the two navigation UIs can never drift out of sync.
     readonly property var navTabs: [
-        [qsTr("Numbers"), "12", "numbers"], [qsTr("Letters"), "Aa", "letters"],
-        [qsTr("Conundrum"), "?", "conundrum"], [qsTr("Settings"), "≡", "settings"]
+        [qsTr("Home"), "⌂", "home"], [qsTr("Play"), "▶", "play"], [qsTr("Daily"), "D", "daily"],
+        [qsTr("Host"), "H", "host"], [qsTr("Solve"), "S", "solve"], [qsTr("Settings"), "≡", "settings"]
     ]
 
     // The insets of the screen's unsafe areas: the status bar and the notch or
@@ -114,14 +124,23 @@ ApplicationWindow {
     property real safeBottom: shell.SafeArea.margins.bottom
 
     readonly property bool showBottomTabs: formFactor !== FormFactor.desktop && formFactor !== FormFactor.tabletLandscape
-    // Games only - Settings (index 3) has no Input/Results split.
-    readonly property bool showViewToggle: showBottomTabs && currentIndex !== 3
-    readonly property var activePage: [numbersPageItem, lettersPageItem, conundrumPageItem, null][currentIndex]
+    // Only Solve has an Input/Results split.
+    readonly property bool showViewToggle: showBottomTabs && currentIndex === solveIndex
+    readonly property var activePage: currentIndex === solveIndex ? solvePageItem.current : null
 
+    // The Solve screens, for the tests.
+    property alias solvePage: solvePageItem
     function activateTab(index) {
         currentIndex = index
-        const target = [numbersPageItem, lettersPageItem, conundrumPageItem, null][index]
-        if (target) target.view = "input"
+        if (index === solveIndex) solvePageItem.current.view = "input"
+    }
+
+    // A card on the home screen was chosen.
+    function openMode(mode, kind) {
+        const index = { play: playIndex, daily: dailyIndex, host: hostIndex, solve: solveIndex }[mode]
+        if (index === undefined) return
+        if (mode === "solve" && kind !== "") solvePageItem.show(["numbers", "letters", "conundrum"].indexOf(kind))
+        currentIndex = index
     }
 
     ColumnLayout {
@@ -147,7 +166,7 @@ ApplicationWindow {
                 Layout.fillHeight: true
                 tabs: win.navTabs
                 currentIndex: win.currentIndex
-                onTabActivated: index => win.currentIndex = index
+                onTabActivated: index => win.activateTab(index)
                 brandTop: qsTr("Countdown")
                 brandBottom: qsTr("SOLVER")
 
@@ -211,7 +230,7 @@ ApplicationWindow {
 
                 ColumnLayout {
                     Layout.fillWidth: true
-                    visible: formFactor !== FormFactor.phoneLandscape
+                    visible: formFactor !== FormFactor.phoneLandscape && win.currentIndex !== win.homeIndex
                     Layout.topMargin: Metrics.compactIndex < 0 ? (Theme.rtlScript ? 12 : 24)
                                                                  : Metrics.headerPadding.top[Metrics.compactIndex]
                     Layout.leftMargin: Metrics.compactIndex < 0 ? 24 : Metrics.headerPadding.side[Metrics.compactIndex]
@@ -257,9 +276,11 @@ ApplicationWindow {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     currentIndex: win.currentIndex
-                    NumbersPage   { id: numbersPageItem }
-                    LettersPage   { id: lettersPageItem }
-                    ConundrumPage { id: conundrumPageItem }
+                    HomePage { onModeRequested: (mode, kind) => win.openMode(mode, kind) }
+                    Item { }  // Play
+                    Item { }  // Daily
+                    Item { }  // Host
+                    SolvePage { id: solvePageItem }
                     SettingsPage {
                         galleryAvailable: win.galleryAvailable
                         onGalleryRequested: win.galleryOpen = true
