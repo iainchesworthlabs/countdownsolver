@@ -5,8 +5,8 @@
   },
   "components": {
     "libs/solver": {
-      "line": 91,
-      "branch": 89
+      "line": 94,
+      "branch": 91
     },
     "apps/countdownsolver": {
       "line": 92,
