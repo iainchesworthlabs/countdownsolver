@@ -86,8 +86,11 @@ catch_discover_tests(countdown_integration_tests
 # countdownsolver_tests slot rebuild this same dictionary 15 times over (see
 # app_tests_main.cpp's shared Solver instance, in apps/countdownsolver/tests/).
 # ---------------------------------------------------------------------------
+find_package(Threads REQUIRED)
+
 add_executable(countdown_benchmark_tests
-    ../bench/dictionary_benchmark.cpp)
+    ../bench/dictionary_benchmark.cpp
+    ../bench/engine_benchmark.cpp)
 
 target_compile_definitions(countdown_benchmark_tests PRIVATE
     "COUNTDOWN_DICTIONARY_PATH=\"${CMAKE_SOURCE_DIR}/apps/countdownsolver/resources/dictionary/words_en.txt\"")
@@ -96,4 +99,5 @@ target_link_libraries(countdown_benchmark_tests
     PRIVATE
         countdown::solver
         icl::warnings
+        Threads::Threads
         Catch2::Catch2WithMain)

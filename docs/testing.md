@@ -38,6 +38,35 @@ ctest --preset windows-msvc-debug -L unit
 
 The benchmarks in `libs/solver/bench` are not registered with CTest.
 
+## Performance budgets
+
+[Engine requirements](product/engine-requirements.md#e12-performance-budgets) sets budgets for a phone and for the
+web, and a fifth of the phone figure as the limit on a desktop until they are measured there.
+`engine_benchmark.cpp` times each row with a fixed, near-worst input:
+
+```sh
+cmake --build --preset windows-msvc-release --target countdown_benchmark_tests
+build/windows-msvc-release/bin/countdown_benchmark_tests "[budget]" --benchmark-samples 20
+```
+
+Measured on 11 December 2026, MSVC Release, one thread, on a Windows desktop (not a CI runner, phone or browser), with
+the English list of 140,425 words:
+
+| Operation | Phone budget | Desktop limit | Measured |
+|---|---|---|---|
+| Load the dictionary | 1 s | 200 ms | 108 ms |
+| Check a word or a numbers answer | 5 ms | 1 ms | under 0.001 ms |
+| All words in a rack | 100 ms | 20 ms | 1.5 ms |
+| Best numbers solution | 500 ms | 100 ms | 8.5 ms |
+| All solutions | 2 s | 400 ms | 15 ms |
+| Generate one round | 500 ms | 100 ms | 15 ms (conundrum, the slowest) |
+| Generate a Daily set | 2 s | 400 ms | 23 ms |
+| Stop after cancellation is requested | 50 ms | 10 ms | 0.7 ms |
+| Memory held by the dictionary | 50 MB | 50 MB | 30 MB |
+
+Memory was measured as the growth in the process's private bytes over loading the list, and grows with the list, at
+about 220 bytes a word. Loading the dictionary cannot be cancelled.
+
 ## The Daily golden file
 
 `libs/solver/tests/data/daily_golden.txt` holds the Daily sets for a few dozen dates, with the generator version and a
