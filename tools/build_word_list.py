@@ -62,7 +62,10 @@ def fetch(path: Path | None) -> bytes:
 
 
 def read(archive: tarfile.TarFile, name: str) -> str:
-    member = archive.extractfile(f"scowl-{VERSION}/{name}")
+    try:
+        member = archive.extractfile(f"scowl-{VERSION}/{name}")
+    except KeyError:
+        member = None
     if member is None:
         sys.exit(f"{name} is not a file in the SCOWL archive")
     return member.read().decode("latin-1")

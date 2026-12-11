@@ -185,8 +185,8 @@
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="75"/>
-        <source>Libraries bundled with Countdown Solver.</source>
-        <translation>ביבליאָטעקן וואָס זענען אײַנגעשלאָסן אין Countdown Solver.</translation>
+        <source>Libraries, fonts and data bundled with Countdown Solver.</source>
+        <translation>ביבליאָטעקן, שריפֿטן און דאַטן וואָס זענען אײַנגעשלאָסן אין Countdown Solver.</translation>
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="138"/>
@@ -197,6 +197,11 @@
         <location filename="../qml/components/LicensesDialog.qml" line="138"/>
         <source>Show licence text</source>
         <translation>ווײַזן דעם ליצענץ־טעקסט</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="156"/>
+        <source>%1 licence text</source>
+        <translation>ליצענץ־טעקסט פֿון %1</translation>
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="131"/>

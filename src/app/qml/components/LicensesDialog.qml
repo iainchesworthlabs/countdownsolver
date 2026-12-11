@@ -7,7 +7,7 @@ import QtQuick.Layouts
 // Third-party licence attributions, opened from the About card in Settings.
 // Add an entry to `entries` for each library or data set bundled in the shipped
 // app. An entry may carry a `copyright` line, shown as written, and a `notice`,
-// the licence text itself, which the reader can unfold.
+// the licence text itself, which the reader can unfold and scroll.
 //
 // Everything a person reads here is translated (qsTr), except what is a
 // proper name or legal text rather than prose: library and font names, copyright
@@ -86,7 +86,7 @@ Dialog {
             anchors.margins: 20
             spacing: 4
             Text { text: qsTr("Third-party licences"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: 17; font.weight: Font.Bold }
-            Text { text: qsTr("Libraries bundled with Countdown Solver."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13 }
+            Text { text: qsTr("Libraries, fonts and data bundled with Countdown Solver."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13 }
         }
         Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom; height: 1; color: Theme.border }
     }
@@ -139,16 +139,65 @@ Dialog {
                     text: entry.noticeShown ? qsTr("Hide licence text") : qsTr("Show licence text")
                     onClicked: entry.noticeShown = !entry.noticeShown
                 }
-                Text {
+                // The licence text scrolls in a box of its own, so that a
+                // keyboard can reach it with Tab and read it to the end.
+                Control {
+                    id: noticeBox
                     Layout.fillWidth: true
+                    // No taller than the list, so the focus ring is all in view.
+                    Layout.preferredHeight: Math.min(noticeText.implicitHeight,
+                                                     list.height - 4 * Theme.focusRingOutset)
                     visible: entry.noticeShown
-                    text: entry.noticeShown ? modelData.notice : ""
-                    textFormat: Text.PlainText
-                    // The text is English whatever the display language.
-                    horizontalAlignment: Text.AlignLeft
-                    LayoutMirroring.enabled: false
-                    color: Theme.muted; font.family: Theme.mono; font.pixelSize: 11
-                    wrapMode: Text.WordWrap
+                    padding: 0
+                    focusPolicy: Qt.TabFocus
+
+                    Accessible.role: Accessible.Pane
+                    Accessible.name: qsTr("%1 licence text").arg(modelData.name)
+                    Accessible.focusable: true
+
+                    function scrollTo(y) {
+                        const end = Math.max(0, noticeView.contentHeight - noticeView.height)
+                        noticeView.contentY = Math.max(0, Math.min(end, y))
+                    }
+
+                    Keys.onUpPressed: scrollTo(noticeView.contentY - 40)
+                    Keys.onDownPressed: scrollTo(noticeView.contentY + 40)
+                    Keys.onPressed: function (event) {
+                        if (event.key === Qt.Key_PageUp)
+                            scrollTo(noticeView.contentY - noticeView.height)
+                        else if (event.key === Qt.Key_PageDown)
+                            scrollTo(noticeView.contentY + noticeView.height)
+                        else if (event.key === Qt.Key_Home)
+                            scrollTo(0)
+                        else if (event.key === Qt.Key_End)
+                            scrollTo(noticeView.contentHeight)
+                        else
+                            return
+                        event.accepted = true
+                    }
+
+                    contentItem: Flickable {
+                        id: noticeView
+                        clip: true
+                        contentWidth: width
+                        contentHeight: noticeText.implicitHeight
+                        boundsBehavior: Flickable.StopAtBounds
+                        ScrollBar.vertical: ScrollBar {}
+
+                        Text {
+                            id: noticeText
+                            width: noticeView.width
+                            text: entry.noticeShown ? modelData.notice : ""
+                            textFormat: Text.PlainText
+                            // The text is English whatever the display language.
+                            horizontalAlignment: Text.AlignLeft
+                            LayoutMirroring.enabled: false
+                            color: Theme.muted; font.family: Theme.mono; font.pixelSize: 11
+                            wrapMode: Text.WordWrap
+                        }
+                    }
+
+                    FocusRing { controlRadius: 3 }
                 }
             }
 

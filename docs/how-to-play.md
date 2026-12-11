@@ -56,15 +56,16 @@ missing instead of showing a result.
 - **Solver** — minimum word length for Letters results, whether to flag
   inexact Numbers results with the "N away" badge, and a max-results
   slider to cap how many Letters words are shown.
-- **Dictionary** — switch between the bundled sample word list and the
-  full ~140k-word dictionary. To use your own word list entirely, see
+- **Dictionary** — switch between the bundled word list (about 140,000 words
+  in English) and your own `words.txt`. **Custom** is available once the app
+  has found that file; see
   [Using your own word list](getting-started.md#using-your-own-word-list).
 - **About** — the version, a link to the source on GitHub, and **Third-party
-  licences** for the libraries and fonts bundled with the app.
+  licences** for the libraries, fonts and word list bundled with the app.
 
 The theme, minimum word length, *flag when no exact answer* switch, max-results
 slider and display language are remembered between launches. The word list
-choice isn't — it starts on the bundled sample list each time.
+choice isn't — it starts on the bundled list each time.
 
 ## Using the keyboard
 
@@ -76,6 +77,9 @@ Everything in the app can be used without a mouse.
   keyboard focus — clicking with the mouse doesn't draw it.
 - **Space** or **Enter** presses the outlined control: a button or key, a link,
   a segment such as Light / Dark / System, or a switch.
+- To read a licence text in **Third-party licences**, press **Tab** until the
+  text is outlined, then scroll it with the arrow keys, **Page Up**,
+  **Page Down**, **Home** and **End**.
 - When no control is outlined, typing works as it always has. On Numbers,
   digits fill the six tiles and then the target, **Space** or **Enter**
   commits a typed number (and **Enter** solves once all six are set); on

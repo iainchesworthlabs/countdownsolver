@@ -185,8 +185,8 @@
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="75"/>
-        <source>Libraries bundled with Countdown Solver.</source>
-        <translation>Bibliothèques incluses dans Countdown Solver.</translation>
+        <source>Libraries, fonts and data bundled with Countdown Solver.</source>
+        <translation>Bibliothèques, polices et données incluses dans Countdown Solver.</translation>
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="138"/>
@@ -197,6 +197,11 @@
         <location filename="../qml/components/LicensesDialog.qml" line="138"/>
         <source>Show licence text</source>
         <translation>Afficher le texte de la licence</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="156"/>
+        <source>%1 licence text</source>
+        <translation>Texte de la licence de %1</translation>
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="131"/>
