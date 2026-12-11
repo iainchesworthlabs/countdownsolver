@@ -72,6 +72,24 @@ ApplicationWindow {
     LayoutMirroring.childrenInherit: true
 
     property int currentIndex: 0
+
+    // The component gallery (gallery/ComponentGallery.qml) exists only where
+    // main() says this is a debug build.
+    readonly property bool galleryAvailable: typeof debugBuild !== "undefined" && debugBuild
+    property bool galleryOpen: false
+    Shortcut {
+        sequence: "Ctrl+Shift+G"
+        enabled: win.galleryAvailable
+        onActivated: win.galleryOpen = !win.galleryOpen
+    }
+    Loader {
+        anchors.fill: parent
+        anchors.topMargin: win.safeTop
+        anchors.bottomMargin: win.safeBottom
+        z: 100
+        active: win.galleryAvailable && win.galleryOpen
+        sourceComponent: ComponentGallery { onCloseRequested: win.galleryOpen = false }
+    }
     readonly property var pages: [
         { title: qsTr("Numbers"),   sub: qsTr("Reach the target using each number at most once.") },
         { title: qsTr("Letters"),   sub: qsTr("Find every word hiding in your nine letters.") },
@@ -263,7 +281,10 @@ ApplicationWindow {
                     NumbersPage   { id: numbersPageItem }
                     LettersPage   { id: lettersPageItem }
                     ConundrumPage { id: conundrumPageItem }
-                    SettingsPage  {}
+                    SettingsPage {
+                        galleryAvailable: win.galleryAvailable
+                        onGalleryRequested: win.galleryOpen = true
+                    }
                 }
             }
         }

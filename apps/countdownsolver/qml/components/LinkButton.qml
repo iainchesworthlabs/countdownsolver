@@ -3,7 +3,7 @@
 import QtQuick
 import QtQuick.Controls
 
-// A text link: accent-coloured label that turns to the ink colour on hover.
+// A text link: accent-coloured label that is underlined on hover.
 // Replaces the bare Text + MouseArea links in Settings and the licences
 // dialog, which a keyboard (or screen reader) couldn't reach at all. It is a
 // flat Button underneath, so it takes Tab focus, activates with Space/Enter,
@@ -18,7 +18,7 @@ Button {
     // Sized exactly like the Text it replaces, so layouts around it don't move.
     padding: 0
     // Tab reaches it; a click doesn't take keyboard focus and never draws the
-    // ring (see FlatButton.qml).
+    // ring (see ArcadeButton.qml).
     focusPolicy: Qt.TabFocus
 
     Accessible.role: Accessible.Link
@@ -30,15 +30,16 @@ Button {
     background: Item {}
     contentItem: Text {
         text: control.text
-        color: control.hovered ? Theme.ink : Theme.accent
+        color: Theme.accent
         font.family: Theme.sans
-        font.pixelSize: 13
-        font.weight: Font.DemiBold
+        font.pixelSize: Theme.sizeSmall
+        font.weight: Font.Bold
+        font.underline: control.hovered
         horizontalAlignment: Text.AlignLeft
         verticalAlignment: Text.AlignVCenter
     }
 
     HoverHandler { cursorShape: Qt.PointingHandCursor }
 
-    FocusRing { controlRadius: 3 }
+    FocusRing { controlRadius: Theme.radiusControl }
 }

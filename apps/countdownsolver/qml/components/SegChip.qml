@@ -31,21 +31,60 @@ Rectangle {
     // inactive Binding never assigns at all, same idiom Main.qml already
     // uses for its desktop-only min/max window size Bindings.
     Binding on implicitWidth {
-        value: label.implicitWidth + owner.hPadding * 2
-        when: !owner.stretch
+        value: Math.max(Theme.touchTarget, Math.ceil(measure.implicitWidth) + chip.owner.hPadding * 2)
+        when: !chip.owner.stretch
     }
-    implicitHeight: owner.segHeight
+    implicitHeight: owner.chipHeight
     radius: owner.segRadius
-    color: chip.active ? Theme.accent : "transparent"
+    // The current segment is the loudest block on the bar: ink with lime text
+    // in the light theme, lime with ink text in the dark one.
+    color: chip.active ? (Theme.dark ? Theme.lime : Theme.brightInk)
+                       : (hit.hovered ? Theme.accentSoft : "transparent")
+
+    // The label's natural width, apart from the drawn Text, which has only the
+    // room the segment gives it.
+    Text {
+        id: measure
+        visible: false
+        text: modelData
+        font: label.font
+        Accessible.ignored: true
+    }
+
     Text {
         id: label
-        anchors.centerIn: parent
+        anchors.fill: parent
+        anchors.leftMargin: 4
+        anchors.rightMargin: 4
+        anchors.bottomMargin: marker.height
+        anchors.topMargin: marker.height
         text: modelData
-        font.family: Theme.sans
-        font.pixelSize: chip.owner.pixelSize
-        font.weight: Font.DemiBold
-        color: chip.active ? Theme.accentInk : Theme.muted
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
+        fontSizeMode: Text.Fit
+        minimumPixelSize: 10
+        elide: Text.ElideRight
+        font.family: Theme.heading
+        // The condensed face reads a size smaller than the body face.
+        font.pixelSize: chip.owner.pixelSize + 2
+        font.weight: Theme.headingWeight
+        font.capitalization: Font.AllUppercase
+        color: chip.active ? (Theme.dark ? Theme.brightInk : Theme.lime) : Theme.ink
     }
+
+    // A bar under the current segment, so the choice is not shown by colour
+    // alone.
+    Rectangle {
+        id: marker
+        objectName: "segMarker"
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: 4
+        color: Theme.coral
+        visible: chip.active
+    }
+
     // The segment's interactive surface: a flat, chrome-less Button laid over
     // the whole chip (the chip itself stays a plain Rectangle, for the reasons
     // in the header comment). It is what makes a segment reachable with Tab,
@@ -56,6 +95,7 @@ Rectangle {
         anchors.fill: parent
         flat: true
         padding: 0
+        hoverEnabled: true
         background: Item {}
         contentItem: Item {}
 

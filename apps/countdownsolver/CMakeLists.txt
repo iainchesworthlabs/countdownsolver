@@ -245,6 +245,17 @@ qt_add_qml_module(countdownsolver_qml
         qml/AppState.qml
         qml/FormFactor.qml
         qml/Metrics.qml
+        qml/components/ArcadeSurface.qml
+        qml/components/Icon.qml
+        qml/components/ArcadeButton.qml
+        qml/components/Chip.qml
+        qml/components/ScoreBadge.qml
+        qml/components/StreakBadge.qml
+        qml/components/RoundTimer.qml
+        qml/components/ModeCard.qml
+        qml/components/ResultBanner.qml
+        qml/components/Sheet.qml
+        qml/components/SideRail.qml
         qml/components/Card.qml
         qml/components/SectionLabel.qml
         qml/components/Tile.qml
@@ -265,7 +276,8 @@ qt_add_qml_module(countdownsolver_qml
         qml/pages/NumbersPage.qml
         qml/pages/LettersPage.qml
         qml/pages/ConundrumPage.qml
-        qml/pages/SettingsPage.qml)
+        qml/pages/SettingsPage.qml
+        qml/gallery/ComponentGallery.qml)
 
 # The window icon (taskbar/titlebar chrome at runtime, all platforms) is
 # bundled as a Qt resource so main.cpp can load it as ":/icon/app_256.png"
@@ -475,6 +487,10 @@ target_link_libraries(countdownsolver
 add_dependencies(countdownsolver countdown_version)
 
 countdown_deploy_sanitizer_runtime(countdownsolver)
+
+# A debug build offers the component gallery (qml/gallery/); a release does not.
+target_compile_definitions(countdownsolver PRIVATE
+    "COUNTDOWN_DEBUG_BUILD=$<IF:$<CONFIG:Debug>,1,0>")
 
 set_target_properties(countdownsolver PROPERTIES
     WIN32_EXECUTABLE ON
