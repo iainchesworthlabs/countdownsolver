@@ -15,6 +15,7 @@ add_executable(countdown_unit_tests
     unit/version_test.cpp
     unit/alphabet_test.cpp
     unit/dictionary_i18n_test.cpp
+    unit/random_test.cpp
     unit/utf8_test_support.hpp)
 
 target_link_libraries(countdown_unit_tests
