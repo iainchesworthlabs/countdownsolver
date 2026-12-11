@@ -35,7 +35,9 @@ countdown_deploy_sanitizer_runtime(countdown_unit_tests)
 # library. PRE_TEST defers discovery to `ctest` invocation instead, which
 # CodeQL's job never runs, while ci.yml's `ctest --preset ...` step (which
 # does) is unaffected either way.
-catch_discover_tests(countdown_unit_tests DISCOVERY_MODE PRE_TEST)
+catch_discover_tests(countdown_unit_tests
+    DISCOVERY_MODE PRE_TEST
+    PROPERTIES LABELS unit)
 
 # --- Integration tests: exercise several components together --------------
 add_executable(countdown_integration_tests
@@ -56,7 +58,9 @@ countdown_deploy_sanitizer_runtime(countdown_integration_tests)
 
 # See the DISCOVERY_MODE comment above countdown_unit_tests's
 # catch_discover_tests call.
-catch_discover_tests(countdown_integration_tests DISCOVERY_MODE PRE_TEST)
+catch_discover_tests(countdown_integration_tests
+    DISCOVERY_MODE PRE_TEST
+    PROPERTIES LABELS integration)
 
 # ---------------------------------------------------------------------------
 # Benchmarks: Catch2's own BENCHMARK() macros, timing the library's hot
@@ -188,6 +192,7 @@ if(COUNTDOWN_BUILD_APP)
     endif()
 
     add_test(NAME countdownsolver_tests COMMAND countdownsolver_tests)
+    set_tests_properties(countdownsolver_tests PROPERTIES LABELS integration)
 
     # -----------------------------------------------------------------------
     # QML tests: Qt Quick Test drives the real "Countdown" QML module (pages +
@@ -304,6 +309,7 @@ if(COUNTDOWN_BUILD_APP)
         # ASan. Real memory-safety checks (use-after-free, buffer overflows,
         # ...) stay on.
         set_tests_properties(countdown_qml_tests_${page} PROPERTIES
+            LABELS ui
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;ASAN_OPTIONS=detect_leaks=0")
     endforeach()
 endif()
