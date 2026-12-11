@@ -32,17 +32,17 @@ Button {
         font.pixelSize: control.fontSize
         font.weight: Font.DemiBold
         font.capitalization: control.mono ? Font.MixedCase : Font.AllUppercase
-        color: control.accent ? Theme.accent : Theme.tileInk
+        color: control.accent ? Theme.accent : Theme.ink
     }
 
     background: Rectangle {
         radius: Theme.radiusControl
         color: control.accent
                ? (control.down ? Qt.darker(Theme.accentSoft, 1.06) : Theme.accentSoft)
-               : (control.down ? Qt.darker(Theme.tile, 1.05)
-                                : (control.hovered ? Qt.darker(Theme.tile, 1.02) : Theme.tile))
-        border.width: 1
-        border.color: control.accent ? Theme.accent : Theme.tileBorder
+               : (control.down ? Qt.darker(Theme.panel, 1.08)
+                                : (control.hovered ? Qt.darker(Theme.panel, 1.03) : Theme.panel))
+        border.width: Theme.outlineThin
+        border.color: control.accent ? Theme.accent : Theme.line
     }
 
     FocusRing { controlRadius: Theme.radiusControl }

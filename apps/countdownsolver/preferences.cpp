@@ -11,6 +11,7 @@ namespace countdown::app {
 namespace {
 
 constexpr auto kThemeKey = "appearance/theme";
+constexpr auto kReduceMotionKey = "appearance/reduceMotion";
 constexpr auto kMinLenKey = "solver/minLen";
 constexpr auto kMaxResultsKey = "solver/maxResults";
 constexpr auto kFlagInexactKey = "solver/flagInexact";
@@ -61,6 +62,7 @@ Preferences::Preferences(QObject* parent) : QObject(parent) {
     // toBool() maps an absent key (an invalid QVariant) to false, so the
     // default has to be passed through value() itself.
     flag_inexact_ = settings.value(QLatin1String(kFlagInexactKey), true).toBool();
+    reduce_motion_ = settings.value(QLatin1String(kReduceMotionKey), false).toBool();
 }
 
 void Preferences::setTheme(const QString& value) {
@@ -97,6 +99,15 @@ void Preferences::setFlagInexact(bool value) {
     flag_inexact_ = value;
     store(kFlagInexactKey, flag_inexact_);
     emit flagInexactChanged();
+}
+
+void Preferences::setReduceMotion(bool value) {
+    if (value == reduce_motion_) {
+        return;
+    }
+    reduce_motion_ = value;
+    store(kReduceMotionKey, reduce_motion_);
+    emit reduceMotionChanged();
 }
 
 }  // namespace countdown::app

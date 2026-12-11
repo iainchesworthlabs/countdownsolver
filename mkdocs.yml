@@ -59,6 +59,9 @@ nav:
   - Installing: installing.md
   - Getting started: getting-started.md
   - Building & packaging: building.md
+  - Web version: web.md
+  - Support: support.md
+  - Privacy: privacy.md
   - FAQ / troubleshooting: faq.md
   - Testing & coverage: testing.md
   - Architecture: architecture.md

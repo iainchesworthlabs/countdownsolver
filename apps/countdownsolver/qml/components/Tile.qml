@@ -15,10 +15,10 @@ Rectangle {
     property bool   pending: false
     readonly property bool filled: label.length > 0
 
-    radius: 10
+    radius: Theme.radiusControl
     color: filled ? Theme.tile : Theme.bg
     border.width: filled ? 1 : 2
-    border.color: pending ? Theme.accent : Theme.tileBorder
+    border.color: pending ? Theme.accent : (filled ? Theme.tileBorder : Theme.ghost)
 
     // Display only - not focusable, so not a Tab stop - but still announced:
     // a screen reader reads the rack or the six numbers tile by tile, and an
@@ -31,7 +31,8 @@ Rectangle {
         Accessible.ignored: true
         anchors.centerIn: parent
         text: parent.label
-        color: parent.pending ? Theme.accent : Theme.tileInk
+        // A filled tile is a bright field in both themes; an empty one is paper.
+        color: parent.filled ? Theme.tileInk : Theme.ink
         font.family: parent.mono ? Theme.mono : Theme.sans
         font.pixelSize: parent.fontSize
         font.weight: Font.DemiBold

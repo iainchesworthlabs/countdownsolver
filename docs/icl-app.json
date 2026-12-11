@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Countdown Solver",
+  "family": "games",
+  "summary": "An unofficial numbers, letters and conundrum puzzle solver. Free, with no accounts and no ads.",
+  "tags": [
+    "Web",
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "status": "coming-soon",
+  "icon": "assets/favicon.png",
+  "order": 110
+}
