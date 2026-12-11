@@ -476,6 +476,16 @@ QString Solver::qtVersion() const {
     return QString::fromUtf8(qVersion());
 }
 
+QString Solver::wordListNotice() const {
+    QFile file(QStringLiteral(":/licences/word-list.txt"));
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        qCCritical(lcDictionary) << "failed to open the word list licence resource"
+                                 << file.errorString();
+        return {};
+    }
+    return QString::fromUtf8(file.readAll());
+}
+
 bool Solver::fullDictionaryAvailable() const {
     return full_dictionary_.has_value();
 }

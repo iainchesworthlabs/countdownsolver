@@ -331,13 +331,14 @@ The interface stays in the nine current languages: English, French, German, Span
 and Simplified Chinese. One setting chooses both the interface and the word list, as today. Japanese and Simplified
 Chinese play letters rounds in English. Numbers rules are the same everywhere.
 
-Only the English list (about 122,000 words) is big enough for a game. The other six have 181 to 618 words, of which
+Only the English list (about 140,000 words) is big enough for a game. The other six have 181 to 618 words, of which
 between 1 and 25 fill a rack. A list is **large enough** for Daily when it has at least 20,000 words, at least 2,000 of
 them of rack length, and a licence that allows store distribution. Play, Host and Solve use the language's own list
 whatever its size, say so when it is small, and relax difficulty when no round matches it.
 
-At 1.0 every language therefore plays the English Daily. The English list's sources are not confirmed, so it is
-replaced with an openly licensed list before Daily ships: replacing it later would change the sets.
+At 1.0 every language therefore plays the English Daily. The English list is built from SCOWL, an openly licensed
+list ([word lists](https://github.com/iainchesworthlabs/countdownsolver/blob/develop/src/app/resources/dictionary/README.md)).
+It was put in place before Daily ships because replacing it later would change the sets.
 
 ## Platforms
 
@@ -401,7 +402,7 @@ Settled by the owner on 2026-12-11.
 | 1 | Does Daily change at local midnight or at UTC midnight? | Local. See [Which date](#which-date). |
 | 2 | Are leaderboards in 1.0? | No. They may be added later; without them the privacy answer is simply "no data". |
 | 3 | The non-English word lists are too small for a game. What ships in 1.0? | Daily letters rounds in English everywhere, other modes as today. A language gets its own Daily when an openly licensed list is large enough. |
-| 4 | Can the English list be distributed in the stores? | It is replaced with an openly licensed list before Daily ships. |
+| 4 | Can the English list be distributed in the stores? | Yes. It is now built from SCOWL, an openly licensed list. |
 | 5 | In Host, does only the best answer score, or every valid answer? | Only the best. It makes declaring matter. |
 | 6 | May Daily be played on a 60-second or no clock? | Yes, marked on the share card. |
 | 7 | What is the fallback name? | "Sum & Spell", subject to checking the stores and trademark registers. |

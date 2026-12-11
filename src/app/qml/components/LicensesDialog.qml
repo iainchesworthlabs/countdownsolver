@@ -5,12 +5,15 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // Third-party licence attributions, opened from the About card in Settings.
-// Add an entry to `entries` for each library bundled in the shipped app.
+// Add an entry to `entries` for each library or data set bundled in the shipped
+// app. An entry may carry a `copyright` line, shown as written, and a `notice`,
+// the licence text itself, which the reader can unfold.
 //
 // Everything a person reads here is translated (qsTr), except what is a
-// proper name rather than prose: library and font names, and the licences'
-// own titles ("SIL Open Font License, Version 1.1" is the title of a legal
-// text, and is cited in English whatever the UI language).
+// proper name or legal text rather than prose: library and font names, copyright
+// lines, licence texts, and the licences' own titles ("SIL Open Font License,
+// Version 1.1" is the title of a legal text, and is cited in English whatever
+// the UI language).
 Dialog {
     id: root
     modal: true
@@ -56,6 +59,15 @@ Dialog {
             summary: qsTr("Bundled font providing Hebrew script coverage for the Hebrew and Yiddish display languages."),
             licenseName: "SIL Open Font License, Version 1.1",
             licenseUrl: "https://scripts.sil.org/OFL"
+        },
+        {
+            name: "SCOWL",
+            version: "2020.12.07",
+            summary: qsTr("The English word list, including words from the UK Advanced Cryptics Dictionary."),
+            copyright: "Copyright 2000-2018 by Kevin Atkinson\nUK Advanced Cryptics Dictionary Copyright (c) J Ross Beresford 1993-2000. All Rights Reserved.",
+            licenseName: "SCOWL and UKACD licences",
+            licenseUrl: "http://wordlist.aspell.net/scowl-readme/",
+            notice: solver.wordListNotice()
         }
     ]
 
@@ -87,6 +99,8 @@ Dialog {
         ScrollBar.vertical: ScrollBar {}
 
         delegate: Item {
+            id: entry
+            property bool noticeShown: false
             width: list.width
             implicitHeight: entryCol.implicitHeight + 24
 
@@ -108,9 +122,33 @@ Dialog {
                     color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13
                     wrapMode: Text.WordWrap
                 }
+                Text {
+                    Layout.fillWidth: true
+                    visible: text.length > 0
+                    text: modelData.copyright || ""
+                    textFormat: Text.PlainText
+                    color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13
+                    wrapMode: Text.WordWrap
+                }
                 LinkButton {
                     text: modelData.licenseName + " ↗"
                     onClicked: Qt.openUrlExternally(modelData.licenseUrl)
+                }
+                LinkButton {
+                    visible: !!modelData.notice
+                    text: entry.noticeShown ? qsTr("Hide licence text") : qsTr("Show licence text")
+                    onClicked: entry.noticeShown = !entry.noticeShown
+                }
+                Text {
+                    Layout.fillWidth: true
+                    visible: entry.noticeShown
+                    text: entry.noticeShown ? modelData.notice : ""
+                    textFormat: Text.PlainText
+                    // The text is English whatever the display language.
+                    horizontalAlignment: Text.AlignLeft
+                    LayoutMirroring.enabled: false
+                    color: Theme.muted; font.family: Theme.mono; font.pixelSize: 11
+                    wrapMode: Text.WordWrap
                 }
             }
 

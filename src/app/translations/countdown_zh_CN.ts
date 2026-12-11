@@ -148,42 +148,57 @@
 <context>
     <name>LicensesDialog</name>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="28"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="31"/>
         <source>Application framework and GUI toolkit (Core, Gui, Quick, QuickControls2, Concurrent).</source>
         <translation>应用程序框架和图形界面工具包（Core、Gui、Quick、QuickControls2、Concurrent）。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="35"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="38"/>
         <source>Bundled font used for the app&apos;s text in Latin script.</source>
         <translation>应用中拉丁字母文本所使用的内置字体。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="42"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="45"/>
         <source>Bundled font used for headings, numbers and tiles.</source>
         <translation>标题、数字和字块所使用的内置字体。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="49"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="52"/>
         <source>Bundled font providing Arabic script coverage for the Arabic display language.</source>
         <translation>随应用附带的字体，在显示语言为阿拉伯语时提供阿拉伯文字形。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="56"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="59"/>
         <source>Bundled font providing Hebrew script coverage for the Hebrew and Yiddish display languages.</source>
         <translation>随应用附带的字体，在显示语言为希伯来语和意第绪语时提供希伯来文字形。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="76"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="66"/>
+        <source>The English word list, including words from the UK Advanced Cryptics Dictionary.</source>
+        <translation>英语词表，包含来自 UK Advanced Cryptics Dictionary 的单词。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="88"/>
         <source>Third-party licences</source>
         <translation>第三方许可证</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="77"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="89"/>
         <source>Libraries bundled with Countdown Solver.</source>
         <translation>Countdown Solver 附带的库。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="133"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="139"/>
+        <source>Hide licence text</source>
+        <translation>隐藏许可证文本</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="139"/>
+        <source>Show licence text</source>
+        <translation>显示许可证文本</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="171"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
@@ -582,17 +597,17 @@
 <context>
     <name>countdown::app::Solver</name>
     <message>
-        <location filename="../solver.cpp" line="485"/>
+        <location filename="../solver.cpp" line="495"/>
         <source>A custom dictionary is available.</source>
         <translation>可以使用自定义词典。</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="488"/>
+        <location filename="../solver.cpp" line="498"/>
         <source>A words.txt file was found in the config folder, but it contained no usable words.</source>
         <translation>在配置文件夹中找到了 words.txt，但其中没有可用的单词。</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="491"/>
+        <location filename="../solver.cpp" line="501"/>
         <source>Add a words.txt file to the config folder to enable a custom dictionary.</source>
         <translation>要启用自定义词典，请在配置文件夹中添加 words.txt 文件。</translation>
     </message>

@@ -174,6 +174,14 @@ qt_add_resources(countdownsolver_core "dictionary"
         resources/dictionary/words_he.txt
         resources/dictionary/words_yi.txt)
 
+# The English word list's licences ask for their text to travel with it. The licences
+# dialog shows it.
+set_source_files_properties("${PROJECT_SOURCE_DIR}/LICENSES/LicenseRef-SCOWL.txt"
+    PROPERTIES QT_RESOURCE_ALIAS "word-list.txt")
+qt_add_resources(countdownsolver_core "licences"
+    PREFIX "/licences"
+    FILES "${PROJECT_SOURCE_DIR}/LICENSES/LicenseRef-SCOWL.txt")
+
 # ---------------------------------------------------------------------------
 # countdownsolver_qml - the "Countdown" QML module (Main shell, Theme/AppState
 # singletons, components, pages), as its own static backing library rather
