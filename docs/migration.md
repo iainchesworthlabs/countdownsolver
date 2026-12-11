@@ -58,7 +58,7 @@ Pull requests target `develop`. Each pull request is checked green before the ne
 | 16 | Release tooling: `changelog.d`, release workflow on `release-publish.yml`, SBOM, GPG, glibc floor check | 13 | Merged (#132, #133) |
 | 17 | Documentation: required pages, README badges, releasing and signing | 16 | In progress: `docs/releasing.md` and `SECURITY.md` merged (#133) |
 
-The release workflow has had a dry run from a branch, which builds and checks the Linux, Windows and macOS packages and publishes nothing. The Android and iOS jobs wait for the maintainer's approval of the `release` environment and were not approved. The first iOS run is the test of that job.
+The release workflow has had a dry run from a branch, which builds and checks the Linux, Windows and macOS packages and publishes nothing. The Android and iOS jobs run in the `release` environment, which has no required reviewer, and did not run. The first iOS run is the test of that job.
 
 ## Owner actions
 
