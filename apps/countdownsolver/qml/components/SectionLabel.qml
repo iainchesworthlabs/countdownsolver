@@ -5,9 +5,9 @@ import QtQuick
 // Small uppercase mono label used for section headers.
 Text {
     color: Theme.faint
-    font.family: Theme.mono
-    font.pixelSize: 11
-    font.weight: Font.DemiBold
-    font.letterSpacing: 1.2
+    font.family: Theme.sans
+    font.pixelSize: Theme.sizeLabel
+    font.weight: Font.Bold
+    font.letterSpacing: Theme.labelTracking
     font.capitalization: Font.AllUppercase
 }

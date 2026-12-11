@@ -28,10 +28,11 @@ feature/* bugfix/* docs/* chore/* ──PR──▶ merge queue ──▶ develo
 
 | Ruleset | Applies to | Rules |
 |---|---|---|
-| `branch-names` | creating a branch | Only `develop`, `main`, `feature/**`, `bugfix/**`, `docs/**`, `chore/**`, `agent/**`, `release/**`, `dependabot/**`, `gh-readonly-queue/**`, `quality-history` and `gh-pages` can be created. |
+| `branch-names` | creating a branch | Only `develop`, `main`, `feature/**`, `bugfix/**`, `docs/**`, `chore/**`, `agent/**`, `release/**`, `dependabot/**`, `gh-readonly-queue/**`, `quality-history`, `gh-pages` and `site` can be created. |
 | `develop-protection` | `develop` | No deletion or force push; linear history; a pull request is required (no approvals needed while there is one maintainer, stale approvals dismissed, conversations resolved, squash only); the checks `CI Status` and `Scan dependency diff` must pass. No bypass. |
 | `merge-queue-develop` | `develop` | Merge queue, squash, all entries green, up to four builds at once. |
 | `main-release-only` | `main` | Only the release bot can update it; no deletion or force push. |
+| `site-publish-only` | `site` | Only the release bot can create or move it; no deletion or force push. |
 | `tags` | `v*` tags | Tags can't be deleted, moved or re-created; only the owner and the release bot can create one. |
 
 `CI Status` is the one job that stands for the whole build matrix, coverage gate and static checks

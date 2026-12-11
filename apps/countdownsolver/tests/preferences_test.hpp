@@ -21,6 +21,7 @@ private slots:
     void settersRejectInvalidValues();
     void invalidStoredValuesFallBackToDefaults();
     void unchangedValuesEmitNothing();
+    void reduceMotionIsOffByDefaultAndPersists();
 
 private:
     QTemporaryDir store_dir_;

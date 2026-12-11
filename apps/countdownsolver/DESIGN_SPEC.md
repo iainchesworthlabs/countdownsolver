@@ -1,126 +1,205 @@
-# Countdown Solver — UI Design Spec
+# Countdown Solver design system: Arcade
 
-Clean, calm, native-desktop utility. Two type families, one teal accent, warm
-neutral surfaces. Light is the default; a full dark theme ships alongside it.
-All values below live in `qml/Theme.qml` (colour/type/geometry) — treat that
-singleton as the source of truth and reference tokens rather than hard-coding.
+**Every second is a block.** Flat colour fields, 3 px ink outlines, hard offset shadows, square corners, one lean
+angle, and large condensed numerals. No gradients on the app's surfaces, no glow, no blur. The chosen mock is
+[`docs/design/directions/arcade/`](../../docs/design/directions/arcade/NOTES.md); this file is what the app implements.
 
----
+Nothing here may borrow from the TV show: no likeness of its clock, set, colours, logo, type or music.
 
-## 1. Colour tokens
+The tokens live in code, and code is the source of truth:
 
-| Token         | Light     | Dark      | Use                                  |
-|---------------|-----------|-----------|--------------------------------------|
-| `desk`        | `#e7e6e1` | `#131211` | Backdrop behind the window           |
-| `bg`          | `#f7f6f3` | `#232220` | Content area / inset wells           |
-| `panel`       | `#ffffff` | `#2b2a27` | Cards                                |
-| `sidebar`     | `#efeee9` | `#1b1a18` | Left navigation rail                 |
-| `border`      | `#e2e0d8` | `#3b3934` | Hairlines, card borders              |
-| `ink`         | `#2c2b28` | `#eceae4` | Primary text                         |
-| `muted`       | `#6f6d64` | `#a6a399` | Secondary text                       |
-| `faint`       | `#9a978d` | `#767369` | Labels, meta, placeholders           |
-| `accent`      | `#2f7d7b` | `#54b8b0` | Teal — target, active nav, solutions |
-| `accentInk`   | `#ffffff` | `#0e1f1e` | Text/glyphs on accent                |
-| `accentSoft`  | `#e4efee` | `#24403e` | Large-number pads, step badges       |
-| `tile`        | `#ffffff` | `#34322e` | Filled tiles, pad buttons            |
-| `tileInk`     | `#2c2b28` | `#f2f0ea` | Text on tiles                        |
-| `tileBorder`  | `#d9d6cd` | `#46443d` | Tile / pad borders                   |
-| `warnBg`      | `#f0e6d6` | `#3a3324` | "N away" badge background            |
-| `warnInk`     | `#9a6a2c` | `#d8b06a` | "N away" badge text                  |
+| Tokens | Singleton |
+|---|---|
+| Colour, type, shape, elevation, focus | [`qml/Theme.qml`](qml/Theme.qml) |
+| Motion | [`qml/Motion.qml`](qml/Motion.qml) |
+| Per-form-factor sizes | [`qml/Metrics.qml`](qml/Metrics.qml) |
 
-Accent stays a single hue; light/dark differ only in lightness. No gradients.
+Reference a token rather than writing a colour, a duration or a shadow offset into a component.
 
 ---
 
-## 2. Typography
+## 1. Colour
 
-Families: **IBM Plex Sans** (UI) and **IBM Plex Mono** (numbers, tiles, section
-labels, working steps). Fallback to system UI / monospace if not bundled.
+Light is the default; `Theme.mode` is `light`, `dark` or `system`, and is saved as `appearance/theme`.
 
-| Role               | Family | Size | Weight    | Notes                              |
-|--------------------|--------|------|-----------|------------------------------------|
-| Page title         | Sans   | 22   | Bold 700  |                                    |
-| Page subtitle      | Sans   | 14   | Reg 400   | `muted`                            |
-| Section label      | Mono   | 11   | SemiB 600 | UPPERCASE, letter-spacing 1.2      |
-| Nav item           | Sans   | 14   | 500 / 600 | 600 when active                    |
-| Nav badge glyph    | Mono   | 12   | SemiB 600 |                                    |
-| Number tile        | Mono   | 24   | SemiB 600 |                                    |
-| Letter/conundrum tile | Sans | 24  | SemiB 600 | UPPERCASE                          |
-| Target display     | Mono   | 28   | SemiB 600 | letter-spacing 3                   |
-| Result value       | Mono   | 46   | SemiB 600 |                                    |
-| Working step       | Mono   | 18   | Med 500   |                                    |
-| Word chip          | Sans   | 14   | Med 500   | UPPERCASE, letter-spacing 0.6      |
-| Longest-word chip  | Sans   | 20   | SemiB 600 | UPPERCASE, letter-spacing 1.5      |
-| Setting title/body | Sans   | 15 / 13 | 600 / 400 |                                 |
+### Surfaces and text
 
----
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `bg` | `#fff1df` | `#1d1236` | The page ("paper") |
+| `panel` | `#fffaf2` | `#34265a` | Panels, controls, rows ("card") |
+| `sidebar` | `#fffaf2` | `#170e2c` | Navigation rail and tab bar |
+| `desk` | `#f0dfc4` | `#130b25` | Backdrop behind content |
+| `ink` | `#180f2e` | `#fff1df` | Primary text |
+| `muted` | `#54486f` | `#c3b5e4` | Secondary text |
+| `faint` | `#675a85` | `#b0a1d4` | Labels and meta |
+| `line` (`border`), `shadow` | `#180f2e` | `#07030f` | Outlines, offset shadows |
+| `ghost` | ink at 22% | cream at 22% | Dashed placeholders. Never carries text |
 
-## 3. Geometry & layout
+### Bright fields
 
-- **Window**: 1140 × 740 default, min 900 × 620. Background `bg`. Native OS frame.
-- **Sidebar**: fixed width **214**, background `sidebar`, 12 padding.
-- **Content**: 24 padding on left/right/bottom; header block at top.
-- **Two-column pages** (Numbers/Letters/Conundrum): left input column fixed
-  **456** wide, right results card fills remaining width; **18** gap.
-- **Radii**: window frame 14 (OS), cards `radiusCard` 12, controls/tiles
-  `radiusControl` 9–10, chips 7, badges/pills 20.
-- **Card padding**: 18 (input cards) / 22 (results) / 20 (settings).
-- **Gaps**: tiles 6–8, pad grids 6–8, chip flows 7–8, control stacks 16.
+Each has one job. Text on them is `brightInk` (`#180f2e`), except on violet, which takes `violetInk` (white).
+Never put white on coral, lime or pink.
 
-### Component sizes
-| Element              | Size                          |
-|----------------------|-------------------------------|
-| Number tile          | fill × 62                     |
-| Letter/conundrum tile| fill × 58                     |
-| Large number pad     | fill × 46                     |
-| Small number pad     | fill × 42                     |
-| Target digit key     | fill × 38                     |
-| Keyboard key         | 36 × 44                       |
-| Nav item             | fill × 44, 26×26 badge, 3px left bar |
-| Secondary button     | × 42, 16 h-padding            |
-| Working step row     | fill × 44, 22×22 index badge  |
-| Word chip            | auto × 30                     |
-| Longest chip         | auto × 44                     |
-| Conundrum answer tile| 44 × 52, 3-column grid        |
+| Token | Light | Dark | Job |
+|---|---|---|---|
+| `lime` (`tile`) | `#cbf53c` | `#cbf53c` | Number tiles, success, streak |
+| `coral` | `#ff5a45` | `#ff6a55` | Primary action, letter tiles, last ten seconds |
+| `violet` | `#5a2ad8` | `#6c3cea` | The target, results, the coach |
+| `pink` (`warnBg`) | `#ffa8d6` | `#ff9ccf` | Tiles you made, "N away", Solve |
+| `cream` | `#fff1df` | `#fff1df` | Text on an `brightInk` field |
 
-### Iconography
-No icon library. Nav uses mono glyph badges: Numbers `12`, Letters `Aa`,
-Conundrum `?`, Settings `≡`. Buttons use `↻` (random), `⌫` (backspace).
+Tiles (lime, coral, pink) never share a style with controls (`panel`), so what you play with stands out from what you
+press.
 
-### States
-- **Nav active**: `accentSoft` fill, 3px `accent` left bar, `accent` badge/label.
-- **Pad hover/down**: slight `Qt.darker` shift on the fill.
-- **Keyboard focus**: a 2px `accent` ring drawn 2px outside the control's edge
-  (`focusRingWidth` / `focusRingOffset` in `Theme.qml`, drawn by
-  `components/FocusRing.qml`). Shown for keyboard focus only (Tab / Shift+Tab),
-  never after a mouse click or touch. The bottom tab bar, which is flush with
-  the window edge, draws it inside the tab instead.
-- **Tile filled vs empty**: filled = `tile` + 1px border; empty = `bg` + 2px
-  border (dashed in the web ref — solid in QML unless drawn with Qt Quick Shapes).
-- **Numbers badge**: exact = `accent`/`accentInk`; otherwise "N away" in
-  `warnBg`/`warnInk` when *Flag inexact* is on, else quiet `bg`/`muted`.
+### Accent
 
----
+One role, "this is current": selection, links and keyboard focus.
 
-## 4. Screens
+| Token | Light | Dark |
+|---|---|---|
+| `accent` | `#5a2ad8` | `#cbf53c` |
+| `accentInk` | `#ffffff` | `#180f2e` |
+| `accentSoft` | `#e8defc` | `#46347a` |
 
-1. **Numbers** — six selection tiles; pads for 25/50/75/100 (accent) + 1–10;
-   accent target display with a 0–9 keypad. Result card: big value, exact/away
-   badge, numbered working steps. Empty state prompts for what's missing.
-2. **Letters** — nine tiles; full QWERTY keyboard. Result card: longest word(s)
-   as accent chips, then all words grouped by length (desc) as outline chips,
-   with a "showing X of Y" count. Scrolls.
-3. **Conundrum** — nine scrambled tiles; keyboard. Solution revealed as a
-   3-column grid of accent tiles; extra valid answers listed below.
-4. **Settings** — Appearance (theme), Solver (min word length, flag-inexact
-   toggle, max-words slider), Dictionary (sample vs full list).
+### Contrast
+
+WCAG 2.x relative luminance, computed by script. All pass AA for normal text (4.5:1).
+
+| Pair | Light | Dark |
+|---|---|---|
+| `ink` on `bg` | 16.48 | 15.85 |
+| `ink` on `panel` | 17.62 | 12.03 |
+| `muted` on `bg` | 7.46 | 9.27 |
+| `muted` on `panel` | 7.98 | 7.03 |
+| `faint` on `bg` | 5.60 | 7.46 |
+| `faint` on `panel` | 5.98 | 5.66 |
+| `accent` on `bg` | 6.85 | 13.98 |
+| `accent` on `panel` | 7.33 | 10.61 |
+| `accent` on `accentSoft` | 5.91 | 8.20 |
+| `ink` on `accentSoft` | 14.20 | 9.30 |
+| `accentInk` on `accent` | 7.62 | 14.53 |
+| `brightInk` on `lime` | 14.53 | 14.53 |
+| `brightInk` on `coral` | 5.93 | 6.49 |
+| `brightInk` on `pink` | 10.31 | 9.51 |
+| `violetInk` on `violet` | 7.62 | 6.05 |
+| `lime` on `violet` (large numerals only) | 6.04 | 4.80 |
+| `cream` on `brightInk` | 16.48 | 16.48 |
+
+State is never colour alone: a selected tile sinks into its shadow, inverts and gains a ring; a made tile has a corner
+notch; a used letter becomes a dashed outline.
 
 ---
 
-## 5. Solver contract (QML ⇄ C++)
+## 2. Type
 
-The QML calls a `solver` context property. Exact return shapes are in
-`src/Solver.h`. Summary:
+| Token | Latin | Arabic | Hebrew, Yiddish | Use |
+|---|---|---|---|---|
+| `sans` | Barlow | Cairo | Noto Sans Hebrew | Body and controls |
+| `heading` | Barlow Condensed | Cairo | Noto Sans Hebrew | Titles, button labels |
+| `display` (`mono`) | Barlow Condensed | Barlow Condensed | Barlow Condensed | Digits, Latin tiles, equations |
+
+All four families are bundled and under the SIL Open Font License; their licence texts are in `resources/fonts/`, they
+are listed in `REUSE.toml` and on the third-party licences screen. Japanese and Chinese use the system's fonts.
+
+The mock's notes suggested Rubik for Hebrew and Yiddish. It has no rafe (U+05BF), which Yiddish needs, so the app
+keeps Noto Sans Hebrew, which it already carried.
+
+| Role | Token | Phone | Desktop |
+|---|---|---|---|
+| Mega headline | `sizeMega` | 138 | 290 |
+| Target | `sizeTarget` / `sizeTargetWide` | 118 | 138 |
+| Tile numeral | `sizeTileNumeral` / `…Wide` | 56 | 76 |
+| Screen title | `sizeTitle` / `…Wide` | 28 | 36 |
+| Equation | `sizeEquation` / `…Wide` | 28 | 38 |
+| Button | `sizeButton` | 22 | 22 |
+| Body | `sizeBody`, `sizeSmall` | 16, 14 | 16, 14 |
+| Label (tracked capitals) | `sizeLabel` | 13 | 13 |
+
+Titles and numerals are bold italic: the italic is the lean, so text is never sheared. In Arabic, Hebrew and Yiddish
+(`Theme.rtlScript`) there is no lean, no tracking and no capitals, and hierarchy comes from weight and size. Digits
+and equations keep the display face and read left to right in every language.
+
+---
+
+## 3. Shape and elevation
+
+| Token | Value | Use |
+|---|---|---|
+| `radiusCard`, `radiusControl` | 0 | Corners are square |
+| `outline` | 3 | Controls, tiles, panels |
+| `outlineThin` | 2 | Small parts: pips, keys |
+| `shadowSmall` | 3 | Square buttons, chips |
+| `shadowControl` | 5 | Buttons, tiles, rows |
+| `shadowPanel` | 6 | Panels |
+| `shadowHero` | 10 | Large fields on desktop |
+| `lean` | 8° | Shapes that lean: pips, tags, timer blocks |
+| `touchTarget` | 44 | Smallest hit area |
+
+A shadow is a second solid rectangle behind the control, offset down and toward the end side; in right-to-left
+layouts the offset flips. Pressing a control moves it by the offset and hides the shadow.
+
+---
+
+## 4. Focus
+
+A `focusRingWidth` (3 px) line in `accent`, `focusRingOffset` (3 px) outside the control, drawn by
+`components/FocusRing.qml`. It shows for keyboard focus only (Tab and Shift+Tab), never after a click or a tap. A
+control flush with the window edge draws it inside.
+
+---
+
+## 5. Motion
+
+Things land, they do not fade. Every duration comes from `Motion`, which returns 0 when motion is reduced.
+
+| Token | Value | Use |
+|---|---|---|
+| `press` | 60 ms | A control travelling into its shadow |
+| `pop` | 450 ms | Something arriving (`Easing.OutBack`, overshoot 1.7) |
+| `slam` | 380 ms | A result or step arriving |
+| `stagger` | 70 ms | Between items arriving in turn |
+| `revealStep` | 550 ms | Between the steps of a reveal |
+| `shake` | 260 ms, 5 px | Time up, an exact hit, a rejected move |
+| `thumpSlow`, `thumpFast` | 1000 ms, 500 ms | The timer's last ten and last five seconds |
+
+Nothing loops except the timer's last seconds. Motion is reduced when the in-app setting
+(`appearance/reduceMotion`, off by default) or the operating system's preference asks for it. Reduced motion removes
+movement, never information: the timer still counts down, one block at a time.
+
+---
+
+## 6. Sound and haptics
+
+Ideas the tokens are named for; the feedback layer that plays them arrives separately. All sounds are original, dry
+and percussive; nothing melodic that could recall a TV theme.
+
+| Event | Sound | Haptic |
+|---|---|---|
+| `pick` a tile | Short wooden "tok" | Light |
+| `combine` | Two toks, the second higher | Medium |
+| `reject` an invalid move | Dull thud | Double light |
+| `tick`, each of the last ten seconds | Block clack, rising | Light, last five only |
+| `timeUp` | Blocks falling | Heavy |
+| `step` of a reveal | Clack, a step higher each time | Light |
+| `exact` hit | Clack run and a clap | Success |
+
+Sound and haptics each have their own switch.
+
+---
+
+## 7. Layout
+
+- **Desktop and tablet landscape:** navigation rail, then input and results side by side.
+- **Tablet portrait, phone portrait, phone landscape:** bottom tab bar; input and results are separate views.
+- Layouts mirror in right-to-left languages. Arithmetic does not.
+- Leave room for text a third longer than English.
+
+---
+
+## 8. Solver contract (QML ⇄ C++)
+
+The QML calls a `solver` context property; the exact return shapes are in [`solver.hpp`](solver.hpp):
 
 - `solveNumbers(numbers:[int], target:int)` → `{ value, diff, exact, steps:[string] }`
 - `solveLetters(rack:string, minLen:int, maxResults:int)` →
@@ -128,6 +207,4 @@ The QML calls a `solver` context property. Exact return shapes are in
 - `solveConundrum(letters:string)` → `{ found, answers:[string] }`
 - `randomRack()` / `randomConundrum()` → `string` (nine letters; `""` disables)
 
-Working-step string format: `"<hi> <op> <lo> = <result>"` with `op` ∈
-`+ − × ÷` (U+2212, U+00D7, U+00F7). The numbers search should carry a node
-budget so it never blocks the UI thread (see the reference note in `Solver.cpp`).
+A working step reads `"<hi> <op> <lo> = <result>"` with `op` one of `+ − × ÷` (U+2212, U+00D7, U+00F7).

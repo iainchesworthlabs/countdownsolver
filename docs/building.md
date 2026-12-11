@@ -44,6 +44,7 @@ Every preset states its build type explicitly:
 `windows-clang-debug`, `android-arm64-v8a-debug`,
 `android-arm64-v8a-release`, `ios-debug`, `ios-release`. `linux-gcc-coverage` and
 `linux-gcc-codeql` are for CI (coverage, and the nightly CodeQL build of the library and tests).
+`wasm-release` builds the [web version](web.md).
 
 ```sh
 cmake --preset windows-msvc-debug
