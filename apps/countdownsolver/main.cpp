@@ -70,35 +70,23 @@ int main(int argc, char* argv[]) {
     QGuiApplication app(argc, argv);
     QGuiApplication::setApplicationVersion(version_qstring());
 
-    // IBM Plex Sans/Mono are Theme.qml's Theme.sans/Theme.mono - bundled
-    // rather than assumed to be installed system-wide (it isn't, on Android
-    // or most other machines; this was the root cause of washed-out text,
-    // a missing backspace glyph, and mismatched number/letter sizing on the
-    // About card there, none of which reproduced on a dev machine that
-    // happened to already have IBM Plex installed). Both are bundled as
-    // four static weights rather than a variable font: confirmed via each
-    // file's name table that Regular/Bold register directly under the
-    // family name Theme.qml expects ("IBM Plex Sans"/"IBM Plex Mono"), and
-    // Medium/SemiBold register under that same family via the preferred/
-    // typographic name (with weight distinguished via the subfamily) -
-    // IBM Plex Sans's variable build, by contrast, registers under "IBM
-    // Plex Sans Var" instead, which wouldn't match Theme.sans at all.
-    QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/IBMPlexSans-Regular.ttf"));
-    QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/IBMPlexSans-Medium.ttf"));
-    QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/IBMPlexSans-SemiBold.ttf"));
-    QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/IBMPlexSans-Bold.ttf"));
-    QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/IBMPlexMono-Regular.ttf"));
-    QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/IBMPlexMono-Medium.ttf"));
-    QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/IBMPlexMono-SemiBold.ttf"));
-    QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/IBMPlexMono-Bold.ttf"));
-
-    // Arabic/Hebrew/Yiddish glyph coverage - IBM Plex Sans has none.
-    // Theme.qml switches to these by name once a language needing them is
-    // active (see LanguageManager). Both are variable fonts (a weight
-    // axis); Qt registers each under its single family name ("Noto Sans
-    // Arabic"/"Noto Sans Hebrew") regardless.
-    QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/NotoSansArabic.ttf"));
-    QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/NotoSansHebrew.ttf"));
+    // The typefaces Theme.qml names, bundled rather than assumed to be
+    // installed (on Android and most other machines they are not). Barlow and
+    // Barlow Condensed are static weights that register under their own family
+    // names; Medium, SemiBold and ExtraBold join those families through the
+    // typographic name.
+    //
+    // Barlow is Latin only. Cairo covers Arabic and Noto Sans Hebrew covers
+    // Hebrew and Yiddish; Theme.qml switches to them by name when one of those
+    // languages is active (see LanguageManager). Both are variable fonts with a
+    // weight axis. Japanese and Chinese use the system's fonts.
+    for (const char* font :
+         {"Barlow-Medium", "Barlow-SemiBold", "Barlow-Bold", "BarlowCondensed-Bold",
+          "BarlowCondensed-BoldItalic", "BarlowCondensed-ExtraBold",
+          "BarlowCondensed-ExtraBoldItalic", "Cairo", "NotoSansHebrew"}) {
+        QFontDatabase::addApplicationFont(
+            QStringLiteral(":/fonts/%1.ttf").arg(QLatin1String(font)));
+    }
 
     // Dictionary loading is deferred (see Solver::loadDictionaries below)
     // rather than done here in the constructor, so parsing/indexing the
