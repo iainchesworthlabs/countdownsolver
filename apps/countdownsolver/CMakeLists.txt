@@ -4,7 +4,19 @@
 # countdownsolver - the Qt6 Quick (QML) GUI. All game logic lives in
 # countdown::solver; this target is presentation + platform glue only.
 # ---------------------------------------------------------------------------
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Concurrent Quick Gui QuickControls2 LinguistTools)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Quick Gui QuickControls2 LinguistTools)
+
+# The numbers solve runs on a thread pool, except in the browser, where the
+# single-threaded Qt kit has no threads: a host would have to send cross-origin
+# isolation headers for the threaded one. CMake picks the file; there is no #if.
+if(EMSCRIPTEN)
+    set(COUNTDOWN_ASYNC_SOURCE async/single_thread/solve_numbers_async.cpp)
+    set(COUNTDOWN_ASYNC_LIBRARY "")
+else()
+    find_package(Qt6 6.5 REQUIRED COMPONENTS Concurrent)
+    set(COUNTDOWN_ASYNC_SOURCE async/threaded/solve_numbers_async.cpp)
+    set(COUNTDOWN_ASYNC_LIBRARY Qt6::Concurrent)
+endif()
 
 # CI-confirmed Qt 6.8.3-for-iOS-kit packaging gap: ~30 plugin targets (image
 # format plugins, platform integration plugins, qmltooling debug/profiler
@@ -97,8 +109,10 @@ qt_policy(SET QTP0004 NEW)
 # Select the single platform implementation for the target OS. No #ifdefs: CMake
 # decides which translation unit is compiled. ANDROID/IOS must be checked
 # before WIN32/APPLE/UNIX: CMake sets ANDROID alongside UNIX, and IOS alongside
-# APPLE, when cross-compiling for those targets.
-if(ANDROID)
+# APPLE, when cross-compiling for those targets. Emscripten sets UNIX too.
+if(EMSCRIPTEN)
+    set(COUNTDOWN_PLATFORM_SOURCE platform/wasm/platform_wasm.cpp)
+elseif(ANDROID)
     set(COUNTDOWN_PLATFORM_SOURCE platform/android/platform_android.cpp)
 elseif(IOS)
     set(COUNTDOWN_PLATFORM_SOURCE platform/ios/platform_ios.cpp)
@@ -128,6 +142,7 @@ qt_add_library(countdownsolver_core STATIC
     platform/platform.hpp
     logging/logging.hpp
     logging/logging.cpp
+    ${COUNTDOWN_ASYNC_SOURCE}
     ${COUNTDOWN_PLATFORM_SOURCE})
 
 target_include_directories(countdownsolver_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -136,7 +151,7 @@ target_link_libraries(countdownsolver_core
     PUBLIC
         countdown::solver
         Qt6::Core
-        Qt6::Concurrent
+        ${COUNTDOWN_ASYNC_LIBRARY}
     PRIVATE
         icl::warnings
         countdown::sanitizers
@@ -216,7 +231,8 @@ qt_add_library(countdownsolver_qml STATIC)
 # setting it afterwards silently registers both as plain (non-singleton)
 # types and every Theme.*/AppState.* binding in the app resolves to
 # undefined at runtime.
-set_source_files_properties(qml/Theme.qml qml/AppState.qml qml/FormFactor.qml qml/Metrics.qml
+set_source_files_properties(qml/Theme.qml qml/Motion.qml qml/AppState.qml qml/FormFactor.qml
+    qml/Metrics.qml
     PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 qt_add_qml_module(countdownsolver_qml
@@ -225,6 +241,7 @@ qt_add_qml_module(countdownsolver_qml
     QML_FILES
         qml/Main.qml
         qml/Theme.qml
+        qml/Motion.qml
         qml/AppState.qml
         qml/FormFactor.qml
         qml/Metrics.qml
@@ -422,38 +439,25 @@ if(IOS)
     endif()
 endif()
 
-# IBM Plex Sans/Mono (Theme.qml's Theme.sans/Theme.mono) plus Noto Sans
-# Arabic/Hebrew (all SIL Open Font License - see the accompanying *-OFL.txt
-# files), bundled so text renders with the intended typeface and glyph
-# coverage regardless of what's installed on the host, rather than silently
-# depending on IBM Plex happening to already be present system-wide (it
-# isn't, on Android or most other machines - confirmed the missing bundle
-# was the root cause of washed-out/inconsistent-weight text and a missing
-# backspace glyph on Android, none of which reproduced on a dev machine that
-# happened to have IBM Plex installed already). IBM Plex Sans has no Arabic
-# or Hebrew coverage, hence the separate Noto fallbacks. Both Sans and Mono
-# are bundled as four static weights (Regular/Medium/SemiBold/Bold - the
-# only ones Theme.sans/Theme.mono are actually used at), not variable fonts:
-# IBM Plex Mono ships no variable build at all, and IBM Plex Sans's variable
-# build registers under the family name "IBM Plex Sans Var" rather than
-# "IBM Plex Sans" - confirmed by inspecting its name table - which wouldn't
-# match Theme.qml's Theme.sans string at all. Only countdownsolver needs
-# these - no test target renders text - so unlike the dictionary resource
-# above, this lives directly on the final executable with no WHOLE_ARCHIVE
-# dance required.
+# The typefaces Theme.qml names, all under the SIL Open Font License (see the
+# accompanying *-OFL.txt files and DESIGN_SPEC.md), bundled so text renders the
+# same wherever the app runs: Barlow for body text, Barlow Condensed for
+# headings and numbers, Cairo for Arabic, Noto Sans Hebrew for Hebrew and
+# Yiddish. Only countdownsolver needs these - no test target renders text that
+# depends on them - so unlike the dictionary resource above, this lives directly
+# on the final executable with no WHOLE_ARCHIVE dance required.
 qt_add_resources(countdownsolver "fonts"
     PREFIX "/fonts"
     BASE "resources/fonts"
     FILES
-        resources/fonts/IBMPlexSans-Regular.ttf
-        resources/fonts/IBMPlexSans-Medium.ttf
-        resources/fonts/IBMPlexSans-SemiBold.ttf
-        resources/fonts/IBMPlexSans-Bold.ttf
-        resources/fonts/IBMPlexMono-Regular.ttf
-        resources/fonts/IBMPlexMono-Medium.ttf
-        resources/fonts/IBMPlexMono-SemiBold.ttf
-        resources/fonts/IBMPlexMono-Bold.ttf
-        resources/fonts/NotoSansArabic.ttf
+        resources/fonts/Barlow-Medium.ttf
+        resources/fonts/Barlow-SemiBold.ttf
+        resources/fonts/Barlow-Bold.ttf
+        resources/fonts/BarlowCondensed-Bold.ttf
+        resources/fonts/BarlowCondensed-BoldItalic.ttf
+        resources/fonts/BarlowCondensed-ExtraBold.ttf
+        resources/fonts/BarlowCondensed-ExtraBoldItalic.ttf
+        resources/fonts/Cairo.ttf
         resources/fonts/NotoSansHebrew.ttf)
 
 target_link_libraries(countdownsolver
@@ -533,7 +537,18 @@ endif()
 # so install(TARGETS ... RUNTIME DESTINATION ...) with no LIBRARY DESTINATION
 # is a hard configure-time error there.
 # ---------------------------------------------------------------------------
-if(NOT (ANDROID OR IOS))
+if(EMSCRIPTEN)
+    include(WebSite)
+    countdown_add_web_site(countdownsolver
+        WEB_DIR "${CMAKE_CURRENT_SOURCE_DIR}/web"
+        TITLE "Countdown Solver"
+        FILES
+            "${PROJECT_SOURCE_DIR}/LICENSE" LICENSE.txt
+            "${PROJECT_SOURCE_DIR}/LICENSES/LicenseRef-SCOWL.txt" word-list-licence.txt
+            "${CMAKE_CURRENT_SOURCE_DIR}/web/notices.txt" notices.txt)
+endif()
+
+if(NOT (ANDROID OR IOS OR EMSCRIPTEN))
     include(GNUInstallDirs)
 
     if(WIN32 OR APPLE)

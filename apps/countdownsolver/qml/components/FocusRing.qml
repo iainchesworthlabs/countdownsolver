@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
 
-// Keyboard-focus indicator shared by every interactive custom control: a
+// Keyboard-focus indicator (../../DESIGN_SPEC.md, "Focus") shared by every interactive custom control: a
 // Theme.focusRingWidth-px line in the accent colour, drawn Theme.focusRingOffset
 // px outside the control's edge (Theme.focusRingOutset px in total). Declare
 // one as a child of the control:
