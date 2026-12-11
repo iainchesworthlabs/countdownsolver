@@ -9,12 +9,15 @@
 #include <countdown/random.hpp>
 #include <countdown/version.hpp>
 
+#include <countdown/numbers/check.hpp>
 #include <countdown/numbers/numbers_game.hpp>
 #include <countdown/numbers/operation.hpp>
 #include <countdown/numbers/solution.hpp>
 
+#include <countdown/letters/check.hpp>
 #include <countdown/letters/dictionary.hpp>
 #include <countdown/letters/frequencies.hpp>
 #include <countdown/letters/letters_game.hpp>
 
+#include <countdown/conundrum/check.hpp>
 #include <countdown/conundrum/conundrum_game.hpp>

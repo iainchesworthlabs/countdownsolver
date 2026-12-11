@@ -86,6 +86,13 @@ Dictionary Dictionary::from_words(const std::vector<std::string>& words, const A
                               }) |
                               std::ranges::to<std::vector<Frequencies>>();
 
+    dictionary.spellings_.reserve(dictionary.words_.size());
+    for (const std::string& word : dictionary.words_) {
+        // normalise() has already refused any word the alphabet cannot spell.
+        dictionary.spellings_.push_back(letter_slots(word, alphabet).value_or(std::string{}));
+    }
+    std::ranges::sort(dictionary.spellings_);
+
     return dictionary;
 }
 
@@ -177,6 +184,11 @@ Result<std::vector<std::string>> Dictionary::find_matches(std::string_view lette
 
     return matches | std::views::transform([](auto& entry) { return std::move(entry.first); }) |
            std::ranges::to<std::vector<std::string>>();
+}
+
+bool Dictionary::contains(std::string_view word) const {
+    const std::optional<std::string> slots = letter_slots(word, alphabet_);
+    return slots && !slots->empty() && std::ranges::binary_search(spellings_, *slots);
 }
 
 std::vector<std::string> Dictionary::words_of_length(std::size_t length) const {

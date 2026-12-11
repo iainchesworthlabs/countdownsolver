@@ -818,4 +818,19 @@ Frequencies frequencies_of(std::string_view utf8_text, const Alphabet& alphabet)
     return counts;
 }
 
+std::optional<std::string> letter_slots(std::string_view utf8_text, const Alphabet& alphabet) {
+    std::string slots;
+    slots.reserve(utf8_text.size());
+    for (const char32_t codepoint : decode_utf8(utf8_text)) {
+        const FoldedLetters folded = alphabet.fold(codepoint);
+        if (folded.count == 0) {
+            return std::nullopt;
+        }
+        for (int i = 0; i < folded.count; ++i) {
+            slots.push_back(static_cast<char>(folded.indices[static_cast<std::size_t>(i)]));
+        }
+    }
+    return slots;
+}
+
 }  // namespace countdown::letters

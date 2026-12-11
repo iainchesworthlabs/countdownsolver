@@ -43,9 +43,11 @@ configure_file(
 
 target_sources(countdown_solver
     PRIVATE
+        src/numbers/check.cpp
         src/numbers/numbers_game.cpp
         src/numbers/solution.cpp
         src/letters/alphabet.cpp
+        src/letters/check.cpp
         src/letters/dictionary.cpp
         src/version.cpp)
 
