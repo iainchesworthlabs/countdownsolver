@@ -50,3 +50,7 @@ countdown_add_fuzzer(fuzz_letters fuzz_letters.cpp)
 # Exercises the numbers-game solver's search with a fuzzer-controlled target
 # and operand list.
 countdown_add_fuzzer(fuzz_numbers fuzz_numbers.cpp)
+
+# Exercises the checks on a player's answer: a typed word against a rack and a
+# word list, and a sequence of numbers moves against the tiles.
+countdown_add_fuzzer(fuzz_answers fuzz_answers.cpp)

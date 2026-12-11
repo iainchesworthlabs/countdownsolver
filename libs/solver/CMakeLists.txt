@@ -43,10 +43,19 @@ configure_file(
 
 target_sources(countdown_solver
     PRIVATE
+        src/daily.cpp
+        src/difficulty.cpp
+        src/numbers/check.cpp
         src/numbers/numbers_game.cpp
+        src/numbers/search.cpp
         src/numbers/solution.cpp
         src/letters/alphabet.cpp
+        src/letters/check.cpp
         src/letters/dictionary.cpp
+        src/letters/draw.cpp
+        src/rounds.cpp
+        src/scoring.cpp
+        src/statistics.cpp
         src/version.cpp)
 
 add_dependencies(countdown_solver countdown_version)
@@ -58,5 +67,18 @@ target_include_directories(countdown_solver
         "$<INSTALL_INTERFACE:include>")
 
 target_compile_features(countdown_solver PUBLIC cxx_std_23)
+
+# The library's long-running functions take a std::stop_token. Some libc++
+# releases (the Android NDK's among them) only declare it when their
+# experimental library is switched on, so ask the compiler.
+include(CheckCXXSourceCompiles)
+check_cxx_source_compiles(
+    "#include <stop_token>
+     int main() { return std::stop_token{}.stop_requested() ? 1 : 0; }"
+    COUNTDOWN_HAS_STOP_TOKEN)
+if(NOT COUNTDOWN_HAS_STOP_TOKEN)
+    target_compile_options(countdown_solver PUBLIC -fexperimental-library)
+    target_link_options(countdown_solver PUBLIC -fexperimental-library)
+endif()
 
 target_link_libraries(countdown_solver PRIVATE icl::warnings countdown::sanitizers icl::coverage)

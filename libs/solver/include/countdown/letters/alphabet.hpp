@@ -6,6 +6,7 @@
 
 #include <array>
 #include <cstddef>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -156,5 +157,12 @@ struct Alphabet {
 // at all" / "some input was rejected" validate the raw text themselves
 // first (see LettersGame::validate()/ConundrumGame::validate()).
 [[nodiscard]] Frequencies frequencies_of(std::string_view utf8_text, const Alphabet& alphabet);
+
+// `utf8_text` as the sequence of letter slots it spells in `alphabet`, one byte
+// per slot, so that two spellings that fold to the same letters ("œuf" and
+// "oeuf" in French) compare equal. nullopt if any character is not a letter of
+// the alphabet; combining marks are dropped, as decode_utf8() describes.
+[[nodiscard]] std::optional<std::string> letter_slots(std::string_view utf8_text,
+                                                      const Alphabet& alphabet);
 
 }  // namespace countdown::letters
