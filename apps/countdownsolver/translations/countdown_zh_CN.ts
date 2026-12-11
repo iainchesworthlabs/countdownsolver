@@ -184,21 +184,26 @@
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="89"/>
-        <source>Libraries bundled with Countdown Solver.</source>
-        <translation>Countdown Solver 附带的库。</translation>
+        <source>Libraries, fonts and data bundled with Countdown Solver.</source>
+        <translation>Countdown Solver 附带的库、字体和数据。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="139"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="149"/>
         <source>Hide licence text</source>
         <translation>隐藏许可证文本</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="139"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="149"/>
         <source>Show licence text</source>
         <translation>显示许可证文本</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="171"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="165"/>
+        <source>%1 licence text</source>
+        <translation>%1 许可证文本</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="232"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>

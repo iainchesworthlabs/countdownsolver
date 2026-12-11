@@ -86,78 +86,139 @@ Dialog {
             anchors.margins: 20
             spacing: 4
             Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Third-party licences"); color: Theme.ink; font.family: Theme.heading; font.pixelSize: Theme.sizeTitle; font.weight: Theme.headingWeight; font.italic: Theme.leanHeadings; font.capitalization: Font.AllUppercase }
-            Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Libraries bundled with Countdown Solver."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
+            Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Libraries, fonts and data bundled with Countdown Solver."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
         }
         Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom; height: Theme.outline; color: Theme.line }
     }
 
-    contentItem: ListView {
+    // Every entry is created at once, not as it scrolls into view as in a
+    // ListView: Tab can only reach a link that exists.
+    contentItem: Flickable {
         id: list
         clip: true
-        model: root.entries
+        contentWidth: width
+        contentHeight: entryList.height
         boundsBehavior: Flickable.StopAtBounds
         ScrollBar.vertical: ScrollBar {}
 
-        delegate: Item {
-            id: entry
-            property bool noticeShown: false
+        Column {
+            id: entryList
             width: list.width
-            implicitHeight: entryCol.implicitHeight + 24
 
-            ColumnLayout {
-                id: entryCol
-                x: 20; y: 12
-                width: parent.width - 40
-                spacing: 4
+            Repeater {
+                model: root.entries
 
-                RowLayout {
-                    Layout.fillWidth: true
-                    spacing: 8
-                    Text { text: modelData.name; color: Theme.ink; font.family: Theme.sans; font.pixelSize: 15; font.weight: Font.DemiBold }
-                    Text { text: modelData.version ? ("v" + modelData.version) : ""; color: Theme.faint; font.family: Theme.mono; font.pixelSize: 12 }
+            delegate: Item {
+                id: entry
+                property bool noticeShown: false
+                width: list.width
+                implicitHeight: entryCol.implicitHeight + 24
+
+                ColumnLayout {
+                    id: entryCol
+                    x: 20; y: 12
+                    width: parent.width - 40
+                    spacing: 4
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 8
+                        Text { text: modelData.name; color: Theme.ink; font.family: Theme.sans; font.pixelSize: 15; font.weight: Font.DemiBold }
+                        Text { text: modelData.version ? ("v" + modelData.version) : ""; color: Theme.faint; font.family: Theme.mono; font.pixelSize: 12 }
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        text: modelData.summary
+                        color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13
+                        wrapMode: Text.WordWrap
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        visible: text.length > 0
+                        text: modelData.copyright || ""
+                        textFormat: Text.PlainText
+                        color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13
+                        wrapMode: Text.WordWrap
+                    }
+                    LinkButton {
+                        text: modelData.licenseName + " ↗"
+                        onClicked: Qt.openUrlExternally(modelData.licenseUrl)
+                    }
+                    LinkButton {
+                        visible: !!modelData.notice
+                        text: entry.noticeShown ? qsTr("Hide licence text") : qsTr("Show licence text")
+                        onClicked: entry.noticeShown = !entry.noticeShown
+                    }
+                    // The licence text scrolls in a box of its own, so that a
+                    // keyboard can reach it with Tab and read it to the end.
+                    Control {
+                        id: noticeBox
+                        Layout.fillWidth: true
+                        // No taller than the list, so the focus ring is all in view.
+                        Layout.preferredHeight: Math.min(noticeText.implicitHeight,
+                                                         list.height - 4 * Theme.focusRingOutset)
+                        visible: entry.noticeShown
+                        padding: 0
+                        focusPolicy: Qt.TabFocus
+
+                        Accessible.role: Accessible.Pane
+                        Accessible.name: qsTr("%1 licence text").arg(modelData.name)
+                        Accessible.focusable: true
+
+                        function scrollTo(y) {
+                            const end = Math.max(0, noticeView.contentHeight - noticeView.height)
+                            noticeView.contentY = Math.max(0, Math.min(end, y))
+                        }
+
+                        Keys.onUpPressed: scrollTo(noticeView.contentY - 40)
+                        Keys.onDownPressed: scrollTo(noticeView.contentY + 40)
+                        Keys.onPressed: function (event) {
+                            if (event.key === Qt.Key_PageUp)
+                                scrollTo(noticeView.contentY - noticeView.height)
+                            else if (event.key === Qt.Key_PageDown)
+                                scrollTo(noticeView.contentY + noticeView.height)
+                            else if (event.key === Qt.Key_Home)
+                                scrollTo(0)
+                            else if (event.key === Qt.Key_End)
+                                scrollTo(noticeView.contentHeight)
+                            else
+                                return
+                            event.accepted = true
+                        }
+
+                        contentItem: Flickable {
+                            id: noticeView
+                            clip: true
+                            contentWidth: width
+                            contentHeight: noticeText.implicitHeight
+                            boundsBehavior: Flickable.StopAtBounds
+                            ScrollBar.vertical: ScrollBar {}
+
+                            Text {
+                                id: noticeText
+                                width: noticeView.width
+                                text: entry.noticeShown ? modelData.notice : ""
+                                textFormat: Text.PlainText
+                                // The text is English whatever the display language.
+                                horizontalAlignment: Text.AlignLeft
+                                LayoutMirroring.enabled: false
+                                color: Theme.muted; font.family: Theme.sans; font.pixelSize: 12
+                                wrapMode: Text.WordWrap
+                            }
+                        }
+
+                        FocusRing { controlRadius: Theme.radiusControl }
+                    }
                 }
-                Text {
-                    Layout.fillWidth: true
-                    text: modelData.summary
-                    color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13
-                    wrapMode: Text.WordWrap
-                }
-                Text {
-                    Layout.fillWidth: true
-                    visible: text.length > 0
-                    text: modelData.copyright || ""
-                    textFormat: Text.PlainText
-                    color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13
-                    wrapMode: Text.WordWrap
-                }
-                LinkButton {
-                    text: modelData.licenseName + " ↗"
-                    onClicked: Qt.openUrlExternally(modelData.licenseUrl)
-                }
-                LinkButton {
-                    visible: !!modelData.notice
-                    text: entry.noticeShown ? qsTr("Hide licence text") : qsTr("Show licence text")
-                    onClicked: entry.noticeShown = !entry.noticeShown
-                }
-                Text {
-                    Layout.fillWidth: true
-                    visible: entry.noticeShown
-                    text: entry.noticeShown ? modelData.notice : ""
-                    textFormat: Text.PlainText
-                    // The text is English whatever the display language.
-                    horizontalAlignment: Text.AlignLeft
-                    LayoutMirroring.enabled: false
-                    color: Theme.muted; font.family: Theme.sans; font.pixelSize: 12
-                    wrapMode: Text.WordWrap
+
+                Rectangle {
+                    visible: index < root.entries.length - 1
+                    anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
+                    anchors.leftMargin: 20; anchors.rightMargin: 20
+                    height: Theme.outlineThin
+                    color: Theme.ghost
                 }
             }
-
-            Rectangle {
-                visible: index < list.count - 1
-                anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
-                anchors.leftMargin: 20; anchors.rightMargin: 20
-                height: Theme.outlineThin
-                color: Theme.ghost
             }
         }
     }

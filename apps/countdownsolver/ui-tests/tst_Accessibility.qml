@@ -317,6 +317,61 @@ TestCase {
         tryVerify(function () { return !dialog.visible }, 2000)
     }
 
+    // The licence text is far longer than the dialog, and has to be readable to
+    // its last line without a mouse or a touchscreen.
+    function test_licenceTextScrollsFromTheKeyboard() {
+        const page = open(settingsComponent)
+        const dialog = page.licensesDialog
+        tabStops(13)
+        keyClick(Qt.Key_Return)
+        tryVerify(function () { return dialog.opened }, 2000)
+
+        for (let i = 0; i < 12 && a11y.info(focusedItem()).name !== "Show licence text"; ++i) {
+            keyClick(Qt.Key_Tab)
+        }
+        compare(a11y.info(focusedItem()).name, "Show licence text")
+        keyClick(Qt.Key_Return)
+        wait(50)
+
+        // The next Tab goes into the text itself, with the ring around it.
+        keyClick(Qt.Key_Tab)
+        const box = focusedItem()
+        compare(a11y.info(box).name, "SCOWL licence text")
+        verify(ringOf(box).visible)
+        const list = dialog.contentItem
+        const ring = ringOf(box).mapToItem(list, 0, 0)
+        verify(ring.y >= -0.01, "ring cut off at the top")
+        verify(ring.y + ringOf(box).height <= list.height + 0.01, "ring cut off at the bottom")
+
+        const view = box.contentItem
+        const end = view.contentHeight - view.height
+        verify(end > view.height, "the text should need scrolling")
+        compare(view.contentY, 0)
+
+        keyClick(Qt.Key_Down)
+        const line = view.contentY
+        verify(line > 0)
+        keyClick(Qt.Key_Up)
+        compare(view.contentY, 0)
+        keyClick(Qt.Key_PageDown)
+        verify(view.contentY > line)
+        keyClick(Qt.Key_PageUp)
+        compare(view.contentY, 0)
+        keyClick(Qt.Key_End)
+        compare(view.contentY, end)
+        keyClick(Qt.Key_Down)                    // stops at the last line
+        compare(view.contentY, end)
+        keyClick(Qt.Key_Home)
+        compare(view.contentY, 0)
+
+        // And Tab still leaves it.
+        keyClick(Qt.Key_Tab)
+        verify(focusedItem() !== box)
+
+        keyClick(Qt.Key_Escape)
+        tryVerify(function () { return !dialog.visible }, 2000)
+    }
+
     // ---- activation ------------------------------------------------------
 
     function test_spaceAndEnterActivateTheFocusedButton() {
