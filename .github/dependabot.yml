@@ -2,7 +2,9 @@ version: 2
 updates:
   # Keep GitHub Actions used in workflows up to date (including runtime
   # bumps like the Node 20 -> Node 24 migration across actions/* and
-  # github/codeql-action). Grouped into a single weekly PR to cut noise.
+  # github/codeql-action). Minor and patch updates share one weekly PR; a
+  # major update gets its own. The icl-common-infra pin is moved with
+  # tools/ci/repin.py instead (docs/ci.md).
   - package-ecosystem: "github-actions"
     directory: "/"
     # Every pull request targets develop; main only moves when a release is made.
@@ -16,9 +18,8 @@ updates:
       default-days: 7
     rebase-strategy: disabled
     groups:
-      github-actions:
-        patterns:
-          - "*"
+      actions-minor-patch:
+        update-types: [minor, patch]
 
   # The vcpkg baseline moves monthly and is reviewed by hand. The policy job's
   # "vcpkg baseline in fork" check fails the pull request until the organisation's

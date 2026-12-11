@@ -217,7 +217,11 @@ runs on pull requests, merge-queue entries and pushes to `develop` and `main`.
   a change that users see adds a fragment to `changelog.d`, and anything else carries the
   `no-changelog` label.
 - `Workflow analysis` is the shared `zizmor.yml`. It runs zizmor over the workflows and
-  fails on a finding of medium severity or higher.
+  fails on a finding of medium severity or higher. `zizmor.yml` runs the same once a week.
+- `Scan dependency diff` is the shared `dependency-review` action. It fails when a pull
+  request adds an action or a `vcpkg.json` dependency with a known vulnerability of moderate
+  severity or worse. On a merge-queue entry it passes without a scan, because the pull
+  request was scanned.
 - `Plan` runs the shared planner over the changed paths with
   `.github/ci/plan.json`. A change to documentation, or to files no build reads,
   skips the build jobs; a path the file does not list builds everything. It also
@@ -228,11 +232,9 @@ runs on pull requests, merge-queue entries and pushes to `develop` and `main`.
 - `CI Status` aggregates all of these. A failed or cancelled job fails it, and so
   does a skipped job that the plan asked for.
 
-The required checks are `CI Status` and `Scan dependency diff`
-(`dependency-review.yml`, which also reports on merge-queue entries, where it
-passes without a scan because the pull request was scanned). Other workflows
-(CodeQL, OSV-Scanner, the scheduled zizmor scan that fills the Security tab, Scorecard)
-report findings and do not block.
+The required checks are `CI Status` and `Scan dependency diff`, both jobs of `ci.yml`. Other
+workflows (CodeQL, OSV-Scanner, the weekly zizmor run, Scorecard) report findings and do not
+block.
 
 The CodeQL build runs with CMake's C++ module scan off, which the shared `codeql.yml` sets, because CodeQL skips
 every file compiled with the flags the scan adds and the run still passes. The log of the `Analyze (cpp)` job says
@@ -240,7 +242,8 @@ how much was read: `CodeQL scanned N out of M C++ files`.
 
 A pull request that changes `docs/`, `mkdocs.yml` or `docs.yml` also runs the `Docs` workflow,
 which builds the site with `mkdocs build --strict`, so a broken link or navigation entry fails
-before the merge. The same workflow publishes the site when `main` moves.
+before the merge. The same workflow publishes the site when `main` moves. Both use the shared
+`docs.yml` and `docs-deploy.yml`.
 
 ## Checks before a push
 
@@ -252,3 +255,10 @@ through `ICL_COMMON_INFRA`, or next to this repository.
 the `icl-common-infra` commit it came from, and
 `python3 tools/ci/sync_cmake.py --infra <checkout> --check` fails when the
 copy differs. Use a checkout at the tag to update it.
+
+## The shared workflows and their pin
+
+Every `uses:` of `icl-common-infra` and `cmake/icl/` are on one commit, the newest tag. Move
+them together with `python3 tools/ci/repin.py --infra <checkout at the tag> --version <tag>`
+in a pull request of its own, and close the Dependabot pull request for the same bump: it
+cannot move `cmake/icl/`, so the `Plan` job fails it.

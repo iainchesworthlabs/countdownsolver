@@ -18,5 +18,8 @@ jobs:
       contents: read
       pull-requests: write
     uses: iainchesworthlabs/icl-common-infra/.github/workflows/dependabot-auto-merge.yml@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
+    with:
+      # develop has a merge queue, which chooses the merge method.
+      merge-method: ""
     secrets:
       MERGE_QUEUE_TOKEN: ${{ secrets.MERGE_QUEUE_TOKEN }}

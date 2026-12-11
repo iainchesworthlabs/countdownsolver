@@ -5,7 +5,7 @@ name: CI
 # build reads has changed.
 #
 # Two status checks are required: "CI Status", which aggregates the jobs below, and
-# "Scan dependency diff" (dependency-review.yml). A check from a called workflow carries the
+# "Scan dependency diff", the job of that name. A check from a called workflow carries the
 # caller's job name as a prefix, so it cannot be required by its plain name.
 
 on:
@@ -23,8 +23,7 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   policy:
@@ -81,6 +80,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     # Jobs flagged experimental (macOS/libc++) may fail without failing the run.
     continue-on-error: ${{ matrix.experimental || false }}
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -206,6 +207,8 @@ jobs:
   translations:
     name: Translations complete
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -228,6 +231,8 @@ jobs:
   toolchain-pins:
     name: Toolchain pins
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -248,6 +253,8 @@ jobs:
     needs: plan
     if: needs.plan.outputs.build == 'true' && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -322,6 +329,8 @@ jobs:
     needs: plan
     if: needs.plan.outputs.build == 'true' && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
     runs-on: macos-26
+    permissions:
+      contents: read
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -354,6 +363,8 @@ jobs:
     needs: plan
     if: needs.plan.outputs.build == 'true' && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
     runs-on: ubuntu-26.04
+    permissions:
+      contents: read
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -441,10 +452,32 @@ jobs:
         continue-on-error: true
         uses: iainchesworthlabs/icl-common-infra/actions/save-vcpkg-cache@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
 
+  # Fails when the change adds a dependency (an action, or one in vcpkg.json) with a known
+  # vulnerability of moderate severity or worse. The job's name is a required check. A queue
+  # entry has no pull request to compare, and its pull request was scanned, so there the job
+  # passes without a scan.
+  dependency-scan:
+    name: Scan dependency diff
+    if: github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Dependency review
+        if: github.event_name == 'pull_request'
+        uses: iainchesworthlabs/icl-common-infra/actions/dependency-review@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
+
   ci-status:
     name: CI Status
     if: always()
-    needs: [policy, zizmor, plan, build-and-test, translations, toolchain-pins, android-build, ios-build, coverage]
+    needs: [policy, zizmor, plan, build-and-test, translations, toolchain-pins, android-build, ios-build, coverage, dependency-scan]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -459,5 +492,6 @@ jobs:
               "build-and-test": ${{ needs.plan.outputs.build == 'true' && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }},
               "android-build": ${{ needs.plan.outputs.build == 'true' && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }},
               "ios-build": ${{ needs.plan.outputs.build == 'true' && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }},
-              "coverage": ${{ needs.plan.outputs.build == 'true' && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
+              "coverage": ${{ needs.plan.outputs.build == 'true' && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }},
+              "dependency-scan": ${{ github.event_name != 'push' }}
             }
