@@ -1,11 +1,11 @@
 {
   "files": {
-    "src/app/platform/windows/platform_windows.cpp": 2,
-    "tests/app/app_tests_main.cpp": 2,
-    "tests/app/solver_dictionary_test.cpp": 4,
-    "tests/app/solver_dictionary_test.hpp": 2,
-    "tests/app/solver_logging_test.cpp": 2,
-    "tests/app/solver_logging_test.hpp": 2,
-    "tests/integration/solver_integration_test.cpp": 2
+    "apps/countdownsolver/platform/windows/platform_windows.cpp": 2,
+    "apps/countdownsolver/tests/app_tests_main.cpp": 2,
+    "apps/countdownsolver/tests/solver_dictionary_test.cpp": 4,
+    "apps/countdownsolver/tests/solver_dictionary_test.hpp": 2,
+    "apps/countdownsolver/tests/solver_logging_test.cpp": 2,
+    "apps/countdownsolver/tests/solver_logging_test.hpp": 2,
+    "libs/solver/tests/integration/solver_integration_test.cpp": 2
   }
 }

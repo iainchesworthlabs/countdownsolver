@@ -3,14 +3,14 @@
 Testing is mandatory and drives development (TDD): new behaviour gets a
 test alongside it, not after the fact.
 
-- **Unit tests** ([`tests/unit`](https://github.com/iainchesworthlabs/countdownsolver/tree/develop/tests/unit))
+- **Unit tests** ([`libs/solver/tests/unit`](https://github.com/iainchesworthlabs/countdownsolver/tree/develop/libs/solver/tests/unit))
   cover each behaviour in isolation, including the Numbers, Letters, and
   Conundrum game logic in `countdown::solver`.
-- **Integration tests** ([`tests/integration`](https://github.com/iainchesworthlabs/countdownsolver/tree/develop/tests/integration))
+- **Integration tests** ([`libs/solver/tests/integration`](https://github.com/iainchesworthlabs/countdownsolver/tree/develop/libs/solver/tests/integration))
   exercise the file-backed dictionary and full solve pipelines together.
-- **App tests** ([`tests/app`](https://github.com/iainchesworthlabs/countdownsolver/tree/develop/tests/app))
+- **App tests** ([`apps/countdownsolver/tests`](https://github.com/iainchesworthlabs/countdownsolver/tree/develop/apps/countdownsolver/tests))
   exercise the Qt-facing `Solver` facade with Qt Test.
-- **QML tests** ([`tests/qml`](https://github.com/iainchesworthlabs/countdownsolver/tree/develop/tests/qml))
+- **QML tests** ([`apps/countdownsolver/ui-tests`](https://github.com/iainchesworthlabs/countdownsolver/tree/develop/apps/countdownsolver/ui-tests))
   drive the real `Countdown` QML module (Numbers/Letters/Conundrum/Settings
   pages) headlessly with Qt Quick Test, exercising the QML → `solver` →
   library round trip end to end.
@@ -28,15 +28,15 @@ Every test carries a label, so one kind can be run on its own:
 
 | Label | Tests |
 |---|---|
-| `unit` | `tests/unit` |
-| `integration` | `tests/integration`, and the app tests in `tests/app` |
-| `ui` | the QML tests in `tests/qml` |
+| `unit` | `libs/solver/tests/unit` |
+| `integration` | `libs/solver/tests/integration`, and the app tests in `apps/countdownsolver/tests` |
+| `ui` | the QML tests in `apps/countdownsolver/ui-tests` |
 
 ```sh
 ctest --preset windows-msvc-debug -L unit
 ```
 
-The benchmarks in `tests/benchmark` are not registered with CTest.
+The benchmarks in `libs/solver/bench` are not registered with CTest.
 
 ## Coverage
 
@@ -47,7 +47,8 @@ A dedicated `linux-gcc-coverage` preset builds everything with
 $ cmake --preset linux-gcc-coverage -DCMAKE_PREFIX_PATH=<qt>/6.12.0/gcc_64
 $ cmake --build --preset linux-gcc-coverage
 $ QT_QPA_PLATFORM=offscreen ctest --preset linux-gcc-coverage
-$ gcovr --root . --filter 'src/.*' --exclude 'src/app/main\.cpp' \
+$ gcovr --root . --filter 'libs/.*' --filter 'apps/.*' \
+    --exclude '.*/(tests|ui-tests|fuzz|bench)/.*' --exclude 'apps/countdownsolver/main\.cpp' \
     --exclude-throw-branches --exclude-unreachable-branches \
     --gcov-ignore-errors=no_working_dir_found \
     --object-directory build/linux-gcc-coverage --print-summary
@@ -60,7 +61,7 @@ error, it just silently reports 0% coverage.
 
 CI runs this on every push/PR (`Coverage (Linux, GCC)` in `ci.yml`,
 pinning `--gcov-executable gcov-16` to match the `g++-16` it builds with)
-and holds each component (`src/lib`, `src/app`) to the floors in
+and holds each component (`libs/solver`, `apps/countdownsolver`) to the floors in
 `tools/coverage-floors.json` with the shared coverage gate. The default is
 **90% of lines and 80% of branches**, and a component's floor may be set lower
 or higher. A job fails when a component falls below its floor, or when a source

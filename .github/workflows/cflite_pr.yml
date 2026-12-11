@@ -1,15 +1,15 @@
 name: ClusterFuzzLite PR fuzzing
 
 # See .clusterfuzzlite/{Dockerfile,build.sh,project.yaml} for the build
-# integration these actions drive - only countdown::solver (src/lib), not the
+# integration these actions drive - only countdown::solver (libs/solver), not the
 # Qt app, is fuzzed. Path-filtered like docs.yml, since a PR that can't touch
 # the fuzzed code has nothing new for this to check.
 on:
   pull_request:
     branches: ["main", "develop"]
     paths:
-      - "src/lib/**"
-      - "tests/fuzz/**"
+      - "libs/solver/**"
+      - "libs/solver/fuzz/**"
       - "CMakeLists.txt"
       - ".clusterfuzzlite/**"
       - ".github/workflows/cflite_pr.yml"

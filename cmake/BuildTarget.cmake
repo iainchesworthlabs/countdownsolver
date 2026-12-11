@@ -7,7 +7,7 @@
 # build: "<os> <arch> (<compiler> <version>)", for example
 # "Linux x86_64 (GCC 16.2.0)". CMake knows the target and the compiler when it
 # configures, so the sources need no preprocessor tests for them
-# (src/lib/include/countdown/build_target.hpp.in).
+# (libs/solver/include/countdown/build_target.hpp.in).
 #
 # The mapping keeps what the predefined macros gave before: iOS reads as macOS
 # (__APPLE__) and Android as Linux (__linux__).
