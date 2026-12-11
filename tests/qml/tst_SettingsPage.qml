@@ -122,6 +122,19 @@ TestCase {
         compare(page.repositoryUrl.toString(), "https://github.com/iainchesworthlabs/countdownsolver")
     }
 
+    // The English word list's licences ask for their text to travel with the app.
+    function test_licensesDialogCarriesTheWordListNotice() {
+        const page = createTemporaryObject(pageComponent, testCase)
+        verify(page !== null)
+
+        const entry = page.licensesDialog.entries.filter(function (e) { return e.name === "SCOWL" })[0]
+        verify(entry !== undefined)
+        verify(entry.copyright.indexOf("J Ross Beresford") >= 0)
+        verify(entry.notice.indexOf("Copyright 2000-2018 by Kevin Atkinson") >= 0)
+        verify(entry.notice.indexOf("The UK Advanced Cryptics Dictionary") >= 0)
+        verify(entry.notice.indexOf("LICENSING INFORMATION") >= 0)
+    }
+
     function test_licensesLinkOpensDialog() {
         const page = createTemporaryObject(pageComponent, testCase)
         verify(page !== null)

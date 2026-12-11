@@ -163,42 +163,57 @@
 <context>
     <name>LicensesDialog</name>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="28"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="31"/>
         <source>Application framework and GUI toolkit (Core, Gui, Quick, QuickControls2, Concurrent).</source>
         <translation>إطار عمل للتطبيقات وحزمة أدوات للواجهة الرسومية (Core، Gui، Quick، QuickControls2، Concurrent).</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="35"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="38"/>
         <source>Bundled font used for the app&apos;s text in Latin script.</source>
         <translation>خط مضمّن يُستخدم لنص التطبيق بالحروف اللاتينية.</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="42"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="45"/>
         <source>Bundled font used for headings, numbers and tiles.</source>
         <translation>خط مضمّن يُستخدم للعناوين والأرقام والبطاقات.</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="49"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="52"/>
         <source>Bundled font providing Arabic script coverage for the Arabic display language.</source>
         <translation>خط مضمّن يوفّر دعم الكتابة العربية للغة العرض العربية.</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="56"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="59"/>
         <source>Bundled font providing Hebrew script coverage for the Hebrew and Yiddish display languages.</source>
         <translation>خط مضمّن يوفّر دعم الكتابة العبرية للغتي العرض العبرية واليديشية.</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="76"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="66"/>
+        <source>The English word list, including words from the UK Advanced Cryptics Dictionary.</source>
+        <translation>قائمة الكلمات الإنجليزية، وتتضمن كلمات من UK Advanced Cryptics Dictionary.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="88"/>
         <source>Third-party licences</source>
         <translation>تراخيص الجهات الخارجية</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="77"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="89"/>
         <source>Libraries bundled with Countdown Solver.</source>
         <translation>المكتبات المضمّنة في Countdown Solver.</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="133"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="139"/>
+        <source>Hide licence text</source>
+        <translation>إخفاء نص الترخيص</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="139"/>
+        <source>Show licence text</source>
+        <translation>عرض نص الترخيص</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="171"/>
         <source>Close</source>
         <translation>إغلاق</translation>
     </message>
@@ -545,17 +560,17 @@
 <context>
     <name>countdown::app::Solver</name>
     <message>
-        <location filename="../solver.cpp" line="485"/>
+        <location filename="../solver.cpp" line="495"/>
         <source>A custom dictionary is available.</source>
         <translation>يتوفر قاموس مخصص.</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="488"/>
+        <location filename="../solver.cpp" line="498"/>
         <source>A words.txt file was found in the config folder, but it contained no usable words.</source>
         <translation>تم العثور على ملف words.txt في مجلد الإعدادات، لكنه لم يحتوِ على كلمات قابلة للاستخدام.</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="491"/>
+        <location filename="../solver.cpp" line="501"/>
         <source>Add a words.txt file to the config folder to enable a custom dictionary.</source>
         <translation>أضف ملف words.txt إلى مجلد الإعدادات لتفعيل قاموس مخصص.</translation>
     </message>

@@ -1,0 +1,1 @@
+**New English word list.** The English Letters and Conundrum rounds use a list built from SCOWL, an openly licensed list with British spellings: about 140,000 words, up from 122,000. It adds everyday words the old list lacked, such as "all", "eat" and "up", drops many obscure ones and leaves out racial slurs, so the answers for some racks differ from before.

@@ -24,6 +24,20 @@ binary.
 ctest --preset windows-msvc-debug
 ```
 
+Every test carries a label, so one kind can be run on its own:
+
+| Label | Tests |
+|---|---|
+| `unit` | `tests/unit` |
+| `integration` | `tests/integration`, and the app tests in `tests/app` |
+| `ui` | the QML tests in `tests/qml` |
+
+```sh
+ctest --preset windows-msvc-debug -L unit
+```
+
+The benchmarks in `tests/benchmark` are not registered with CTest.
+
 ## Coverage
 
 A dedicated `linux-gcc-coverage` preset builds everything with
