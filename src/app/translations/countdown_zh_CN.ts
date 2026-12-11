@@ -173,6 +173,11 @@
         <translation>随应用附带的字体，在显示语言为希伯来语和意第绪语时提供希伯来文字形。</translation>
     </message>
     <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="65"/>
+        <source>The English word list, including words from the UK Advanced Cryptics Dictionary.</source>
+        <translation>英语词表，包含来自 UK Advanced Cryptics Dictionary 的单词。</translation>
+    </message>
+    <message>
         <location filename="../qml/components/LicensesDialog.qml" line="76"/>
         <source>Third-party licences</source>
         <translation>第三方许可证</translation>
@@ -181,6 +186,16 @@
         <location filename="../qml/components/LicensesDialog.qml" line="77"/>
         <source>Libraries bundled with Countdown Solver.</source>
         <translation>Countdown Solver 附带的库。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="138"/>
+        <source>Hide licence text</source>
+        <translation>隐藏许可证文本</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="138"/>
+        <source>Show licence text</source>
+        <translation>显示许可证文本</translation>
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="133"/>

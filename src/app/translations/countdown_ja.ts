@@ -173,6 +173,11 @@
         <translation>表示言語がヘブライ語とイディッシュ語のときにヘブライ文字を表示するための同梱フォント。</translation>
     </message>
     <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="65"/>
+        <source>The English word list, including words from the UK Advanced Cryptics Dictionary.</source>
+        <translation>英語の単語リスト。UK Advanced Cryptics Dictionary の単語を含みます。</translation>
+    </message>
+    <message>
         <location filename="../qml/components/LicensesDialog.qml" line="76"/>
         <source>Third-party licences</source>
         <translation>サードパーティのライセンス</translation>
@@ -181,6 +186,16 @@
         <location filename="../qml/components/LicensesDialog.qml" line="77"/>
         <source>Libraries bundled with Countdown Solver.</source>
         <translation>Countdown Solver に同梱されているライブラリ。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="138"/>
+        <source>Hide licence text</source>
+        <translation>ライセンス本文を隠す</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="138"/>
+        <source>Show licence text</source>
+        <translation>ライセンス本文を表示</translation>
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="133"/>

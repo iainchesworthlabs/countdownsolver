@@ -155,7 +155,7 @@ Result<std::vector<std::string>> Dictionary::find_matches(std::string_view lette
 
     // Paired with each match's own folded length so the sort below doesn't
     // need to recompute it per comparison (this dictionary can hold the
-    // full ~122k-word bundled English list, so re-deriving length via a
+    // full ~140k-word bundled English list, so re-deriving length via a
     // fresh frequencies_of() call inside the comparator would be real
     // overhead, not just noise).
     std::vector<std::pair<std::string, int>> matches;

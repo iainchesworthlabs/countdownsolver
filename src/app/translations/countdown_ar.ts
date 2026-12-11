@@ -186,6 +186,11 @@
         <translation>خط مضمّن يوفّر دعم الكتابة العبرية للغتي العرض العبرية واليديشية.</translation>
     </message>
     <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="65"/>
+        <source>The English word list, including words from the UK Advanced Cryptics Dictionary.</source>
+        <translation>قائمة الكلمات الإنجليزية، وتتضمن كلمات من UK Advanced Cryptics Dictionary.</translation>
+    </message>
+    <message>
         <location filename="../qml/components/LicensesDialog.qml" line="74"/>
         <source>Third-party licences</source>
         <translation>تراخيص الجهات الخارجية</translation>
@@ -194,6 +199,16 @@
         <location filename="../qml/components/LicensesDialog.qml" line="75"/>
         <source>Libraries bundled with Countdown Solver.</source>
         <translation>المكتبات المضمّنة في Countdown Solver.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="138"/>
+        <source>Hide licence text</source>
+        <translation>إخفاء نص الترخيص</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="138"/>
+        <source>Show licence text</source>
+        <translation>عرض نص الترخيص</translation>
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="131"/>

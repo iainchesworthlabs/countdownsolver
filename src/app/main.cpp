@@ -102,7 +102,7 @@ int main(int argc, char* argv[]) {
 
     // Dictionary loading is deferred (see Solver::loadDictionaries below)
     // rather than done here in the constructor, so parsing/indexing the
-    // ~1.1MB bundled word list doesn't block the window from appearing.
+    // ~1.2MB bundled word list doesn't block the window from appearing.
     countdown::app::Solver solver(nullptr, countdown::app::Solver::DictionaryLoad::kDeferred);
 
     // Held in an optional (rather than a plain stack object) so it can be

@@ -174,6 +174,11 @@
         <translation>Mitgelieferte Schriftart, die die hebräische Schrift für die Anzeigesprachen Hebräisch und Jiddisch abdeckt.</translation>
     </message>
     <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="65"/>
+        <source>The English word list, including words from the UK Advanced Cryptics Dictionary.</source>
+        <translation>Die englische Wortliste, einschließlich Wörtern aus dem UK Advanced Cryptics Dictionary.</translation>
+    </message>
+    <message>
         <location filename="../qml/components/LicensesDialog.qml" line="74"/>
         <source>Third-party licences</source>
         <translation>Lizenzen von Drittanbietern</translation>
@@ -182,6 +187,16 @@
         <location filename="../qml/components/LicensesDialog.qml" line="75"/>
         <source>Libraries bundled with Countdown Solver.</source>
         <translation>In Countdown Solver enthaltene Bibliotheken.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="138"/>
+        <source>Hide licence text</source>
+        <translation>Lizenztext ausblenden</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="138"/>
+        <source>Show licence text</source>
+        <translation>Lizenztext anzeigen</translation>
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="131"/>

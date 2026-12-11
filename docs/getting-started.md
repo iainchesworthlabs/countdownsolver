@@ -77,7 +77,7 @@ and coverage gate, see [Testing & coverage](testing.md).
 
 ## Using your own word list
 
-The letters game ships with a bundled dictionary (~122k words). To use your
+The letters game ships with a bundled dictionary (~140k words). To use your
 own instead, drop a newline-delimited word list at `<config-dir>/words.txt`
 (the app reports the exact path per platform in **Settings**) and restart
 the app.

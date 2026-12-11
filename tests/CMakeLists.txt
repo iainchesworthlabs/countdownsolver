@@ -64,7 +64,7 @@ catch_discover_tests(countdown_integration_tests
 
 # ---------------------------------------------------------------------------
 # Benchmarks: Catch2's own BENCHMARK() macros, timing the library's hot
-# paths against the real bundled dictionary (122k+ words) - the same data
+# paths against the real bundled dictionary (140k words) - the same data
 # every Solver loads, not the small tests/data/ fixture. Deliberately NOT
 # registered with catch_discover_tests/add_test: statistical timing isn't a
 # pass/fail CTest gate, and running it under Debug+ASan (as every CI preset

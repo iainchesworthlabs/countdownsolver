@@ -85,7 +85,6 @@ All done.
 ## TODO(owner)
 
 - TODO(owner): App Store Connect SKU.
-- TODO(owner): where the English word list came from. It is an internally built list that another project also uses. Record the origin and licence in `REUSE.toml`. If it cannot be shown to be redistributable, replace it with an open word list before external testers or a store listing.
 - TODO(owner): whether to create an organisation Android upload key. Until then the repository keeps its own `ANDROID_*` secrets.
 - TODO(owner): wording of the "unofficial, not affiliated" notice for the README, the About page and the store description. "Countdown" is the name of a television programme.
 
