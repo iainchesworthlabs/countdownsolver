@@ -212,6 +212,25 @@
       ]
     },
     {
+      "name": "wasm-release",
+      "displayName": "WebAssembly (single-threaded, Release)",
+      "description": "The app in a browser. Needs EMSDK (the Emscripten release the Qt kit was built with, 5.0.5 for Qt 6.12.0), COUNTDOWN_QT_WASM_ROOT (the wasm_singlethread kit) and ICL_QT_ROOT (the desktop kit of the same Qt version). The finished site is build/wasm-release/site.",
+      "inherits": "base",
+      "condition": {
+        "type": "notEquals",
+        "lhs": "$env{EMSDK}",
+        "rhs": ""
+      },
+      "toolchainFile": "$env{COUNTDOWN_QT_WASM_ROOT}/lib/cmake/Qt6/qt.toolchain.cmake",
+      "cacheVariables": {
+        "QT_CHAINLOAD_TOOLCHAIN_FILE": "$env{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
+        "QT_HOST_PATH": "$env{ICL_QT_ROOT}",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_SCAN_FOR_MODULES": "OFF",
+        "COUNTDOWN_BUILD_TESTS": "OFF"
+      }
+    },
+    {
       "name": "android-arm64-v8a-base",
       "hidden": true,
       "generator": "Ninja",
@@ -282,6 +301,10 @@
     }
   ],
   "buildPresets": [
+    {
+      "name": "wasm-release",
+      "configurePreset": "wasm-release"
+    },
     {
       "name": "windows-msvc-debug",
       "configurePreset": "windows-msvc-debug"
