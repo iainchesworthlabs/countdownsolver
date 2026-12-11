@@ -188,7 +188,38 @@ Sound and haptics each have their own switch.
 
 ---
 
-## 7. Layout
+## 7. Components
+
+In `qml/components/`. Each works on its own. A debug build shows them all in both themes in the component gallery
+(Ctrl+Shift+G, or the link at the bottom of Settings).
+
+| Component | What it is | Properties and signals |
+|---|---|---|
+| `ArcadeSurface` | Outlined field with a hard shadow; the base of the rest | `fill`, `outlineColor`, `outlineWidth`, `shadowOffset`, `shadowColor`, `sunk`, `dashed`; `faceX`, `faceY` |
+| `Icon` | Drawn icon | `name`, `color`, `size` |
+| `ArcadeButton` | Primary (coral) or secondary button | `text`, `primary`, `iconName`, `iconOnly`, `fontSize`, `shadowOffset`; `clicked` |
+| `FlatButton` | `ArcadeButton` that draws the `←` and `↻` the pages put in `text` | as `ArcadeButton` |
+| `PadButton` | Number pad and keyboard key | `text`, `accent`, `mono`, `fontSize`; `clicked` |
+| `LinkButton` | Text link | `text`; `clicked` |
+| `Tile` | Number or letter tile | `label`, `kind` (`number`, `letter`, `made`), `mono`, `fontSize`, `interactive`, `pending`, `selected`, `placed`, `revealed`; `filled`, `tileState`; `clicked` |
+| `RoundTimer` | The Stack: one block per second | `duration` (30), `remaining` (set by the caller), `urgentFrom`, `criticalFrom`, `showCount`; `secondsLeft`, `phase` (`ready`, `running`, `urgent`, `finished`); `finished` |
+| `ModeCard` | Home screen card for a mode | `heading`, `summary`, `tone` (`play`, `daily`, `host`, `solve`), `iconName`, `badgeText`, `headingSize`; children go above the heading; `clicked` |
+| `ResultBanner` | The verdict of a reveal | `kicker`, `value`, `unit`, `detail`, `tone` (`success`, `close`, `neutral`); children go below; `land()` |
+| `Chip` | Word or tag | `text`, `detail`, `tone` (`neutral`, `best`, `accent`), `interactive`, `fontSize`; `clicked` |
+| `ScoreBadge` | Score as a number and blocks | `score`, `outOf`, `showBlocks`, `textColor` |
+| `StreakBadge` | Streak count and staircase | `days`, `milestone`, `inverted`, `textColor` |
+| `SegControl` | Segmented control | `options`, `currentIndex`, `stretch`, `accessibleName`; `activated(index)` |
+| `Sheet` | Modal sheet: from the bottom when narrow, centred when wide | `heading`, `subheading`, `closeText`; children are the scrolling body; `open()`, `close()` |
+| `Card` | Panel with a shadow | `cornerRadius` |
+| `BottomTabBar` | Phone and tablet-portrait navigation | `tabs` (`[title, glyph, iconName]`), `currentIndex`, `safeLeft`, `safeRight`, `safeBottom`; `tabActivated(index)` |
+| `SideRail` | Desktop navigation | `tabs`, `currentIndex`, `brandTop`, `brandBottom`; children are the footer; `tabActivated(index)` |
+| `FocusRing` | Keyboard focus ring | declared as a child of the control; `inside`, `controlRadius` |
+
+Shadows are drawn outside an item's bounds: leave room for them between neighbours and inside anything that clips.
+
+---
+
+## 8. Layout
 
 - **Desktop and tablet landscape:** navigation rail, then input and results side by side.
 - **Tablet portrait, phone portrait, phone landscape:** bottom tab bar; input and results are separate views.
@@ -197,7 +228,7 @@ Sound and haptics each have their own switch.
 
 ---
 
-## 8. Solver contract (QML ⇄ C++)
+## 9. Solver contract (QML ⇄ C++)
 
 The QML calls a `solver` context property; the exact return shapes are in [`solver.hpp`](solver.hpp):
 

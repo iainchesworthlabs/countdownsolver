@@ -199,71 +199,71 @@
         <translation>Solveur Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="74"/>
-        <location filename="../qml/Main.qml" line="82"/>
+        <location filename="../qml/Main.qml" line="92"/>
+        <location filename="../qml/Main.qml" line="100"/>
         <source>Numbers</source>
         <translation>Chiffres</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="74"/>
+        <location filename="../qml/Main.qml" line="92"/>
         <source>Reach the target using each number at most once.</source>
         <translation>Atteignez la cible en utilisant chaque nombre au plus une fois.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="75"/>
-        <location filename="../qml/Main.qml" line="82"/>
+        <location filename="../qml/Main.qml" line="93"/>
+        <location filename="../qml/Main.qml" line="100"/>
         <source>Letters</source>
         <translation>Lettres</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="75"/>
+        <location filename="../qml/Main.qml" line="93"/>
         <source>Find every word hiding in your nine letters.</source>
         <translation>Trouvez tous les mots cachés dans vos neuf lettres.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="76"/>
-        <location filename="../qml/Main.qml" line="82"/>
+        <location filename="../qml/Main.qml" line="94"/>
+        <location filename="../qml/Main.qml" line="100"/>
         <source>Conundrum</source>
         <translation>Anagramme</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="76"/>
+        <location filename="../qml/Main.qml" line="94"/>
         <source>Unscramble the nine letters into one word.</source>
         <translation>Reformez un mot à partir des neuf lettres.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="77"/>
-        <location filename="../qml/Main.qml" line="82"/>
+        <location filename="../qml/Main.qml" line="95"/>
+        <location filename="../qml/Main.qml" line="100"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="77"/>
+        <location filename="../qml/Main.qml" line="95"/>
         <source>Tune the solver and how results are shown.</source>
         <translation>Ajustez le solveur et l&apos;affichage des résultats.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="150"/>
+        <location filename="../qml/Main.qml" line="168"/>
         <source>Countdown</source>
         <translation>Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="151"/>
+        <location filename="../qml/Main.qml" line="169"/>
         <source>SOLVER</source>
         <translation>SOLVEUR</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="175"/>
+        <location filename="../qml/Main.qml" line="193"/>
         <source>%1 words loaded</source>
         <translation>%1 mots chargés</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="176"/>
+        <location filename="../qml/Main.qml" line="194"/>
         <source>Loading…</source>
         <translation>Chargement…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="195"/>
+        <location filename="../qml/Main.qml" line="213"/>
         <source>dirty</source>
         <translation>modifié</translation>
     </message>
@@ -352,164 +352,221 @@
     </message>
 </context>
 <context>
+    <name>RoundTimer</name>
+    <message>
+        <location filename="../qml/components/RoundTimer.qml" line="66"/>
+        <source>Time is up</source>
+        <translation>Le temps est écoulé</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RoundTimer.qml" line="66"/>
+        <source>%1 seconds left</source>
+        <translation>%1 secondes restantes</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RoundTimer.qml" line="202"/>
+        <source>Time!</source>
+        <translation>Fini !</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RoundTimer.qml" line="219"/>
+        <source>sec</source>
+        <translation>s</translation>
+    </message>
+</context>
+<context>
+    <name>ScoreBadge</name>
+    <message>
+        <location filename="../qml/components/ScoreBadge.qml" line="23"/>
+        <source>%1 out of %2 points</source>
+        <translation>%1 points sur %2</translation>
+    </message>
+</context>
+<context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="55"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="58"/>
         <source>Appearance</source>
         <translation>Apparence</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="70"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="73"/>
         <source>Theme</source>
         <translation>Thème</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="71"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="74"/>
         <source>Applies across the whole window.</source>
         <translation>S&apos;applique à toute la fenêtre.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="78"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="81"/>
         <source>Light</source>
         <translation>Clair</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="78"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="81"/>
         <source>Dark</source>
         <translation>Sombre</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="78"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="81"/>
         <source>System</source>
         <translation>Système</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="95"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="98"/>
         <source>Language</source>
         <translation>Langue</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="106"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="109"/>
         <source>Display language</source>
         <translation>Langue d&apos;affichage</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="107"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="110"/>
         <source>Changes menus, labels and messages across the app.</source>
         <translation>Modifie les menus, libellés et messages dans toute l&apos;application.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="273"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="276"/>
         <source>Solver</source>
         <translation>Solveur</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="285"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="288"/>
         <source>Minimum word length</source>
         <translation>Longueur minimale des mots</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="286"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="289"/>
         <source>Shortest words shown in the letters game.</source>
         <translation>Longueur minimale des mots affichés dans le jeu de lettres.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="292"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="295"/>
         <source>3+</source>
         <translation>3+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="292"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="295"/>
         <source>4+</source>
         <translation>4+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="292"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="295"/>
         <source>5+</source>
         <translation>5+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="309"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="312"/>
         <source>Flag when no exact answer</source>
         <translation>Signaler l&apos;absence de solution exacte</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="310"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="313"/>
         <source>Highlight the closest result in the numbers game.</source>
         <translation>Mettre en évidence le résultat le plus proche dans le jeu de nombres.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="373"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="376"/>
         <source>Max words shown</source>
         <translation>Nombre maximal de mots affichés</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="374"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="377"/>
         <source>Cap the letters-game result list.</source>
         <translation>Limite la liste de résultats du jeu de lettres.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="434"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="437"/>
         <source>Dictionary</source>
         <translation>Dictionnaire</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="441"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="444"/>
         <source>Word list</source>
         <translation>Liste de mots</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="462"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="465"/>
         <source>Swap the built-in dictionary for your custom words.txt list.</source>
         <translation>Remplacez le dictionnaire intégré par votre propre liste words.txt.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="472"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
         <source>Default</source>
         <translation>Par défaut</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="472"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
         <source>Custom</source>
         <translation>Personnalisé</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="497"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="500"/>
         <source>About</source>
         <translation>À propos</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="534"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="537"/>
         <source>%1 words loaded</source>
         <translation>%1 mots chargés</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="535"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="538"/>
         <source>Loading…</source>
         <translation>Chargement…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="552"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="555"/>
         <source>dirty</source>
         <translation>modifié</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="563"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="566"/>
         <source>View on GitHub ↗</source>
         <translation>Voir sur GitHub ↗</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="569"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="572"/>
         <source>Third-party licences</source>
         <translation>Licences tierces</translation>
     </message>
 </context>
 <context>
+    <name>Sheet</name>
+    <message>
+        <location filename="../qml/components/Sheet.qml" line="17"/>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+</context>
+<context>
+    <name>StreakBadge</name>
+    <message>
+        <location filename="../qml/components/StreakBadge.qml" line="27"/>
+        <source>%1 day streak</source>
+        <translation>Série de %1 jours</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StreakBadge.qml" line="50"/>
+        <source>day streak</source>
+        <translation>jours de suite</translation>
+    </message>
+</context>
+<context>
     <name>Tile</name>
     <message>
-        <location filename="../qml/components/Tile.qml" line="28"/>
+        <location filename="../qml/components/Tile.qml" line="89"/>
         <source>Empty</source>
         <translation>Vide</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Tile.qml" line="90"/>
+        <source>Used</source>
+        <translation>Utilisée</translation>
     </message>
 </context>
 <context>

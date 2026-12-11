@@ -6,7 +6,8 @@ import QtQuick.Layouts
 // Bottom navigation for tablet-portrait/phone-portrait/phone-landscape,
 // replacing Main.qml's sidebar on those form factors. `tabs` takes the same
 // [[title, glyph], ...] shape the sidebar's NavItem Repeater already uses
-// (see Main.qml) so both navigation UIs are built from one source list.
+// (see Main.qml) so both navigation UIs are built from one source list. A tab
+// may name an Icon as a third element, drawn in place of the glyph.
 Rectangle {
     id: root
     property var tabs: []
@@ -22,10 +23,11 @@ Rectangle {
     implicitHeight: Metrics.tabBar.h[Metrics.safeIndex] + safeBottom
     color: Theme.sidebar
 
-    Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; height: 1; color: Theme.border }
+    Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; height: Theme.outline; color: Theme.line }
 
     RowLayout {
         anchors.fill: parent
+        anchors.topMargin: Theme.outline
         anchors.leftMargin: root.safeLeft
         anchors.rightMargin: root.safeRight
         anchors.bottomMargin: root.safeBottom
@@ -35,6 +37,7 @@ Rectangle {
             delegate: BottomTabButton {
                 text: modelData[0]
                 glyph: modelData[1]
+                iconName: modelData[2] || ""
                 active: root.currentIndex === index
                 horizontal: Metrics.formFactor === FormFactor.phoneLandscape
                 onClicked: root.tabActivated(index)

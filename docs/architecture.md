@@ -9,6 +9,10 @@ The QML/visual design lives in
 — see
 [`src/app/DESIGN_SPEC.md`](https://github.com/iainchesworthlabs/countdownsolver/blob/develop/src/app/DESIGN_SPEC.md)
 for the colour tokens, type scale, and layout rules the QML follows.
+The design tokens are the `Theme`, `Motion` and `Metrics` singletons, the
+building blocks are in `qml/components/`, and a debug build shows every one of
+them in a gallery (`qml/gallery/`, Ctrl+Shift+G or the link at the bottom of
+Settings).
 
 ```mermaid
 flowchart LR

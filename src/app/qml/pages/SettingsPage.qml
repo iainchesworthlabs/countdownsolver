@@ -26,6 +26,9 @@ Item {
     // reach it. Expose it as a property alias instead, for
     // tests/qml/tst_SettingsPage.qml.
     property alias licensesDialog: licensesDialogInstance
+    // Set by Main.qml in a debug build: shows the way into the component gallery.
+    property bool galleryAvailable: false
+    signal galleryRequested()
 
     Flickable {
         anchors.fill: parent
@@ -568,6 +571,12 @@ Item {
                         objectName: "licensesLink"
                         text: qsTr("Third-party licences")
                         onClicked: licensesDialog.open()
+                    }
+                    LinkButton {
+                        visible: root.galleryAvailable
+                        // A developer's tool, so not translated.
+                        text: "Component gallery"
+                        onClicked: root.galleryRequested()
                     }
                 }
             }

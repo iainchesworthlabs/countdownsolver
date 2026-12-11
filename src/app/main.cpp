@@ -132,6 +132,10 @@ int main(int argc, char* argv[]) {
     engine->rootContext()->setContextProperty(QStringLiteral("solver"), &solver);
     engine->rootContext()->setContextProperty(QStringLiteral("languageManager"), &language_manager);
     engine->rootContext()->setContextProperty(QStringLiteral("preferences"), &preferences);
+    // True in a debug build only (src/app/CMakeLists.txt): Main.qml then offers
+    // the component gallery.
+    engine->rootContext()->setContextProperty(QStringLiteral("debugBuild"),
+                                              COUNTDOWN_DEBUG_BUILD != 0);
 
     QObject::connect(&*engine, &QQmlApplicationEngine::warnings, &app,
                      [](const QList<QQmlError>& warnings) {

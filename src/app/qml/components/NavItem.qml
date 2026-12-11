@@ -4,17 +4,29 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-// Sidebar navigation item: glyph badge + label, active state with left accent bar.
+// Navigation rail item: icon (or glyph badge) + label. The current page is a
+// leaning block with a coral bar under it, so it is told apart by shape as well
+// as by colour.
 Button {
     id: control
     property string glyph: ""
     property bool   active: false
+    // An Icon name; when set it is drawn instead of the glyph badge.
+    property string iconName: ""
+
+    readonly property color blockColor: Theme.dark ? Theme.lime : Theme.brightInk
+    readonly property color contentColor: !active ? Theme.ink
+                                        : (Theme.dark ? Theme.brightInk : Theme.lime)
+    // Horizontal shear of the block, flipped in right-to-left.
+    readonly property real slope: (Theme.mirrored ? 1 : -1) * Math.tan(Theme.lean * Math.PI / 180)
 
     flat: true
     hoverEnabled: true
-    implicitHeight: 44
+    implicitHeight: 48
     topPadding: 0
-    bottomPadding: 0
+    bottomPadding: 4
+    leftPadding: 14
+    rightPadding: 14
 
     // A page tab: announced as such, with the current page as selected. Tab
     // reaches it; a click leaves focus on the page so typing keeps working
@@ -25,30 +37,47 @@ Button {
     Accessible.selected: control.active
     Keys.onReturnPressed: control.clicked()
     Keys.onEnterPressed: control.clicked()
-    // Leading-edge inset via padding (not an anchor margin on contentItem) so
-    // Control's own padding-driven content geometry is the only thing sizing
-    // contentItem - no competing anchors.fill binding to race against it.
-    // `mirrored` is Control's built-in RTL flag, so this still flips correctly.
-    leftPadding: control.mirrored ? 0 : 12
-    rightPadding: control.mirrored ? 12 : 0
 
-    background: Rectangle {
-        radius: Theme.radiusControl
-        color: control.active ? Theme.accentSoft
-                              : (control.hovered ? Qt.rgba(0, 0, 0, 0.03) : "transparent")
-        Rectangle {   // leading accent bar; anchors (not x) so it mirrors under RTL
+    background: Item {
+        Rectangle {
+            id: block
+            anchors.fill: parent
+            anchors.leftMargin: 4
+            anchors.rightMargin: 4
+            anchors.bottomMargin: 4
+            visible: control.active || control.hovered
+            color: control.active ? control.blockColor : Theme.accentSoft
+            transform: Matrix4x4 {
+                matrix: Qt.matrix4x4(1, control.slope, 0, -control.slope * block.height / 2,
+                                     0, 1, 0, 0,
+                                     0, 0, 1, 0,
+                                     0, 0, 0, 1)
+            }
+        }
+        Rectangle {
+            id: bar
+            objectName: "navBar"
             anchors.left: parent.left
-            anchors.top: parent.top
+            anchors.right: parent.right
             anchors.bottom: parent.bottom
-            width: 3
-            radius: 2
-            color: control.active ? Theme.accent : "transparent"
+            anchors.leftMargin: 4
+            anchors.rightMargin: 4
+            height: 4
+            visible: control.active
+            color: Theme.coral
+            // Continues the block's slant: its centre sits below the block's.
+            transform: Matrix4x4 {
+                matrix: Qt.matrix4x4(1, control.slope, 0, control.slope * (block.height / 2),
+                                     0, 1, 0, 0,
+                                     0, 0, 1, 0,
+                                     0, 0, 0, 1)
+            }
         }
     }
 
     contentItem: RowLayout {
         spacing: 11
-        Rectangle {
+        Item {
             // Fixed min/max so a long label in a wide script (e.g. Yiddish
             // "Settings") can never squeeze this badge - RowLayout shrinks
             // *every* child proportionally once total preferred width
@@ -60,17 +89,29 @@ Button {
             Layout.preferredHeight: 26
             Layout.maximumHeight: 26
             Layout.alignment: Qt.AlignVCenter
-            radius: 7
-            color: control.active ? Theme.accent : Theme.panel
-            border.width: control.active ? 0 : 1
-            border.color: Theme.border
-            Text {
+
+            Icon {
                 anchors.centerIn: parent
-                text: control.glyph
-                font.family: Theme.mono
-                font.pixelSize: 12
-                font.weight: Font.DemiBold
-                color: control.active ? Theme.accentInk : Theme.muted
+                visible: control.iconName !== ""
+                name: control.iconName
+                color: control.contentColor
+                size: 22
+            }
+            Rectangle {
+                anchors.fill: parent
+                visible: control.iconName === ""
+                color: "transparent"
+                border.width: Theme.outlineThin
+                border.color: control.contentColor
+                Text {
+                    anchors.centerIn: parent
+                    text: control.glyph
+                    font.family: Theme.mono
+                    font.pixelSize: 13
+                    font.weight: Font.Bold
+                    color: control.contentColor
+                    Accessible.ignored: true
+                }
             }
         }
         Text {
@@ -78,11 +119,17 @@ Button {
             Layout.minimumWidth: 0
             Layout.alignment: Qt.AlignVCenter
             text: control.text
-            font.family: Theme.sans
-            font.pixelSize: 14
-            font.weight: control.active ? Font.DemiBold : Font.Medium
-            color: control.active ? Theme.accent : Theme.ink
+            font.family: Theme.heading
+            font.pixelSize: 19
+            font.weight: Theme.headingWeight
+            font.italic: Theme.leanHeadings
+            font.capitalization: Font.AllUppercase
+            color: control.contentColor
+            fontSizeMode: Text.HorizontalFit
+            minimumPixelSize: 13
             elide: Text.ElideRight
+            horizontalAlignment: Text.AlignLeft
+            Accessible.ignored: true
         }
     }
 
