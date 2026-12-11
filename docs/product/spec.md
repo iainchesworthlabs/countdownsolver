@@ -337,7 +337,7 @@ them of rack length, and a licence that allows store distribution. Play, Host an
 whatever its size, say so when it is small, and relax difficulty when no round matches it.
 
 At 1.0 every language therefore plays the English Daily. The English list is built from SCOWL, an openly licensed
-list ([word lists](https://github.com/iainchesworthlabs/countdownsolver/blob/develop/src/app/resources/dictionary/README.md)).
+list ([word lists](https://github.com/iainchesworthlabs/countdownsolver/blob/develop/apps/countdownsolver/resources/dictionary/README.md)).
 It was put in place before Daily ships because replacing it later would change the sets.
 
 ## Platforms

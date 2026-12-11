@@ -31,11 +31,11 @@ will also find it a short list of what the checks expect; [CONTRIBUTING](docs/CO
   - Format: the repository's `.clang-format` (Google-based, attached braces, 100 columns). Run `clang-format` on
     changed files.
   - Names: [CONTRIBUTING](docs/CONTRIBUTING.md#code-style) lists them, and `.clang-tidy` checks them. The code that QML
-    sees under `src/app` is `camelCase`.
+    sees under `apps/countdownsolver` is `camelCase`.
   - Return `std::expected` for failures that are expected; do not throw for them.
 - Add no new `#if`, `#ifdef` or `#elif` on a platform, a compiler or a library version. CMake chooses the platform
-  code (`src/app/platform/<os>/`, [architecture](docs/architecture.md)).
-- Qt belongs in `src/app`. `src/lib` (`countdown::solver`) has no GUI and no platform code.
+  code (`apps/countdownsolver/platform/<os>/`, [architecture](docs/architecture.md)).
+- Qt belongs in `apps/countdownsolver`. `libs/solver` (`countdown::solver`) has no GUI and no platform code.
 - New behaviour comes with a test ([testing](docs/testing.md)).
 
 ## If you change X, update Y
@@ -43,7 +43,7 @@ will also find it a short list of what the checks expect; [CONTRIBUTING](docs/CO
 | You change | Also update |
 |---|---|
 | A behaviour a person using the program would notice | A fragment in `changelog.d/` (`<slug>.<type>.md`; see its `README.md`) |
-| A public header in `src/lib/include` | The tests, and `docs/architecture.md` when the layout changes |
+| A public header in `libs/solver/include` | The tests, and `docs/architecture.md` when the layout changes |
 | A CMake option or preset | `docs/building.md` |
 | A toolchain version | `.github/toolchain-versions.json`, then `docs/ci.md`; the `Toolchain pins` job checks the workflows against it |
 | A workflow in `.github/workflows` | `docs/ci.md`; pin every `uses:` to a full SHA with a version comment |
@@ -54,6 +54,6 @@ will also find it a short list of what the checks expect; [CONTRIBUTING](docs/CO
 | Preprocessor directives, so that a file has fewer | Lower the count in `tools/preprocessor-baseline.json` with the checker's `--update-baseline`; the count must not rise |
 | A new source file | The SPDX header, copied from an existing file |
 | Test labels, or coverage | `docs/testing.md`, and `tools/coverage-floors.json` (raise a floor when coverage rose) |
-| The Linux package files or their dependencies | `packaging/linux/Packaging.cmake`, and `docs/building.md` |
+| The Linux package files or their dependencies | `apps/countdownsolver/packaging/linux/Packaging.cmake`, and `docs/building.md` |
 | A string the user sees | `qsTr` or `tr`, then refresh the catalogues with the `update_translations` target ([translations](docs/translations.md)) |
 | A language or a word list | `docs/translations.md` and `docs/how-to-play.md` |

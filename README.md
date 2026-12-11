@@ -31,7 +31,7 @@ More screenshots and the full docs live at
 
 All game logic lives in a GUI-free library (`countdown::solver`); a thin
 **Qt 6 Quick (QML)** application provides the GUI, wired to the library
-through a small `Solver` backend (`src/app/solver.hpp`). See
+through a small `Solver` backend (`apps/countdownsolver/solver.hpp`). See
 [Architecture](https://iainchesworthlabs.github.io/countdownsolver/architecture/)
 for the modern C++23 features it leans on
 (`std::expected`, ranges, deducing `this`, and more) and how the source

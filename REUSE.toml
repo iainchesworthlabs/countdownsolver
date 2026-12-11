@@ -9,27 +9,27 @@ SPDX-License-Identifier = "GPL-3.0-or-later"
 
 # Bundled typefaces. Their licence texts are in the same directory.
 [[annotations]]
-path = ["src/app/resources/fonts/Barlow-*.ttf", "src/app/resources/fonts/Barlow-OFL.txt", "src/app/resources/fonts/BarlowCondensed-*.ttf", "src/app/resources/fonts/BarlowCondensed-OFL.txt"]
+path = ["apps/countdownsolver/resources/fonts/Barlow-*.ttf", "apps/countdownsolver/resources/fonts/Barlow-OFL.txt", "apps/countdownsolver/resources/fonts/BarlowCondensed-*.ttf", "apps/countdownsolver/resources/fonts/BarlowCondensed-OFL.txt"]
 precedence = "override"
 SPDX-FileCopyrightText = "2017 The Barlow Project Authors (https://github.com/jpt/barlow)"
 SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
-path = ["src/app/resources/fonts/Cairo.ttf", "src/app/resources/fonts/Cairo-OFL.txt"]
+path = ["apps/countdownsolver/resources/fonts/Cairo.ttf", "apps/countdownsolver/resources/fonts/Cairo-OFL.txt"]
 precedence = "override"
 SPDX-FileCopyrightText = "2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)"
 SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
-path = ["src/app/resources/fonts/NotoSansHebrew.ttf", "src/app/resources/fonts/NotoSansHebrew-OFL.txt"]
+path = ["apps/countdownsolver/resources/fonts/NotoSansHebrew.ttf", "apps/countdownsolver/resources/fonts/NotoSansHebrew-OFL.txt"]
 precedence = "override"
 SPDX-FileCopyrightText = "2022 The Noto Project Authors (https://github.com/notofonts/hebrew)"
 SPDX-License-Identifier = "OFL-1.1"
 
 # The word lists other than the English one keep the project's licence. Where each came
-# from is in src/app/resources/dictionary/README.md.
+# from is in apps/countdownsolver/resources/dictionary/README.md.
 [[annotations]]
-path = ["src/app/resources/dictionary/*.txt"]
+path = ["apps/countdownsolver/resources/dictionary/*.txt"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Iain Chesworth"
 SPDX-License-Identifier = "GPL-3.0-or-later"
@@ -37,7 +37,7 @@ SPDX-License-Identifier = "GPL-3.0-or-later"
 # The English list is generated from SCOWL by tools/build_word_list.py. This entry follows
 # the one above so that it takes effect for this file.
 [[annotations]]
-path = ["src/app/resources/dictionary/words_en.txt"]
+path = ["apps/countdownsolver/resources/dictionary/words_en.txt"]
 precedence = "override"
 SPDX-FileCopyrightText = ["2000-2018 Kevin Atkinson", "1993-2000 J Ross Beresford"]
 SPDX-License-Identifier = "LicenseRef-SCOWL"
