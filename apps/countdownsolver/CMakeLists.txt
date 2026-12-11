@@ -4,7 +4,19 @@
 # countdownsolver - the Qt6 Quick (QML) GUI. All game logic lives in
 # countdown::solver; this target is presentation + platform glue only.
 # ---------------------------------------------------------------------------
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Concurrent Quick Gui QuickControls2 LinguistTools)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Quick Gui QuickControls2 LinguistTools)
+
+# The numbers solve runs on a thread pool, except in the browser, where the
+# single-threaded Qt kit has no threads: a host would have to send cross-origin
+# isolation headers for the threaded one. CMake picks the file; there is no #if.
+if(EMSCRIPTEN)
+    set(COUNTDOWN_ASYNC_SOURCE async/single_thread/solve_numbers_async.cpp)
+    set(COUNTDOWN_ASYNC_LIBRARY "")
+else()
+    find_package(Qt6 6.5 REQUIRED COMPONENTS Concurrent)
+    set(COUNTDOWN_ASYNC_SOURCE async/threaded/solve_numbers_async.cpp)
+    set(COUNTDOWN_ASYNC_LIBRARY Qt6::Concurrent)
+endif()
 
 # CI-confirmed Qt 6.8.3-for-iOS-kit packaging gap: ~30 plugin targets (image
 # format plugins, platform integration plugins, qmltooling debug/profiler
@@ -97,8 +109,10 @@ qt_policy(SET QTP0004 NEW)
 # Select the single platform implementation for the target OS. No #ifdefs: CMake
 # decides which translation unit is compiled. ANDROID/IOS must be checked
 # before WIN32/APPLE/UNIX: CMake sets ANDROID alongside UNIX, and IOS alongside
-# APPLE, when cross-compiling for those targets.
-if(ANDROID)
+# APPLE, when cross-compiling for those targets. Emscripten sets UNIX too.
+if(EMSCRIPTEN)
+    set(COUNTDOWN_PLATFORM_SOURCE platform/wasm/platform_wasm.cpp)
+elseif(ANDROID)
     set(COUNTDOWN_PLATFORM_SOURCE platform/android/platform_android.cpp)
 elseif(IOS)
     set(COUNTDOWN_PLATFORM_SOURCE platform/ios/platform_ios.cpp)
@@ -128,6 +142,7 @@ qt_add_library(countdownsolver_core STATIC
     platform/platform.hpp
     logging/logging.hpp
     logging/logging.cpp
+    ${COUNTDOWN_ASYNC_SOURCE}
     ${COUNTDOWN_PLATFORM_SOURCE})
 
 target_include_directories(countdownsolver_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -136,7 +151,7 @@ target_link_libraries(countdownsolver_core
     PUBLIC
         countdown::solver
         Qt6::Core
-        Qt6::Concurrent
+        ${COUNTDOWN_ASYNC_LIBRARY}
     PRIVATE
         icl::warnings
         countdown::sanitizers
@@ -538,7 +553,18 @@ endif()
 # so install(TARGETS ... RUNTIME DESTINATION ...) with no LIBRARY DESTINATION
 # is a hard configure-time error there.
 # ---------------------------------------------------------------------------
-if(NOT (ANDROID OR IOS))
+if(EMSCRIPTEN)
+    include(WebSite)
+    countdown_add_web_site(countdownsolver
+        WEB_DIR "${CMAKE_CURRENT_SOURCE_DIR}/web"
+        TITLE "Countdown Solver"
+        FILES
+            "${PROJECT_SOURCE_DIR}/LICENSE" LICENSE.txt
+            "${PROJECT_SOURCE_DIR}/LICENSES/LicenseRef-SCOWL.txt" word-list-licence.txt
+            "${CMAKE_CURRENT_SOURCE_DIR}/web/notices.txt" notices.txt)
+endif()
+
+if(NOT (ANDROID OR IOS OR EMSCRIPTEN))
     include(GNUInstallDirs)
 
     if(WIN32 OR APPLE)
