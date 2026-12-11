@@ -13,6 +13,7 @@
 #include <countdown/numbers/check.hpp>
 #include <countdown/numbers/numbers_game.hpp>
 #include <countdown/numbers/operation.hpp>
+#include <countdown/numbers/search.hpp>
 #include <countdown/numbers/solution.hpp>
 
 #include <countdown/letters/check.hpp>

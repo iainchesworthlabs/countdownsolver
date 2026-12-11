@@ -23,6 +23,7 @@ enum class SolveError {
     dictionary_empty,
     invalid_letter,
     no_solution,
+    cancelled,
 };
 
 [[nodiscard]] constexpr std::string_view to_string(SolveError error) noexcept {
@@ -49,6 +50,8 @@ enum class SolveError {
             return "an invalid (non-alphabetic) letter was supplied";
         case SolveError::no_solution:
             return "no solution could be found";
+        case SolveError::cancelled:
+            return "the operation was cancelled";
     }
     return "unknown error";
 }
