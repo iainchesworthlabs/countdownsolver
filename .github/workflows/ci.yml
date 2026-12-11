@@ -392,7 +392,7 @@ jobs:
 
       # The Qt install leaves the newest Python first on PATH, and the pinned
       # lxml has no wheel for it, so pip would build it from source. gcovr runs
-      # on a Python that has wheels for what ci/requirements-gcovr.txt pins.
+      # on a Python that has wheels for what requirements/gcovr.txt pins.
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -402,7 +402,7 @@ jobs:
         uses: iainchesworthlabs/icl-common-infra/actions/checkout-infra@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
 
       - name: Install gcovr
-        run: pip install --quiet --require-hashes -r ci/requirements-gcovr.txt
+        run: pip install --quiet --require-hashes -r requirements/gcovr.txt
 
       - name: Configure
         run: >

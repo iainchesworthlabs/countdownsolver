@@ -1,9 +1,9 @@
-# Hash-locked lockfile for docs/requirements.in - required so Scorecard's
+# Hash-locked lockfile for requirements/docs.in - required so Scorecard's
 # Pinned-Dependencies check accepts 'pip install --require-hashes' in
 # .github/workflows/docs.yml. Regenerate with:
 #
 #   pip install pip-tools
-#   pip-compile --generate-hashes --output-file=docs/requirements.txt docs/requirements.in
+#   pip-compile --generate-hashes --output-file=requirements/docs.txt requirements/docs.in
 #
 babel==2.18.0 \
     --hash=sha256:b80b99a14bd085fcacfa15c9165f651fbb3406e66cc603abf11c5750937c992d \

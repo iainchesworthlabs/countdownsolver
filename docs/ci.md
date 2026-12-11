@@ -27,7 +27,7 @@ On Windows the Qt install uses `aqtsource`, a pinned commit of aqtinstall, in
 place of the PyPI release: Qt 6.11 and later split the Windows repository per
 architecture, which the last release (3.3.0) cannot read. `ci/install-qt.ps1`
 installs from the same commit. Linux and macOS keep the release, pinned with
-hashes in `ci/requirements-qt.txt`.
+hashes in `requirements/qt.txt`.
 
 The runners are `ubuntu-26.04`, `macos-26` and `windows-2025-vs2026`. The Android
 job stays on `ubuntu-24.04`. GCC 16 and Clang 23 are installed by the shared
@@ -240,10 +240,17 @@ The CodeQL build runs with CMake's C++ module scan off, which the shared `codeql
 every file compiled with the flags the scan adds and the run still passes. The log of the `Analyze (cpp)` job says
 how much was read: `CodeQL scanned N out of M C++ files`.
 
-A pull request that changes `docs/`, `mkdocs.yml` or `docs.yml` also runs the `Docs` workflow,
+A pull request that changes `docs/`, `mkdocs.yml`, `requirements/docs.txt` or `docs.yml` also runs the `Docs` workflow,
 which builds the site with `mkdocs build --strict`, so a broken link or navigation entry fails
 before the merge. The same workflow publishes the site when `main` moves. Both use the shared
 `docs.yml` and `docs-deploy.yml`.
+
+## Python requirements
+
+The Python tools of CI and the docs build are pinned with hashes in `requirements/`:
+`docs.txt`, `gcovr.txt` and `qt.txt` (the Qt installer of `ci/install-qt.sh`). Each is
+compiled from the `.in` file of the same name with `pip-compile --generate-hashes`; the
+command is at the top of the file. ClusterFuzzLite keeps its own beside its `Dockerfile`.
 
 ## Checks before a push
 

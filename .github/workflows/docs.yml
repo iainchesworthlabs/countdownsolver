@@ -9,12 +9,14 @@ on:
     paths:
       - "docs/**"
       - "mkdocs.yml"
+      - "requirements/docs.txt"
       - ".github/workflows/docs.yml"
   push:
     branches: [main]
     paths:
       - "docs/**"
       - "mkdocs.yml"
+      - "requirements/docs.txt"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
@@ -31,8 +33,6 @@ jobs:
     permissions:
       contents: read
     uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs.yml@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
-    with:
-      requirements: docs/requirements.txt
 
   publish:
     name: Build site for Pages
@@ -41,7 +41,6 @@ jobs:
       contents: read
     uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs.yml@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
     with:
-      requirements: docs/requirements.txt
       upload: true
 
   deploy:
