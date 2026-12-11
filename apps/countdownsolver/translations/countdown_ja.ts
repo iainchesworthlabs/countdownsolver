@@ -184,8 +184,8 @@
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="89"/>
-        <source>Libraries bundled with Countdown Solver.</source>
-        <translation>Countdown Solver に同梱されているライブラリ。</translation>
+        <source>Libraries, fonts and data bundled with Countdown Solver.</source>
+        <translation>Countdown Solver に同梱されているライブラリ、フォント、データ。</translation>
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="139"/>
@@ -196,6 +196,11 @@
         <location filename="../qml/components/LicensesDialog.qml" line="139"/>
         <source>Show licence text</source>
         <translation>ライセンス本文を表示</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="156"/>
+        <source>%1 licence text</source>
+        <translation>%1 のライセンス本文</translation>
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="171"/>

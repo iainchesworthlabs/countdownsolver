@@ -78,6 +78,14 @@ and coverage gate, see [Testing & coverage](testing.md).
 ## Using your own word list
 
 The letters game ships with a bundled dictionary (~140k words). To use your
-own instead, drop a newline-delimited word list at `<config-dir>/words.txt`
-(the app reports the exact path per platform in **Settings**) and restart
-the app.
+own instead, drop a newline-delimited word list at `<config-dir>/words.txt`,
+restart the app and choose **Custom** under **Dictionary** in **Settings**.
+On a desktop, `<config-dir>` is:
+
+| Platform | `<config-dir>` |
+|---|---|
+| Windows | `%APPDATA%\CountdownSolver` |
+| macOS | `~/Library/Application Support/CountdownSolver` |
+| Linux | `$XDG_CONFIG_HOME/countdown-solver`, or `~/.config/countdown-solver` |
+
+On Android and iOS it is inside the app's private storage.

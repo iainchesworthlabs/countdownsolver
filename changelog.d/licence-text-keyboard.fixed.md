@@ -1,0 +1,1 @@
+**Licence text from the keyboard.** In **Third-party licences**, **Tab** now reaches the word list's licence text, and the arrow keys, **Page Up**, **Page Down**, **Home** and **End** scroll it. The line under the dialog's title now says it covers fonts and data as well as libraries.
