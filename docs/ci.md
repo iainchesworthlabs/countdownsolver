@@ -151,15 +151,15 @@ them. Root-caused (by reading Qt's actual CMake macro source,
 `Qt6CoreMacros.cmake`'s `_qt_internal_process_resource()`) to
 `qt_add_translations()` self-deferring to run at the end of
 `PROJECT_SOURCE_DIR`'s scope by default: when it actually ran, its
-`CMAKE_CURRENT_SOURCE_DIR` was the repo root, not `src/app`, which didn't
+`CMAKE_CURRENT_SOURCE_DIR` was the repo root, not `apps/countdownsolver`, which didn't
 match `countdownsolver_qml`'s own `SOURCE_DIR` — a mismatch that macro
 treats as "attaching this resource from a different directory than the
 target lives in," causing it to defensively wrap the embedding in that
 extra target instead of attaching directly. Ninja tolerates the resulting
 shared output; Xcode's new build system doesn't. Fixed in
-`src/app/CMakeLists.txt` by moving the `qt_add_translations()` call to
+`apps/countdownsolver/CMakeLists.txt` by moving the `qt_add_translations()` call to
 after `qt_add_executable()` and passing `IMMEDIATE_CALL`, so it runs
-synchronously in `src/app`'s own scope instead of deferring to the root.
+synchronously in `apps/countdownsolver`'s own scope instead of deferring to the root.
 
 **`find_package(Qt6)` itself failing** with `Parameters to $<AND> must
 resolve to either '0' or '1'`. Around 30 plugin targets (image format
@@ -171,7 +171,7 @@ plugin-linkage genex reads that property unwrapped as a `$<AND>` operand,
 and an unset property is an empty string, not `0`/`1`. Confirmed identical
 on both CMake 4.3.3 and 4.0.3, ruling out a CMake-version-specific cause;
 no matching upstream Qt bug report found. Worked around in
-`src/app/CMakeLists.txt` (`if(IOS)` block right after `find_package`) by
+`apps/countdownsolver/CMakeLists.txt` (`if(IOS)` block right after `find_package`) by
 explicitly setting the property on each affected plugin target, using the
 desktop Qt 6.8.3 kit's own correct values as the reference.
 
