@@ -12,7 +12,8 @@ will also find it a short list of what the checks expect; [CONTRIBUTING](docs/CO
   description of what changed and why.
 - Before pushing, commit and run `python3 tools/ci/precheck.py`. It runs the static checks of the pull request gate on
   your commits.
-- Open pull requests against `develop`. Fill in the pull request template. Squash merge is the only method.
+- Open pull requests against `develop`. Fill in the pull request template, which is the organisation's default (from
+  [`iainchesworthlabs/.github`](https://github.com/iainchesworthlabs/.github)). Squash merge is the only method.
 - Build and test with the presets in `CMakePresets.json` (`linux-gcc-debug`, `windows-msvc-debug`,
   `macos-clang-debug`). A change to code runs the preset for the machine at hand, and its tests, before the pull
   request.
@@ -48,6 +49,10 @@ will also find it a short list of what the checks expect; [CONTRIBUTING](docs/CO
 | A workflow in `.github/workflows` | `docs/ci.md`; pin every `uses:` to a full SHA with a version comment |
 | `release.yml`, a signing variable or a secret name | `docs/releasing.md`, and `tools/ci/release_preflight.py` (the names a run needs) |
 | A dependency in `vcpkg.json` | Nothing else; the baseline check and Dependabot cover the fork |
+| The `icl-common-infra` pin | Use `tools/ci/repin.py` with the newest tag, in its own pull request. It moves the `uses:` lines and `cmake/icl/` together. Never edit the SHAs by hand and never add a commit to a Dependabot branch |
+| A new top-level path or workflow, or which paths need a build | `.github/ci/plan.json` |
+| Preprocessor directives, so that a file has fewer | Lower the count in `tools/preprocessor-baseline.json` with the checker's `--update-baseline`; the count must not rise |
+| A new source file | The SPDX header, copied from an existing file |
 | Test labels, or coverage | `docs/testing.md`, and `tools/coverage-floors.json` (raise a floor when coverage rose) |
 | The Linux package files or their dependencies | `packaging/linux/Packaging.cmake`, and `docs/building.md` |
 | A string the user sees | `qsTr` or `tr`, then refresh the catalogues with the `update_translations` target ([translations](docs/translations.md)) |
