@@ -54,6 +54,11 @@ void fuzz_numbers(const std::uint8_t* data, std::size_t size) {
     for (std::size_t i = 0; i + 3 <= size && moves.size() < 32; i += 3) {
         const Move move{operand(data[i]), static_cast<Op>(data[i + 1] % 4), operand(data[i + 2])};
         moves.push_back(move);
+        // Only positive numbers are ever on the table, and apply() is only
+        // defined for them: check_answer refuses anything else before using it.
+        if (move.lhs <= 0 || move.rhs <= 0) {
+            continue;
+        }
         if (const auto result = countdown::numbers::apply(move.op, move.lhs, move.rhs)) {
             table.push_back(*result);
         }
