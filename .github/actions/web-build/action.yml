@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: Build the web version
+description: >-
+  Builds the app for the browser with the wasm-release preset (docs/web.md): CMake, Qt's desktop kit (the host
+  tools), Qt's single-threaded WebAssembly kit and the Emscripten release that kit was built with. Leaves a folder
+  of static files in build/wasm-release/site. The job must have checked the repository out.
+
+runs:
+  using: composite
+  steps:
+    - name: Read the pinned versions
+      id: pins
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 - <<'PY' >> "$GITHUB_OUTPUT"
+        import json
+        pins = json.load(open(".github/toolchain-versions.json"))
+        print(f"emscripten={pins['emscripten']}")
+        print(f"emsdk_commit={pins['emsdk_commit']}")
+        PY
+
+    - name: Set up CMake
+      uses: iainchesworthlabs/icl-common-infra/actions/setup-cmake@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
+
+    # Qt runs its own tools (moc, rcc, qmlcachegen, lrelease) from a desktop kit while it builds for the browser.
+    - name: Set up Qt (desktop kit)
+      uses: iainchesworthlabs/icl-common-infra/actions/setup-qt@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
+
+    - name: Remember the desktop kit
+      shell: bash
+      run: echo "COUNTDOWN_HOST_QT=$QT_ROOT_DIR" >> "$GITHUB_ENV"
+
+    - name: Set up Qt (WebAssembly kit, single-threaded)
+      uses: iainchesworthlabs/icl-common-infra/actions/setup-qt@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
+      with:
+        host: all_os
+        target: wasm
+        arch: wasm_singlethread
+
+    - name: Remember the WebAssembly kit
+      shell: bash
+      run: echo "COUNTDOWN_QT_WASM_ROOT=$QT_ROOT_DIR" >> "$GITHUB_ENV"
+
+    - name: Install Emscripten
+      uses: iainchesworthlabs/icl-common-infra/actions/setup-emscripten@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
+      with:
+        emsdk-version: ${{ steps.pins.outputs.emscripten }}
+        emsdk-repo-commit: ${{ steps.pins.outputs.emsdk_commit }}
+
+    - name: Configure
+      shell: bash
+      run: ICL_QT_ROOT="$COUNTDOWN_HOST_QT" cmake --preset wasm-release
+
+    - name: Build
+      shell: bash
+      run: ICL_QT_ROOT="$COUNTDOWN_HOST_QT" cmake --build --preset wasm-release
+
+    - name: Report the size
+      shell: bash
+      run: |
+        set -euo pipefail
+        {
+          echo "### Web build"
+          echo
+          echo '```'
+          ls -l build/wasm-release/site
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"

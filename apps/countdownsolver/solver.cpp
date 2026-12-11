@@ -13,11 +13,9 @@
 #include <QChar>
 #include <QElapsedTimer>
 #include <QFile>
-#include <QFutureWatcher>
 #include <QIODevice>
 #include <QStringList>
 #include <QTextStream>
-#include <QtConcurrent/QtConcurrentRun>
 
 #include <algorithm>
 #include <array>
@@ -266,19 +264,6 @@ QVariantMap Solver::solveNumbers(const QVariantList& numbers, int target) const 
     result["exact"] = outcome->exact;
     result["steps"] = steps;
     return result;
-}
-
-void Solver::solveNumbersAsync(const QVariantList& numbers, int target) {
-    // solveNumbers() touches only its arguments and NumbersGame's local
-    // state - no dictionary access - so running it on QtConcurrent's thread
-    // pool needs no synchronization with the rest of Solver.
-    auto* watcher = new QFutureWatcher<QVariantMap>(this);
-    connect(watcher, &QFutureWatcherBase::finished, this, [this, watcher]() {
-        emit numbersSolved(watcher->result());
-        watcher->deleteLater();
-    });
-    watcher->setFuture(
-        QtConcurrent::run([this, numbers, target]() { return solveNumbers(numbers, target); }));
 }
 
 QVariantMap Solver::solveLetters(const QString& rack, int minLen, int maxResults) const {

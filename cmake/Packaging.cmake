@@ -14,10 +14,10 @@
 # implies UNIX, so without this early return a mobile configure would hit
 # the UNIX branch below and try (and fail) to build a TGZ/DEB/RPM image.
 # ---------------------------------------------------------------------------
-if(ANDROID OR IOS)
+if(ANDROID OR IOS OR EMSCRIPTEN)
     message(STATUS
-        "Skipping CPack packaging for mobile target (ANDROID/IOS); "
-        "use androiddeployqt/Xcode archive+export instead.")
+        "Skipping CPack packaging for mobile and web targets; "
+        "androiddeployqt, Xcode and the web site folder package those.")
     return()
 endif()
 

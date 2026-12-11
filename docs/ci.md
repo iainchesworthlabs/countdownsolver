@@ -246,6 +246,11 @@ which builds the site with `mkdocs build --strict`, so a broken link or navigati
 before the merge. The same workflow publishes the site when `main` moves. Both use the shared
 `docs.yml` and `docs-deploy.yml`.
 
+## The web build
+
+`WebAssembly build` (`wasm-build.yml`) builds the [web version](web.md) when code, CMake or the pins
+change. It is not a required check. The Emscripten version and emsdk commit are in the pins file.
+
 ## Python requirements
 
 The Python tools of CI and the docs build are pinned with hashes in `requirements/`:

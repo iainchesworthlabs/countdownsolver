@@ -1,0 +1,11 @@
+Countdown Solver is free software under the GNU General Public License, version 3 or later (LICENSE.txt).
+Source code: https://github.com/iainchesworthlabs/countdownsolver
+
+This web version includes:
+
+- Qt (https://www.qt.io), used under the GNU General Public License, version 3.
+- The IBM Plex Sans and IBM Plex Mono typefaces, Copyright 2017 IBM Corp., under the SIL Open Font License 1.1
+  (https://openfontlicense.org).
+- The Noto Sans Arabic and Noto Sans Hebrew typefaces, Copyright 2022 The Noto Project Authors, under the
+  SIL Open Font License 1.1.
+- An English word list built from SCOWL (word-list-licence.txt).
