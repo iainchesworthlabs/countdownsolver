@@ -5,6 +5,7 @@
 // Umbrella header for the CountdownSolver library. The application layer can
 // include just this to reach the whole public API.
 
+#include <countdown/difficulty.hpp>
 #include <countdown/error.hpp>
 #include <countdown/random.hpp>
 #include <countdown/scoring.hpp>

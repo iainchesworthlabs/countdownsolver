@@ -20,6 +20,7 @@ add_executable(countdown_unit_tests
     unit/numbers_check_test.cpp
     unit/scoring_test.cpp
     unit/numbers_search_test.cpp
+    unit/difficulty_test.cpp
     unit/utf8_test_support.hpp)
 
 target_link_libraries(countdown_unit_tests

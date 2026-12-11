@@ -79,6 +79,7 @@ same result on every platform. The long-running ones take a `std::stop_token`.
 | `letters/check.hpp`, `conundrum/check.hpp` | Whether a typed word counts, and if not which rule it breaks. Words are compared as folded letters (`letter_slots`). |
 | `scoring.hpp` | Points for each round type, and Host's rule that only the best answer scores: who has to show an answer next, and the points once settled. |
 | `numbers/search.hpp` | `best_solution`, `all_solutions` (every distinct one, shortest first) and `fewest_steps` for every target. A separate search from `NumbersGame::solve`, which keeps its own results: it builds the values each subset of tiles can make once, instead of trying every order of steps. |
+| `difficulty.hpp` | `Difficulty`, every threshold in one place, and one `rate_*` function per round type, used by the generators and by Solve. |
 
 ## Design decisions
 
