@@ -30,7 +30,7 @@ check them.
 3. For Android: the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
    `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Without all four, the Android package is skipped.
 4. For Google Play (off until `PLAY_TRACK` is set; the owner's steps are in the
-   [release checklist](release-checklist.md#3-secrets-and-variables-owner-only)):
+   release checklist (`docs/release-checklist.md`, section 3)):
     - create the app in Play Console and keep Play App Signing on, with the keystore of step 3 as the upload key;
     - make a service account with the permission to release to testing tracks, and store its JSON key as the repository
       secret `PLAY_SERVICE_ACCOUNT_JSON`;
@@ -52,7 +52,7 @@ check them.
 
    An uploaded build appears in App Store Connect under TestFlight and, once Apple has processed it, under **Build** on
    a version in the App Store tab. The release does not submit it for review: the owner does, after the listing is
-   filled in ([release checklist](release-checklist.md#6-submission)). The build carries Apple's privacy manifest
+   filled in (`docs/release-checklist.md`, section 6). The build carries Apple's privacy manifest
    (`apps/countdownsolver/platform/ios/PrivacyInfo.xcprivacy`), and `verify_app.sh` fails a build without it.
 6. For Windows test signing: set `SIGN_WINDOWS` to `test`, with the organisation secrets
    `WIN_TESTSIGN_PFX_BASE64` and `WIN_TESTSIGN_PFX_PASSWORD` open to the repository. `production` and the macOS
