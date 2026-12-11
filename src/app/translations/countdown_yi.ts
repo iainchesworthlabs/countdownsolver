@@ -174,6 +174,11 @@
         <translation>אַן אײַנגעבויטער שריפֿט וואָס גיט שטיצע פֿאַר דער העברעישער שריפֿט פֿאַר די אויסשטעל-שפּראַכן העברעיש און יידיש.</translation>
     </message>
     <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="65"/>
+        <source>The English word list, including words from the UK Advanced Cryptics Dictionary.</source>
+        <translation>די ענגלישע ווערטער־ליסטע, אַרײַנגערעכנט ווערטער פֿון UK Advanced Cryptics Dictionary.</translation>
+    </message>
+    <message>
         <location filename="../qml/components/LicensesDialog.qml" line="74"/>
         <source>Third-party licences</source>
         <translation>דריטע-פּאַרטײ ליצענזן</translation>
@@ -182,6 +187,16 @@
         <location filename="../qml/components/LicensesDialog.qml" line="75"/>
         <source>Libraries bundled with Countdown Solver.</source>
         <translation>ביבליאָטעקן וואָס זענען אײַנגעשלאָסן אין Countdown Solver.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="138"/>
+        <source>Hide licence text</source>
+        <translation>באַהאַלטן דעם ליצענץ־טעקסט</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="138"/>
+        <source>Show licence text</source>
+        <translation>ווײַזן דעם ליצענץ־טעקסט</translation>
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="131"/>
