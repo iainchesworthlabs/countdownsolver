@@ -97,6 +97,15 @@ Item {
             departedSecond = before
             flight.restart()
         }
+        // Only as the clock runs down, a second at a time: a timer set
+        // straight to a value makes no sound.
+        if (secondsLeft === before - 1) {
+            if (secondsLeft === 0) {
+                Feedback.play("timeUp")
+            } else if (secondsLeft <= urgentFrom) {
+                Feedback.play("tick", secondsLeft)
+            }
+        }
         if (secondsLeft === urgentFrom || secondsLeft === criticalFrom || secondsLeft === 0) {
             announce()
         }

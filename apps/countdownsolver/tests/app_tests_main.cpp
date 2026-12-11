@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "solver.hpp"
 
+#include "feedback_test.hpp"
 #include "language_codes_test.hpp"
 #include "preferences_test.hpp"
 #include "solver_conundrum_test.hpp"
@@ -61,6 +62,10 @@ int main(int argc, char* argv[]) {
     }
     {
         PreferencesTest test;
+        status |= QTest::qExec(&test, argc, argv);
+    }
+    {
+        FeedbackTest test;
         status |= QTest::qExec(&test, argc, argv);
     }
     {

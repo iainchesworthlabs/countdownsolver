@@ -53,6 +53,8 @@ missing instead of showing a result.
 ![Settings page](assets/screenshots/settings.png)
 
 - **Appearance** — light, dark, or system (follows your OS setting).
+- **Sound and haptics** — short sound effects (off until you turn them on) and,
+  on a phone, vibration (on until you turn it off).
 - **Solver** — minimum word length for Letters results, whether to flag
   inexact Numbers results with the "N away" badge, and a max-results
   slider to cap how many Letters words are shown.
@@ -64,7 +66,7 @@ missing instead of showing a result.
   licences** for the libraries, fonts and word list bundled with the app.
 
 The theme, minimum word length, *flag when no exact answer* switch, max-results
-slider and display language are remembered between launches. The word list
+slider, sound and haptics switches and display language are remembered between launches. The word list
 choice isn't — it starts on the bundled list each time.
 
 ## Using the keyboard

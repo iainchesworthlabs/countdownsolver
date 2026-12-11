@@ -28,6 +28,10 @@
     android:versionCode="-- %%INSERT_VERSION_CODE%% --"
     android:installLocation="auto">
 
+    <!-- For the haptics (platform/android/feedback_android.cpp). A normal
+         permission: Android grants it at install without asking. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <application
         android:name="org.qtproject.qt.android.bindings.QtApplication"
         android:label="Countdown Solver">

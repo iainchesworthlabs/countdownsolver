@@ -23,7 +23,7 @@ namespace countdown::app {
 //
 // Keys follow the "group/name" style `language/code` already uses:
 // appearance/theme, appearance/reduceMotion, solver/minLen, solver/maxResults,
-// solver/flagInexact.
+// solver/flagInexact, feedback/sound, feedback/haptics.
 //
 // The "use the full dictionary" choice is deliberately not persisted: it's
 // only meaningful once the deferred dictionary load has finished and a
@@ -36,6 +36,9 @@ class Preferences : public QObject {
     Q_PROPERTY(int maxResults READ maxResults WRITE setMaxResults NOTIFY maxResultsChanged)
     Q_PROPERTY(bool flagInexact READ flagInexact WRITE setFlagInexact NOTIFY flagInexactChanged)
     Q_PROPERTY(bool reduceMotion READ reduceMotion WRITE setReduceMotion NOTIFY reduceMotionChanged)
+    Q_PROPERTY(bool soundEnabled READ soundEnabled WRITE setSoundEnabled NOTIFY soundEnabledChanged)
+    Q_PROPERTY(bool hapticsEnabled READ hapticsEnabled WRITE setHapticsEnabled NOTIFY
+                   hapticsEnabledChanged)
 
 public:
     // The defaults a fresh install starts with (also what AppState.qml and
@@ -57,6 +60,10 @@ public:
     // Off by default; the operating system's own preference applies as well
     // (Motion.qml).
     [[nodiscard]] bool reduceMotion() const noexcept { return reduce_motion_; }
+    // Off by default: an app should not make a noise until asked to.
+    [[nodiscard]] bool soundEnabled() const noexcept { return sound_enabled_; }
+    // On by default; it only does anything on a device that can vibrate.
+    [[nodiscard]] bool hapticsEnabled() const noexcept { return haptics_enabled_; }
 
     // Each returns without changing anything if `value` isn't valid, or is
     // already the current value.
@@ -65,6 +72,8 @@ public:
     void setMaxResults(int value);
     void setFlagInexact(bool value);
     void setReduceMotion(bool value);
+    void setSoundEnabled(bool value);
+    void setHapticsEnabled(bool value);
 
 signals:
     void themeChanged();
@@ -72,6 +81,8 @@ signals:
     void maxResultsChanged();
     void flagInexactChanged();
     void reduceMotionChanged();
+    void soundEnabledChanged();
+    void hapticsEnabledChanged();
 
 private:
     QString theme_;
@@ -79,6 +90,8 @@ private:
     int max_results_;
     bool flag_inexact_;
     bool reduce_motion_;
+    bool sound_enabled_;
+    bool haptics_enabled_;
 };
 
 }  // namespace countdown::app

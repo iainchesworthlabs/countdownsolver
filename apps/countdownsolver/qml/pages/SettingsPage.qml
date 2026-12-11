@@ -355,6 +355,92 @@ Item {
                 }
             }
 
+            // ---- Sound and haptics ----
+            Card {
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignTop
+                Layout.columnSpan: Metrics.formFactor === FormFactor.phoneLandscape ? 2 : 1
+                implicitHeight: fb.implicitHeight + 2 * root.cardPad
+                ColumnLayout {
+                    id: fb
+                    anchors.fill: parent; anchors.margins: root.cardPad
+                    spacing: 16
+                    SectionLabel {
+                        // Without haptics the card is only about sound.
+                        text: Feedback.hapticsAvailable ? qsTr("Sound and haptics") : qsTr("Sound")
+                    }
+                    Item {
+                        Layout.fillWidth: true
+                        implicitHeight: soundRow.implicitHeight
+                        GridLayout {
+                            id: soundRow
+                            anchors.fill: parent
+                            columns: root.stackedRows ? 1 : 2
+                            rowSpacing: 8; columnSpacing: 16
+                            ColumnLayout {
+                                Layout.fillWidth: true; spacing: 2
+                                Text { id: soundLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Sound effects"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
+                                Text { id: soundHint; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Short sounds for tiles, results and the timer."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
+                            }
+                            ArcadeSwitch {
+                                objectName: "soundSwitch"
+                                Layout.fillWidth: false
+                                Accessible.name: soundLabel.text
+                                Accessible.description: soundHint.text
+                                checked: Feedback.sound
+                                onToggled: {
+                                    Feedback.sound = checked
+                                    // Shows what was just turned on.
+                                    if (checked) Feedback.play("pick")
+                                }
+                                // As for flagSwitch below.
+                                Keys.onReturnPressed: Feedback.sound = !Feedback.sound
+                                Keys.onEnterPressed: Feedback.sound = !Feedback.sound
+                            }
+                        }
+                    }
+
+                    // Not there at all, rather than hidden, where nothing
+                    // can vibrate.
+                    Loader {
+                        Layout.fillWidth: true
+                        active: Feedback.hapticsAvailable
+                        visible: active
+                        sourceComponent:
+                            Item {
+                                Layout.fillWidth: true
+                                implicitHeight: hapticsRow.implicitHeight
+                                GridLayout {
+                                    id: hapticsRow
+                                    anchors.fill: parent
+                                    columns: root.stackedRows ? 1 : 2
+                                    rowSpacing: 8; columnSpacing: 16
+                                    ColumnLayout {
+                                        Layout.fillWidth: true; spacing: 2
+                                        Text { id: hapticsLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Haptics"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
+                                        Text { id: hapticsHint; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Vibrate for tiles, results and the timer."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
+                                    }
+                                    ArcadeSwitch {
+                                        objectName: "hapticsSwitch"
+                                        Layout.fillWidth: false
+                                        Accessible.name: hapticsLabel.text
+                                        Accessible.description: hapticsHint.text
+                                        checked: Feedback.haptics
+                                        onToggled: {
+                                            Feedback.haptics = checked
+                                            // Shows what was just turned on.
+                                            if (checked) Feedback.play("pick")
+                                        }
+                                        // As for flagSwitch below.
+                                        Keys.onReturnPressed: Feedback.haptics = !Feedback.haptics
+                                        Keys.onEnterPressed: Feedback.haptics = !Feedback.haptics
+                                    }
+                                }
+                            }
+                    }
+                }
+            }
+
             // ---- Solver ----
             Card {
                 Layout.fillWidth: true

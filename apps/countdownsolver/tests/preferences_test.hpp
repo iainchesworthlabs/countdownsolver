@@ -22,6 +22,8 @@ private slots:
     void invalidStoredValuesFallBackToDefaults();
     void unchangedValuesEmitNothing();
     void reduceMotionIsOffByDefaultAndPersists();
+    void soundIsOffAndHapticsOnByDefault();
+    void feedbackSettingsPersist();
 
 private:
     QTemporaryDir store_dir_;

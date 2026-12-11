@@ -23,7 +23,9 @@ should work even where the full GUI app isn't verified.
 from wherever they are unpacked, with `usr/bin/countdownsolver`). The `.deb` and
 `.rpm` depend only on the system libraries Qt's X11 and OpenGL support loads, so
 they install on **Ubuntu 24.04, Debian 13 and newer**. The app uses the X11
-platform plugin, so a Wayland session runs it through XWayland.
+platform plugin, so a Wayland session runs it through XWayland. Sound effects are
+played by `paplay`, `pw-play` or `aplay`; the `.deb` recommends the packages that
+carry them, and without any the app is silent.
 
 **Android/iOS**: CPack packaging is skipped entirely for these targets
 ([`Packaging.cmake`](https://github.com/iainchesworthlabs/countdownsolver/blob/develop/cmake/Packaging.cmake)) —

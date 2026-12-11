@@ -30,7 +30,15 @@ Item {
         if (letters.length < (solver.dictionariesReady, solver.rackSize())) {
             letters = letters.concat([ch])
             invalidateIfStale()
+            Feedback.play("pick")
+        } else {
+            Feedback.play("reject")
         }
+    }
+    // What a solve the person asked for sounds like. Not part of recalc(),
+    // which also runs when a setting changes.
+    function cueResult() {
+        Feedback.play(result && result.total > 0 ? "step" : "reject")
     }
     function backspace() { letters = letters.slice(0, -1); invalidateIfStale() }
     function clearAll()  { letters = []; result = null }
@@ -38,6 +46,7 @@ Item {
         if (typeof solver !== "undefined" && solver && solver.randomRack)
             letters = solver.randomRack().split("")
         recalc()
+        cueResult()
         root.view = "results"
     }
     Connections {
@@ -64,6 +73,7 @@ Item {
             event.accepted = true
         } else if (event.key === Qt.Key_Enter || event.key === Qt.Key_Return) {
             root.recalc()
+            root.cueResult()
             root.view = "results"
             event.accepted = true
         } else if (event.key === Qt.Key_Escape) {
@@ -140,7 +150,7 @@ Item {
             primary: true
             text: qsTr("Solve")
             enabled: root.letters.length > 0
-            onClicked: { root.recalc(); root.view = "results" }
+            onClicked: { root.recalc(); root.cueResult(); root.view = "results" }
         }
     }
 

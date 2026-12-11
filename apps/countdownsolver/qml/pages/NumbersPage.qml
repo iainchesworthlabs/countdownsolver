@@ -50,6 +50,8 @@ Item {
     function invalidateIfStale() {
         if (result !== null && Metrics.compactIndex >= 0) result = null
     }
+    // A reveal still sounding stops when its answer goes.
+    onResultChanged: if (result === null) Feedback.cancelReveal()
 
     function recalc() {
         if (typeof solver === "undefined" || !solver) { result = null; return }
@@ -66,18 +68,25 @@ Item {
         function onNumbersSolved(res) {
             root.result = res
             root.busy = false
+            Feedback.reveal(res.steps.length, res.exact)
         }
     }
     function addNumber(v) {
         if (numbers.length < 6 && remainingOf(v) > 0) {
             numbers = numbers.concat([v])
             invalidateIfStale()
+            Feedback.play("pick")
+        } else {
+            Feedback.play("reject")
         }
     }
     function targetDigit(d) {
         if (target.length < 3) {
             target = target + d
             invalidateIfStale()
+            Feedback.play("pick")
+        } else {
+            Feedback.play("reject")
         }
     }
     function commitBuffer() {
@@ -86,6 +95,9 @@ Item {
         if (legalNumbers.indexOf(v) !== -1 && remainingOf(v) > 0) {
             numbers = numbers.concat([v])
             invalidateIfStale()
+            Feedback.play("pick")
+        } else {
+            Feedback.play("reject")
         }
         numberBuffer = ""
     }
@@ -141,6 +153,7 @@ Item {
             if (numbers.length < 6) {
                 root.commitBuffer()
             } else {
+                if (!root.targetIsValid()) Feedback.play("reject")
                 root.recalc()
                 root.view = "results"
             }

@@ -164,3 +164,34 @@ void PreferencesTest::reduceMotionIsOffByDefaultAndPersists() {
     const Preferences restarted;
     QCOMPARE(restarted.reduceMotion(), true);
 }
+
+void PreferencesTest::soundIsOffAndHapticsOnByDefault() {
+    const Preferences preferences;
+
+    QCOMPARE(preferences.soundEnabled(), false);
+    QCOMPARE(preferences.hapticsEnabled(), true);
+}
+
+void PreferencesTest::feedbackSettingsPersist() {
+    {
+        Preferences preferences;
+        QSignalSpy sound(&preferences, &Preferences::soundEnabledChanged);
+        QSignalSpy haptics(&preferences, &Preferences::hapticsEnabledChanged);
+
+        preferences.setSoundEnabled(true);
+        preferences.setSoundEnabled(true);
+        preferences.setHapticsEnabled(false);
+        preferences.setHapticsEnabled(false);
+        QCOMPARE(sound.count(), 1);
+        QCOMPARE(haptics.count(), 1);
+    }
+
+    // Part of the on-disk format, like the other keys.
+    const QSettings settings;
+    QCOMPARE(settings.value(QStringLiteral("feedback/sound")).toBool(), true);
+    QCOMPARE(settings.value(QStringLiteral("feedback/haptics")).toBool(), false);
+
+    const Preferences restarted;
+    QCOMPARE(restarted.soundEnabled(), true);
+    QCOMPARE(restarted.hapticsEnabled(), false);
+}
