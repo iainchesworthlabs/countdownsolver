@@ -17,6 +17,8 @@ constexpr auto kMaxResultsKey = "solver/maxResults";
 constexpr auto kFlagInexactKey = "solver/flagInexact";
 constexpr auto kSoundKey = "feedback/sound";
 constexpr auto kHapticsKey = "feedback/haptics";
+constexpr auto kClockKey = "game/clockSeconds";
+constexpr auto kDifficultyKey = "game/difficulty";
 
 constexpr auto kDefaultTheme = "system";
 constexpr std::array<const char*, 3> kThemes{{"light", "dark", "system"}};
@@ -24,6 +26,15 @@ constexpr std::array<const char*, 3> kThemes{{"light", "dark", "system"}};
 [[nodiscard]] bool is_valid_theme(const QString& value) {
     return std::ranges::any_of(
         kThemes, [&value](const char* theme) { return value == QLatin1String(theme); });
+}
+
+[[nodiscard]] bool is_valid_clock(int value) {
+    return value == 0 || value == 30 || value == 60;
+}
+
+[[nodiscard]] bool is_valid_difficulty(const QString& value) {
+    return value == QLatin1String("easy") || value == QLatin1String("normal") ||
+           value == QLatin1String("hard");
 }
 
 [[nodiscard]] bool is_valid_min_len(int value) {
@@ -67,6 +78,10 @@ Preferences::Preferences(QObject* parent) : QObject(parent) {
     reduce_motion_ = settings.value(QLatin1String(kReduceMotionKey), false).toBool();
     sound_enabled_ = settings.value(QLatin1String(kSoundKey), false).toBool();
     haptics_enabled_ = settings.value(QLatin1String(kHapticsKey), true).toBool();
+    clock_seconds_ = read_int(settings, kClockKey, kDefaultClockSeconds, is_valid_clock);
+    const QString saved_difficulty = settings.value(QLatin1String(kDifficultyKey)).toString();
+    difficulty_ = is_valid_difficulty(saved_difficulty) ? saved_difficulty
+                                                        : QString::fromLatin1(kDefaultDifficulty);
 }
 
 void Preferences::setTheme(const QString& value) {
@@ -130,6 +145,24 @@ void Preferences::setHapticsEnabled(bool value) {
     haptics_enabled_ = value;
     store(kHapticsKey, haptics_enabled_);
     emit hapticsEnabledChanged();
+}
+
+void Preferences::setClockSeconds(int value) {
+    if (!is_valid_clock(value) || value == clock_seconds_) {
+        return;
+    }
+    clock_seconds_ = value;
+    store(kClockKey, clock_seconds_);
+    emit clockSecondsChanged();
+}
+
+void Preferences::setDifficulty(const QString& value) {
+    if (!is_valid_difficulty(value) || value == difficulty_) {
+        return;
+    }
+    difficulty_ = value;
+    store(kDifficultyKey, difficulty_);
+    emit difficultyChanged();
 }
 
 }  // namespace countdown::app

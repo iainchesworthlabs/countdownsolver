@@ -1,0 +1,83 @@
+// SPDX-FileCopyrightText: 2026 Iain Chesworth
+// SPDX-License-Identifier: GPL-3.0-or-later
+#pragma once
+
+#include "game/game.hpp"
+#include "solver.hpp"
+
+#include <QObject>
+#include <QTemporaryDir>
+
+// countdown::app::RoundClock against a time source the test moves by hand.
+class RoundClockTest : public QObject {
+    Q_OBJECT
+
+private slots:
+    void init();
+    void cleanup();
+
+    void countsDownAndExpiresOnce();
+    void secondsLeftRoundsUp();
+    void warnsAtTenAndFive();
+    void pauseTakesTheTimeOff();
+    void noClockCountsUpAndNeverExpires();
+    void startAtResumesWhereItWas();
+    void startAtAfterTheTimeIsUpExpiresAtOnce();
+    void stopKeepsWhatItShowed();
+};
+
+// countdown::app::GameStore: the Daily history, statistics and Host game, and what happens to
+// data it cannot read or does not know. Runs against a private INI store.
+class GameStoreTest : public QObject {
+    Q_OBJECT
+
+private slots:
+    void initTestCase();
+    void cleanupTestCase();
+    void init();
+
+    void freshStoreIsEmptyAndVersioned();
+    void dailyRecordRoundTrips();
+    void completedIsDerivedFromFiveSubmittedRounds();
+    void aCompletedDateCannotBeReplayed();
+    void streaksComeFromCompletedDates();
+    void recordRoundAddsToTheStatistics();
+    void resetKeepsSettingsAndTheHostGame();
+    void unreadableHistoryIsSetAsideNotDeleted();
+    void aNewerVersionIsLeftAlone();
+    void hostGameRoundTrips();
+    void settingsFromTheCurrentReleaseSurviveAnUpgrade();
+    void isoDatesAreChecked();
+
+private:
+    QTemporaryDir store_dir_;
+};
+
+// countdown::app::Game: checking, scoring, dealing and the Daily set.
+class GameBackendTest : public QObject {
+    Q_OBJECT
+
+public:
+    explicit GameBackendTest(countdown::app::Solver& solver) : solver_(solver) {}
+
+private slots:
+    void checkWordExplainsWhyAWordDoesNotCount();
+    void checkWordScoresLengthAndDoublesTheWholeRack();
+    void typedLettersFindUnusedTiles();
+    void conundrumChecksEveryTileUsed();
+    void numbersStepRefusesWhatIsNotPositiveAndWhole();
+    void scoreNumbersFollowsTheTable();
+    void scoreNumbersRefusesBadWorking();
+    void hostScoringScoresOnlyTheBestClaim();
+    void rackBuilderRespectsTheVowelRule();
+    void dealingGivesLegalRoundsOffThread();
+    void revealNumbersFindsTheBestAnswer();
+    void revealLettersGroupsWordsByLength();
+    void dailySetIsTheSameForTheSameDate();
+    void dailySetBeforeTheFirstDateFails();
+    void dailyUsesEnglishWhereTheListIsSmall();
+
+private:
+    [[nodiscard]] QVariantMap wait(countdown::app::Game& game, int id) const;
+    countdown::app::Solver& solver_;
+};

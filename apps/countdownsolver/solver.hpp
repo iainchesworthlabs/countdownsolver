@@ -10,6 +10,8 @@
 #include <QVariantList>
 #include <QVariantMap>
 
+#include <memory>
+#include <mutex>
 #include <random>
 
 namespace countdown::app {
@@ -111,6 +113,15 @@ public:
     // (e.g. the sidebar footer).
     Q_INVOKABLE int dictionaryWordCount() const;
 
+    // The word lists as shared handles, for the game backend and its worker threads. The active
+    // list is the custom one when that is switched on; the bundled one is the language's own list
+    // whatever the switch says; the English one is for Daily where the language's list is too
+    // small.
+    [[nodiscard]] std::shared_ptr<const letters::Dictionary> dictionaryHandle() const;
+    [[nodiscard]] std::shared_ptr<const letters::Dictionary> bundledDictionaryHandle() const;
+    [[nodiscard]] std::shared_ptr<const letters::Dictionary> englishDictionaryHandle() const;
+    [[nodiscard]] QString languageCode() const;
+
 signals:
     // Emitted once, from the main thread, when solveNumbersAsync()'s
     // background computation finishes.
@@ -128,8 +139,15 @@ private:
     // comment on Solver(). Neither needs to be optional: the placeholder
     // values already mean "no matches"/"not available" while a kDeferred
     // construction is waiting for the real load.
-    letters::Dictionary default_dictionary_;
-    Result<letters::Dictionary> full_dictionary_;
+    // Held by shared pointer so that a worker thread dealing a round keeps the list it started
+    // with if the language changes underneath it.
+    std::shared_ptr<const letters::Dictionary> default_dictionary_;
+    std::shared_ptr<const letters::Dictionary> full_dictionary_;
+    SolveError full_error_ = SolveError::dictionary_not_found;
+    // The bundled English list, loaded on first use when the language is not English (the Daily
+    // set is English until another list is large enough).
+    mutable std::shared_ptr<const letters::Dictionary> english_dictionary_;
+    mutable std::mutex english_mutex_;
     bool using_full_dictionary_ = false;
     bool dictionaries_ready_ = false;
     QString language_code_ = QStringLiteral("en");

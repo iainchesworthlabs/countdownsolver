@@ -20,6 +20,8 @@
 #include <algorithm>
 #include <array>
 #include <cstdlib>
+#include <memory>
+#include <mutex>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -173,8 +175,8 @@ Solver::Solver(QObject* parent, DictionaryLoad load)
       // loadDictionaries() below replaces both with the real data, either
       // right away (kEager) or once main.cpp defers it past engine startup
       // (kDeferred).
-      default_dictionary_(letters::Dictionary::from_words({})),
-      full_dictionary_(std::unexpected(SolveError::dictionary_not_found)),
+      default_dictionary_(
+          std::make_shared<const letters::Dictionary>(letters::Dictionary::from_words({}))),
       rng_(std::random_device{}()) {
     if (load == DictionaryLoad::kEager) {
         loadDictionaries();
@@ -195,31 +197,68 @@ void Solver::setLanguageCode(const QString& code) {
 
 void Solver::loadDictionaries() {
     const letters::Alphabet& alphabet = alphabet_for_language(language_code_);
-    default_dictionary_ =
-        load_default_dictionary(dictionary_resource_for_language(language_code_), alphabet);
-    full_dictionary_ = load_full_dictionary(alphabet);
+    // Replaced, not modified: a worker thread that took a handle before this keeps the list it was
+    // given until it finishes.
+    default_dictionary_ = std::make_shared<const letters::Dictionary>(
+        load_default_dictionary(dictionary_resource_for_language(language_code_), alphabet));
+    auto full = load_full_dictionary(alphabet);
+    if (full) {
+        full_dictionary_ = std::make_shared<const letters::Dictionary>(std::move(*full));
+        full_error_ = SolveError::dictionary_not_found;
+    } else {
+        full_dictionary_.reset();
+        full_error_ = full.error();
+    }
+    {
+        const std::scoped_lock lock(english_mutex_);
+        english_dictionary_.reset();
+    }
     dictionaries_ready_ = true;
 
     // A handful of sampled words (not the full list - that would flood the
     // log) confirms at a glance that the intended dictionary loaded and its
     // contents look sane, without adding a dedicated word-dump API.
     qCDebug(lcDictionary) << "default dictionary loaded for" << language_code_ << "(rack size"
-                          << alphabet.rack_size << "):" << default_dictionary_.size()
-                          << "words; sample:" << to_qstringlist(default_dictionary_.sample(500, 5));
+                          << alphabet.rack_size << "):" << default_dictionary_->size()
+                          << "words; sample:"
+                          << to_qstringlist(default_dictionary_->sample(500, 5));
     if (full_dictionary_) {
         qCDebug(lcDictionary) << "full dictionary loaded:" << full_dictionary_->size()
                               << "words; sample:"
                               << to_qstringlist(full_dictionary_->sample(500, 5));
     } else {
-        qCInfo(lcDictionary) << "full dictionary unavailable:"
-                             << to_qstring(full_dictionary_.error());
+        qCInfo(lcDictionary) << "full dictionary unavailable:" << to_qstring(full_error_);
     }
 
     emit dictionariesReadyChanged();
 }
 
 const letters::Dictionary& Solver::active_dictionary() const {
-    return (using_full_dictionary_ && full_dictionary_) ? *full_dictionary_ : default_dictionary_;
+    return *dictionaryHandle();
+}
+
+std::shared_ptr<const letters::Dictionary> Solver::dictionaryHandle() const {
+    return (using_full_dictionary_ && full_dictionary_) ? full_dictionary_ : default_dictionary_;
+}
+
+std::shared_ptr<const letters::Dictionary> Solver::bundledDictionaryHandle() const {
+    return default_dictionary_;
+}
+
+std::shared_ptr<const letters::Dictionary> Solver::englishDictionaryHandle() const {
+    if (language_code_ == QStringLiteral("en")) {
+        return default_dictionary_;
+    }
+    const std::scoped_lock lock(english_mutex_);
+    if (!english_dictionary_) {
+        english_dictionary_ = std::make_shared<const letters::Dictionary>(load_default_dictionary(
+            dictionary_resource_for_language(QStringLiteral("en")), letters::english_alphabet()));
+    }
+    return english_dictionary_;
+}
+
+QString Solver::languageCode() const {
+    return language_code_;
 }
 
 QVariantMap Solver::solveNumbers(const QVariantList& numbers, int target) const {
@@ -472,14 +511,14 @@ QString Solver::wordListNotice() const {
 }
 
 bool Solver::fullDictionaryAvailable() const {
-    return full_dictionary_.has_value();
+    return full_dictionary_ != nullptr;
 }
 
 QString Solver::fullDictionaryStatus() const {
     if (full_dictionary_) {
         return tr("A custom dictionary is available.");
     }
-    if (full_dictionary_.error() == SolveError::dictionary_empty) {
+    if (full_error_ == SolveError::dictionary_empty) {
         return tr(
             "A words.txt file was found in the config folder, but it contained no usable words.");
     }
