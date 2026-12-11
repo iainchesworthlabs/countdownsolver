@@ -234,6 +234,10 @@ passes without a scan because the pull request was scanned). Other workflows
 (CodeQL, OSV-Scanner, the scheduled zizmor scan that fills the Security tab, Scorecard)
 report findings and do not block.
 
+The CodeQL build runs with CMake's C++ module scan off, which the shared `codeql.yml` sets, because CodeQL skips
+every file compiled with the flags the scan adds and the run still passes. The log of the `Analyze (cpp)` job says
+how much was read: `CodeQL scanned N out of M C++ files`.
+
 A pull request that changes `docs/`, `mkdocs.yml` or `docs.yml` also runs the `Docs` workflow,
 which builds the site with `mkdocs build --strict`, so a broken link or navigation entry fails
 before the merge. The same workflow publishes the site when `main` moves.
