@@ -61,6 +61,10 @@ nav:
   - Contributing: CONTRIBUTING.md
   - Translations: translations.md
   - Code of conduct: CODE_OF_CONDUCT.md
+  - Product:
+      - Roadmap: roadmap.md
+      - Specification: product/spec.md
+      - Engine requirements: product/engine-requirements.md
   - For maintainers:
       - Releasing: releasing.md
       - CI & dependencies: ci.md
