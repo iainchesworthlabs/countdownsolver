@@ -40,12 +40,9 @@ the project in public spaces.
 
 ## Enforcement
 
-Instances of unacceptable behaviour may be reported by opening a
-[GitHub issue](https://github.com/iainchesworthlabs/countdownsolver/issues) or,
-for reports you'd rather not make public, by contacting the maintainer
-([@iainchesworth](https://github.com/iainchesworth)) directly through
-GitHub. All complaints will be reviewed and investigated promptly and
-fairly.
+Instances of unacceptable behaviour may be reported privately by email to
+[support@iainchesworthlabs.com](mailto:support@iainchesworthlabs.com). All
+complaints will be reviewed and investigated promptly and fairly.
 
 Maintainers are obligated to respect the privacy and security of the
 reporter of any incident.
