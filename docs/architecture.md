@@ -69,6 +69,17 @@ unit-tested entirely on its own (see [Testing & coverage](testing.md)) and
 could be dropped into a different frontend without touching a line of
 game logic.
 
+## Game engine
+
+The parts of the library that the game modes need, described in
+[Engine requirements](product/engine-requirements.md). None of them reads a clock, a file or any
+global state: the date, the seed and the word list are arguments, and the same arguments give the
+same result on every platform.
+
+| Header (under `countdown/`) | What it holds |
+| --- | --- |
+| `random.hpp` | `Random`, a seeded SplitMix64 generator with its own `below` and `shuffle`. The only source of randomness; standard distributions are not used because their output differs between standard libraries. |
+
 ## Design decisions
 
 The choices above aren't arbitrary — here's the reasoning, for anyone

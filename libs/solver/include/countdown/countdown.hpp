@@ -6,6 +6,7 @@
 // include just this to reach the whole public API.
 
 #include <countdown/error.hpp>
+#include <countdown/random.hpp>
 #include <countdown/version.hpp>
 
 #include <countdown/numbers/numbers_game.hpp>
