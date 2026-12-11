@@ -7,7 +7,7 @@ import QtQuick.Layouts
 // Third-party licence attributions, opened from the About card in Settings.
 // Add an entry to `entries` for each library or data set bundled in the shipped
 // app. An entry may carry a `copyright` line, shown as written, and a `notice`,
-// the licence text itself, which the reader can unfold.
+// the licence text itself, which the reader can unfold and scroll.
 //
 // Everything a person reads here is translated (qsTr), except what is a
 // proper name or legal text rather than prose: library and font names, copyright
