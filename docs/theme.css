@@ -1,0 +1,12 @@
+/* The Countdown Solver palette for its card on the company site: eight roles, each light-dark(light, dark).
+   The teal is the app's own. */
+[data-app="countdownsolver"] {
+  --app-primary:       light-dark(#0f6f6b, #54b7b1);
+  --app-on-primary:    light-dark(#ffffff, #111111);
+  --app-accent:        light-dark(#0f6f6b, #54b7b1);
+  --app-link:          light-dark(#0b5f5b, #7fd1cc);
+  --app-tint:          light-dark(#e3f4f3, #16302e);
+  --app-gradient-from: light-dark(#d5efed, #1d3b39);
+  --app-gradient-to:   light-dark(#a9ded9, #121211);
+  --app-on-gradient:   light-dark(#10211f, #e8f6f5);
+}
