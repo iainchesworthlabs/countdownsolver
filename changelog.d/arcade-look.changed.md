@@ -1,0 +1,1 @@
+**A new look.** The app takes the Arcade design: warm paper and deep violet themes, square outlined surfaces, bright number tiles and new typefaces (Barlow, with Cairo for Arabic). Animation can be turned off by the operating system's reduced-motion preference.

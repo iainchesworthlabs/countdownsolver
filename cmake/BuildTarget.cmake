@@ -12,7 +12,9 @@
 # The mapping keeps what the predefined macros gave before: iOS reads as macOS
 # (__APPLE__) and Android as Linux (__linux__).
 # ---------------------------------------------------------------------------
-if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
+if(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
+    set(_countdown_os "Web")
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Windows")
     set(_countdown_os "Windows")
 elseif(CMAKE_SYSTEM_NAME MATCHES "^(Darwin|iOS)$")
     set(_countdown_os "macOS")
@@ -23,7 +25,9 @@ else()
 endif()
 
 string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" _countdown_processor)
-if(_countdown_processor MATCHES "^(x86_64|amd64|x64)$")
+if(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
+    set(_countdown_arch "wasm32")
+elseif(_countdown_processor MATCHES "^(x86_64|amd64|x64)$")
     set(_countdown_arch "x86_64")
 elseif(_countdown_processor MATCHES "^(arm64|aarch64)$")
     set(_countdown_arch "arm64")

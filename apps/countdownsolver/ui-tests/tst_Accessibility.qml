@@ -10,7 +10,7 @@ import Countdown
 //   - Tab reaches each one, in a sensible order, on every page and at every
 //     form factor;
 //   - Space and Enter activate it;
-//   - a 2px accent ring, 2px out from the control, marks keyboard focus - and
+//   - a 3px accent ring, 3px out from the control, marks keyboard focus - and
 //     only keyboard focus, never a mouse click - and is never cut off or
 //     scrolled out of sight.
 TestCase {
@@ -451,13 +451,13 @@ TestCase {
         verify(ring !== null)
         verify(ring.visible)
 
-        // 2px line, in the accent colour, 2px clear of the control.
-        compare(ring.border.width, 2)
+        // 3px line, in the accent colour, 3px clear of the control.
+        compare(ring.border.width, 3)
         compare(ring.border.color, Theme.accent)
-        compare(ring.x, -4)
-        compare(ring.y, -4)
-        compare(ring.width, pad.width + 8)
-        compare(ring.height, pad.height + 8)
+        compare(ring.x, -6)
+        compare(ring.y, -6)
+        compare(ring.width, pad.width + 12)
+        compare(ring.height, pad.height + 12)
         compare(ring.color, "#00000000")   // outline only: the control shows through
     }
 
