@@ -1,6 +1,6 @@
 ---
 # Static analysis for first-party code. Kept in step with the compiler warning
-# set in cmake/CompilerWarnings.cmake.
+# set in cmake/icl/IclWarnings.cmake.
 Checks: >
   bugprone-*,
   cppcoreguidelines-*,

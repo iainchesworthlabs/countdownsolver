@@ -138,9 +138,9 @@ target_link_libraries(countdownsolver_core
         Qt6::Core
         Qt6::Concurrent
     PRIVATE
-        countdown::warnings
+        icl::warnings
         countdown::sanitizers
-        countdown::coverage)
+        icl::coverage)
 
 # std::getenv is flagged "unsafe" by the MSVC CRT; the usage is correct and
 # portable, so silence that specific deprecation for this target only. This
@@ -460,9 +460,9 @@ target_link_libraries(countdownsolver
     PRIVATE
         $<LINK_LIBRARY:WHOLE_ARCHIVE,countdownsolver_core>
         $<LINK_LIBRARY:WHOLE_ARCHIVE,countdownsolver_qml>
-        countdown::warnings
+        icl::warnings
         countdown::sanitizers
-        countdown::coverage
+        icl::coverage
         Qt6::Quick
         Qt6::Gui
         Qt6::QuickControls2)

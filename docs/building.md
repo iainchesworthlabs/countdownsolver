@@ -51,6 +51,15 @@ cmake --build --preset windows-msvc-debug
 ctest --preset windows-msvc-debug
 ```
 
+### Finding Qt
+
+`-DCMAKE_PREFIX_PATH=<qt kit>` always wins. Without it, the shared `FindQt6`
+module looks, in order, at `COUNTDOWN_QT_ROOT`, `ICL_QT_ROOT` (each a CMake or
+environment variable, naming a kit or the folder above the version folders),
+`QT_ROOT_DIR`, `QTDIR`, and then the usual install folders such as `C:/Qt` and
+`~/Qt`. A `COUNTDOWN_QT_ROOT` or `ICL_QT_ROOT` that holds no kit stops the
+configure.
+
 ### Mobile builds (Android/iOS)
 
 Android and iOS both cover tablet and phone, portrait and landscape — the

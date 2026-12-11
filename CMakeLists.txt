@@ -11,8 +11,7 @@ cmake_minimum_required(VERSION 3.28...4.3)
 # ICL_VCPKG_STORE, a root you name, or the VCPKG_ROOT that CI sets - is decided
 # in cmake/icl/IclVcpkgRoot.cmake (docs/building.md), which sets
 # CMAKE_TOOLCHAIN_FILE. The presets deliberately do not. The module is included
-# by path: cmake/icl is not on CMAKE_MODULE_PATH, so its FindQt6 does not take
-# the place of cmake/FindQt6.cmake.
+# by path because CMAKE_MODULE_PATH is only set after project().
 # ---------------------------------------------------------------------------
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/icl/IclVcpkgRoot.cmake")
 icl_resolve_vcpkg("${CMAKE_CURRENT_SOURCE_DIR}" COUNTDOWN)
@@ -60,10 +59,16 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Put all runtime artefacts in one place so the Qt app can find its plugins.
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 
-list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
-include(CompilerWarnings)
+# cmake/icl holds the organisation's shared modules (warnings, coverage, finding
+# Qt); cmake/ holds this project's own.
+list(APPEND CMAKE_MODULE_PATH
+    "${CMAKE_CURRENT_SOURCE_DIR}/cmake"
+    "${CMAKE_CURRENT_SOURCE_DIR}/cmake/icl")
+# Lets FindQt6 honour COUNTDOWN_QT_ROOT as well as ICL_QT_ROOT.
+set(ICL_PROJECT_PREFIX COUNTDOWN)
+include(IclWarnings)
 include(Sanitizers)
-include(Coverage)
+include(IclCoverage)
 
 # ---------------------------------------------------------------------------
 # Options
