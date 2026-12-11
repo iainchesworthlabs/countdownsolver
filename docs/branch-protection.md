@@ -1,9 +1,16 @@
 # Branch protection and the merge queue
 
 Branch and repository settings can't be expressed as a workflow file. They are rulesets, applied under
-**Settings → Rules → Rulesets** by someone with admin rights, from the definitions in
-`icl-common-infra` (`admin/apply.sh`) and `.github/repo-settings.json`. This page records what is set so it can be
-rebuilt or audited from the page alone.
+**Settings → Rules → Rulesets** by someone with admin rights. Their definitions are files in this repository:
+
+- `.github/rulesets/*.json`, one for each ruleset;
+- `.github/labels.json`, the labels;
+- `.github/repo-settings.json`, the description, topics, merge, Actions, security and Pages settings, and the
+  `release` environment.
+
+`admin/apply.sh` of `icl-common-infra`, run from a checkout of this repository, applies them. It prints what it would
+do and changes nothing unless given `--apply`; it takes the release bot's App id and the owner's user name from
+`RELEASE_BOT_APP_ID` and `OWNER_USER`. A file changes nothing on GitHub until someone runs it.
 
 ## The flow
 
@@ -21,7 +28,7 @@ feature/* bugfix/* docs/* chore/* ──PR──▶ merge queue ──▶ develo
 
 | Ruleset | Applies to | Rules |
 |---|---|---|
-| `branch-names` | creating a branch | Only `develop`, `main`, `feature/**`, `bugfix/**`, `docs/**`, `chore/**`, `agent/**`, `release/**`, `dependabot/**`, `gh-readonly-queue/**` and `gh-pages` can be created. |
+| `branch-names` | creating a branch | Only `develop`, `main`, `feature/**`, `bugfix/**`, `docs/**`, `chore/**`, `agent/**`, `release/**`, `dependabot/**`, `gh-readonly-queue/**`, `quality-history` and `gh-pages` can be created. |
 | `develop-protection` | `develop` | No deletion or force push; linear history; a pull request is required (no approvals needed while there is one maintainer, stale approvals dismissed, conversations resolved, squash only); the checks `CI Status` and `Scan dependency diff` must pass. No bypass. |
 | `merge-queue-develop` | `develop` | Merge queue, squash, all entries green, up to four builds at once. |
 | `main-release-only` | `main` | Only the release bot can update it; no deletion or force push. |
