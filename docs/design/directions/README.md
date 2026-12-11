@@ -1,7 +1,9 @@
 # Design directions: brief
 
-Countdown Solver is becoming a free puzzle game with the solver as its engine. The owner chooses one of three mocked
-directions before any app code changes. Open [`index.html`](index.html) to compare them.
+**Chosen: [Arcade](arcade/NOTES.md)** (the owner, 11 December 2026).
+
+Countdown Solver is becoming a free puzzle game with the solver as its engine. The owner chose from three mocked
+directions before any app code changed. Open [`index.html`](index.html) to compare them.
 
 ## What is weak today
 
