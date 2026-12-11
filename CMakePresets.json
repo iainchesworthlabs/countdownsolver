@@ -135,7 +135,7 @@
         "debug"
       ],
       "cacheVariables": {
-        "COUNTDOWN_ENABLE_COVERAGE": "ON",
+        "ICL_ENABLE_COVERAGE": "ON",
         "COUNTDOWN_ENABLE_SANITIZERS": "OFF"
       }
     },

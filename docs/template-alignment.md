@@ -28,7 +28,6 @@ These differ from the template, and the standard allows it. They are not gaps.
 
 | Area | This repository | Why it stays |
 |---|---|---|
-| Layout | `src/lib`, `src/app`, `tests`, `packaging` instead of `libs/<name>` and `apps/<name>` | Standard D14: a repository with one library and one application may keep `src/lib` and `src/app`. The migration plan records the choice: "The standard's `libs/` and `apps/` layout is not adopted." Moving would change about every path in CMake, the workflows, coverage floors, translation tooling and packaging, for no change in what is built. Reversing it is the owner's call. |
 | Code format and names | Own `.clang-format` (Google-based, 100 columns) and `.clang-tidy` | Standard D9: a repository with established conventions keeps them. |
 | CMake version range | `cmake_minimum_required(VERSION 3.28...4.3)` | Standard 4.1: existing repositories keep their range until touched. |
 | Preset names | `<os>-<compiler>-<type>` | Chosen in the migration plan; docs, workflows and `AGENTS.md` name them. |
@@ -141,7 +140,8 @@ change.
       `enhancement` issues as `feature`.
 - [ ] Delete the secrets no workflow reads, once the new iOS job has passed: `IOS_DIST_CERTIFICATE_BASE64`,
       `IOS_DIST_CERTIFICATE_PASSWORD`, `APPLE_TEAM_ID`, `APPLE_PROVISIONING_PROFILE_NAME`.
-- [ ] Confirm that `src/lib` and `src/app` stay.
+- [x] Layout: on 2026-12-11 the owner chose the template's, `libs/solver` and `apps/countdownsolver`. Paths elsewhere
+      on this page are the ones before the move.
 - [ ] Decide: the shared build matrix and which platforms block a merge; hardening flags; Tracy.
 - [ ] A contact address for `SECURITY` and the code of conduct, here and in the organisation defaults.
 - [ ] The origin and licence of the English word list.
