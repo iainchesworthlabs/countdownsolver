@@ -10,4 +10,5 @@ Text {
     font.weight: Font.Bold
     font.letterSpacing: Theme.labelTracking
     font.capitalization: Font.AllUppercase
+    lineHeight: Theme.tightLine
 }

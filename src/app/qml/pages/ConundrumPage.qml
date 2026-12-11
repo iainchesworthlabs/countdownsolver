@@ -78,19 +78,27 @@ Item {
             id: cc
             anchors.fill: parent
             anchors.margins: Metrics.compactIndex < 0 ? 18 : Metrics.cardPadding.value[Metrics.compactIndex]
+            // Nine tiles and their shadows share a phone's width, so the
+            // sides are tighter there than the top and bottom.
+            anchors.leftMargin: Metrics.compactIndex > 0 ? 12 : anchors.margins
+            anchors.rightMargin: Metrics.compactIndex > 0 ? 12 : anchors.margins
             spacing: 12
             SectionLabel {
                 text: qsTr("Scrambled %1").arg((solver.dictionariesReady, solver.rackSize()))
             }
             RowLayout {
-                Layout.fillWidth: true; spacing: 6
+                Layout.fillWidth: true
+                // Wider than the tiles' shadow, so each one stands apart.
+                spacing: Theme.shadowControl + 2
                 Repeater {
                     model: (solver.dictionariesReady, solver.rackSize())
                     delegate: Tile {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Metrics.compactIndex < 0 ? 58 : Metrics.rackTile.size[Metrics.compactIndex]
-                        fontSize: Metrics.compactIndex < 0 ? 24 : Metrics.rackTile.font[Metrics.compactIndex]
+                        fontSize: Metrics.compactIndex < 0 ? 36 : Metrics.rackTile.font[Metrics.compactIndex]
                         mono: false
+                        leftPadding: 2
+                        rightPadding: 2
                         label: index < root.letters.length ? root.letters[index] : ""
                     }
                 }
@@ -99,9 +107,12 @@ Item {
     }
 
     component ActionButtons: ColumnLayout {
-        spacing: 9
+        id: actions
+        // Phone landscape has no height to spare for a taller Solve.
+        readonly property bool roomy: Metrics.formFactor !== FormFactor.phoneLandscape
+        spacing: roomy ? 12 : 9
         RowLayout {
-            Layout.fillWidth: true; spacing: 9
+            Layout.fillWidth: true; spacing: 10
             FlatButton {
                 Layout.fillWidth: true
                 implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.actionButton.size, 42))
@@ -120,6 +131,8 @@ Item {
             objectName: "solveButton"
             Layout.fillWidth: true
             implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.solveButton.size, 42))
+                            + (actions.roomy ? 10 : 0)
+            fontSize: actions.roomy ? 28 : Theme.sizeButton
             primary: true
             text: qsTr("Solve")
             enabled: root.letters.length === (solver.dictionariesReady, solver.rackSize())
@@ -128,45 +141,83 @@ Item {
     }
 
     // Solution + "also valid" content, centered - the same shape at every
-    // form factor, just resized via Metrics.
+    // form factor, just resized via Metrics. Give it the width it may use.
     component SolutionContent: ColumnLayout {
-        spacing: Metrics.compactIndex < 0 ? 16 : 12
+        id: solution
+        spacing: Metrics.compactIndex < 0 ? 20 : 14
         visible: root.result && root.result.found
-        SectionLabel { Layout.alignment: Qt.AlignHCenter; text: qsTr("Solution") }
-        Flow {
-            Layout.alignment: Qt.AlignHCenter
-            width: 300; spacing: 7
-            Repeater {
-                model: (root.result && root.result.found) ? root.result.answers[0].toUpperCase().split("") : []
-                delegate: Rectangle {
-                    width: Metrics.compactIndex < 0 ? 44 : Metrics.conundrumTile.w[Metrics.compactIndex]
-                    height: Metrics.compactIndex < 0 ? 52 : Metrics.conundrumTile.h[Metrics.compactIndex]
-                    radius: 9; color: Theme.accent
-                    Text {
-                        anchors.centerIn: parent; text: modelData
-                        color: Theme.accentInk; font.family: Theme.sans
-                        font.pixelSize: Metrics.compactIndex < 0 ? 24 : Metrics.conundrumTile.font[Metrics.compactIndex]
-                        font.weight: Font.DemiBold
+
+        readonly property var answerLetters: (root.result && root.result.found)
+            ? root.result.answers[0].toUpperCase().split("") : []
+        readonly property int tileWidth: Metrics.compactIndex < 0 ? 54 : Metrics.conundrumTile.w[Metrics.compactIndex]
+        readonly property int tileHeight: Metrics.compactIndex < 0 ? 66 : Metrics.conundrumTile.h[Metrics.compactIndex]
+        readonly property int tileGap: 9
+        readonly property int fieldPadding: Metrics.compactIndex < 0 ? 18 : 12
+        // One row where the word fits; otherwise broken into even rows.
+        readonly property int perRow: {
+            const fit = Math.max(1, Math.floor((width - 2 * fieldPadding + tileGap) / (tileWidth + tileGap)))
+            const count = Math.max(1, answerLetters.length)
+            return count <= fit ? count : Math.min(fit, Math.ceil(count / 2))
+        }
+
+        ArcadeSurface {
+            Layout.fillWidth: true
+            implicitHeight: field.implicitHeight + 2 * solution.fieldPadding
+            fill: Theme.violet
+            shadowOffset: Theme.shadowPanel
+
+            ColumnLayout {
+                id: field
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.margins: solution.fieldPadding
+                spacing: 12
+                SectionLabel {
+                    Layout.alignment: Qt.AlignHCenter
+                    text: qsTr("Solution")
+                    color: Theme.violetInk
+                }
+                GridLayout {
+                    Layout.alignment: Qt.AlignHCenter
+                    columns: solution.perRow
+                    columnSpacing: solution.tileGap
+                    rowSpacing: solution.tileGap + 2
+                    Repeater {
+                        model: solution.answerLetters
+                        delegate: Tile {
+                            Layout.preferredWidth: solution.tileWidth
+                            Layout.preferredHeight: solution.tileHeight
+                            mono: false
+                            revealed: true
+                            fontSize: Metrics.compactIndex < 0 ? 44 : Metrics.conundrumTile.font[Metrics.compactIndex]
+                            leftPadding: 2
+                            rightPadding: 2
+                            label: modelData
+                        }
                     }
                 }
             }
         }
         Text {
-            Layout.alignment: Qt.AlignHCenter
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
             visible: root.result && root.result.answers && root.result.answers.length > 1
             text: qsTr("Also valid: %1").arg(root.result && root.result.answers ? root.result.answers.slice(1).join(", ").toUpperCase() : "")
-            color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13
+            color: Theme.ink; font.family: Theme.sans
+            font.pixelSize: Theme.sizeBody; font.weight: Font.Bold
         }
     }
 
     component ResultsEmptyState: ColumnLayout {
-        spacing: 12
+        spacing: 16
         visible: !root.result || !root.result.found
-        Rectangle {
+        ArcadeSurface {
             Layout.alignment: Qt.AlignHCenter
-            width: 52; height: 52; radius: 12; color: "transparent"
-            border.width: 2; border.color: Theme.tileBorder
-            Text { anchors.centerIn: parent; text: "?"; color: Theme.faint; font.family: Theme.sans; font.pixelSize: 22; font.weight: Font.DemiBold }
+            implicitWidth: 64; implicitHeight: 64
+            fill: Theme.accentSoft
+            Icon { anchors.centerIn: parent; name: "conundrum"; size: 34 }
         }
         Text {
             Layout.alignment: Qt.AlignHCenter
@@ -178,7 +229,7 @@ Item {
                   : (root.result === null
                      ? qsTr("Press Solve to reveal the solution.")
                      : qsTr("No single word in the list uses these letters."))
-            color: Theme.muted; font.family: Theme.sans; font.pixelSize: 15
+            color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeBody
         }
     }
 
@@ -218,7 +269,7 @@ Item {
             Card {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                SolutionContent { anchors.centerIn: parent }
+                SolutionContent { anchors.centerIn: parent; width: parent.width - 2 * 22 }
                 ResultsEmptyState { anchors.centerIn: parent }
             }
         }
@@ -287,7 +338,10 @@ Item {
                 anchors.bottomMargin: Metrics.headerPadding.bottom[Metrics.compactIndex]
                 cornerRadius: Metrics.cardRadius.value[Metrics.compactIndex]
                 visible: root.view === "results"
-                SolutionContent { anchors.centerIn: parent }
+                SolutionContent {
+                    anchors.centerIn: parent
+                    width: parent.width - 2 * Metrics.cardPadding.value[Metrics.compactIndex]
+                }
                 ResultsEmptyState { anchors.centerIn: parent }
             }
         }
@@ -347,7 +401,10 @@ Item {
                 anchors.margins: Metrics.headerPadding.side[Metrics.compactIndex]
                 cornerRadius: Metrics.cardRadius.value[Metrics.compactIndex]
                 visible: root.view === "results"
-                SolutionContent { anchors.centerIn: parent }
+                SolutionContent {
+                    anchors.centerIn: parent
+                    width: parent.width - 2 * Metrics.cardPadding.value[Metrics.compactIndex]
+                }
                 ResultsEmptyState { anchors.centerIn: parent }
             }
         }

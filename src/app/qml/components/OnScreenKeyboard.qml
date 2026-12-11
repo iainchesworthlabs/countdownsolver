@@ -65,6 +65,8 @@ Item {
 
     Card {
         anchors.fill: parent
+        // A tinted tray, so the panel-coloured keys stand out from it.
+        color: Theme.accentSoft
         cornerRadius: Metrics.compactIndex < 0 ? Theme.radiusCard : Metrics.cardRadius.value[Metrics.compactIndex]
         ColumnLayout {
             id: kb

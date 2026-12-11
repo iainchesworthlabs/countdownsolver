@@ -59,11 +59,11 @@ Dialog {
         }
     ]
 
-    background: Rectangle {
-        color: Theme.panel
-        border.color: Theme.border
-        border.width: 1
-        radius: Theme.radiusCard
+    Overlay.modal: Rectangle { color: Qt.alpha(Theme.shadow, 0.65) }
+
+    background: ArcadeSurface {
+        fill: Theme.panel
+        shadowOffset: Theme.shadowHero
     }
 
     header: Item {
@@ -73,10 +73,10 @@ Dialog {
             anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
             anchors.margins: 20
             spacing: 4
-            Text { text: qsTr("Third-party licences"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: 17; font.weight: Font.Bold }
-            Text { text: qsTr("Libraries bundled with Countdown Solver."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13 }
+            Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Third-party licences"); color: Theme.ink; font.family: Theme.heading; font.pixelSize: Theme.sizeTitle; font.weight: Theme.headingWeight; font.italic: Theme.leanHeadings; font.capitalization: Font.AllUppercase }
+            Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Libraries bundled with Countdown Solver."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
         }
-        Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom; height: 1; color: Theme.border }
+        Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom; height: Theme.outline; color: Theme.line }
     }
 
     contentItem: ListView {
@@ -118,15 +118,15 @@ Dialog {
                 visible: index < list.count - 1
                 anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
                 anchors.leftMargin: 20; anchors.rightMargin: 20
-                height: 1
-                color: Theme.border
+                height: Theme.outlineThin
+                color: Theme.ghost
             }
         }
     }
 
     footer: Item {
-        implicitHeight: 60
-        Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; height: 1; color: Theme.border }
+        implicitHeight: 76
+        Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; height: Theme.outline; color: Theme.line }
         FlatButton {
             anchors.right: parent.right; anchors.rightMargin: 20
             anchors.verticalCenter: parent.verticalCenter

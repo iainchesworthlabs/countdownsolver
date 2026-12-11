@@ -4,53 +4,53 @@
 <context>
     <name>ConundrumPage</name>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="83"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="87"/>
         <source>Scrambled %1</source>
         <translation>打乱的%1个字母</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="108"/>
-        <location filename="../qml/pages/ConundrumPage.qml" line="108"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="119"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="119"/>
         <source>Random conundrum</source>
         <translation>随机字谜</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="112"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="123"/>
         <source>Backspace</source>
         <translation>退格</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="116"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="127"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="124"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="137"/>
         <source>Solve</source>
         <translation>求解</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="135"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="178"/>
         <source>Solution</source>
         <translation>答案</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="157"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="207"/>
         <source>Also valid: %1</source>
         <translation>其他有效答案：%1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="177"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="228"/>
         <source>Enter all %1 letters, then press Solve.</source>
         <translation>请输入全部%1个字母，然后点按“求解”。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="179"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="230"/>
         <source>Press Solve to reveal the solution.</source>
         <translation>点按“求解”查看答案。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="180"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="231"/>
         <source>No single word in the list uses these letters.</source>
         <translation>词表中没有恰好用完这些字母的单词。</translation>
     </message>
@@ -58,89 +58,89 @@
 <context>
     <name>LettersPage</name>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="87"/>
+        <location filename="../qml/pages/LettersPage.qml" line="91"/>
         <source>%1 letters</source>
         <translation>%1个字母</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="112"/>
-        <location filename="../qml/pages/LettersPage.qml" line="112"/>
+        <location filename="../qml/pages/LettersPage.qml" line="123"/>
+        <location filename="../qml/pages/LettersPage.qml" line="123"/>
         <source>Random rack</source>
         <translation>随机字母</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="116"/>
+        <location filename="../qml/pages/LettersPage.qml" line="127"/>
         <source>Backspace</source>
         <translation>退格</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="120"/>
+        <location filename="../qml/pages/LettersPage.qml" line="131"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="128"/>
+        <location filename="../qml/pages/LettersPage.qml" line="141"/>
         <source>Solve</source>
         <translation>求解</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="136"/>
+        <location filename="../qml/pages/LettersPage.qml" line="149"/>
         <source>Longest words</source>
         <translation>最长的单词</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="137"/>
+        <location filename="../qml/pages/LettersPage.qml" line="150"/>
         <source>Longest word</source>
         <translation>最长的单词</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/LettersPage.qml" line="138"/>
+        <location filename="../qml/pages/LettersPage.qml" line="151"/>
         <source>%n letter(s)</source>
         <translation>
             <numerusform>%n个字母</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="173"/>
+        <location filename="../qml/pages/LettersPage.qml" line="215"/>
         <source>All valid words</source>
         <translation>所有有效单词</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="176"/>
+        <location filename="../qml/pages/LettersPage.qml" line="221"/>
         <source>showing %1 of %2</source>
         <translation>显示 %1/%2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/LettersPage.qml" line="177"/>
+        <location filename="../qml/pages/LettersPage.qml" line="222"/>
         <source>%n found</source>
         <translation>
             <numerusform>找到 %n 个</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/LettersPage.qml" line="190"/>
+        <location filename="../qml/pages/LettersPage.qml" line="252"/>
         <source>%n letter(s) (%1)</source>
         <translation>
             <numerusform>%n个字母 (%1)</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="191"/>
+        <location filename="../qml/pages/LettersPage.qml" line="254"/>
         <source>showing %1</source>
         <translation>显示 %1 个</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="227"/>
+        <location filename="../qml/pages/LettersPage.qml" line="322"/>
         <source>No words %1+ letters long. Try a random rack.</source>
         <translation>没有 %1 个字母以上的单词。请试试随机字母。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="229"/>
+        <location filename="../qml/pages/LettersPage.qml" line="324"/>
         <source>Press Solve to find words.</source>
         <translation>点按“求解”查找单词。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="230"/>
+        <location filename="../qml/pages/LettersPage.qml" line="325"/>
         <source>Type or tap %1 letters, then press Solve.</source>
         <translation>输入或点选 %1 个字母，然后点按“求解”。</translation>
     </message>
@@ -219,7 +219,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="94"/>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="101"/>
         <source>Conundrum</source>
         <translation>字谜</translation>
     </message>
@@ -230,7 +230,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="95"/>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="101"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
@@ -240,27 +240,27 @@
         <translation>调整求解器和结果的显示方式。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="168"/>
+        <location filename="../qml/Main.qml" line="149"/>
         <source>Countdown</source>
         <translation>Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="169"/>
+        <location filename="../qml/Main.qml" line="150"/>
         <source>SOLVER</source>
         <translation>求解器</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="193"/>
+        <location filename="../qml/Main.qml" line="161"/>
         <source>%1 words loaded</source>
         <translation>已加载 %1 个单词</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="194"/>
+        <location filename="../qml/Main.qml" line="162"/>
         <source>Loading…</source>
         <translation>正在加载…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="213"/>
+        <location filename="../qml/Main.qml" line="182"/>
         <source>dirty</source>
         <translation>已修改</translation>
     </message>
@@ -273,76 +273,76 @@
         <translation>你的六个数字</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="223"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="239"/>
         <source>Target</source>
         <translation>目标</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="261"/>
-        <location filename="../qml/pages/NumbersPage.qml" line="261"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="293"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="293"/>
         <source>Random game</source>
         <translation>随机游戏</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="265"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="297"/>
         <source>Backspace</source>
         <translation>退格</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="269"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="302"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="277"/>
-        <location filename="../qml/pages/NumbersPage.qml" line="345"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="312"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="450"/>
         <source>Solving…</source>
         <translation>正在求解…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="277"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="312"/>
         <source>Solve</source>
         <translation>求解</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="285"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="341"/>
         <source>Best result</source>
         <translation>最佳结果</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="306"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="351"/>
         <source>Exact</source>
         <translation>精确</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="306"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="351"/>
         <source>%1 away</source>
         <translation>相差 %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="318"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="365"/>
         <source>Working</source>
         <translation>计算过程</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/NumbersPage.qml" line="364"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="472"/>
         <source>Choose %n more number(s), then set a target.</source>
         <translation>
             <numerusform>再选择 %n 个数字，然后设定目标数。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="366"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="474"/>
         <source>Enter a 3-digit target (100–999), then press Solve.</source>
         <translation>输入三位数的目标数 (100–999)，然后点按“求解”。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="368"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="476"/>
         <source>Target must be between 100 and 999.</source>
         <translation>目标数必须在 100 到 999 之间。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="369"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="477"/>
         <source>Press Solve to see the best result.</source>
         <translation>点按“求解”查看最佳结果。</translation>
     </message>
@@ -381,152 +381,162 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="58"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="119"/>
         <source>Appearance</source>
         <translation>外观</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="73"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="134"/>
         <source>Theme</source>
         <translation>主题</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="74"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="135"/>
         <source>Applies across the whole window.</source>
         <translation>应用于整个窗口。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="81"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="142"/>
         <source>Light</source>
         <translation>浅色</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="81"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="142"/>
         <source>Dark</source>
         <translation>深色</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="81"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="142"/>
         <source>System</source>
         <translation>跟随系统</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="98"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="159"/>
+        <source>Reduce motion</source>
+        <translation>减弱动态效果</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="160"/>
+        <source>Turn off animations and effects.</source>
+        <translation>关闭动画和特效。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="190"/>
         <source>Language</source>
         <translation>语言</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="109"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="201"/>
         <source>Display language</source>
         <translation>显示语言</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="110"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="202"/>
         <source>Changes menus, labels and messages across the app.</source>
         <translation>更改整个应用中的菜单、标签和消息。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="276"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="367"/>
         <source>Solver</source>
         <translation>求解器</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="288"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="379"/>
         <source>Minimum word length</source>
         <translation>单词最小长度</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="289"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="380"/>
         <source>Shortest words shown in the letters game.</source>
         <translation>字母游戏中显示的最短单词长度。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="295"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
         <source>3+</source>
         <translation>3 个以上</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="295"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
         <source>4+</source>
         <translation>4 个以上</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="295"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
         <source>5+</source>
         <translation>5 个以上</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="312"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="403"/>
         <source>Flag when no exact answer</source>
         <translation>没有精确答案时提示</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="313"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="404"/>
         <source>Highlight the closest result in the numbers game.</source>
         <translation>在数字游戏中突出显示最接近的结果。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="376"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="436"/>
         <source>Max words shown</source>
         <translation>最多显示单词数</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="377"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="437"/>
         <source>Cap the letters-game result list.</source>
         <translation>限制字母游戏结果列表的长度。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="437"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="505"/>
         <source>Dictionary</source>
         <translation>词典</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="444"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="512"/>
         <source>Word list</source>
         <translation>词表</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="465"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="533"/>
         <source>Swap the built-in dictionary for your custom words.txt list.</source>
         <translation>用你自己的 words.txt 词表替换内置词典。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="543"/>
         <source>Default</source>
         <translation>默认</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="543"/>
         <source>Custom</source>
         <translation>自定义</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="500"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="568"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="537"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="607"/>
         <source>%1 words loaded</source>
         <translation>已加载 %1 个单词</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="538"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="608"/>
         <source>Loading…</source>
         <translation>正在加载…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="555"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="627"/>
         <source>dirty</source>
         <translation>已修改</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="566"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="645"/>
         <source>View on GitHub ↗</source>
         <translation>在 GitHub 上查看 ↗</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="572"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="652"/>
         <source>Third-party licences</source>
         <translation>第三方许可证</translation>
     </message>

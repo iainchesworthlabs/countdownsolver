@@ -30,11 +30,70 @@ Item {
     property bool galleryAvailable: false
     signal galleryRequested()
 
+    // Room inside the scrolling area, which clips, for the cards' hard shadows
+    // (on either side: they flip in right-to-left).
+    readonly property int shadowRoom: Theme.shadowPanel
+
+    // The on/off switch: a square outlined track with a block thumb. On is a
+    // lime track *and* a check mark, so it does not rest on colour alone. The
+    // control is Theme.touchTarget tall around the shorter track.
+    component ArcadeSwitch: Switch {
+        id: control
+
+        // Pinned to the indicator's size: Switch's own implicit size knows
+        // nothing about a custom indicator, and would leave it short of the
+        // control's true edge.
+        implicitWidth: 58
+        implicitHeight: Theme.touchTarget
+        padding: 0
+        opacity: control.enabled ? 1 : 0.45
+        // The switch draws no text of its own, so each use names it for the
+        // label and hint printed beside it.
+        Accessible.role: Accessible.CheckBox
+        Accessible.checked: control.checked
+        background: Item {}
+        indicator: Item {
+            anchors.fill: parent
+            Rectangle {
+                width: parent.width
+                height: 32
+                anchors.verticalCenter: parent.verticalCenter
+                radius: Theme.radiusControl
+                color: control.checked ? Theme.lime : Theme.bg
+                border.width: Theme.outline
+                border.color: Theme.line
+
+                // x, not anchors, here and on the thumb: Theme.mirrored picks
+                // the side, and LayoutMirroring must not flip it back.
+                Icon {
+                    visible: control.checked
+                    name: "check"
+                    size: 18
+                    color: Theme.brightInk
+                    x: Theme.mirrored ? parent.width - width - 8 : 8
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+                Rectangle {
+                    width: 22; height: 22
+                    radius: Theme.radiusControl
+                    anchors.verticalCenter: parent.verticalCenter
+                    x: control.checked !== Theme.mirrored ? parent.width - width - 5 : 5
+                    color: control.checked ? Theme.brightInk : Theme.ink
+                    Behavior on x { NumberAnimation { duration: Motion.ms(120); easing.type: Easing.InOutQuad } }
+                }
+            }
+        }
+        FocusRing { controlRadius: Theme.radiusControl }
+    }
+
     Flickable {
+        id: scroller
         anchors.fill: parent
-        anchors.leftMargin: root.sideMargin; anchors.rightMargin: root.sideMargin
+        // The cards, not the scrolling area, line up with the header.
+        anchors.leftMargin: root.sideMargin - root.shadowRoom
+        anchors.rightMargin: root.sideMargin - root.shadowRoom
         anchors.bottomMargin: Metrics.pick(Metrics.headerPadding.bottom, 24)
-        contentHeight: col.implicitHeight
+        contentHeight: col.implicitHeight + root.shadowRoom
         clip: true
         boundsBehavior: Flickable.StopAtBounds
 
@@ -43,13 +102,15 @@ Item {
         // cards arrange into a 2-column grid instead - see Metrics.qml).
         GridLayout {
             id: col
-            width: parent.width
+            x: root.shadowRoom
+            width: scroller.width - 2 * root.shadowRoom
             columns: Metrics.formFactor === FormFactor.phoneLandscape ? 2 : 1
-            columnSpacing: 16; rowSpacing: 16
+            columnSpacing: 18; rowSpacing: 18
 
             // ---- Appearance ----
             Card {
                 Layout.fillWidth: true
+                Layout.alignment: Qt.AlignTop
                 implicitHeight: ap.implicitHeight + 2 * root.cardPad
                 ColumnLayout {
                     id: ap
@@ -70,8 +131,8 @@ Item {
                             rowSpacing: 8; columnSpacing: 16
                             ColumnLayout {
                                 Layout.fillWidth: true; spacing: 2
-                                Text { id: themeLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Theme"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: 15; font.weight: Font.DemiBold }
-                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Applies across the whole window."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13 }
+                                Text { id: themeLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Theme"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
+                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Applies across the whole window."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
                             }
                             SegControl {
                                 id: themeSeg
@@ -84,12 +145,43 @@ Item {
                             }
                         }
                     }
+
+                    Item {
+                        Layout.fillWidth: true
+                        implicitHeight: motionRow.implicitHeight
+                        GridLayout {
+                            id: motionRow
+                            anchors.fill: parent
+                            columns: root.stackedRows ? 1 : 2
+                            rowSpacing: 8; columnSpacing: 16
+                            ColumnLayout {
+                                Layout.fillWidth: true; spacing: 2
+                                Text { id: motionLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Reduce motion"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
+                                Text { id: motionHint; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Turn off animations and effects."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
+                            }
+                            ArcadeSwitch {
+                                objectName: "reduceMotionSwitch"
+                                Layout.fillWidth: false
+                                Accessible.name: motionLabel.text
+                                Accessible.description: motionHint.text
+                                // The operating system's setting wins: the
+                                // switch then shows on and cannot be turned off.
+                                enabled: !Motion.systemPrefersReduced
+                                checked: Motion.reduceSetting || Motion.systemPrefersReduced
+                                onToggled: Motion.reduceSetting = checked
+                                // As for flagSwitch below.
+                                Keys.onReturnPressed: Motion.reduceSetting = !Motion.reduceSetting
+                                Keys.onEnterPressed: Motion.reduceSetting = !Motion.reduceSetting
+                            }
+                        }
+                    }
                 }
             }
 
             // ---- Language ----
             Card {
                 Layout.fillWidth: true
+                Layout.alignment: Qt.AlignTop
                 implicitHeight: lang.implicitHeight + 2 * root.cardPad
                 ColumnLayout {
                     id: lang
@@ -106,8 +198,8 @@ Item {
                             rowSpacing: 8; columnSpacing: 16
                             ColumnLayout {
                                 Layout.fillWidth: true; spacing: 2
-                                Text { id: langLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Display language"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: 15; font.weight: Font.DemiBold }
-                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Changes menus, labels and messages across the app."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13 }
+                                Text { id: langLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Display language"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
+                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Changes menus, labels and messages across the app."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
                             }
                             ComboBox {
                                 id: langCombo
@@ -158,14 +250,14 @@ Item {
                                 }
 
                                 font.family: Theme.sans
-                                font.pixelSize: 14
+                                font.pixelSize: Theme.sizeSmall
+                                font.weight: Font.Bold
 
-                                background: Rectangle {
-                                    implicitHeight: 40
-                                    radius: Theme.radiusControl
-                                    color: Theme.bg
-                                    border.width: 1
-                                    border.color: langCombo.activeFocus || langCombo.popup.visible ? Theme.accent : Theme.border
+                                background: ArcadeSurface {
+                                    implicitHeight: Theme.touchTarget
+                                    fill: Theme.panel
+                                    outlineColor: langCombo.activeFocus || langCombo.popup.visible ? Theme.accent : Theme.line
+                                    shadowOffset: Theme.shadowSmall
                                 }
                                 FocusRing { controlRadius: Theme.radiusControl }
                                 contentItem: Text {
@@ -193,7 +285,7 @@ Item {
                                 // doesn't fall back to a system font for it,
                                 // so it rendered as a tofu box on Android.
                                 indicator: Item {
-                                    width: 10; height: 6
+                                    width: 14; height: 9
                                     anchors.right: parent.right
                                     anchors.rightMargin: 12
                                     anchors.verticalCenter: parent.verticalCenter
@@ -208,25 +300,25 @@ Item {
                                     // moves the whole indicator to the
                                     // correct visual side - needs to mirror.
                                     Rectangle {
-                                        width: 7; height: 2; radius: 1
-                                        color: Theme.muted
+                                        width: 11; height: 3
+                                        color: Theme.ink
                                         x: 0; y: 0
                                         transformOrigin: Item.TopLeft
                                         rotation: 45
                                     }
                                     Rectangle {
-                                        width: 7; height: 2; radius: 1
-                                        color: Theme.muted
+                                        width: 11; height: 3
+                                        color: Theme.ink
                                         x: 3; y: 0
                                         transformOrigin: Item.TopRight
                                         rotation: -45
                                     }
                                 }
                                 popup: Popup {
-                                    y: langCombo.height + 4
+                                    y: langCombo.height + 6
                                     width: langCombo.width
-                                    implicitHeight: contentItem.implicitHeight
-                                    padding: 4
+                                    implicitHeight: contentItem.implicitHeight + 2 * padding
+                                    padding: Theme.outline
 
                                     contentItem: ListView {
                                         clip: true
@@ -235,27 +327,26 @@ Item {
                                         currentIndex: langCombo.highlightedIndex
                                         ScrollIndicator.vertical: ScrollIndicator {}
                                     }
-                                    background: Rectangle {
-                                        color: Theme.panel
-                                        radius: Theme.radiusControl
-                                        border.width: 1
-                                        border.color: Theme.border
+                                    background: ArcadeSurface {
+                                        fill: Theme.panel
                                     }
                                 }
                                 delegate: ItemDelegate {
-                                    width: langCombo.width
+                                    width: langCombo.width - 2 * Theme.outline
+                                    height: 40
                                     highlighted: langCombo.highlightedIndex === index
 
                                     contentItem: Text {
-                                        leftPadding: 12
+                                        leftPadding: 9
                                         text: modelData.name
-                                        color: Theme.ink
+                                        color: highlighted ? Theme.accentInk : Theme.ink
                                         font.family: Theme.sans
-                                        font.pixelSize: 14
+                                        font.pixelSize: Theme.sizeSmall
+                                        font.weight: Font.Bold
                                         verticalAlignment: Text.AlignVCenter
                                     }
                                     background: Rectangle {
-                                        color: highlighted ? Theme.accentSoft : "transparent"
+                                        color: highlighted ? Theme.accent : "transparent"
                                     }
                                 }
                             }
@@ -285,8 +376,8 @@ Item {
                             rowSpacing: 8; columnSpacing: 16
                             ColumnLayout {
                                 Layout.fillWidth: true; spacing: 2
-                                Text { id: minLenLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Minimum word length"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: 15; font.weight: Font.DemiBold }
-                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Shortest words shown in the letters game."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13 }
+                                Text { id: minLenLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Minimum word length"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
+                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Shortest words shown in the letters game."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
                             }
                             SegControl {
                                 objectName: "minLenSeg"
@@ -309,54 +400,23 @@ Item {
                             rowSpacing: 8; columnSpacing: 16
                             ColumnLayout {
                                 Layout.fillWidth: true; spacing: 2
-                                Text { id: flagLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Flag when no exact answer"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: 15; font.weight: Font.DemiBold }
-                                Text { id: flagHint; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Highlight the closest result in the numbers game."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13 }
+                                Text { id: flagLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Flag when no exact answer"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
+                                Text { id: flagHint; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Highlight the closest result in the numbers game."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
                             }
-                            Switch {
+                            ArcadeSwitch {
                                 id: flagSwitch
                                 objectName: "flagSwitch"
                                 Layout.fillWidth: false
-                                // The switch draws no text of its own, so it
-                                // takes the label and hint printed beside it.
-                                Accessible.role: Accessible.CheckBox
                                 Accessible.name: flagLabel.text
                                 Accessible.description: flagHint.text
-                                Accessible.checked: flagSwitch.checked
                                 // Space is Switch's own; Enter/Return flip it
                                 // too. Written through AppState (which
                                 // `checked` is bound to) because toggle()
                                 // alone doesn't emit toggled().
                                 Keys.onReturnPressed: AppState.flagInexact = !AppState.flagInexact
                                 Keys.onEnterPressed: AppState.flagInexact = !AppState.flagInexact
-                                // Switch's built-in implicitWidth is computed from
-                                // background/content/padding and knows nothing about
-                                // a custom indicator, so it doesn't shrink to fit ours
-                                // (40x22) - it stays at its own padded default and
-                                // leaves the indicator pinned at x:0, short of the
-                                // control's true right edge. Pinning the control's own
-                                // box to the indicator size and zeroing padding makes
-                                // the two coincide, so it lines up flush with the
-                                // other controls above/below it.
-                                implicitWidth: 40; implicitHeight: 22
-                                padding: 0
                                 checked: AppState.flagInexact
                                 onToggled: AppState.flagInexact = checked
-                                background: Item {}
-                                indicator: Rectangle {
-                                    anchors.fill: parent
-                                    radius: 11
-                                    color: flagSwitch.checked ? Theme.accent : Theme.bg
-                                    border.width: flagSwitch.checked ? 0 : 1
-                                    border.color: Theme.tileBorder
-                                    Rectangle {
-                                        width: 16; height: 16; radius: 8
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        x: flagSwitch.checked ? parent.width - width - 3 : 3
-                                        color: flagSwitch.checked ? Theme.accentInk : Theme.faint
-                                        Behavior on x { NumberAnimation { duration: 120; easing.type: Easing.InOutQuad } }
-                                    }
-                                }
-                                FocusRing { controlRadius: 11 }
                             }
                         }
                     }
@@ -373,20 +433,22 @@ Item {
                                 rowSpacing: 8; columnSpacing: 16
                                 ColumnLayout {
                                     Layout.fillWidth: true; spacing: 2
-                                    Text { id: maxWordsLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Max words shown"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: 15; font.weight: Font.DemiBold }
-                                    Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Cap the letters-game result list."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13 }
+                                    Text { id: maxWordsLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Max words shown"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
+                                    Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Cap the letters-game result list."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
                                 }
                                 Rectangle {
                                     radius: Theme.radiusControl
-                                    color: Theme.accentSoft
-                                    implicitWidth: maxWordsValue.implicitWidth + 20
-                                    implicitHeight: 28
+                                    color: Theme.violet
+                                    border.width: Theme.outline
+                                    border.color: Theme.line
+                                    implicitWidth: Math.max(56, maxWordsValue.implicitWidth + 24)
+                                    implicitHeight: 40
                                     Text {
                                         id: maxWordsValue
                                         anchors.centerIn: parent
                                         text: AppState.maxResults
-                                        color: Theme.accent; font.family: Theme.mono
-                                        font.pixelSize: 15; font.weight: Font.DemiBold
+                                        color: Theme.violetInk; font.family: Theme.display
+                                        font.pixelSize: 26; font.weight: Font.Bold; font.italic: true
                                     }
                                 }
                             }
@@ -400,26 +462,32 @@ Item {
                             from: 20; to: 150; stepSize: 10
                             value: AppState.maxResults
                             onMoved: AppState.maxResults = value
+                            implicitHeight: Theme.touchTarget
                             background: Rectangle {
                                 x: wordsSlider.leftPadding
                                 y: wordsSlider.topPadding + wordsSlider.availableHeight / 2 - height / 2
-                                width: wordsSlider.availableWidth; height: 4; radius: 2
-                                color: Theme.border
+                                width: wordsSlider.availableWidth; height: 16
+                                radius: Theme.radiusControl
+                                color: Theme.bg
+                                border.width: Theme.outline
+                                border.color: Theme.line
                                 Rectangle {
-                                    width: wordsSlider.visualPosition * parent.width
-                                    height: parent.height; radius: 2
+                                    x: Theme.outline; y: Theme.outline
+                                    width: wordsSlider.visualPosition * (parent.width - 2 * Theme.outline)
+                                    height: parent.height - 2 * Theme.outline
                                     color: Theme.accent
                                 }
                             }
-                            handle: Rectangle {
+                            handle: ArcadeSurface {
                                 x: wordsSlider.leftPadding + wordsSlider.visualPosition * (wordsSlider.availableWidth - width)
                                 y: wordsSlider.topPadding + wordsSlider.availableHeight / 2 - height / 2
-                                width: 14; height: 14; radius: 3
-                                color: Theme.accent
+                                implicitWidth: 22; implicitHeight: 32
+                                fill: Theme.coral
+                                shadowOffset: Theme.shadowSmall
                                 // Around the handle, not the whole (full
                                 // width) control; still driven by the
                                 // slider's own keyboard focus.
-                                FocusRing { control: wordsSlider; controlRadius: 3 }
+                                FocusRing { control: wordsSlider; controlRadius: Theme.radiusControl }
                             }
                         }
                     }
@@ -441,7 +509,7 @@ Item {
                         rowSpacing: 8; columnSpacing: 16
                         ColumnLayout {
                             Layout.fillWidth: true; spacing: 2
-                            Text { id: wordListLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Word list"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: 15; font.weight: Font.DemiBold }
+                            Text { id: wordListLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Word list"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
                             Text {
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
@@ -464,7 +532,7 @@ Item {
                                 text: (solver.dictionariesReady && solver.fullDictionaryAvailable())
                                       ? qsTr("Swap the built-in dictionary for your custom words.txt list.")
                                       : (languageManager && languageManager.currentLanguage, solver.fullDictionaryStatus())
-                                color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13
+                                color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall
                             }
                         }
                         SegControl {
@@ -507,16 +575,18 @@ Item {
                         Text {
                             Layout.fillWidth: true
                             text: aboutText.versionLines[0] || ""
-                            color: Theme.ink; font.family: Theme.sans
-                            font.pixelSize: 15; font.weight: Font.DemiBold
-                            wrapMode: Text.WordWrap
+                            color: Theme.ink; font.family: Theme.heading
+                            font.pixelSize: 24; font.weight: Theme.headingWeight
+                            font.italic: Theme.leanHeadings
+                            font.capitalization: Font.AllUppercase
+                            wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                         }
                         Text {
                             Layout.fillWidth: true
                             visible: text.length > 0
                             text: aboutText.versionLines.slice(1).join("\n")
                             color: Theme.muted; font.family: Theme.mono
-                            font.pixelSize: 12
+                            font.pixelSize: Theme.sizeSmall
                             // A build name such as "v0.3.0-beta.4-44-g1edcc6d" has no
                             // place to break, so it wraps wherever it must.
                             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -536,39 +606,49 @@ Item {
                             text: solver.dictionariesReady
                                   ? qsTr("%1 words loaded").arg(Number(solver.dictionaryWordCount()).toLocaleString(Qt.locale(), "f", 0))
                                   : qsTr("Loading…")
-                            color: Theme.faint; font.family: Theme.mono; font.pixelSize: 11
+                            color: Theme.faint; font.family: Theme.mono; font.pixelSize: Theme.sizeSmall
                         }
                         RowLayout {
                             spacing: 6
                             Text {
                                 text: "v" + solver.shortVersion()
-                                color: Theme.faint; font.family: Theme.mono; font.pixelSize: 11
+                                color: Theme.faint; font.family: Theme.mono; font.pixelSize: Theme.sizeSmall
                             }
                             Rectangle {
                                 visible: solver.isDirty()
-                                radius: 7
-                                implicitHeight: 15; implicitWidth: dirtyLabel.implicitWidth + 12
+                                radius: Theme.radiusControl
+                                implicitHeight: 20; implicitWidth: dirtyLabel.implicitWidth + 12
                                 color: Theme.warnBg
+                                border.width: Theme.outlineThin
+                                border.color: Theme.line
                                 Text {
                                     id: dirtyLabel
                                     anchors.centerIn: parent
                                     text: qsTr("dirty")
                                     color: Theme.warnInk; font.family: Theme.mono
-                                    font.pixelSize: 9; font.weight: Font.DemiBold
+                                    font.pixelSize: 12; font.weight: Font.Bold
+                                    font.capitalization: Font.AllUppercase
                                 }
                             }
                         }
                     }
+                    Rectangle {
+                        Layout.fillWidth: true
+                        Layout.topMargin: 4
+                        implicitHeight: Theme.outline
+                        color: Theme.ghost
+                    }
                     LinkButton {
                         id: repoLink
                         objectName: "repoLink"
-                        Layout.topMargin: 4
+                        Layout.preferredHeight: 32
                         text: qsTr("View on GitHub ↗")
                         onClicked: Qt.openUrlExternally(root.repositoryUrl)
                     }
                     LinkButton {
                         id: licensesLink
                         objectName: "licensesLink"
+                        Layout.preferredHeight: 32
                         text: qsTr("Third-party licences")
                         onClicked: licensesDialog.open()
                     }

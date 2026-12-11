@@ -4,53 +4,53 @@
 <context>
     <name>ConundrumPage</name>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="83"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="87"/>
         <source>Scrambled %1</source>
         <translation>%1 מעורבבות</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="108"/>
-        <location filename="../qml/pages/ConundrumPage.qml" line="108"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="119"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="119"/>
         <source>Random conundrum</source>
         <translation>חידה אקראית</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="112"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="123"/>
         <source>Backspace</source>
         <translation>מחיקה לאחור</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="116"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="127"/>
         <source>Clear</source>
         <translation>נקה</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="124"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="137"/>
         <source>Solve</source>
         <translation>פתור</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="135"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="178"/>
         <source>Solution</source>
         <translation>פתרון</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="157"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="207"/>
         <source>Also valid: %1</source>
         <translation>תקין גם: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="177"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="228"/>
         <source>Enter all %1 letters, then press Solve.</source>
         <translation>הזן את %1 האותיות, ולאחר מכן לחץ על פתור.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="179"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="230"/>
         <source>Press Solve to reveal the solution.</source>
         <translation>לחץ על פתור כדי לחשוף את הפתרון.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="180"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="231"/>
         <source>No single word in the list uses these letters.</source>
         <translation>אף מילה ברשימה אינה משתמשת באותיות אלה.</translation>
     </message>
@@ -58,43 +58,43 @@
 <context>
     <name>LettersPage</name>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="87"/>
+        <location filename="../qml/pages/LettersPage.qml" line="91"/>
         <source>%1 letters</source>
         <translation>%1 אותיות</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="112"/>
-        <location filename="../qml/pages/LettersPage.qml" line="112"/>
+        <location filename="../qml/pages/LettersPage.qml" line="123"/>
+        <location filename="../qml/pages/LettersPage.qml" line="123"/>
         <source>Random rack</source>
         <translation>אותיות אקראיות</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="116"/>
+        <location filename="../qml/pages/LettersPage.qml" line="127"/>
         <source>Backspace</source>
         <translation>מחיקה לאחור</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="120"/>
+        <location filename="../qml/pages/LettersPage.qml" line="131"/>
         <source>Clear</source>
         <translation>נקה</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="128"/>
+        <location filename="../qml/pages/LettersPage.qml" line="141"/>
         <source>Solve</source>
         <translation>פתור</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="136"/>
+        <location filename="../qml/pages/LettersPage.qml" line="149"/>
         <source>Longest words</source>
         <translation>המילים הארוכות ביותר</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="137"/>
+        <location filename="../qml/pages/LettersPage.qml" line="150"/>
         <source>Longest word</source>
         <translation>המילה הארוכה ביותר</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/LettersPage.qml" line="138"/>
+        <location filename="../qml/pages/LettersPage.qml" line="151"/>
         <source>%n letter(s)</source>
         <translation>
             <numerusform>אות אחת</numerusform>
@@ -102,17 +102,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="173"/>
+        <location filename="../qml/pages/LettersPage.qml" line="215"/>
         <source>All valid words</source>
         <translation>כל המילים התקינות</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="176"/>
+        <location filename="../qml/pages/LettersPage.qml" line="221"/>
         <source>showing %1 of %2</source>
         <translation>מוצגות %1 מתוך %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/LettersPage.qml" line="177"/>
+        <location filename="../qml/pages/LettersPage.qml" line="222"/>
         <source>%n found</source>
         <translation>
             <numerusform>נמצאה אחת</numerusform>
@@ -120,7 +120,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/LettersPage.qml" line="190"/>
+        <location filename="../qml/pages/LettersPage.qml" line="252"/>
         <source>%n letter(s) (%1)</source>
         <translation>
             <numerusform>אות אחת (%1)</numerusform>
@@ -128,22 +128,22 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="191"/>
+        <location filename="../qml/pages/LettersPage.qml" line="254"/>
         <source>showing %1</source>
         <translation>מוצגות %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="227"/>
+        <location filename="../qml/pages/LettersPage.qml" line="322"/>
         <source>No words %1+ letters long. Try a random rack.</source>
         <translation>אין מילים באורך %1 אותיות או יותר. נסה אותיות אקראיות.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="229"/>
+        <location filename="../qml/pages/LettersPage.qml" line="324"/>
         <source>Press Solve to find words.</source>
         <translation>לחץ על פתור כדי למצוא מילים.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="230"/>
+        <location filename="../qml/pages/LettersPage.qml" line="325"/>
         <source>Type or tap %1 letters, then press Solve.</source>
         <translation>הקלד או הקש %1 אותיות, ולאחר מכן לחץ על פתור.</translation>
     </message>
@@ -222,7 +222,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="94"/>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="101"/>
         <source>Conundrum</source>
         <translation>חידה</translation>
     </message>
@@ -233,7 +233,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="95"/>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="101"/>
         <source>Settings</source>
         <translation>הגדרות</translation>
     </message>
@@ -243,27 +243,27 @@
         <translation>כוונן את הפותר ואת אופן הצגת התוצאות.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="168"/>
+        <location filename="../qml/Main.qml" line="149"/>
         <source>Countdown</source>
         <translation>Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="169"/>
+        <location filename="../qml/Main.qml" line="150"/>
         <source>SOLVER</source>
         <translation>פותר</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="193"/>
+        <location filename="../qml/Main.qml" line="161"/>
         <source>%1 words loaded</source>
         <translation>%1 מילים נטענו</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="194"/>
+        <location filename="../qml/Main.qml" line="162"/>
         <source>Loading…</source>
         <translation>טוען…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="213"/>
+        <location filename="../qml/Main.qml" line="182"/>
         <source>dirty</source>
         <translation>לא מחויב</translation>
     </message>
@@ -276,59 +276,59 @@
         <translation>ששת המספרים שלך</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="223"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="239"/>
         <source>Target</source>
         <translation>יעד</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="261"/>
-        <location filename="../qml/pages/NumbersPage.qml" line="261"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="293"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="293"/>
         <source>Random game</source>
         <translation>משחק אקראי</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="265"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="297"/>
         <source>Backspace</source>
         <translation>מחיקה לאחור</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="269"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="302"/>
         <source>Clear</source>
         <translation>נקה</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="277"/>
-        <location filename="../qml/pages/NumbersPage.qml" line="345"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="312"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="450"/>
         <source>Solving…</source>
         <translation>פותר…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="277"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="312"/>
         <source>Solve</source>
         <translation>פתור</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="285"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="341"/>
         <source>Best result</source>
         <translation>התוצאה הטובה ביותר</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="306"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="351"/>
         <source>Exact</source>
         <translation>מדויק</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="306"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="351"/>
         <source>%1 away</source>
         <translation>במרחק %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="318"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="365"/>
         <source>Working</source>
         <translation>מהלך הפתרון</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/NumbersPage.qml" line="364"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="472"/>
         <source>Choose %n more number(s), then set a target.</source>
         <translation>
             <numerusform>בחר עוד מספר אחד, ולאחר מכן קבע יעד.</numerusform>
@@ -336,17 +336,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="366"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="474"/>
         <source>Enter a 3-digit target (100–999), then press Solve.</source>
         <translation>הזן יעד בן 3 ספרות (100–999), ולאחר מכן לחץ על פתור.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="368"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="476"/>
         <source>Target must be between 100 and 999.</source>
         <translation>היעד חייב להיות בין 100 ל-999.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="369"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="477"/>
         <source>Press Solve to see the best result.</source>
         <translation>לחץ על פתור כדי לראות את התוצאה הטובה ביותר.</translation>
     </message>
@@ -385,152 +385,162 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="58"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="119"/>
         <source>Appearance</source>
         <translation>מראה</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="73"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="134"/>
         <source>Theme</source>
         <translation>ערכת נושא</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="74"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="135"/>
         <source>Applies across the whole window.</source>
         <translation>חל על כל החלון.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="81"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="142"/>
         <source>Light</source>
         <translation>בהיר</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="81"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="142"/>
         <source>Dark</source>
         <translation>כהה</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="81"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="142"/>
         <source>System</source>
         <translation>מערכת</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="98"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="159"/>
+        <source>Reduce motion</source>
+        <translation>הפחתת תנועה</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="160"/>
+        <source>Turn off animations and effects.</source>
+        <translation>כיבוי אנימציות ואפקטים.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="190"/>
         <source>Language</source>
         <translation>שפה</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="109"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="201"/>
         <source>Display language</source>
         <translation>שפת התצוגה</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="110"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="202"/>
         <source>Changes menus, labels and messages across the app.</source>
         <translation>משנה תפריטים, תוויות והודעות בכל האפליקציה.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="276"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="367"/>
         <source>Solver</source>
         <translation>פותר</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="288"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="379"/>
         <source>Minimum word length</source>
         <translation>אורך מילה מינימלי</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="289"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="380"/>
         <source>Shortest words shown in the letters game.</source>
         <translation>המילים הקצרות ביותר המוצגות במשחק האותיות.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="295"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
         <source>3+</source>
         <translation>3+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="295"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
         <source>4+</source>
         <translation>4+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="295"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
         <source>5+</source>
         <translation>5+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="312"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="403"/>
         <source>Flag when no exact answer</source>
         <translation>סמן כאשר אין פתרון מדויק</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="313"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="404"/>
         <source>Highlight the closest result in the numbers game.</source>
         <translation>הדגש את התוצאה הקרובה ביותר במשחק המספרים.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="376"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="436"/>
         <source>Max words shown</source>
         <translation>מספר מילים מרבי להצגה</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="377"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="437"/>
         <source>Cap the letters-game result list.</source>
         <translation>הגבל את רשימת התוצאות של משחק האותיות.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="437"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="505"/>
         <source>Dictionary</source>
         <translation>מילון</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="444"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="512"/>
         <source>Word list</source>
         <translation>רשימת מילים</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="465"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="533"/>
         <source>Swap the built-in dictionary for your custom words.txt list.</source>
         <translation>החלף את המילון המובנה ברשימת words.txt מותאמת אישית.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="543"/>
         <source>Default</source>
         <translation>ברירת מחדל</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="543"/>
         <source>Custom</source>
         <translation>מותאם אישית</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="500"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="568"/>
         <source>About</source>
         <translation>אודות</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="537"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="607"/>
         <source>%1 words loaded</source>
         <translation>%1 מילים נטענו</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="538"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="608"/>
         <source>Loading…</source>
         <translation>טוען…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="555"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="627"/>
         <source>dirty</source>
         <translation>לא מחויב</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="566"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="645"/>
         <source>View on GitHub ↗</source>
         <translation>צפה ב-GitHub ↗</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="572"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="652"/>
         <source>Third-party licences</source>
         <translation>רישיונות צד שלישי</translation>
     </message>

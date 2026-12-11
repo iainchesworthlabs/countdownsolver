@@ -97,7 +97,8 @@ ApplicationWindow {
     // Shared by the sidebar's NavItem repeater and the mobile BottomTabBar,
     // so the two navigation UIs can never drift out of sync.
     readonly property var navTabs: [
-        [qsTr("Numbers"), "12"], [qsTr("Letters"), "Aa"], [qsTr("Conundrum"), "?"], [qsTr("Settings"), "≡"]
+        [qsTr("Numbers"), "12", "numbers"], [qsTr("Letters"), "Aa", "letters"],
+        [qsTr("Conundrum"), "?", "conundrum"], [qsTr("Settings"), "≡", "settings"]
     ]
 
     // The insets of the screen's unsafe areas: the status bar and the notch or
@@ -138,82 +139,49 @@ ApplicationWindow {
             spacing: 0
 
             // ---------- sidebar ----------
-            Rectangle {
+            SideRail {
                 visible: formFactor === FormFactor.desktop || formFactor === FormFactor.tabletLandscape
                 Layout.preferredWidth: 214
                 Layout.fillHeight: true
-                color: Theme.sidebar
+                tabs: win.navTabs
+                currentIndex: win.currentIndex
+                onTabActivated: index => win.currentIndex = index
+                brandTop: qsTr("Countdown")
+                brandBottom: qsTr("SOLVER")
 
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.margins: 12
-                    spacing: 3
-
-                    RowLayout {
-                        Layout.leftMargin: 6
-                        Layout.topMargin: 6
-                        Layout.bottomMargin: 12
-                        spacing: 11
-                        Rectangle {
-                            width: 34; height: 34; radius: 9
-                            color: Theme.accent
-                            Text {
-                                anchors.centerIn: parent; text: "C"
-                                color: Theme.accentInk; font.family: Theme.mono
-                                font.pixelSize: 15; font.weight: Font.Bold
-                            }
-                        }
-                        ColumnLayout {
-                            spacing: 2
-                            Text { text: qsTr("Countdown"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: 15; font.weight: Font.Bold }
-                            Text { text: qsTr("SOLVER"); color: Theme.faint; font.family: Theme.mono; font.pixelSize: 11; font.letterSpacing: 1 }
-                        }
-                    }
-
-                    Repeater {
-                        model: win.navTabs
-                        delegate: NavItem {
-                            Layout.fillWidth: true
-                            text: modelData[0]
-                            glyph: modelData[1]
-                            active: win.currentIndex === index
-                            onClicked: win.currentIndex = index
-                        }
-                    }
-
-                    Item { Layout.fillHeight: true }
-                    Rectangle { Layout.fillWidth: true; height: 1; color: Theme.border }
+                Rectangle { Layout.fillWidth: true; implicitHeight: Theme.outline; color: Theme.line }
+                Text {
+                    Layout.topMargin: 6
+                    Layout.fillWidth: true
+                    // Reading solver.dictionariesReady (a real NOTIFYing
+                    // property) in this binding is what makes it re-evaluate
+                    // once the deferred load finishes - dictionaryWordCount()
+                    // alone is a plain invokable call QML can't track.
+                    text: solver.dictionariesReady
+                          ? qsTr("%1 words loaded").arg(Number(solver.dictionaryWordCount()).toLocaleString(Qt.locale(), "f", 0))
+                          : qsTr("Loading…")
+                    color: Theme.faint; font.family: Theme.sans; font.pixelSize: 12; font.weight: Font.DemiBold
+                    wrapMode: Text.WordWrap
+                    horizontalAlignment: Text.AlignLeft
+                }
+                RowLayout {
+                    spacing: 6
                     Text {
-                        Layout.topMargin: 8; Layout.leftMargin: 8
-                        // Reading solver.dictionariesReady (a real NOTIFYing
-                        // property) in this binding is what makes it re-evaluate
-                        // once the deferred load finishes - dictionaryWordCount()
-                        // alone is a plain invokable call QML can't track.
-                        text: solver.dictionariesReady
-                              ? qsTr("%1 words loaded").arg(Number(solver.dictionaryWordCount()).toLocaleString(Qt.locale(), "f", 0))
-                              : qsTr("Loading…")
-                        color: Theme.faint; font.family: Theme.mono; font.pixelSize: 11
+                        text: "v" + solver.shortVersion()
+                        color: Theme.faint; font.family: Theme.sans; font.pixelSize: 12; font.weight: Font.DemiBold
                     }
-                    RowLayout {
-                        Layout.leftMargin: 8
-                        Layout.topMargin: 2
-                        spacing: 6
+                    Rectangle {
+                        visible: solver.isDirty()
+                        implicitHeight: 16; implicitWidth: dirtyLabel.implicitWidth + 12
+                        color: Theme.warnBg
+                        border.width: 1
+                        border.color: Theme.brightInk
                         Text {
-                            text: "v" + solver.shortVersion()
-                            color: Theme.faint; font.family: Theme.mono; font.pixelSize: 11
-                        }
-                        Rectangle {
-                            visible: solver.isDirty()
-                            radius: 7
-                            implicitHeight: 15; implicitWidth: dirtyLabel.implicitWidth + 12
-                            color: Theme.warnBg
-                            Text {
-                                id: dirtyLabel
-                                anchors.centerIn: parent
-                                text: qsTr("dirty")
-                                color: Theme.warnInk; font.family: Theme.mono
-                                font.pixelSize: 9; font.weight: Font.DemiBold
-                            }
+                            id: dirtyLabel
+                            anchors.centerIn: parent
+                            text: qsTr("dirty")
+                            color: Theme.warnInk; font.family: Theme.sans
+                            font.pixelSize: 10; font.weight: Font.Bold
                         }
                     }
                 }
@@ -242,19 +210,30 @@ ApplicationWindow {
                 ColumnLayout {
                     Layout.fillWidth: true
                     visible: formFactor !== FormFactor.phoneLandscape
-                    Layout.topMargin: Metrics.compactIndex < 0 ? 24 : Metrics.headerPadding.top[Metrics.compactIndex]
+                    Layout.topMargin: Metrics.compactIndex < 0 ? (Theme.rtlScript ? 12 : 24)
+                                                                 : Metrics.headerPadding.top[Metrics.compactIndex]
                     Layout.leftMargin: Metrics.compactIndex < 0 ? 24 : Metrics.headerPadding.side[Metrics.compactIndex]
                     Layout.rightMargin: Metrics.compactIndex < 0 ? 24 : Metrics.headerPadding.side[Metrics.compactIndex]
                     Layout.bottomMargin: Metrics.compactIndex < 0 ? 8 : Metrics.headerPadding.bottom[Metrics.compactIndex]
-                    spacing: 4
+                    spacing: 0
                     Text {
-                        text: win.pages[win.currentIndex].title; color: Theme.ink; font.family: Theme.sans
-                        font.pixelSize: Metrics.compactIndex < 0 ? 22 : Metrics.headerTitle.font[Metrics.compactIndex]
-                        font.weight: Font.Bold
+                        Layout.fillWidth: true
+                        text: win.pages[win.currentIndex].title; color: Theme.ink; font.family: Theme.heading
+                        font.pixelSize: Metrics.compactIndex < 0 ? Theme.sizeTitleWide : Metrics.headerTitle.font[Metrics.compactIndex]
+                        font.weight: Theme.headingWeight
+                        font.italic: Theme.leanHeadings
+                        font.capitalization: Font.AllUppercase
+                        lineHeight: Theme.tightLine
+                        horizontalAlignment: Text.AlignLeft
+                        elide: Text.ElideRight
                     }
                     Text {
+                        Layout.fillWidth: true
                         text: win.pages[win.currentIndex].sub; color: Theme.muted; font.family: Theme.sans
                         font.pixelSize: Metrics.compactIndex < 0 ? 14 : Metrics.headerSubtitle.font[Metrics.compactIndex]
+                        lineHeight: Theme.rtlScript ? 0.85 : 1.0
+                        horizontalAlignment: Text.AlignLeft
+                        wrapMode: Text.WordWrap
                     }
                 }
 
