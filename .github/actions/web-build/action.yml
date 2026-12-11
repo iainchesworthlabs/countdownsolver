@@ -27,9 +27,11 @@ runs:
     - name: Set up Qt (desktop kit)
       uses: iainchesworthlabs/icl-common-infra/actions/setup-qt@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
 
+    # Each setup-qt run sets QT_ROOT_DIR, so each path is kept as a step output.
     - name: Remember the desktop kit
+      id: host
       shell: bash
-      run: echo "COUNTDOWN_HOST_QT=$QT_ROOT_DIR" >> "$GITHUB_ENV"
+      run: echo "root=$QT_ROOT_DIR" >> "$GITHUB_OUTPUT"
 
     - name: Set up Qt (WebAssembly kit, single-threaded)
       uses: iainchesworthlabs/icl-common-infra/actions/setup-qt@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
@@ -39,8 +41,9 @@ runs:
         arch: wasm_singlethread
 
     - name: Remember the WebAssembly kit
+      id: wasm
       shell: bash
-      run: echo "COUNTDOWN_QT_WASM_ROOT=$QT_ROOT_DIR" >> "$GITHUB_ENV"
+      run: echo "root=$QT_ROOT_DIR" >> "$GITHUB_OUTPUT"
 
     - name: Install Emscripten
       uses: iainchesworthlabs/icl-common-infra/actions/setup-emscripten@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
@@ -50,11 +53,17 @@ runs:
 
     - name: Configure
       shell: bash
-      run: ICL_QT_ROOT="$COUNTDOWN_HOST_QT" cmake --preset wasm-release
+      env:
+        ICL_QT_ROOT: ${{ steps.host.outputs.root }}
+        COUNTDOWN_QT_WASM_ROOT: ${{ steps.wasm.outputs.root }}
+      run: cmake --preset wasm-release
 
     - name: Build
       shell: bash
-      run: ICL_QT_ROOT="$COUNTDOWN_HOST_QT" cmake --build --preset wasm-release
+      env:
+        ICL_QT_ROOT: ${{ steps.host.outputs.root }}
+        COUNTDOWN_QT_WASM_ROOT: ${{ steps.wasm.outputs.root }}
+      run: cmake --build --preset wasm-release
 
     - name: Report the size
       shell: bash
