@@ -20,9 +20,9 @@ add_executable(countdown_unit_tests
 target_link_libraries(countdown_unit_tests
     PRIVATE
         countdown::solver
-        countdown::warnings
+        icl::warnings
         countdown::sanitizers
-        countdown::coverage
+        icl::coverage
         Catch2::Catch2WithMain)
 
 countdown_deploy_sanitizer_runtime(countdown_unit_tests)
@@ -47,9 +47,9 @@ target_compile_definitions(countdown_integration_tests PRIVATE
 target_link_libraries(countdown_integration_tests
     PRIVATE
         countdown::solver
-        countdown::warnings
+        icl::warnings
         countdown::sanitizers
-        countdown::coverage
+        icl::coverage
         Catch2::Catch2WithMain)
 
 countdown_deploy_sanitizer_runtime(countdown_integration_tests)
@@ -79,7 +79,7 @@ target_compile_definitions(countdown_benchmark_tests PRIVATE
 target_link_libraries(countdown_benchmark_tests
     PRIVATE
         countdown::solver
-        countdown::warnings
+        icl::warnings
         Catch2::Catch2WithMain)
 
 # ---------------------------------------------------------------------------
@@ -142,9 +142,9 @@ if(COUNTDOWN_BUILD_APP)
             # would let the linker silently drop it - see the qt_add_resources
             # comment in src/app/CMakeLists.txt.
             $<LINK_LIBRARY:WHOLE_ARCHIVE,countdownsolver_core>
-            countdown::warnings
+            icl::warnings
             countdown::sanitizers
-            countdown::coverage
+            icl::coverage
             Qt6::Test)
 
     countdown_deploy_sanitizer_runtime(countdownsolver_tests)
@@ -221,9 +221,9 @@ if(COUNTDOWN_BUILD_APP)
             # src/app/CMakeLists.txt for why plain linking silently drops them.
             $<LINK_LIBRARY:WHOLE_ARCHIVE,countdownsolver_core>
             $<LINK_LIBRARY:WHOLE_ARCHIVE,countdownsolver_qml>
-            countdown::warnings
+            icl::warnings
             countdown::sanitizers
-            countdown::coverage
+            icl::coverage
             Qt6::QuickTest
             Qt6::Quick
             Qt6::Gui
