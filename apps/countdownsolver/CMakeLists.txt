@@ -444,6 +444,12 @@ if(ANDROID)
         QT_ANDROID_PACKAGE_NAME "${COUNTDOWN_APPLICATION_ID}"
         QT_ANDROID_MIN_SDK_VERSION 28
         QT_ANDROID_TARGET_SDK_VERSION 36)
+    # Google Play refuses a bundle whose versionCode it has already seen, and Qt's default
+    # is 1. The release workflow passes the number of its run, which only grows.
+    if(COUNTDOWN_BUILD_NUMBER)
+        set_target_properties(countdownsolver PROPERTIES
+            QT_ANDROID_VERSION_CODE "${COUNTDOWN_BUILD_NUMBER}")
+    endif()
 endif()
 
 # The bundle identifier, the version and the copyright line of the macOS and iOS bundles.
@@ -484,6 +490,15 @@ if(IOS)
         "${CMAKE_CURRENT_SOURCE_DIR}/platform/ios/Assets.xcassets")
     set_source_files_properties(
         "${CMAKE_CURRENT_SOURCE_DIR}/platform/ios/Assets.xcassets"
+        PROPERTIES MACOSX_PACKAGE_LOCATION "Resources")
+
+    # Apple's privacy manifest (no tracking, no collected data, and the required-reason
+    # APIs Qt's static build uses). On iOS the Resources location is the bundle root, which
+    # is where App Store Connect looks for the app's own manifest.
+    target_sources(countdownsolver PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/platform/ios/PrivacyInfo.xcprivacy")
+    set_source_files_properties(
+        "${CMAKE_CURRENT_SOURCE_DIR}/platform/ios/PrivacyInfo.xcprivacy"
         PROPERTIES MACOSX_PACKAGE_LOCATION "Resources")
 
     # Code signing is disabled project-wide by default (see the ios-base
