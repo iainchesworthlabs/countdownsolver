@@ -19,7 +19,7 @@ case "$(uname -s)" in
     *) echo "Unsupported host: $(uname -s)" >&2; exit 1 ;;
 esac
 
-python3 -m pip install --quiet --require-hashes -r "$SCRIPT_DIR/requirements-qt.txt"
+python3 -m pip install --quiet --require-hashes -r "$SCRIPT_DIR/../requirements/qt.txt"
 python3 -m aqt install-qt "$HOST" desktop "$QT_VERSION" "$ARCH" --outputdir "$OUT_DIR"
 
 echo

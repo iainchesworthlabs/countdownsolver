@@ -57,7 +57,7 @@ missing instead of showing a result.
   inexact Numbers results with the "N away" badge, and a max-results
   slider to cap how many Letters words are shown.
 - **Dictionary** — switch between the bundled sample word list and the
-  full ~122k-word dictionary. To use your own word list entirely, see
+  full ~140k-word dictionary. To use your own word list entirely, see
   [Using your own word list](getting-started.md#using-your-own-word-list).
 - **About** — the version, a link to the source on GitHub, and **Third-party
   licences** for the libraries and fonts bundled with the app.
@@ -109,4 +109,4 @@ Sans CJK) if the characters show as empty boxes.
 
 Numbers shown in the interface — the word count in the sidebar, for example —
 are formatted for the display language, not for your operating system's
-region: `122,160` in English, `122.160` in German.
+region: `140,425` in English, `140.425` in German.

@@ -148,42 +148,57 @@
 <context>
     <name>LicensesDialog</name>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="28"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="31"/>
         <source>Application framework and GUI toolkit (Core, Gui, Quick, QuickControls2, Concurrent).</source>
         <translation>アプリケーションフレームワークおよびGUIツールキット (Core、Gui、Quick、QuickControls2、Concurrent)。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="35"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="38"/>
         <source>Bundled font used for the app&apos;s text in Latin script.</source>
         <translation>アプリのラテン文字のテキストに使用する同梱フォントです。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="42"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="45"/>
         <source>Bundled font used for headings, numbers and tiles.</source>
         <translation>見出し、数字、タイルに使用する同梱フォントです。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="49"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="52"/>
         <source>Bundled font providing Arabic script coverage for the Arabic display language.</source>
         <translation>表示言語がアラビア語のときにアラビア文字を表示するための同梱フォント。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="56"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="59"/>
         <source>Bundled font providing Hebrew script coverage for the Hebrew and Yiddish display languages.</source>
         <translation>表示言語がヘブライ語とイディッシュ語のときにヘブライ文字を表示するための同梱フォント。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="76"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="66"/>
+        <source>The English word list, including words from the UK Advanced Cryptics Dictionary.</source>
+        <translation>英語の単語リスト。UK Advanced Cryptics Dictionary の単語を含みます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="88"/>
         <source>Third-party licences</source>
         <translation>サードパーティのライセンス</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="77"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="89"/>
         <source>Libraries bundled with Countdown Solver.</source>
         <translation>Countdown Solver に同梱されているライブラリ。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="133"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="139"/>
+        <source>Hide licence text</source>
+        <translation>ライセンス本文を隠す</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="139"/>
+        <source>Show licence text</source>
+        <translation>ライセンス本文を表示</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="171"/>
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
@@ -592,17 +607,17 @@
 <context>
     <name>countdown::app::Solver</name>
     <message>
-        <location filename="../solver.cpp" line="485"/>
+        <location filename="../solver.cpp" line="495"/>
         <source>A custom dictionary is available.</source>
         <translation>カスタム辞書を利用できます。</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="488"/>
+        <location filename="../solver.cpp" line="498"/>
         <source>A words.txt file was found in the config folder, but it contained no usable words.</source>
         <translation>設定フォルダーに words.txt が見つかりましたが、使える単語が含まれていませんでした。</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="491"/>
+        <location filename="../solver.cpp" line="501"/>
         <source>Add a words.txt file to the config folder to enable a custom dictionary.</source>
         <translation>カスタム辞書を使うには、設定フォルダーに words.txt を追加してください。</translation>
     </message>

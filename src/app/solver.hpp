@@ -28,7 +28,7 @@ public:
     // default, and what every existing call site gets) loads synchronously
     // during construction, same as before this option existed. main.cpp
     // uses kDeferred and calls loadDictionaries() itself once the QML engine
-    // has started, so the ~1.1MB bundled word list is parsed after the
+    // has started, so the ~1.2MB bundled word list is parsed after the
     // window is already on screen rather than before it can appear at all.
     enum class DictionaryLoad { kEager, kDeferred };
 
@@ -92,6 +92,8 @@ public:
     Q_INVOKABLE bool isDirty() const;
     // Qt runtime version ("6.7.2"), for the third-party licenses display.
     Q_INVOKABLE QString qtVersion() const;
+    // The bundled English word list's licence text, for the third-party licences display.
+    Q_INVOKABLE QString wordListNotice() const;
 
     // True once a full word list has been found at <config-dir>/words.txt.
     Q_INVOKABLE bool fullDictionaryAvailable() const;
