@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Countdown Solver: a glass marble on a wooden zig-zag run</title>
+  <defs>
+    <radialGradient id="felt" cx=".38" cy=".25" r=".95">
+      <stop offset="0" stop-color="#37805f"/>
+      <stop offset=".65" stop-color="#215440"/>
+      <stop offset="1" stop-color="#123527"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3d6"/>
+      <stop offset="1" stop-color="#efd29c"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".36" cy=".3" r=".78">
+      <stop offset="0" stop-color="#ffbda6"/>
+      <stop offset=".28" stop-color="#f4572f"/>
+      <stop offset=".74" stop-color="#bd2a0e"/>
+      <stop offset="1" stop-color="#650f03"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="228" fill="#173d2d"/>
+  <rect width="1024" height="1024" rx="228" fill="url(#felt)"/>
+
+  <!-- the run: three ramps with real thickness -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="112">
+    <path d="M196 380 L748 478 L276 650 L828 748" transform="translate(0 70)" stroke="#07180f" stroke-opacity=".45"/>
+    <path d="M196 380 L748 478 L276 650 L828 748" transform="translate(0 46)" stroke="#a8762f"/>
+    <path d="M196 380 L748 478 L276 650 L828 748" transform="translate(0 28)" stroke="#bd8b42"/>
+    <path d="M196 380 L748 478 L276 650 L828 748" stroke="url(#wood)"/>
+    <path d="M196 380 L748 478 L276 650 L828 748" stroke="#caa062" stroke-width="30"/>
+  </g>
+
+  <!-- the marble -->
+  <ellipse cx="404" cy="404" rx="150" ry="42" fill="#3a1a02" opacity=".38" transform="rotate(10 404 404)"/>
+  <circle cx="388" cy="262" r="170" fill="url(#glass)"/>
+  <path d="M268 285 C 340 150, 430 375, 506 238" fill="none" stroke="#ffe3b4" stroke-width="34" stroke-linecap="round" opacity=".9"/>
+  <ellipse cx="326" cy="184" rx="54" ry="32" fill="#fff" opacity=".92" transform="rotate(-34 326 184)"/>
+  <circle cx="466" cy="344" r="17" fill="#ffd3c2" opacity=".75"/>
+
+  <!-- brass peg at the finish -->
+  <circle cx="828" cy="742" r="34" fill="#8d6417"/>
+  <circle cx="828" cy="730" r="34" fill="#f2c452"/>
+  <circle cx="817" cy="719" r="11" fill="#fff3c4"/>
+</svg>

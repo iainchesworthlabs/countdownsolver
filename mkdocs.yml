@@ -5,6 +5,11 @@ repo_url: https://github.com/iainchesworthlabs/countdownsolver
 repo_name: iainchesworthlabs/countdownsolver
 edit_uri: edit/develop/docs/
 
+# The design mock-ups are plain HTML pages, copied to the site as they are. Their Markdown notes
+# are read in the repository; a README.md beside index.html would otherwise take its place.
+exclude_docs: |
+  /design/directions/**/*.md
+
 theme:
   name: material
   logo: assets/logo.svg
