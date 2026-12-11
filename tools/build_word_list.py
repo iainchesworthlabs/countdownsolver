@@ -9,7 +9,7 @@ Without --archive the release is downloaded from SourceForge. Either way its SHA
 match, and its files are read from the archive without being unpacked or run. --check writes
 nothing and fails if a committed file differs from what the archive produces.
 
-The filter is described in src/app/resources/dictionary/README.md. Changing it, or the SCOWL
+The filter is described in apps/countdownsolver/resources/dictionary/README.md. Changing it, or the SCOWL
 release, changes the game's answers.
 """
 
@@ -30,7 +30,7 @@ URL = f"https://downloads.sourceforge.net/wordlist/scowl-{VERSION}.tar.gz"
 SHA256 = "5587667caa20c4891390c2d42dbb4d5c4c3f41bee77af1457ece3ba23fb859cc"
 
 ROOT = Path(__file__).resolve().parent.parent
-WORDS = ROOT / "src/app/resources/dictionary/words_en.txt"
+WORDS = ROOT / "apps/countdownsolver/resources/dictionary/words_en.txt"
 NOTICE = ROOT / "LICENSES/LicenseRef-SCOWL.txt"
 
 # British spelling, both -ise and -ize, with the common variants. SCOWL files proper names,

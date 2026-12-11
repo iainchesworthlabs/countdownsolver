@@ -14,7 +14,7 @@ Checks: >
   -cppcoreguidelines-pro-bounds-array-to-pointer-decay
 
 WarningsAsErrors: ''
-HeaderFilterRegex: 'src/(lib|app)/.*'
+HeaderFilterRegex: '(libs/solver|apps/countdownsolver)/.*'
 FormatStyle: file
 
 CheckOptions:
@@ -23,8 +23,8 @@ CheckOptions:
   # locals, parameters, namespaces and struct fields are lower_case; private and
   # protected members end in an underscore; constants at namespace or class scope
   # are kCamelCase and local constants are lower_case; macros are UPPER_CASE. The
-  # Qt-facing code under src/app is camelCase (src/app/.clang-tidy).
-  # Enumerators are lower_case in the library (src/lib) and kCamelCase in the one
+  # Qt-facing code under apps/countdownsolver is camelCase (apps/countdownsolver/.clang-tidy).
+  # Enumerators are lower_case in the library (libs/solver) and kCamelCase in the one
   # enum of the app, so the check accepts both and a new enum follows its neighbours.
   # The version and git constants of the generated version.hpp are lower_case, and
   # max_v and min_v are variable templates named like the standard library's _v ones.

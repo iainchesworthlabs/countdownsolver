@@ -2,7 +2,7 @@
 
 This page is the plan for moving Countdown Solver into the `iainchesworthlabs` organisation and bringing it in line with the organisation's C++ standard (`icl-common-infra/docs/standard.md`). It is kept up to date until the work is finished, then removed.
 
-Countdown Solver is a working project, not a port. Its naming, code layout and design choices stay. The standard's branching, CI structure, release tooling, repository settings, licensing, identifiers and dependency handling apply.
+Countdown Solver is a working project, not a port. Its naming and design choices stay. The standard's branching, CI structure, release tooling, repository settings, licensing, identifiers and dependency handling apply.
 
 Status: most of the work has merged. The repository was transferred on 2026-10-28 and the settings were applied in two parts, the second (the D1 rulesets and the default branch) on 2026-10-29. The release workflow has had a dry run without a tag. The iOS TestFlight job is written and switched off until the Apple steps below are done. The last column of the table below says which pull requests have merged.
 
@@ -21,7 +21,7 @@ Status: most of the work has merged. The repository was transferred on 2026-10-2
 | Runner images | CI on `ubuntu-26.04`, `macos-26` and `windows-2025-vs2026` | Replaces `ubuntu-24.04` and `macos-15`. |
 | Linux package | Qt bundled in the package; built on an `ubuntu-24.04` image with GCC 16 from the toolchain PPA; `check-glibc-floor` and a libstdc++ floor check | The package must start on Ubuntu 24.04 and Debian 13 (glibc 2.39). Same arrangement as Cubeulator. |
 | Compiler floor | GCC 16, Clang 23, MSVC 19.51 and 19.52 | Replaces GCC 15 and Clang 21. |
-| Layout | `src/lib` and `src/app` stay | The standard's `libs/` and `apps/` layout is not adopted. |
+| Layout | `libs/solver` and `apps/countdownsolver` | The first choice kept `src/lib` and `src/app`; on 2026-12-11 the owner chose the standard's layout. |
 | Code conventions | The repository's own `.clang-format`; naming written into `.clang-tidy` as measured | No renames, no change of brace style. |
 | Copyright line | `Copyright (C) 2026 Iain Chesworth` | Licence stays `GPL-3.0-or-later`. |
 | Languages | English, French, Spanish, German, Hebrew, Yiddish, Arabic, Japanese, Simplified Chinese (`zh_CN`) | Japanese and Simplified Chinese are new and not yet added. |

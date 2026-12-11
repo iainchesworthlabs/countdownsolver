@@ -1,6 +1,6 @@
 # Engine requirements
 
-The library work the [product specification](spec.md) needs, all in `src/lib` (`countdown::solver`). Each item can be
+The library work the [product specification](spec.md) needs, all in `libs/solver` (`countdown::solver`). Each item can be
 built test-first; its acceptance criteria are the tests to write.
 
 ## Ground rules
@@ -17,7 +17,7 @@ built test-first; its acceptance criteria are the tests to write.
 
 One numbers solution (the first closest found), every word in a rack, every anagram, per-language alphabets with letter
 weights and vowel and consonant splits. There is no answer checking, scoring, difficulty, enumeration of solutions or
-seeded generation in the library. Random racks and conundrums are made in `src/app/solver.cpp` and random numbers games
+seeded generation in the library. Random racks and conundrums are made in `apps/countdownsolver/solver.cpp` and random numbers games
 in `NumbersPage.qml`, none of them reproducible.
 
 ## E1. Reproducible random numbers
@@ -208,7 +208,7 @@ Measured single-threaded in a release build, with the English list. "Phone" is a
 
 Accept when:
 
-- `tests/benchmark` covers each timed row with fixed worst-case inputs.
+- `libs/solver/bench` covers each timed row with fixed worst-case inputs.
 - On a desktop CI machine each takes less than a fifth of the phone budget, as a stand-in until the figures are
   measured on a phone and in a browser. The session records the measurements.
 

@@ -17,7 +17,7 @@ class ApplicationId(unittest.TestCase):
         match = re.search(r'set\(COUNTDOWN_APPLICATION_ID "([^"]+)"\)', cmake)
         self.assertIsNotNone(match, "CMakeLists.txt does not set COUNTDOWN_APPLICATION_ID")
         wanted = match.group(1)
-        for script in ("packaging/ios/verify_app.sh", "packaging/linux/check-package.sh"):
+        for script in ("apps/countdownsolver/packaging/ios/verify_app.sh", "apps/countdownsolver/packaging/linux/check-package.sh"):
             text = (ROOT / script).read_text(encoding="utf-8")
             self.assertRegex(text, r'(bundle_id|app_id)="' + re.escape(wanted) + '"', script)
 
