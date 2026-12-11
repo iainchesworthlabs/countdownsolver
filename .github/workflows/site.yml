@@ -1,0 +1,103 @@
+name: Site
+
+# https://iainchesworthlabs.com/countdownsolver/: the pages from docs/, and the web version of the app under app/
+# (docs/web.md, "Hosting"). Runs on a push to the branch `site` and nothing else. That branch is moved only with the
+# release bot's token: by a final release (the job `site` of release.yml) and by publish-site.yml (site files only,
+# after the owner approves). A merge to develop publishes nothing.
+
+on:
+  push:
+    branches: [site]
+
+permissions: {}
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  # A push to `site` may change site files and nothing else, unless it moves the branch to a release.
+  guard:
+    name: Check what the push to site changed
+    permissions:
+      contents: read
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/site-guard.yml@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
+
+  pages:
+    name: Build the pages
+    needs: guard
+    permissions:
+      contents: read
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs.yml@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
+    with:
+      site-artifact: site-pages
+
+  web:
+    name: Build the web app
+    needs: guard
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the web version
+        uses: ./.github/actions/web-build
+
+      - name: Keep the web app
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-app
+          path: build/wasm-release/site
+          if-no-files-found: error
+          retention-days: 7
+
+  assemble:
+    name: Put the site together
+    needs: [pages, web]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - name: Get the pages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-pages
+          path: site
+
+      - name: Get the web app
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-app
+          path: site/app
+
+      - name: Keep the built site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-site
+          path: site
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Deploy site
+    needs: [assemble, guard]
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs-deploy-aws.yml@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
+    with:
+      prefix: countdownsolver
+      production-ref: refs/heads/site
+      # The company stack is in us-east-1; the shared workflow's default is another region.
+      region: us-east-1
+    secrets:
+      DOCS_ROLE_ARN: ${{ secrets.DOCS_ROLE_ARN }}
+      DOCS_PREVIEW_ROLE_ARN: ${{ secrets.DOCS_PREVIEW_ROLE_ARN }}
+      DOCS_BUCKET: ${{ secrets.DOCS_BUCKET }}
+      DOCS_DISTRIBUTION_ID: ${{ secrets.DOCS_DISTRIBUTION_ID }}

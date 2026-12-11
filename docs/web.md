@@ -33,3 +33,18 @@ python3 -m http.server --directory build/wasm-release/site
 
 The WebAssembly is about 12 MB compressed. It is stored as `.wasm.gz` and unpacked by the page, because
 the host does not compress a file that large.
+
+## Hosting
+
+The site is `https://iainchesworthlabs.com/countdownsolver/`: these pages, with the web app under `app/`.
+
+| What | How |
+|---|---|
+| A final release | The `site` job of `release.yml` moves the branch `site` to the tag, which publishes the pages and the app |
+| A change to pages between releases | `publish-site.yml` waits for the owner to approve `site-release`, then copies the files in `tools/docs/site_paths.json` to `site` |
+| The deploy itself | `site.yml`, on a push to `site`: it assumes this repository's role in the company's AWS account (no stored keys) |
+
+The AWS roles (in `icl-site`), the `DOCS_*` secrets, the repository's OIDC subject claim and the `site-release`
+environment are set up. Two rulesets in `.github/rulesets/` still have to be applied: `branch-names`, which
+allows the branch `site`, and `site-publish-only`, which lets only the release bot move it. Until the branch
+exists, nothing is published.
