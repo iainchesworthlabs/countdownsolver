@@ -30,21 +30,21 @@ Dialog {
             licenseUrl: "https://www.gnu.org/licenses/lgpl-3.0.html"
         },
         {
-            name: "IBM Plex Sans",
+            name: "Barlow",
             version: "",
-            summary: qsTr("Bundled font used for the app's default (Latin-script) UI typeface."),
+            summary: qsTr("Bundled font used for the app's text in Latin script."),
             licenseName: "SIL Open Font License, Version 1.1",
             licenseUrl: "https://scripts.sil.org/OFL"
         },
         {
-            name: "IBM Plex Mono",
+            name: "Barlow Condensed",
             version: "",
-            summary: qsTr("Bundled font used for numbers, code-style text, and version/meta labels."),
+            summary: qsTr("Bundled font used for headings, numbers and tiles."),
             licenseName: "SIL Open Font License, Version 1.1",
             licenseUrl: "https://scripts.sil.org/OFL"
         },
         {
-            name: "Noto Sans Arabic",
+            name: "Cairo",
             version: "",
             summary: qsTr("Bundled font providing Arabic script coverage for the Arabic display language."),
             licenseName: "SIL Open Font License, Version 1.1",

@@ -146,3 +146,21 @@ void PreferencesTest::unchangedValuesEmitNothing() {
     QCOMPARE(maxResults.count(), 1);
     QCOMPARE(flagInexact.count(), 1);
 }
+
+void PreferencesTest::reduceMotionIsOffByDefaultAndPersists() {
+    {
+        Preferences preferences;
+        QCOMPARE(preferences.reduceMotion(), false);
+
+        QSignalSpy changed(&preferences, &Preferences::reduceMotionChanged);
+        preferences.setReduceMotion(true);
+        preferences.setReduceMotion(true);
+        QCOMPARE(changed.count(), 1);
+    }
+
+    const QSettings settings;
+    QCOMPARE(settings.value(QStringLiteral("appearance/reduceMotion")).toBool(), true);
+
+    const Preferences restarted;
+    QCOMPARE(restarted.reduceMotion(), true);
+}

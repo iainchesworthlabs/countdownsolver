@@ -185,7 +185,7 @@ Item {
                                 }
                                 // Drawn as two rotated bars rather than a
                                 // Unicode chevron glyph ("⌄") - the bundled
-                                // IBM Plex Sans doesn't carry that glyph, and
+                                // fonts don't carry that glyph, and
                                 // unlike desktop Qt, Android's font engine
                                 // doesn't fall back to a system font for it,
                                 // so it rendered as a tofu box on Android.

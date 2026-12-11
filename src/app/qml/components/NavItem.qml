@@ -61,7 +61,7 @@ Button {
             Layout.maximumHeight: 26
             Layout.alignment: Qt.AlignVCenter
             radius: 7
-            color: control.active ? Theme.accent : Theme.tile
+            color: control.active ? Theme.accent : Theme.panel
             border.width: control.active ? 0 : 1
             border.color: Theme.border
             Text {

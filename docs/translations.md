@@ -88,7 +88,7 @@ that to jump straight to the right area of a large `.ts` file. Strings in
 
 Everything a person reads is `qsTr()`/`tr()`. Two kinds of text are
 deliberately left as they are: **proper names** — library and font names
-(`Qt 6`, `IBM Plex Sans`) and the titles of licences (`SIL Open Font License,
+(`Qt 6`, `Barlow Condensed`) and the titles of licences (`SIL Open Font License,
 Version 1.1` is cited in English whatever the UI language) — and the module
 names inside a translated sentence (`Core`, `Quick`, ...).
 
@@ -114,10 +114,11 @@ things wired up before it's selectable at all:
    fully-translated `.ts`/`.qm`.
 3. If the script is right-to-left, no extra code is needed —
    `LanguageManager` derives layout direction from `QLocale(code)`
-   automatically. If it needs a font `Theme.qml`'s default (IBM Plex
-   Sans) doesn't cover — as Arabic and Hebrew do, via the bundled Noto
-   Sans fonts — add it to `Theme.qml`'s `rtlFonts` map and register it in
-   `main.cpp`.
+   automatically. If it needs a font `Theme.qml`'s default (Barlow, which
+   is Latin only) doesn't cover — as Arabic (Cairo) and Hebrew and Yiddish
+   (Noto Sans Hebrew) do — add it to `Theme.qml`'s `rtlFonts` map, bundle it
+   in `src/app/CMakeLists.txt` and register it in `main.cpp`. Check that the
+   font has every character of the translation and of the word list.
 
 That covers UI chrome. **Gameplay is a separate, bigger step** if you're
 adding a *new* language beyond the six already wired up (French, German,
