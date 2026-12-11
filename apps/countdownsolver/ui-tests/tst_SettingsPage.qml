@@ -170,6 +170,20 @@ TestCase {
         verify(entry.notice.indexOf("LICENSING INFORMATION") >= 0)
     }
 
+    // The French list's licence asks for its notice to travel with it, and it is read from
+    // words_fr.json rather than written into the dialog.
+    function test_licensesDialogCarriesTheFrenchWordListNotice() {
+        const page = createTemporaryObject(pageComponent, testCase)
+        verify(page !== null)
+
+        const entry = page.licensesDialog.entries.filter(function (e) { return e.name.indexOf("Dicollecte") === 0 })[0]
+        verify(entry !== undefined)
+        compare(entry.licenseName, "Mozilla Public License, version 2.0")
+        verify(entry.copyright.indexOf("Olivier R.") >= 0)
+        verify(entry.notice.indexOf("Mozilla Public License") >= 0)
+        verify(entry.notice.indexOf("DICTIONNAIRES ORTHOGRAPHIQUES") >= 0)
+    }
+
     function test_licensesLinkOpensDialog() {
         const page = createTemporaryObject(pageComponent, testCase)
         verify(page !== null)
