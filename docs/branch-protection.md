@@ -34,16 +34,17 @@ feature/* bugfix/* docs/* chore/* ──PR──▶ merge queue ──▶ develo
 | `main-release-only` | `main` | Only the release bot can update it; no deletion or force push. |
 | `tags` | `v*` tags | Tags can't be deleted, moved or re-created; only the owner and the release bot can create one. |
 
-`CI Status` is the one job that stands for the whole build matrix, coverage gate, CodeQL and static checks
+`CI Status` is the one job that stands for the whole build matrix, coverage gate and static checks
 (see `ci.md`), so the list of required checks does not change when a leg is added. `Scan dependency diff` fails on
 a moderate-or-worse known vulnerability a pull request adds in `vcpkg.json` or an Actions dependency.
 
 ## Other scanners (visible-only)
 
-`osv-scanner.yml`, `zizmor.yml`, and `scorecard.yml` upload SARIF to
+`osv-scanner.yml` and `scorecard.yml` upload SARIF to
 **Security → Code scanning** but don't fail PR checks — triage their alerts
 there rather than via a required status check (see each workflow's header
-comment for why). `scorecard.yml`'s branch-protection sub-check scores more
+comment for why). `zizmor` is different: it is part of `CI Status` and reports in
+its job log, once more each week from `zizmor.yml`. `scorecard.yml`'s branch-protection sub-check scores more
 completely with a fine-grained PAT (read-only, "Administration: read") added
 as a repo secret named `SCORECARD_READ_TOKEN`; without it, that one
 sub-check just degrades gracefully instead of failing.
