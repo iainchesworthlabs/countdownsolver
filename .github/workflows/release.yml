@@ -670,3 +670,14 @@ jobs:
       REPO_GPG_PASSPHRASE: ${{ secrets.REPO_GPG_PASSPHRASE }}
       RELEASE_BOT_APP_ID: ${{ secrets.RELEASE_BOT_APP_ID }}
       RELEASE_BOT_PRIVATE_KEY: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+
+  # A final release also moves the branch `site`, which publishes the pages and the web app (site.yml).
+  site:
+    name: Move the site branch
+    needs: [publish]
+    if: ${{ !cancelled() && github.ref_type == 'tag' && !contains(github.ref_name, '-') && needs.publish.result == 'success' }}
+    permissions: {}
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/site-move.yml@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
+    secrets:
+      RELEASE_BOT_APP_ID: ${{ secrets.RELEASE_BOT_APP_ID }}
+      RELEASE_BOT_PRIVATE_KEY: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}

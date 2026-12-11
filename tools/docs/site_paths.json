@@ -1,0 +1,8 @@
+{
+  "comment": "The files that go live between releases (docs/web.md, 'Hosting'). The shared publish-site workflow copies only these from develop to the branch site, and the Site workflow refuses any other change there unless it is a release. publish-site.yml's paths: must be the same list.",
+  "paths": [
+    "docs/**",
+    "mkdocs.yml",
+    "requirements/docs.txt"
+  ]
+}
