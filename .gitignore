@@ -457,3 +457,8 @@ CMakeUserPresets.json
 
 # icl-common-infra scripts checked out by CI (checkout-infra)
 /.icl-infra/
+
+# Package staging and a local Python environment
+/stage/
+/dist/
+.venv/
