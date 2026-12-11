@@ -88,7 +88,7 @@ other platforms' packages ([Releasing](releasing.md)). This needs the following
 **GitHub Secrets** (Settings → Secrets and variables → Actions), which the
 maintainer creates — the workflow never sees or stores the underlying key
 material beyond the lifetime of a single job run. The job runs in the `release`
-environment, so the maintainer approves it before it reaches them:
+environment, which has no required reviewer, so it does not wait for approval:
 
 | Secret | Purpose |
 | --- | --- |
