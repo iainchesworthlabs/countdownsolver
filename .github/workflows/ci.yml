@@ -177,7 +177,7 @@ jobs:
         run: cmake --build --preset ${{ matrix.preset }}
 
       # Re-runs lupdate (via the update_translations target qt_add_translations
-      # generates - see src/app/CMakeLists.txt) against the same sources it
+      # generates - see apps/countdownsolver/CMakeLists.txt) against the same sources it
       # scans at release time, then checks the regenerated .ts files for any
       # <translation type="unfinished"> - lupdate's marker for a <source>
       # string that's new, changed, or was never actually translated. Only
@@ -185,14 +185,14 @@ jobs:
       # Companion to the 'Translations complete' job below, which checks the
       # same marker on the committed files without rebuilding - this one
       # additionally catches a UI string that changed/was added but lupdate
-      # was never re-run to reflect it in src/app/translations.
+      # was never re-run to reflect it in apps/countdownsolver/translations.
       - name: Check translations are up to date
         if: matrix.name == 'Linux (GCC 16)'
         shell: bash
         run: |
           cmake --build --preset ${{ matrix.preset }} --target update_translations
-          if grep -rl 'type="unfinished"' src/app/translations/*.ts; then
-            echo "::error::lupdate found UI text with no finished translation in the file(s) listed above. Translate/review the new or changed <source> entries in src/app/translations and remove type=\"unfinished\" from their <translation> tag." >&2
+          if grep -rl 'type="unfinished"' apps/countdownsolver/translations/*.ts; then
+            echo "::error::lupdate found UI text with no finished translation in the file(s) listed above. Translate/review the new or changed <source> entries in apps/countdownsolver/translations and remove type=\"unfinished\" from their <translation> tag." >&2
             exit 1
           fi
 
@@ -216,13 +216,13 @@ jobs:
           persist-credentials: false
 
       # Fast, build-free companion to 'Check translations are up to date'
-      # above: every <translation> in src/app/translations/*.ts must be
+      # above: every <translation> in apps/countdownsolver/translations/*.ts must be
       # reviewed and marked finished (no type="unfinished" attribute) before
       # it ships. Catches a hand-edited .ts file left unreviewed even when
       # nothing in the QML/C++ sources changed.
       - name: Check for unreviewed/untranslated strings
         run: |
-          if grep -rn 'type="unfinished"' src/app/translations/*.ts; then
+          if grep -rn 'type="unfinished"' apps/countdownsolver/translations/*.ts; then
             echo "::error::Found translation(s) marked unfinished (listed above). Translate/review them and remove type=\"unfinished\" from the <translation> tag before merging." >&2
             exit 1
           fi
@@ -418,14 +418,15 @@ jobs:
           QT_QPA_PLATFORM: offscreen
         run: ctest --preset linux-gcc-coverage
 
-      # Line/branch coverage, measured per component (src/lib and src/app) and held to
+      # Line/branch coverage, measured per component (libs/solver and apps/countdownsolver) and held to
       # the floors in tools/coverage-floors.json by the shared gate. main.cpp is
       # excluded as a thin, argv-parsing entry point with no own test main; the
       # non-Linux platform implementations are simply never compiled on this runner,
       # so they don't appear in the report.
       - name: Coverage report
         run: >
-          gcovr --root . --filter 'src/.*' --exclude 'src/app/main\.cpp'
+          gcovr --root . --filter 'libs/.*' --filter 'apps/.*'
+          --exclude '.*/(tests|ui-tests|fuzz|bench)/.*' --exclude 'apps/countdownsolver/main\.cpp'
           --gcov-executable gcov-16
           --exclude-throw-branches --exclude-unreachable-branches
           --gcov-ignore-errors=no_working_dir_found

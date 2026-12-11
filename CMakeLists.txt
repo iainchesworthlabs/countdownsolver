@@ -83,23 +83,24 @@ option(COUNTDOWN_STATIC_LIBSTDCXX
 # Targets
 # ---------------------------------------------------------------------------
 # The library holds ALL of the game logic and is completely GUI-free.
-add_subdirectory(src/lib)
+add_subdirectory(libs/solver)
 
 # The application is a thin Qt6 GUI layer over the library.
 if(COUNTDOWN_BUILD_APP)
-    add_subdirectory(src/app)
+    add_subdirectory(apps/countdownsolver)
 endif()
 
 if(COUNTDOWN_BUILD_TESTS)
     enable_testing()
-    add_subdirectory(tests)
+    add_subdirectory(libs/solver/tests)
+    add_subdirectory(apps/countdownsolver/tests)
 endif()
 
-# Deliberately independent of COUNTDOWN_BUILD_TESTS/tests/CMakeLists.txt:
+# Deliberately independent of COUNTDOWN_BUILD_TESTS and the test directories:
 # fuzz harnesses only need countdown::solver, not Catch2 (the "tests" vcpkg
 # manifest feature) or CTest, so they build fine even with tests disabled.
 if(COUNTDOWN_BUILD_FUZZERS)
-    add_subdirectory(tests/fuzz)
+    add_subdirectory(libs/solver/fuzz)
 endif()
 
 include(Packaging)

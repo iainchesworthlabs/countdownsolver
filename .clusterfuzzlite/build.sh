@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Iain Chesworth
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Builds countdown::solver's fuzz harnesses (tests/fuzz/) for ClusterFuzzLite.
+# Builds countdown::solver's fuzz harnesses (libs/solver/fuzz/) for ClusterFuzzLite.
 # Only the harnesses need building here - not the Qt app (no Qt available in
 # this image, and none of its code is fuzzed) or the Catch2-based test suite
 # (an unrelated vcpkg manifest feature). With the tests off nothing needs
@@ -14,7 +14,7 @@
 # CMAKE_C_FLAGS/CMAKE_CXX_FLAGS (global) rather than per-target, so
 # countdown_solver's own sources get instrumented too. $LIB_FUZZING_ENGINE is
 # appended to the *linker* flags rather than passed to
-# tests/fuzz/CMakeLists.txt's own local-dev fallback, which only activates
+# libs/solver/fuzz/CMakeLists.txt's own local-dev fallback, which only activates
 # when $LIB_FUZZING_ENGINE is unset (see that file).
 #
 # CMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY works around a real

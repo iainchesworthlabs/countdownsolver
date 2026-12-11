@@ -62,10 +62,10 @@ existing behaviour that changes gets its test updated in the same PR. See
 [Testing & coverage](testing.md) for where each kind of test lives.
 
 To add a test, put it next to the others of its kind (unit tests in
-`tests/unit`, the Qt app's tests in `tests/app`, QML tests in `tests/qml`) and
+`libs/solver/tests/unit`, the Qt app's tests in `apps/countdownsolver/tests`, QML tests in `apps/countdownsolver/ui-tests`) and
 register it in that directory's `CMakeLists.txt`.
 
-CI holds `src/lib` and `src/app` to the floors in `tools/coverage-floors.json`
+CI holds `libs/solver` and `apps/countdownsolver` to the floors in `tools/coverage-floors.json`
 (`Coverage (Linux, GCC)`; the default is 90% of lines and 80% of branches) — a PR
 that drops a component below its floor fails the check. If your change raises
 coverage by more than a point, raise the floor with it (see
@@ -92,8 +92,8 @@ and translate the new entries; CI fails on an entry still marked unfinished.
   locals, parameters, namespaces and struct fields are `lower_case`; private and
   protected members end in an underscore (`name_`); constants at namespace or
   class scope are `kCamelCase`; macros are `UPPER_CASE`. The Qt-facing code under
-  `src/app` (properties, signals, slots and invokable functions that QML sees) and
-  the Qt tests under `tests/app` are `camelCase`, set by the `.clang-tidy` files in
+  `apps/countdownsolver` (properties, signals, slots and invokable functions that QML sees) and
+  the Qt tests under `apps/countdownsolver/tests` are `camelCase`, set by the `.clang-tidy` files in
   those directories. Enumerators are not checked: follow the enum you are adding to.
 - [`.editorconfig`](https://github.com/iainchesworthlabs/countdownsolver/blob/develop/.editorconfig)
   carries the indent and line-ending rules for the files `clang-format` does not

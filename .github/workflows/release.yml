@@ -157,9 +157,9 @@ jobs:
         uses: iainchesworthlabs/icl-common-infra/actions/setup-gcc@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
 
       # rpmbuild isn't preinstalled on the Ubuntu runner; without it CPack
-      # silently skips the RPM generator (see packaging/linux/Packaging.cmake)
+      # silently skips the RPM generator (see apps/countdownsolver/packaging/linux/Packaging.cmake)
       # and we'd only notice by the .rpm being missing from the release. The
-      # other tools are the ones packaging/linux/check-package.sh uses.
+      # other tools are the ones apps/countdownsolver/packaging/linux/check-package.sh uses.
       - name: Install packaging tools (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get install -y rpm fakeroot desktop-file-utils appstream
@@ -241,7 +241,7 @@ jobs:
         working-directory: build/${{ matrix.preset }}
         run: cpack
 
-      # Every platform carries its own Qt (packaging/linux/InstallApp.cmake on
+      # Every platform carries its own Qt (apps/countdownsolver/packaging/linux/InstallApp.cmake on
       # Linux), so the Linux packages depend only on the system libraries Qt's
       # xcb and OpenGL plumbing loads. Installing the .deb has apt install exactly
       # those, which also shows they can be had on the oldest system the package is
@@ -255,7 +255,7 @@ jobs:
       - name: Check the Linux packages
         if: runner.os == 'Linux'
         shell: bash
-        run: bash packaging/linux/check-package.sh build/${{ matrix.preset }}
+        run: bash apps/countdownsolver/packaging/linux/check-package.sh build/${{ matrix.preset }}
 
       # The floor of the package: it has to start on Ubuntu 24.04 and Debian 13
       # (glibc 2.39, GCC 14's libstdc++). It is built on the 24.04 runner, so the
@@ -274,7 +274,7 @@ jobs:
       - name: Check the libstdc++ the package needs (Linux)
         if: runner.os == 'Linux'
         shell: bash
-        run: bash packaging/linux/check-libstdcxx-floor.sh "$RUNNER_TEMP/deb"
+        run: bash apps/countdownsolver/packaging/linux/check-libstdcxx-floor.sh "$RUNNER_TEMP/deb"
 
       # Still running after ten seconds is a start; a crash or a missing library
       # ends the program sooner. The software renderer keeps this independent of
@@ -335,7 +335,7 @@ jobs:
           done
 
       # Only these extensions are ever produced (see cmake/Packaging.cmake and
-      # packaging/linux/Packaging.cmake). The shared publish workflow makes the
+      # apps/countdownsolver/packaging/linux/Packaging.cmake). The shared publish workflow makes the
       # checksums, signatures, SBOM and attestations from what this step uploads.
       - name: Collect the packages
         shell: bash
@@ -437,13 +437,13 @@ jobs:
       # signingConfig override is needed.
       # CMake mirrors the source tree under the build dir, and
       # qt_add_executable(countdownsolver ...) is called from
-      # src/app/CMakeLists.txt, so the deployment-settings JSON (and the
+      # apps/countdownsolver/CMakeLists.txt, so the deployment-settings JSON (and the
       # unsigned android-build/ androiddeployqt already produced once,
       # automatically, as part of the plain "Build" step above) both land
-      # under src/app/, not the build root - confirmed on a real CI run
-      # ("Cannot read from input file" without the src/app/ prefix).
+      # under apps/countdownsolver/, not the build root - confirmed on a real CI run
+      # ("Cannot read from input file" without the apps/countdownsolver/ prefix).
       - name: Sign and package APK + AAB
-        working-directory: build/android-arm64-v8a-release/src/app
+        working-directory: build/android-arm64-v8a-release/apps/countdownsolver
         env:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -557,7 +557,7 @@ jobs:
         with:
           target: ios
 
-      # Signed for the application alone (src/app/CMakeLists.txt says why). CMake makes no
+      # Signed for the application alone (apps/countdownsolver/CMakeLists.txt says why). CMake makes no
       # Xcode scheme unless asked, and `xcodebuild archive` takes only a scheme.
       - name: Configure (signed)
         shell: bash
@@ -613,7 +613,7 @@ jobs:
           set -euo pipefail
           args=(--signed --store)
           if [ "$REF_TYPE" = tag ]; then args+=(--version "${VERSION%%-*}"); fi
-          packaging/ios/verify_app.sh "$IPA" "${args[@]}"
+          apps/countdownsolver/packaging/ios/verify_app.sh "$IPA" "${args[@]}"
 
       # Apple's own check of the icon, the property list, the signature and the privacy
       # declarations; and, for a tag or a manual run that asks, the upload to TestFlight.

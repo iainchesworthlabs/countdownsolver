@@ -140,12 +140,12 @@ Windows, `DragNDrop` (`.dmg`) on macOS, `TGZ` + `DEB` (Debian/Ubuntu) +
 needs `dpkg-deb`, `RPM` needs `rpmbuild`; each is skipped if its tool
 isn't on `PATH`.
 
-The Linux packages bundle Qt (`packaging/linux/InstallApp.cmake` deploys it with
+The Linux packages bundle Qt (`apps/countdownsolver/packaging/linux/InstallApp.cmake` deploys it with
 Qt's own script, and removes the plugins that would need dependencies the package
 cannot honestly declare). Their dependencies are therefore written by hand in
-`packaging/linux/Packaging.cmake`, not discovered, and
-`packaging/linux/check-depends.sh` fails the release build when the list and the
-files disagree. `packaging/linux/check-package.sh` checks the rest of what the
+`apps/countdownsolver/packaging/linux/Packaging.cmake`, not discovered, and
+`apps/countdownsolver/packaging/linux/check-depends.sh` fails the release build when the list and the
+files disagree. `apps/countdownsolver/packaging/linux/check-package.sh` checks the rest of what the
 packages hold, and the release workflow also starts the installed program.
 
 The release is built on the Ubuntu 24.04 runner, with GCC 16 from the toolchain
@@ -153,7 +153,7 @@ PPA, so its glibc is 24.04's and the package starts there. The app links
 libstdc++ and libgcc statically (`COUNTDOWN_STATIC_LIBSTDCXX`, on in the
 `linux-gcc-release` preset), because GCC 16's `<format>` needs a libstdc++ symbol
 that 24.04's library does not have. `check-glibc-floor` and
-`packaging/linux/check-libstdcxx-floor.sh` read every program and library in the
+`apps/countdownsolver/packaging/linux/check-libstdcxx-floor.sh` read every program and library in the
 package and fail the build if one needs a newer glibc or libstdc++ than Ubuntu
 24.04 and Debian 13 carry. The pull request builds run on Ubuntu 26.04 and do not
 package.
