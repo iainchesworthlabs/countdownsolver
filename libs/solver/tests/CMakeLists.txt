@@ -50,7 +50,8 @@ catch_discover_tests(countdown_unit_tests
 # --- Integration tests: exercise several components together --------------
 add_executable(countdown_integration_tests
     integration/solver_integration_test.cpp
-    integration/english_rounds_test.cpp)
+    integration/english_rounds_test.cpp
+    integration/daily_test.cpp)
 
 target_compile_definitions(countdown_integration_tests PRIVATE
     "COUNTDOWN_TEST_DATA_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/data\""

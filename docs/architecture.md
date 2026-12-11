@@ -82,6 +82,7 @@ same result on every platform. The long-running ones take a `std::stop_token`.
 | `difficulty.hpp` | `Difficulty`, every threshold in one place, and one `rate_*` function per round type, used by the generators and by Solve. |
 | `letters/draw.hpp` | `draw_rack`, and `RackBuilder` for choosing vowel or consonant a tile at a time. |
 | `rounds.hpp` | `generate_letters`, `generate_numbers`, `generate_target` and `generate_conundrum` at a chosen difficulty. A generated numbers round can always be solved exactly. |
+| `daily.hpp` | `daily::make_set`: the five rounds for a date and language. The caller passes the player's local date. |
 
 ## Design decisions
 

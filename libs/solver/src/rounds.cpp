@@ -9,8 +9,6 @@
 #include <algorithm>
 #include <array>
 #include <cstddef>
-#include <functional>
-#include <ranges>
 #include <utility>
 
 // The order in which these functions draw from `random` is part of the Daily
@@ -129,29 +127,34 @@ Result<NumbersRound> generate_target(Random& random, std::span<const int> tiles,
 
 ConundrumDeck::ConundrumDeck(const letters::Dictionary& dictionary)
     : alphabet_(dictionary.alphabet()) {
-    std::vector<Word> words;
-    for (std::string& spelling : dictionary.words_of_length(alphabet_.rack_size)) {
-        std::string slots = letters::letter_slots(spelling, alphabet_).value_or("");
-        words.push_back(Word{std::move(spelling), std::move(slots)});
+    std::vector<std::string> spellings = dictionary.words_of_length(alphabet_.rack_size);
+    std::vector<std::string> slots;
+    slots.reserve(spellings.size());
+    // Each word's letters in sorted order, with its place in the list: words
+    // that share them are anagrams of each other, and sorting brings them
+    // together.
+    std::vector<std::pair<std::string, std::size_t>> keys;
+    keys.reserve(spellings.size());
+    for (std::size_t i = 0; i < spellings.size(); ++i) {
+        slots.push_back(letters::letter_slots(spellings[i], alphabet_).value_or(""));
+        keys.emplace_back(slots.back(), i);
+        std::sort(keys.back().first.begin(), keys.back().first.end());
+    }
+    std::sort(keys.begin(), keys.end());
+
+    std::vector<bool> has_anagram(spellings.size(), false);
+    for (std::size_t i = 1; i < keys.size(); ++i) {
+        if (keys[i].first == keys[i - 1].first) {
+            has_anagram[keys[i].second] = true;
+            has_anagram[keys[i - 1].second] = true;
+        }
     }
 
-    // Words with the same letters in sorted order are anagrams of each other.
-    const auto sorted_letters = [](const Word& word) {
-        std::string key = word.slots;
-        std::ranges::sort(key);
-        return key;
-    };
-    std::vector<std::string> keys =
-        words | std::views::transform(sorted_letters) | std::ranges::to<std::vector<std::string>>();
-    std::ranges::sort(keys);
-
-    for (Word& word : words) {
-        const bool only_word = std::ranges::equal_range(keys, sorted_letters(word)).size() == 1;
+    for (std::size_t i = 0; i < spellings.size(); ++i) {
         // A word of one repeated letter reads the same however it is shuffled.
-        const bool can_scramble =
-            std::ranges::adjacent_find(word.slots, std::ranges::not_equal_to{}) != word.slots.end();
-        if (only_word && can_scramble) {
-            words_.push_back(std::move(word));
+        const bool can_scramble = slots[i].find_first_not_of(slots[i].front()) != std::string::npos;
+        if (!has_anagram[i] && can_scramble) {
+            words_.push_back(Word{std::move(spellings[i]), std::move(slots[i])});
         }
     }
 }

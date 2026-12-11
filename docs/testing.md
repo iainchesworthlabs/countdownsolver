@@ -38,6 +38,15 @@ ctest --preset windows-msvc-debug -L unit
 
 The benchmarks in `libs/solver/bench` are not registered with CTest.
 
+## The Daily golden file
+
+`libs/solver/tests/data/daily_golden.txt` holds the Daily sets for a few dozen dates, with the generator version and a
+checksum of the English word list. It fails if anything would change a set: the generators, the difficulty
+thresholds, the word list, or a platform that computes something differently. When the change is intended, raise
+`daily::kGeneratorVersion`, run the integration tests, and replace the golden file with the `daily_golden.actual.txt`
+the failing test writes in its build directory. Before Daily has shipped, the file may be regenerated without raising
+the version.
+
 ## Coverage
 
 A dedicated `linux-gcc-coverage` preset builds everything with

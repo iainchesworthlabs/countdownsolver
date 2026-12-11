@@ -24,6 +24,8 @@ enum class SolveError {
     invalid_letter,
     no_solution,
     cancelled,
+    date_out_of_range,
+    unsupported_version,
 };
 
 [[nodiscard]] constexpr std::string_view to_string(SolveError error) noexcept {
@@ -52,6 +54,10 @@ enum class SolveError {
             return "no solution could be found";
         case SolveError::cancelled:
             return "the operation was cancelled";
+        case SolveError::date_out_of_range:
+            return "there is no Daily set for that date";
+        case SolveError::unsupported_version:
+            return "this version of the Daily generator is not supported";
     }
     return "unknown error";
 }

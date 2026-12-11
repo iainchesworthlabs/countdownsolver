@@ -43,6 +43,7 @@ configure_file(
 
 target_sources(countdown_solver
     PRIVATE
+        src/daily.cpp
         src/difficulty.cpp
         src/numbers/check.cpp
         src/numbers/numbers_game.cpp
