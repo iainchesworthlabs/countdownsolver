@@ -27,6 +27,29 @@ void DictionaryTest::dictionaryWordCount_matchesActiveDictionary() {
     }
 }
 
+// Every line of every bundled list is a word the language's tiles can spell, so the loader keeps
+// all of them. A word it rejects is a word the list's tool should have filtered out. (Whether the
+// list is the one its tool builds is checked by tools/ci/test_word_lists.py.)
+void DictionaryTest::everyBundledList_loadsEveryWord() {
+    Solver solver;
+    for (const char* name : {"en", "fr", "de", "es", "ar", "he", "yi"}) {
+        const QString code = QString::fromLatin1(name);
+        QFile file(QStringLiteral(":/dictionary/words_%1.txt").arg(code));
+        QVERIFY2(file.open(QIODevice::ReadOnly), qPrintable(code));
+        QSet<QByteArray> lines;
+        for (const QByteArray& line : file.readAll().split('\n')) {
+            if (!line.trimmed().isEmpty()) {
+                lines.insert(line.trimmed());
+            }
+        }
+        QVERIFY2(!lines.isEmpty(), qPrintable(code));
+
+        solver.setLanguageCode(code);
+        QVERIFY2(!solver.usingFullDictionary(), qPrintable(code));
+        QCOMPARE(solver.dictionaryWordCount(), static_cast<int>(lines.size()));
+    }
+}
+
 void DictionaryTest::fullDictionary_defaultInvariant() {
     Solver solver;
 

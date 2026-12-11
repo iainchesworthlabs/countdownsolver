@@ -14,6 +14,8 @@
 #include <QElapsedTimer>
 #include <QFile>
 #include <QIODevice>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QStringList>
 #include <QTextStream>
 
@@ -469,6 +471,25 @@ QString Solver::wordListNotice() const {
         return {};
     }
     return QString::fromUtf8(file.readAll());
+}
+
+QVariantList Solver::wordListLicences() const {
+    QVariantList entries;
+    for (const char* code : {"fr", "de", "es", "ar", "he", "yi"}) {
+        QFile file(QStringLiteral(":/dictionary/words_%1.json").arg(QLatin1String(code)));
+        if (!file.open(QIODevice::ReadOnly)) {
+            continue;  // this list has no licence file of its own
+        }
+        QJsonParseError error;
+        const QJsonDocument document = QJsonDocument::fromJson(file.readAll(), &error);
+        if (!document.isObject()) {
+            qCCritical(lcDictionary) << "bad word list licence file" << file.fileName() << ":"
+                                     << error.errorString();
+            continue;
+        }
+        entries.push_back(document.object().toVariantMap());
+    }
+    return entries;
 }
 
 bool Solver::fullDictionaryAvailable() const {

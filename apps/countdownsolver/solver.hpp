@@ -94,6 +94,11 @@ public:
     Q_INVOKABLE QString qtVersion() const;
     // The bundled English word list's licence text, for the third-party licences display.
     Q_INVOKABLE QString wordListNotice() const;
+    // The licence entries of the bundled non-English word lists, one map each (name, version,
+    // summary, copyright, licenseName, licenseUrl, notice), read from the
+    // `words_<code>.json` file that tools/build_word_list_<code>.py writes beside each list.
+    // A language whose list has no such file is left out.
+    Q_INVOKABLE QVariantList wordListLicences() const;
 
     // True once a full word list has been found at <config-dir>/words.txt.
     Q_INVOKABLE bool fullDictionaryAvailable() const;
