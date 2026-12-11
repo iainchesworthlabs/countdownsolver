@@ -126,6 +126,30 @@ else()
     message(FATAL_ERROR "Unsupported target platform")
 endif()
 
+# Sound and haptics (platform/feedback_device.hpp): one implementation per
+# platform, each using what the system already has, so the app needs no Qt
+# module beyond the ones it had. macOS and iOS share their sound code.
+set(COUNTDOWN_FEEDBACK_LIBRARIES "")
+if(EMSCRIPTEN)
+    set(COUNTDOWN_FEEDBACK_SOURCES platform/wasm/feedback_wasm.cpp)
+elseif(ANDROID)
+    set(COUNTDOWN_FEEDBACK_SOURCES platform/android/feedback_android.cpp)
+elseif(IOS)
+    enable_language(OBJCXX)
+    set(COUNTDOWN_FEEDBACK_SOURCES platform/ios/feedback_ios.mm platform/apple/system_sounds.cpp)
+    set_source_files_properties(platform/ios/feedback_ios.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+    set(COUNTDOWN_FEEDBACK_LIBRARIES "-framework AudioToolbox" "-framework CoreFoundation"
+        "-framework UIKit")
+elseif(WIN32)
+    set(COUNTDOWN_FEEDBACK_SOURCES platform/windows/feedback_windows.cpp)
+    set(COUNTDOWN_FEEDBACK_LIBRARIES winmm)
+elseif(APPLE)
+    set(COUNTDOWN_FEEDBACK_SOURCES platform/macos/feedback_macos.cpp platform/apple/system_sounds.cpp)
+    set(COUNTDOWN_FEEDBACK_LIBRARIES "-framework AudioToolbox" "-framework CoreFoundation")
+else()
+    set(COUNTDOWN_FEEDBACK_SOURCES platform/linux/feedback_linux.cpp)
+endif()
+
 # ---------------------------------------------------------------------------
 # countdownsolver_core - the Solver QObject facade + platform glue, split out
 # as a static library so it can be linked into a Qt Test binary (apps/countdownsolver/tests)
@@ -140,6 +164,12 @@ qt_add_library(countdownsolver_core STATIC
     language_codes.cpp
     language_codes.hpp
     platform/platform.hpp
+    platform/feedback_device.hpp
+    feedback/feedback_controller.cpp
+    feedback/feedback_controller.hpp
+    feedback/clip_file.cpp
+    feedback/clip_file.hpp
+    ${COUNTDOWN_FEEDBACK_SOURCES}
     logging/logging.hpp
     logging/logging.cpp
     ${COUNTDOWN_ASYNC_SOURCE}
@@ -153,6 +183,7 @@ target_link_libraries(countdownsolver_core
         Qt6::Core
         ${COUNTDOWN_ASYNC_LIBRARY}
     PRIVATE
+        ${COUNTDOWN_FEEDBACK_LIBRARIES}
         icl::warnings
         countdown::sanitizers
         icl::coverage)
@@ -188,6 +219,33 @@ qt_add_resources(countdownsolver_core "dictionary"
         resources/dictionary/words_ar.txt
         resources/dictionary/words_he.txt
         resources/dictionary/words_yi.txt)
+
+# The sound effects, synthesised by tools/build_sounds.py (resources/sounds/README.md).
+qt_add_resources(countdownsolver_core "sounds"
+    PREFIX "/sounds"
+    BASE "resources/sounds"
+    FILES
+        resources/sounds/pick.wav
+        resources/sounds/combine.wav
+        resources/sounds/reject.wav
+        resources/sounds/time_up.wav
+        resources/sounds/exact.wav
+        resources/sounds/tick_1.wav
+        resources/sounds/tick_2.wav
+        resources/sounds/tick_3.wav
+        resources/sounds/tick_4.wav
+        resources/sounds/tick_5.wav
+        resources/sounds/tick_6.wav
+        resources/sounds/tick_7.wav
+        resources/sounds/tick_8.wav
+        resources/sounds/tick_9.wav
+        resources/sounds/tick_10.wav
+        resources/sounds/step_1.wav
+        resources/sounds/step_2.wav
+        resources/sounds/step_3.wav
+        resources/sounds/step_4.wav
+        resources/sounds/step_5.wav
+        resources/sounds/step_6.wav)
 
 # The English word list's licences ask for their text to travel with it. The licences
 # dialog shows it.
@@ -232,7 +290,7 @@ qt_add_library(countdownsolver_qml STATIC)
 # types and every Theme.*/AppState.* binding in the app resolves to
 # undefined at runtime.
 set_source_files_properties(qml/Theme.qml qml/Motion.qml qml/AppState.qml qml/FormFactor.qml
-    qml/Metrics.qml
+    qml/Metrics.qml qml/Feedback.qml
     PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 qt_add_qml_module(countdownsolver_qml
@@ -245,6 +303,7 @@ qt_add_qml_module(countdownsolver_qml
         qml/AppState.qml
         qml/FormFactor.qml
         qml/Metrics.qml
+        qml/Feedback.qml
         qml/components/ArcadeSurface.qml
         qml/components/Icon.qml
         qml/components/ArcadeButton.qml

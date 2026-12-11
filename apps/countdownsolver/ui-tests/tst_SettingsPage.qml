@@ -70,6 +70,15 @@ TestCase {
         wait(10)
     }
 
+    // The haptics row is only there on a phone, which the tests are not.
+    function test_textFitsItsBoxWithHaptics_data() { return formFactors() }
+
+    function test_textFitsItsBoxWithHaptics(data) {
+        Feedback.hapticsAvailable = true
+        test_textFitsItsBox(data)
+        Feedback.hapticsAvailable = false
+    }
+
     // Where two settings sit in a row (label left, control right), the control
     // does not cover the label.
     function test_controlsDoNotCoverTheirLabels_data() { return formFactors() }

@@ -51,6 +51,27 @@ cmake/               shared CMake modules (strict warnings-as-errors)
 cmake/icl/            shared CMake modules (vendored from icl-common-infra)
 ```
 
+## Sound and haptics
+
+```
+qml/Feedback.qml                      Feedback.play("pick"), from any screen
+feedback/feedback_controller.*        the event table; honours the two settings
+platform/feedback_device.hpp          speaker and vibration motor, one implementation per platform
+```
+
+CMake picks the implementation, as it does for `platform.hpp`. Each uses what the system already has, so the app
+needs no Qt module for it. Qt Multimedia would have meant adding it to every CI and release job and shipping its
+FFmpeg libraries in every package, for twenty clips of under a second each.
+
+| Platform | Sound | Haptics |
+|---|---|---|
+| Windows | `PlaySound` (winmm); a new sound cuts off the one before | none |
+| macOS | System Sound Services (AudioToolbox) | none |
+| iOS | System Sound Services, so the ring/silent switch applies | UIKit feedback generators, in `platform/ios/feedback_ios.mm` |
+| Android | `SoundPool`, through JNI | `Vibrator`, through JNI; needs the `VIBRATE` permission |
+| Linux | `paplay`, `pw-play` or `aplay`, whichever is installed; silent without one | none |
+| Web | an HTML audio element | none |
+
 ## Design highlights
 
 This project deliberately uses modern **C++23** throughout:

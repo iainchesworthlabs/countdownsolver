@@ -4,53 +4,53 @@
 <context>
     <name>ConundrumPage</name>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="87"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="97"/>
         <source>Scrambled %1</source>
         <translation>%1 gemischt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="119"/>
-        <location filename="../qml/pages/ConundrumPage.qml" line="119"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="129"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="129"/>
         <source>Random conundrum</source>
         <translation>Zufälliges Anagramm</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="123"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="133"/>
         <source>Backspace</source>
         <translation>Rücktaste</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="127"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="137"/>
         <source>Clear</source>
         <translation>Löschen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="137"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="147"/>
         <source>Solve</source>
         <translation>Lösen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="178"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="188"/>
         <source>Solution</source>
         <translation>Lösung</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="207"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="217"/>
         <source>Also valid: %1</source>
         <translation>Ebenfalls gültig: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="228"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="238"/>
         <source>Enter all %1 letters, then press Solve.</source>
         <translation>Geben Sie alle %1 Buchstaben ein und drücken Sie dann Lösen.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="230"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="240"/>
         <source>Press Solve to reveal the solution.</source>
         <translation>Drücken Sie Lösen, um die Lösung anzuzeigen.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="231"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="241"/>
         <source>No single word in the list uses these letters.</source>
         <translation>Kein Wort in der Liste verwendet diese Buchstaben.</translation>
     </message>
@@ -58,43 +58,43 @@
 <context>
     <name>LettersPage</name>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="91"/>
+        <location filename="../qml/pages/LettersPage.qml" line="101"/>
         <source>%1 letters</source>
         <translation>%1 Buchstaben</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="123"/>
-        <location filename="../qml/pages/LettersPage.qml" line="123"/>
+        <location filename="../qml/pages/LettersPage.qml" line="133"/>
+        <location filename="../qml/pages/LettersPage.qml" line="133"/>
         <source>Random rack</source>
         <translation>Zufällige Buchstaben</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="127"/>
+        <location filename="../qml/pages/LettersPage.qml" line="137"/>
         <source>Backspace</source>
         <translation>Rücktaste</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="131"/>
+        <location filename="../qml/pages/LettersPage.qml" line="141"/>
         <source>Clear</source>
         <translation>Löschen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="141"/>
+        <location filename="../qml/pages/LettersPage.qml" line="151"/>
         <source>Solve</source>
         <translation>Lösen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="149"/>
+        <location filename="../qml/pages/LettersPage.qml" line="159"/>
         <source>Longest words</source>
         <translation>Längste Wörter</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="150"/>
+        <location filename="../qml/pages/LettersPage.qml" line="160"/>
         <source>Longest word</source>
         <translation>Längstes Wort</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/LettersPage.qml" line="151"/>
+        <location filename="../qml/pages/LettersPage.qml" line="161"/>
         <source>%n letter(s)</source>
         <translation>
             <numerusform>%n Buchstabe</numerusform>
@@ -102,17 +102,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="215"/>
+        <location filename="../qml/pages/LettersPage.qml" line="225"/>
         <source>All valid words</source>
         <translation>Alle gültigen Wörter</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="221"/>
+        <location filename="../qml/pages/LettersPage.qml" line="231"/>
         <source>showing %1 of %2</source>
         <translation>%1 von %2 angezeigt</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/LettersPage.qml" line="222"/>
+        <location filename="../qml/pages/LettersPage.qml" line="232"/>
         <source>%n found</source>
         <translation>
             <numerusform>%n gefunden</numerusform>
@@ -120,7 +120,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/LettersPage.qml" line="252"/>
+        <location filename="../qml/pages/LettersPage.qml" line="262"/>
         <source>%n letter(s) (%1)</source>
         <translation>
             <numerusform>%n Buchstabe (%1)</numerusform>
@@ -128,22 +128,22 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="254"/>
+        <location filename="../qml/pages/LettersPage.qml" line="264"/>
         <source>showing %1</source>
         <translation>%1 angezeigt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="322"/>
+        <location filename="../qml/pages/LettersPage.qml" line="332"/>
         <source>No words %1+ letters long. Try a random rack.</source>
         <translation>Keine Wörter mit %1+ Buchstaben. Versuchen Sie zufällige Buchstaben.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="324"/>
+        <location filename="../qml/pages/LettersPage.qml" line="334"/>
         <source>Press Solve to find words.</source>
         <translation>Drücken Sie Lösen, um Wörter zu finden.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="325"/>
+        <location filename="../qml/pages/LettersPage.qml" line="335"/>
         <source>Type or tap %1 letters, then press Solve.</source>
         <translation>Geben Sie %1 Buchstaben ein und drücken Sie dann Lösen.</translation>
     </message>
@@ -209,76 +209,76 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="61"/>
+        <location filename="../qml/Main.qml" line="63"/>
         <source>Countdown Solver</source>
         <translation>Countdown-Löser</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="92"/>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="94"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Numbers</source>
         <translation>Zahlen</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="92"/>
+        <location filename="../qml/Main.qml" line="94"/>
         <source>Reach the target using each number at most once.</source>
         <translation>Erreichen Sie das Ziel, indem Sie jede Zahl höchstens einmal verwenden.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="93"/>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="95"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Letters</source>
         <translation>Buchstaben</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="93"/>
+        <location filename="../qml/Main.qml" line="95"/>
         <source>Find every word hiding in your nine letters.</source>
         <translation>Finden Sie jedes Wort, das sich in Ihren neun Buchstaben verbirgt.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="94"/>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="96"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Conundrum</source>
         <translation>Anagramm</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="94"/>
+        <location filename="../qml/Main.qml" line="96"/>
         <source>Unscramble the nine letters into one word.</source>
         <translation>Bilden Sie aus den neun Buchstaben ein Wort.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="97"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
+        <location filename="../qml/Main.qml" line="97"/>
         <source>Tune the solver and how results are shown.</source>
         <translation>Passen Sie den Löser und die Ergebnisanzeige an.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="149"/>
+        <location filename="../qml/Main.qml" line="151"/>
         <source>Countdown</source>
         <translation>Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="150"/>
+        <location filename="../qml/Main.qml" line="152"/>
         <source>SOLVER</source>
         <translation>LÖSER</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="161"/>
+        <location filename="../qml/Main.qml" line="163"/>
         <source>%1 words loaded</source>
         <translation>%1 Wörter geladen</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="162"/>
+        <location filename="../qml/Main.qml" line="164"/>
         <source>Loading…</source>
         <translation>Wird geladen…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="182"/>
+        <location filename="../qml/Main.qml" line="184"/>
         <source>dirty</source>
         <translation>geändert</translation>
     </message>
@@ -286,64 +286,64 @@
 <context>
     <name>NumbersPage</name>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="165"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="178"/>
         <source>Your six numbers</source>
         <translation>Ihre sechs Zahlen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="239"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="252"/>
         <source>Target</source>
         <translation>Ziel</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="293"/>
-        <location filename="../qml/pages/NumbersPage.qml" line="293"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="306"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="306"/>
         <source>Random game</source>
         <translation>Zufälliges Spiel</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="297"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="310"/>
         <source>Backspace</source>
         <translation>Rücktaste</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="302"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="315"/>
         <source>Clear</source>
         <translation>Löschen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="312"/>
-        <location filename="../qml/pages/NumbersPage.qml" line="450"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="325"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="463"/>
         <source>Solving…</source>
         <translation>Löse…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="312"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="325"/>
         <source>Solve</source>
         <translation>Lösen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="341"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="354"/>
         <source>Best result</source>
         <translation>Bestes Ergebnis</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="351"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="364"/>
         <source>Exact</source>
         <translation>Exakt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="351"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="364"/>
         <source>%1 away</source>
         <translation>%1 entfernt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="365"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="378"/>
         <source>Working</source>
         <translation>Rechenweg</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/NumbersPage.qml" line="472"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="485"/>
         <source>Choose %n more number(s), then set a target.</source>
         <translation>
             <numerusform>Wählen Sie noch %n Zahl, dann legen Sie ein Ziel fest.</numerusform>
@@ -351,17 +351,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="474"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="487"/>
         <source>Enter a 3-digit target (100–999), then press Solve.</source>
         <translation>Geben Sie ein dreistelliges Ziel ein (100–999) und drücken Sie dann Lösen.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="476"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="489"/>
         <source>Target must be between 100 and 999.</source>
         <translation>Das Ziel muss zwischen 100 und 999 liegen.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="477"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="490"/>
         <source>Press Solve to see the best result.</source>
         <translation>Drücken Sie Lösen, um das beste Ergebnis zu sehen.</translation>
     </message>
@@ -379,12 +379,12 @@
         <translation>Noch %1 Sekunden</translation>
     </message>
     <message>
-        <location filename="../qml/components/RoundTimer.qml" line="202"/>
+        <location filename="../qml/components/RoundTimer.qml" line="211"/>
         <source>Time!</source>
         <translation>Zeit!</translation>
     </message>
     <message>
-        <location filename="../qml/components/RoundTimer.qml" line="219"/>
+        <location filename="../qml/components/RoundTimer.qml" line="228"/>
         <source>sec</source>
         <translation>Sek.</translation>
     </message>
@@ -455,107 +455,137 @@
         <translation>Ändert Menüs, Beschriftungen und Meldungen in der gesamten App.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="367"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="370"/>
+        <source>Sound and haptics</source>
+        <translation>Ton und Haptik</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="370"/>
+        <source>Sound</source>
+        <translation>Ton</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="382"/>
+        <source>Sound effects</source>
+        <translation>Soundeffekte</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="383"/>
+        <source>Short sounds for tiles, results and the timer.</source>
+        <translation>Kurze Töne für Kacheln, Ergebnisse und den Timer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="420"/>
+        <source>Haptics</source>
+        <translation>Haptik</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="421"/>
+        <source>Vibrate for tiles, results and the timer.</source>
+        <translation>Vibrieren bei Kacheln, Ergebnissen und dem Timer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="453"/>
         <source>Solver</source>
         <translation>Löser</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="379"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="465"/>
         <source>Minimum word length</source>
         <translation>Minimale Wortlänge</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="380"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="466"/>
         <source>Shortest words shown in the letters game.</source>
         <translation>Kürzeste im Buchstabenspiel angezeigte Wörter.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="472"/>
         <source>3+</source>
         <translation>3+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="472"/>
         <source>4+</source>
         <translation>4+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="472"/>
         <source>5+</source>
         <translation>5+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="403"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="489"/>
         <source>Flag when no exact answer</source>
         <translation>Markieren, wenn keine exakte Lösung existiert</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="404"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="490"/>
         <source>Highlight the closest result in the numbers game.</source>
         <translation>Das nächstliegende Ergebnis im Zahlenspiel hervorheben.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="436"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="522"/>
         <source>Max words shown</source>
         <translation>Maximal angezeigte Wörter</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="437"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="523"/>
         <source>Cap the letters-game result list.</source>
         <translation>Begrenzt die Ergebnisliste des Buchstabenspiels.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="505"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="591"/>
         <source>Dictionary</source>
         <translation>Wörterbuch</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="512"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="598"/>
         <source>Word list</source>
         <translation>Wortliste</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="533"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="619"/>
         <source>Swap the built-in dictionary for your custom words.txt list.</source>
         <translation>Ersetzen Sie das integrierte Wörterbuch durch Ihre eigene words.txt-Liste.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="543"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="629"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="543"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="629"/>
         <source>Custom</source>
         <translation>Eigene</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="568"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="654"/>
         <source>About</source>
         <translation>Über</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="607"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="693"/>
         <source>%1 words loaded</source>
         <translation>%1 Wörter geladen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="608"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="694"/>
         <source>Loading…</source>
         <translation>Wird geladen…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="627"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="713"/>
         <source>dirty</source>
         <translation>geändert</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="645"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="731"/>
         <source>View on GitHub ↗</source>
         <translation>Auf GitHub ansehen ↗</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="652"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="738"/>
         <source>Third-party licences</source>
         <translation>Lizenzen von Drittanbietern</translation>
     </message>
@@ -611,17 +641,17 @@
 <context>
     <name>countdown::app::Solver</name>
     <message>
-        <location filename="../solver.cpp" line="495"/>
+        <location filename="../solver.cpp" line="480"/>
         <source>A custom dictionary is available.</source>
         <translation>Ein eigenes Wörterbuch ist verfügbar.</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="498"/>
+        <location filename="../solver.cpp" line="483"/>
         <source>A words.txt file was found in the config folder, but it contained no usable words.</source>
         <translation>Eine words.txt-Datei wurde im Konfigurationsordner gefunden, enthielt aber keine verwendbaren Wörter.</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="501"/>
+        <location filename="../solver.cpp" line="486"/>
         <source>Add a words.txt file to the config folder to enable a custom dictionary.</source>
         <translation>Fügen Sie dem Konfigurationsordner eine words.txt-Datei hinzu, um ein eigenes Wörterbuch zu aktivieren.</translation>
     </message>

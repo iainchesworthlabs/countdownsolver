@@ -1,10 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "feedback/feedback_controller.hpp"
 #include "language_manager.hpp"
 #include "preferences.hpp"
 #include "solver.hpp"
 
 #include "logging/logging.hpp"
+#include "platform/feedback_device.hpp"
 #include "platform/platform.hpp"
 
 #include <countdown/version.hpp>
@@ -119,6 +121,10 @@ int main(int argc, char* argv[]) {
     // the first frame is already the saved theme rather than the default.
     countdown::app::Preferences preferences;
 
+    // Plays the sounds and haptics, as far as those preferences allow.
+    countdown::app::FeedbackController feedback_player(preferences,
+                                                       countdown::platform::make_feedback_device());
+
     // Cheap - dictionaries haven't loaded yet (see the deferred
     // loadDictionaries() call below), so this only records which alphabet/
     // word list the first load should use; every subsequent language
@@ -132,6 +138,7 @@ int main(int argc, char* argv[]) {
     engine->rootContext()->setContextProperty(QStringLiteral("solver"), &solver);
     engine->rootContext()->setContextProperty(QStringLiteral("languageManager"), &language_manager);
     engine->rootContext()->setContextProperty(QStringLiteral("preferences"), &preferences);
+    engine->rootContext()->setContextProperty(QStringLiteral("feedbackPlayer"), &feedback_player);
     // True in a debug build only (apps/countdownsolver/CMakeLists.txt): Main.qml then offers
     // the component gallery.
     engine->rootContext()->setContextProperty(QStringLiteral("debugBuild"),

@@ -15,6 +15,8 @@ constexpr auto kReduceMotionKey = "appearance/reduceMotion";
 constexpr auto kMinLenKey = "solver/minLen";
 constexpr auto kMaxResultsKey = "solver/maxResults";
 constexpr auto kFlagInexactKey = "solver/flagInexact";
+constexpr auto kSoundKey = "feedback/sound";
+constexpr auto kHapticsKey = "feedback/haptics";
 
 constexpr auto kDefaultTheme = "system";
 constexpr std::array<const char*, 3> kThemes{{"light", "dark", "system"}};
@@ -63,6 +65,8 @@ Preferences::Preferences(QObject* parent) : QObject(parent) {
     // default has to be passed through value() itself.
     flag_inexact_ = settings.value(QLatin1String(kFlagInexactKey), true).toBool();
     reduce_motion_ = settings.value(QLatin1String(kReduceMotionKey), false).toBool();
+    sound_enabled_ = settings.value(QLatin1String(kSoundKey), false).toBool();
+    haptics_enabled_ = settings.value(QLatin1String(kHapticsKey), true).toBool();
 }
 
 void Preferences::setTheme(const QString& value) {
@@ -108,6 +112,24 @@ void Preferences::setReduceMotion(bool value) {
     reduce_motion_ = value;
     store(kReduceMotionKey, reduce_motion_);
     emit reduceMotionChanged();
+}
+
+void Preferences::setSoundEnabled(bool value) {
+    if (value == sound_enabled_) {
+        return;
+    }
+    sound_enabled_ = value;
+    store(kSoundKey, sound_enabled_);
+    emit soundEnabledChanged();
+}
+
+void Preferences::setHapticsEnabled(bool value) {
+    if (value == haptics_enabled_) {
+        return;
+    }
+    haptics_enabled_ = value;
+    store(kHapticsKey, haptics_enabled_);
+    emit hapticsEnabledChanged();
 }
 
 }  // namespace countdown::app

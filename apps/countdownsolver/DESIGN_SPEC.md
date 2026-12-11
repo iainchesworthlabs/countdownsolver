@@ -13,6 +13,7 @@ The tokens live in code, and code is the source of truth:
 | Colour, type, shape, elevation, focus | [`qml/Theme.qml`](qml/Theme.qml) |
 | Motion | [`qml/Motion.qml`](qml/Motion.qml) |
 | Per-form-factor sizes | [`qml/Metrics.qml`](qml/Metrics.qml) |
+| Sound and haptics | [`qml/Feedback.qml`](qml/Feedback.qml), [`feedback/feedback_controller.cpp`](feedback/feedback_controller.cpp) |
 
 Reference a token rather than writing a colour, a duration or a shadow offset into a component.
 
@@ -171,8 +172,11 @@ movement, never information: the timer still counts down, one block at a time.
 
 ## 6. Sound and haptics
 
-Ideas the tokens are named for; the feedback layer that plays them arrives separately. All sounds are original, dry
-and percussive; nothing melodic that could recall a TV theme.
+All sounds are original, dry and percussive; nothing melodic that could recall a TV theme. They are synthesised by
+[`tools/build_sounds.py`](../../tools/build_sounds.py) ([the files](resources/sounds/README.md)).
+
+A screen says what happened, `Feedback.play("pick")`; the table below is implemented once, in
+`feedback/feedback_controller.cpp`.
 
 | Event | Sound | Haptic |
 |---|---|---|
@@ -184,7 +188,19 @@ and percussive; nothing melodic that could recall a TV theme.
 | `step` of a reveal | Clack, a step higher each time | Light |
 | `exact` hit | Clack run and a clap | Success |
 
-Sound and haptics each have their own switch.
+Sound and haptics each have their own switch in Settings, saved as `feedback/sound` (off by default) and
+`feedback/haptics` (on by default). The haptics switch only shows on a device that can vibrate.
+
+| Event | Where the app raises it today |
+|---|---|
+| `pick` | A number, target digit or letter is entered |
+| `combine` | Nowhere yet: no screen combines tiles |
+| `reject` | An entry that is not allowed, or a solve with nothing to show |
+| `tick`, `timeUp` | `RoundTimer`, as it counts down; so far only the component gallery has one |
+| `step` | Each line of the numbers working, 70 ms apart; a letters solve that finds words |
+| `exact` | An exact numbers answer, after its steps; a solved conundrum |
+
+`Feedback.reveal(steps, exact)` plays a reveal; a timer set straight to a value, rather than counting down, is silent.
 
 ---
 
