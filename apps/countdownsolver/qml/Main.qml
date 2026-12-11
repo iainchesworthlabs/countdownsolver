@@ -15,9 +15,11 @@ ApplicationWindow {
     // get a fullscreen window sized to the device instead of the fixed desktop
     // size below; the layout itself is unchanged; RowLayout/ColumnLayout fill
     // bindings throughout already adapt to whatever size the window ends up.
+    // The browser counts too: the page is the screen, whatever size it is.
     // A plain property so that a test or a preview can show the mobile layouts
     // on a desktop.
     property bool isMobile: Qt.platform.os === "android" || Qt.platform.os === "ios"
+                            || Qt.platform.os === "wasm"
 
     // Drives the responsive shell (sidebar+two-pane vs bottom-tabs+stacked)
     // from actual window size/orientation rather than Qt.platform.os, so a
