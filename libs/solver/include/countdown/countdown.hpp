@@ -11,6 +11,7 @@
 #include <countdown/random.hpp>
 #include <countdown/rounds.hpp>
 #include <countdown/scoring.hpp>
+#include <countdown/statistics.hpp>
 #include <countdown/version.hpp>
 
 #include <countdown/numbers/check.hpp>

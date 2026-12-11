@@ -55,6 +55,7 @@ target_sources(countdown_solver
         src/letters/draw.cpp
         src/rounds.cpp
         src/scoring.cpp
+        src/statistics.cpp
         src/version.cpp)
 
 add_dependencies(countdown_solver countdown_version)

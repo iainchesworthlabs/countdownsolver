@@ -19,6 +19,7 @@ add_executable(countdown_unit_tests
     unit/word_check_test.cpp
     unit/numbers_check_test.cpp
     unit/scoring_test.cpp
+    unit/statistics_test.cpp
     unit/numbers_search_test.cpp
     unit/difficulty_test.cpp
     unit/draw_test.cpp
