@@ -199,21 +199,26 @@
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="89"/>
-        <source>Libraries bundled with Countdown Solver.</source>
-        <translation>المكتبات المضمّنة في Countdown Solver.</translation>
+        <source>Libraries, fonts and data bundled with Countdown Solver.</source>
+        <translation>المكتبات والخطوط والبيانات المضمّنة في Countdown Solver.</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="139"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="149"/>
         <source>Hide licence text</source>
         <translation>إخفاء نص الترخيص</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="139"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="149"/>
         <source>Show licence text</source>
         <translation>عرض نص الترخيص</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="171"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="165"/>
+        <source>%1 licence text</source>
+        <translation>نص ترخيص %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="232"/>
         <source>Close</source>
         <translation>إغلاق</translation>
     </message>
@@ -221,76 +226,76 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="61"/>
+        <location filename="../qml/Main.qml" line="63"/>
         <source>Countdown Solver</source>
         <translation>حلّال Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="92"/>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="94"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Numbers</source>
         <translation>الأرقام</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="92"/>
+        <location filename="../qml/Main.qml" line="94"/>
         <source>Reach the target using each number at most once.</source>
         <translation>حقّق الهدف باستخدام كل رقم مرة واحدة على الأكثر.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="93"/>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="95"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Letters</source>
         <translation>الأحرف</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="93"/>
+        <location filename="../qml/Main.qml" line="95"/>
         <source>Find every word hiding in your nine letters.</source>
         <translation>ابحث عن كل كلمة مختبئة في أحرفك التسعة.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="94"/>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="96"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Conundrum</source>
         <translation>اللغز</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="94"/>
+        <location filename="../qml/Main.qml" line="96"/>
         <source>Unscramble the nine letters into one word.</source>
         <translation>أعد ترتيب الأحرف التسعة لتكوين كلمة واحدة.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="97"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Settings</source>
         <translation>الإعدادات</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
+        <location filename="../qml/Main.qml" line="97"/>
         <source>Tune the solver and how results are shown.</source>
         <translation>اضبط الحلّال وطريقة عرض النتائج.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="149"/>
+        <location filename="../qml/Main.qml" line="151"/>
         <source>Countdown</source>
         <translation>Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="150"/>
+        <location filename="../qml/Main.qml" line="152"/>
         <source>SOLVER</source>
         <translation>الحلّال</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="161"/>
+        <location filename="../qml/Main.qml" line="163"/>
         <source>%1 words loaded</source>
         <translation>تم تحميل %1 كلمة</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="162"/>
+        <location filename="../qml/Main.qml" line="164"/>
         <source>Loading…</source>
         <translation>جارٍ التحميل…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="182"/>
+        <location filename="../qml/Main.qml" line="184"/>
         <source>dirty</source>
         <translation>غير مثبت</translation>
     </message>
@@ -627,17 +632,17 @@
 <context>
     <name>countdown::app::Solver</name>
     <message>
-        <location filename="../solver.cpp" line="495"/>
+        <location filename="../solver.cpp" line="480"/>
         <source>A custom dictionary is available.</source>
         <translation>يتوفر قاموس مخصص.</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="498"/>
+        <location filename="../solver.cpp" line="483"/>
         <source>A words.txt file was found in the config folder, but it contained no usable words.</source>
         <translation>تم العثور على ملف words.txt في مجلد الإعدادات، لكنه لم يحتوِ على كلمات قابلة للاستخدام.</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="501"/>
+        <location filename="../solver.cpp" line="486"/>
         <source>Add a words.txt file to the config folder to enable a custom dictionary.</source>
         <translation>أضف ملف words.txt إلى مجلد الإعدادات لتفعيل قاموس مخصص.</translation>
     </message>

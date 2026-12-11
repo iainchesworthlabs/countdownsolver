@@ -184,21 +184,26 @@
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="89"/>
-        <source>Libraries bundled with Countdown Solver.</source>
-        <translation>Countdown Solver 附带的库。</translation>
+        <source>Libraries, fonts and data bundled with Countdown Solver.</source>
+        <translation>Countdown Solver 附带的库、字体和数据。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="139"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="149"/>
         <source>Hide licence text</source>
         <translation>隐藏许可证文本</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="139"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="149"/>
         <source>Show licence text</source>
         <translation>显示许可证文本</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="171"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="165"/>
+        <source>%1 licence text</source>
+        <translation>%1 许可证文本</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="232"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
@@ -206,76 +211,76 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="61"/>
+        <location filename="../qml/Main.qml" line="63"/>
         <source>Countdown Solver</source>
         <translation>Countdown Solver</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="92"/>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="94"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Numbers</source>
         <translation>数字</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="92"/>
+        <location filename="../qml/Main.qml" line="94"/>
         <source>Reach the target using each number at most once.</source>
         <translation>每个数字最多使用一次，凑出目标数。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="93"/>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="95"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Letters</source>
         <translation>字母</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="93"/>
+        <location filename="../qml/Main.qml" line="95"/>
         <source>Find every word hiding in your nine letters.</source>
         <translation>找出藏在九个字母中的所有单词。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="94"/>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="96"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Conundrum</source>
         <translation>字谜</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="94"/>
+        <location filename="../qml/Main.qml" line="96"/>
         <source>Unscramble the nine letters into one word.</source>
         <translation>把九个字母重新排成一个单词。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="97"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
+        <location filename="../qml/Main.qml" line="97"/>
         <source>Tune the solver and how results are shown.</source>
         <translation>调整求解器和结果的显示方式。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="149"/>
+        <location filename="../qml/Main.qml" line="151"/>
         <source>Countdown</source>
         <translation>Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="150"/>
+        <location filename="../qml/Main.qml" line="152"/>
         <source>SOLVER</source>
         <translation>求解器</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="161"/>
+        <location filename="../qml/Main.qml" line="163"/>
         <source>%1 words loaded</source>
         <translation>已加载 %1 个单词</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="162"/>
+        <location filename="../qml/Main.qml" line="164"/>
         <source>Loading…</source>
         <translation>正在加载…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="182"/>
+        <location filename="../qml/Main.qml" line="184"/>
         <source>dirty</source>
         <translation>已修改</translation>
     </message>
@@ -607,17 +612,17 @@
 <context>
     <name>countdown::app::Solver</name>
     <message>
-        <location filename="../solver.cpp" line="495"/>
+        <location filename="../solver.cpp" line="480"/>
         <source>A custom dictionary is available.</source>
         <translation>可以使用自定义词典。</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="498"/>
+        <location filename="../solver.cpp" line="483"/>
         <source>A words.txt file was found in the config folder, but it contained no usable words.</source>
         <translation>在配置文件夹中找到了 words.txt，但其中没有可用的单词。</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="501"/>
+        <location filename="../solver.cpp" line="486"/>
         <source>Add a words.txt file to the config folder to enable a custom dictionary.</source>
         <translation>要启用自定义词典，请在配置文件夹中添加 words.txt 文件。</translation>
     </message>

@@ -1,0 +1,36 @@
+# The Daily sets of one generator version. See docs/testing.md.
+generator-version 1
+word-list-checksum 424e9a1eb6826dba
+2027-01-01 #1 uohsrnfav 100,2,7,6,4,4=438 reunilgeo 50,25,9,6,5,5=789 isdteasyc:ecdysiast
+2027-01-02 #2 etoqlwran 50,5,2,7,2,4=133 yegtorixa 50,75,3,1,2,5=681 pgunidtis:disputing
+2027-01-03 #3 ewobosakg 25,5,4,10,3,8=362 timvifedd 50,75,4,7,6,1=707 crcimnaoy:acronymic
+2027-01-04 #4 aegioilmq 100,2,8,5,6,9=958 vgraoaoaf 25,50,3,7,5,10=531 amrpalitu:multipara
+2027-01-05 #5 rzxieeqth 100,9,1,2,10,4=447 auaglanzo 25,75,4,3,6,7=545 attagdoei:adagietto
+2027-01-06 #6 iibredocq 50,7,8,1,10,7=817 opavnouri 100,25,5,6,1,4=587 ksainshrg:sharkings
+2027-01-07 #7 eleoetrol 50,2,8,1,1,4=386 ebubiilrr 100,75,1,5,9,1=619 coksdtinw:downticks
+2027-01-08 #8 dnnzeuiwt 25,6,6,4,9,3=831 seedlnfup 100,50,8,7,10,1=445 nmeetheym:enthymeme
+2027-01-31 #31 geweinere 50,1,3,4,1,7=433 airoonicn 100,50,1,10,7,9=967 anmilodni:mandilion
+2027-02-01 #32 alowqriit 100,10,7,9,1,10=923 amefmukrl 50,100,7,2,6,8=626 apnedprte:entrapped
+2027-02-28 #59 anierbjoe 75,3,10,7,2,2=565 mpioavgvs 25,100,1,6,1,5=214 rouoimscn:coroniums
+2027-03-01 #60 krneoecee 100,5,7,2,7,5=612 ebdaiceul 75,25,3,5,8,4=693 roiddpesi:periodids
+2027-03-28 #87 sastoanua 100,4,10,8,7,7=841 sieqdadie 100,50,8,1,3,9=345 gurisfera:argufiers
+2027-04-30 #120 rezufobod 100,2,4,3,9,8=629 mleeeiedn 25,100,2,1,3,7=552 ttcioalni:latticino
+2027-06-15 #166 iaydzcsea 50,8,8,4,2,5=545 avilctose 50,75,5,1,1,8=752 rtoesusnk:sunstroke
+2027-07-04 #185 otehuwoag 75,8,5,10,3,3=806 sdutulnub 25,100,5,3,3,5=850 hssciieet:ethicises
+2027-09-09 #252 soefbjgso 75,4,7,6,10,2=899 oidvmoeda 75,25,6,8,5,7=499 rtgrmaaet:tetragram
+2027-10-31 #304 mngeoanre 25,7,1,4,6,4=495 ftniilvyi 50,25,7,1,7,10=263 ycnadeivl:divalency
+2027-11-30 #334 bwapsxefu 50,3,2,10,7,6=478 lauoraojs 50,25,1,2,4,10=808 libsacfpk:backflips
+2027-12-31 #365 idasnatua 25,8,2,10,8,10=817 ilavjesno 100,25,2,5,9,4=685 rcuendtos:construed
+2028-01-01 #366 daoyoovic 75,4,4,10,9,8=905 eweuotbap 100,50,4,6,3,8=905 erpolsuow:owerloups
+2028-02-28 #424 neoofrqud 100,10,5,4,8,7=341 rcifnnkoe 75,25,9,6,4,4=472 tlhrecsro:chortlers
+2028-02-29 #425 iranityor 75,1,10,6,5,3=352 ictnohvci 75,25,7,4,10,7=706 tumegspli:glumpiest
+2028-03-01 #426 ifttnjaih 25,6,1,6,1,3=483 aawtnvaeh 25,100,5,3,9,6=779 taosastpe:apostates
+2028-07-20 #567 stenoeoln 50,5,6,7,4,8=601 hlwtiodti 100,50,10,5,4,1=321 eslhofado:falsehood
+2028-12-31 #731 acknduaar 25,5,6,8,10,3=833 ntfanaoyy 50,75,9,1,7,9=237 rtetuyqpi:triptyque
+2029-01-01 #732 eiqlonlia 100,5,10,7,4,4=779 osinjughq 75,25,8,4,3,9=282 selerdsri:riderless
+2030-05-05 #1221 vmibeeair 100,3,7,8,10,9=403 ewcnzaohi 25,50,3,3,10,1=274 emrraksai:kramerias
+2032-02-29 #1886 tylanneia 100,4,4,5,3,3=546 slszgtoua 100,50,7,3,2,6=416 aihlnegss:shealings
+2038-01-19 #4037 ntetyehgi 100,7,10,3,8,9=854 uecbnosia 75,50,7,1,10,9=194 teritawss:strawiest
+2099-12-31 #26663 uoherirsr 75,2,3,1,8,9=428 rvuemirii 75,25,5,2,1,10=828 nnootitgc:cottoning
+2100-02-28 #26722 igarrleit 75,9,4,10,5,9=686 onushiano 100,50,1,9,9,4=188 lyanrsgli:rallyings
+2100-03-01 #26723 etnrniirr 75,3,8,4,9,5=974 adajolaes 100,25,8,4,8,3=243 toigfthpl:topflight

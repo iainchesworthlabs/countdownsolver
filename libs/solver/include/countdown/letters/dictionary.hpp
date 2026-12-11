@@ -7,6 +7,7 @@
 #include <countdown/letters/frequencies.hpp>
 
 #include <cstddef>
+#include <cstdint>
 #include <filesystem>
 #include <string>
 #include <vector>
@@ -42,6 +43,15 @@ public:
     [[nodiscard]] Result<std::vector<std::string>> find_matches(std::string_view letters,
                                                                 std::size_t min_length = 1) const;
 
+    // How many words of each length can be spelled from `letters`: entry n
+    // counts the words n letters long, up to the rack's own length. What
+    // find_matches would list, without building the list.
+    [[nodiscard]] std::vector<std::size_t> match_counts(std::string_view letters) const;
+
+    // True when the list holds a word that spells the same folded letters as
+    // `word` does (see letter_slots).
+    [[nodiscard]] bool contains(std::string_view word) const;
+
     [[nodiscard]] std::size_t size() const noexcept { return words_.size(); }
     [[nodiscard]] bool empty() const noexcept { return words_.empty(); }
 
@@ -65,6 +75,8 @@ private:
     Alphabet alphabet_ = english_alphabet();
     std::vector<std::string> words_;        // original UTF-8 spelling, for display
     std::vector<Frequencies> frequencies_;  // folded via alphabet_, for matching/length
+    std::vector<std::string> spellings_;    // letter_slots of every word, sorted, for contains()
+    std::vector<std::uint32_t> used_;       // which letter slots each word uses, one bit each
 };
 
 }  // namespace countdown::letters

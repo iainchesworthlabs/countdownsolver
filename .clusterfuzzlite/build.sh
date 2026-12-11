@@ -48,6 +48,8 @@ cmake -S "$SRC/CountdownSolver" -B "$WORK/build" -G Ninja \
   -DCOUNTDOWN_BUILD_TESTS=OFF \
   -DCOUNTDOWN_BUILD_FUZZERS=ON
 
-cmake --build "$WORK/build" --target fuzz_utf8 fuzz_letters fuzz_numbers -j"$(nproc)"
+cmake --build "$WORK/build" --target fuzz_utf8 fuzz_letters fuzz_numbers fuzz_answers -j"$(nproc)"
 
-cp "$WORK/build/fuzz/fuzz_utf8" "$WORK/build/fuzz/fuzz_letters" "$WORK/build/fuzz/fuzz_numbers" "$OUT/"
+for fuzzer in fuzz_utf8 fuzz_letters fuzz_numbers fuzz_answers; do
+  cp "$WORK/build/fuzz/$fuzzer" "$OUT/"
+done
