@@ -182,6 +182,7 @@ TestCase {
         verify(entry.copyright.indexOf("public domain") >= 0)
         verify(entry.notice.indexOf("tanglet-20260903") >= 0)
         verify(entry.notice.indexOf("CC0 1.0 Universal") >= 0)
+    }
 
     // The Yiddish list's licence statement and authors travel with it, and are read from
     // words_yi.json rather than written into the dialog.
