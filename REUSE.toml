@@ -42,6 +42,13 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2000-2018 Kevin Atkinson", "1993-2000 J Ross Beresford"]
 SPDX-License-Identifier = "LicenseRef-SCOWL"
 
+# The German list is generated from enz/german-wordlist by tools/build_word_list_de.py.
+[[annotations]]
+path = ["apps/countdownsolver/resources/dictionary/words_de.txt", "apps/countdownsolver/resources/dictionary/words_de.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "None claimed; dedicated to the public domain by the maintainer of enz/german-wordlist (https://github.com/enz/german-wordlist)"
+SPDX-License-Identifier = "CC0-1.0"
+
 # The Spanish list is generated from RLA-ES by tools/build_word_list_es.py.
 [[annotations]]
 path = ["apps/countdownsolver/resources/dictionary/words_es.txt", "apps/countdownsolver/resources/dictionary/words_es.json"]
