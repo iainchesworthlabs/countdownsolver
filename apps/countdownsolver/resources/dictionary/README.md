@@ -5,7 +5,7 @@ One list per language, `words_<code>.txt`, one word per line, embedded in the ap
 | File | Words | Origin | Licence |
 |---|---|---|---|
 | `words_en.txt` | about 140,000 | Generated from [SCOWL](http://wordlist.aspell.net/) 2020.12.07. | [`LicenseRef-SCOWL`](../../../../LICENSES/LicenseRef-SCOWL.txt) |
-| `words_fr.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
+| `words_fr.txt` | about 237,000 | Generated from the [Dicollecte](https://grammalecte.net/) French dictionary 7.7 (`fr-classique`). | [MPL-2.0](../../../../LICENSES/MPL-2.0.txt) |
 | `words_de.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
 | `words_es.txt` | about 269,000 | Generated from [RLA-ES](https://github.com/sbosio/rla-es) 2.9, the open Spanish dictionary. | [GPL-3.0-or-later](../../../../LICENSES/GPL-3.0-or-later.txt) |
 | `words_ar.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
@@ -50,7 +50,30 @@ shows it under Settings, Third-party licences.
 
 ## The French list
 
-A hand-written placeholder, to be replaced: see [word lists](../../../../docs/word-lists.md).
+`python3 tools/build_word_list_fr.py` writes `words_fr.txt` and `words_fr.json` (the entry that Settings, Third-party
+licences shows, with the dictionary's notice and the MPL-2.0 link). `--check` confirms the committed files match. The
+script takes:
+
+- The expanded forms of Dicollecte's `fr-classique` dictionary, its recommended one, which has the usual spelling
+  and a few of the 1990 reform's. Hunspell stores stems and affix rules; `tools/hunspell_lib.py` applies them.
+- Lower-case words only, which leaves out proper nouns and capitalised abbreviations.
+- Words that the French tiles can spell, 2 to 10 tiles long, where accents are ignored and *œ* and *æ* are two tiles
+  each. Hyphenated words and words with an apostrophe are left out. Accents are kept in the list.
+
+It then removes what is not a word: entries with no vowel (*cd*, *http*), the SI prefixes with the units candela,
+lumen, lux and steradian, Roman numerals other than *ci*, *dix*, *li*, *mi*, *mix* and *xi*, and a short list of
+abbreviations. It also removes racial, ethnic and homophobic slurs with their plurals and feminines: *nègre*, *négro*,
+*bougnoule*, *bicot*, *youpin*, *chinetoque*, *niakoué*, *crouille*, *bamboula*, *boche*, *rital*, *métèque*, *pédé*,
+*tarlouze*, *tafiole* and *gouine*. No French list of these under a compatible licence exists (LDNOOBW is a list of
+profanity that holds everyday words such as *baiser*), so this one is short and was written for this filter.
+Swear words stay. A native speaker should review it.
+
+Rare words are in the list because a spelling checker accepts them. Dicollecte is the dictionary LibreOffice and
+Firefox use for French.
+
+The dictionary is under the Mozilla Public License 2.0, which asks that its notice go with it and that the list stay
+available under the same licence. The notice is in `words_fr.json` and appears in the app. The text is
+[`LICENSES/MPL-2.0.txt`](../../../../LICENSES/MPL-2.0.txt).
 
 ## The German list
 

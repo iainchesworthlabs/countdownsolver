@@ -73,7 +73,7 @@ Each is the maintainer's. The settings and the secrets stay with the maintainer.
 7. After the TestFlight build runs on the phone: revoke or let expire the ad-hoc provisioning profile, delete the old App ID `org.iainchesworth.countdownsolver` if nothing else uses it, and remove the old app from the phone.
 8. Delete the old repository secrets `IOS_DIST_CERTIFICATE_BASE64`, `IOS_DIST_CERTIFICATE_PASSWORD`, `APPLE_TEAM_ID` and `APPLE_PROVISIONING_PROFILE_NAME` once the new iOS job has passed.
 9. Done: the public release key is committed as `docs/signing-key.asc`, `SECURITY.md` quotes its fingerprint, and the organisation secrets `REPO_GPG_*` and `RELEASE_BOT_*` are open to the repository.
-10. Push the release tags and approve the `release` environment for each release.
+10. Push the release tags. The `release` environment no longer has a required reviewer, so nothing is approved.
 
 ## Done on the maintainer's approval
 
