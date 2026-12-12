@@ -1,0 +1,1 @@
+**New Spanish word list.** The Spanish Letters and Conundrum rounds use a list built from RLA-ES, the open Spanish spelling dictionary: about 269,000 words, up from 432. It leaves out abbreviations, verbs with pronouns attached (*hacerlo*) and slurs, and its licence is shown under Settings, Third-party licences.

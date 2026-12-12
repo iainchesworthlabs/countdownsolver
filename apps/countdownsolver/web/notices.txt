@@ -12,6 +12,8 @@ This web version includes:
 - An Arabic word list built from the Ayaspell Arabic dictionary (http://ayaspell.sourceforge.net/), used under the GNU
   General Public License, version 2 or later (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html). Its notice is
   under Settings, Third-party licences.
+- A Spanish word list built from RLA-ES (https://github.com/sbosio/rla-es), under the GNU General Public License
+  3 or later (https://www.gnu.org/licenses/gpl-3.0.html). Its notice is under Settings, Third-party licences.
 - A Hebrew word list built from Hspell (https://hspell.sourceforge.net/), Copyright 2000-2017 Nadav Har'El and Dan
   Kenigsberg, under the GNU Affero General Public License, version 3 (https://www.gnu.org/licenses/agpl-3.0.html). Its
   notice is under Settings, Third-party licences.
