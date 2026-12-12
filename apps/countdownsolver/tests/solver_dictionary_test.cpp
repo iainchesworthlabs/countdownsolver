@@ -4,13 +4,14 @@
 
 #include "solver.hpp"
 
+#include <QFile>
+#include <QIODevice>
+#include <QSet>
+#include <QTemporaryDir>
 #include <QTest>
 
 #ifdef Q_OS_LINUX
 #include <QDir>
-#include <QFile>
-#include <QIODevice>
-#include <QTemporaryDir>
 #endif
 
 using countdown::app::Solver;
@@ -47,6 +48,38 @@ void DictionaryTest::everyBundledList_loadsEveryWord() {
         solver.setLanguageCode(code);
         QVERIFY2(!solver.usingFullDictionary(), qPrintable(code));
         QCOMPARE(solver.dictionaryWordCount(), static_cast<int>(lines.size()));
+    }
+}
+
+void DictionaryTest::wordListLicence_readsAnEntryAndRejectsBadFiles() {
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const auto write = [&dir](const QString& name, const QByteArray& content) {
+        QFile file(dir.filePath(name));
+        const bool opened = file.open(QIODevice::WriteOnly);
+        Q_ASSERT(opened);  // the read below fails if this did not work
+        Q_UNUSED(opened)
+        file.write(content);
+        return file.fileName();
+    };
+
+    const QVariantMap entry = Solver::readWordListLicence(
+        write(QStringLiteral("good.json"), R"({"name": "A list", "notice": "Its notice"})"));
+    QCOMPARE(entry.value(QStringLiteral("name")).toString(), QStringLiteral("A list"));
+    QCOMPARE(entry.value(QStringLiteral("notice")).toString(), QStringLiteral("Its notice"));
+
+    QVERIFY(Solver::readWordListLicence(write(QStringLiteral("bad.json"), "[1, 2")).isEmpty());
+    QVERIFY(Solver::readWordListLicence(write(QStringLiteral("array.json"), "[1, 2]")).isEmpty());
+    QVERIFY(Solver::readWordListLicence(dir.filePath(QStringLiteral("none.json"))).isEmpty());
+
+    // Whichever lists have an entry, each one is whole.
+    Solver solver;
+    for (const QVariant& each : solver.wordListLicences()) {
+        const QVariantMap licence = each.toMap();
+        for (const char* key : {"name", "version", "summary", "copyright", "licenseName",
+                                "licenseUrl", "notice"}) {
+            QVERIFY2(!licence.value(QLatin1String(key)).toString().isEmpty(), key);
+        }
     }
 }
 

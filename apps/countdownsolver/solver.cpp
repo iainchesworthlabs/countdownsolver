@@ -473,21 +473,29 @@ QString Solver::wordListNotice() const {
     return QString::fromUtf8(file.readAll());
 }
 
+QVariantMap Solver::readWordListLicence(const QString& path) {
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) {
+        return {};  // this list has no licence file of its own
+    }
+    QJsonParseError error;
+    const QJsonDocument document = QJsonDocument::fromJson(file.readAll(), &error);
+    if (!document.isObject()) {
+        qCCritical(lcDictionary) << "bad word list licence file" << path << ":"
+                                 << error.errorString();
+        return {};
+    }
+    return document.object().toVariantMap();
+}
+
 QVariantList Solver::wordListLicences() const {
     QVariantList entries;
     for (const char* code : {"fr", "de", "es", "ar", "he", "yi"}) {
-        QFile file(QStringLiteral(":/dictionary/words_%1.json").arg(QLatin1String(code)));
-        if (!file.open(QIODevice::ReadOnly)) {
-            continue;  // this list has no licence file of its own
+        const QVariantMap entry = readWordListLicence(
+            QStringLiteral(":/dictionary/words_%1.json").arg(QLatin1String(code)));
+        if (!entry.isEmpty()) {
+            entries.push_back(entry);
         }
-        QJsonParseError error;
-        const QJsonDocument document = QJsonDocument::fromJson(file.readAll(), &error);
-        if (!document.isObject()) {
-            qCCritical(lcDictionary) << "bad word list licence file" << file.fileName() << ":"
-                                     << error.errorString();
-            continue;
-        }
-        entries.push_back(document.object().toVariantMap());
     }
     return entries;
 }
