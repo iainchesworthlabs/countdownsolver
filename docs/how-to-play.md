@@ -2,7 +2,31 @@
 
 The app opens on a home screen with a card for each mode: **Play**, **Daily**, **Host** and **Solve**.
 The navigation (the sidebar on a wide window, the tabs along the bottom of a phone) takes you back to
-it and on to Settings. Host is being added; at the moment its page is empty.
+it and on to Settings. Solve and the other modes are described below.
+
+## Host
+
+One device runs a game for 2 to 8 people in the same room; the players need nothing but paper. Mirror or cast
+the screen to a TV: nothing secret is ever on it before the reveal.
+
+1. **Set-up.** Enter the players' names (they default to Player 1, Player 2 and so on), choose **Short**
+   (letters, numbers, letters, conundrum), **Full** (the seven rounds of Play) or **Custom** (1 to 20 rounds in
+   any order). The clock and difficulty are the ones in Settings and on Play.
+2. **Turns.** The players take turns, in the order entered, to choose the tiles; the screen says whose turn it is.
+3. **A letters or numbers round.** The tiles and the clock are shown; the players work on paper. Then each
+   player's claim is entered, a word length or a number or "nothing", all before any is checked. Checking starts
+   with the best claim (the longest word, or the number nearest the target): its players show their answers (the
+   host types the word, or enters the working step by step), and checking stops at the first claim with a valid
+   answer. Every player with a valid answer at that claim scores its points; everyone else scores 0. Two numbers
+   equally far from the target count as the same claim.
+4. **A conundrum.** The clock runs while the scramble is shown. A player buzzes by pressing their name or their
+   number key (1 to 8); the clock stops and the host types the word they say. A correct word scores 10 and ends
+   the round; a wrong one puts that player out of the round and the clock resumes. The round ends when someone is
+   right, everyone is out, or time runs out.
+5. **House rules.** The host can accept a word the list does not have, and undo the last round's result.
+6. **The end.** Players are ranked, equal scores sharing a place; if first place is shared, "Play a deciding
+   conundrum" is offered. A game in progress is saved, and offered again the next time Host is opened. Host results
+   do not count towards your statistics.
 
 ## Daily
 

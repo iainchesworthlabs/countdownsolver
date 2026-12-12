@@ -183,153 +183,153 @@
 <context>
     <name>DailyPage</name>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="66"/>
+        <location filename="../qml/pages/DailyPage.qml" line="69"/>
         <source>Numbers</source>
         <translation>الأرقام</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="66"/>
+        <location filename="../qml/pages/DailyPage.qml" line="69"/>
         <source>Letters</source>
         <translation>الأحرف</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="66"/>
+        <location filename="../qml/pages/DailyPage.qml" line="69"/>
         <source>Conundrum</source>
         <translation>اللغز</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="172"/>
+        <location filename="../qml/pages/DailyPage.qml" line="175"/>
         <source>%1 h %2 min</source>
         <translation>%1 س %2 د</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="219"/>
+        <location filename="../qml/pages/DailyPage.qml" line="222"/>
         <source>60 s</source>
         <translation>60 ث</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="220"/>
+        <location filename="../qml/pages/DailyPage.qml" line="223"/>
         <source>no clock</source>
         <translation>بلا مؤقت</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="268"/>
+        <location filename="../qml/pages/DailyPage.qml" line="271"/>
         <source>The Daily set could not be saved on this device.</source>
         <translation>تعذّر حفظ مجموعة اليوم على هذا الجهاز.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="300"/>
+        <location filename="../qml/pages/DailyPage.qml" line="306"/>
         <source>Daily</source>
         <translation>اليومي</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="302"/>
+        <location filename="../qml/pages/DailyPage.qml" line="308"/>
         <source>Starts on %1.</source>
         <translation>يبدأ في %1.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="303"/>
+        <location filename="../qml/pages/DailyPage.qml" line="309"/>
         <source>Same tiles for everyone. One try a day.</source>
         <translation>الأحرف والأرقام نفسها للجميع. محاولة واحدة في اليوم.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="331"/>
+        <location filename="../qml/pages/DailyPage.qml" line="337"/>
         <source>Five rounds: letters, numbers, letters, numbers and a conundrum, up to %1 points. Each round starts when you say so, and its clock keeps running if you close the app. Once started, today&apos;s set is played once.</source>
         <translation>خمس جولات: أحرف، أرقام، أحرف، أرقام ولغز، حتى %1 نقطة. تبدأ كل جولة عندما تطلب ذلك، ويستمر مؤقتها في العمل إذا أغلقت التطبيق. بعد البدء، تُلعب مجموعة اليوم مرة واحدة فقط.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="341"/>
+        <location filename="../qml/pages/DailyPage.qml" line="347"/>
         <source>Start today&apos;s set</source>
         <translation>ابدأ مجموعة اليوم</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="359"/>
+        <location filename="../qml/pages/DailyPage.qml" line="365"/>
         <source>Round %1 of 5</source>
         <translation>الجولة %1 من 5</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="377"/>
+        <location filename="../qml/pages/DailyPage.qml" line="383"/>
         <source>Start the clock</source>
         <translation>ابدأ المؤقت</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="377"/>
+        <location filename="../qml/pages/DailyPage.qml" line="383"/>
         <source>Start</source>
         <translation>ابدأ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="389"/>
+        <location filename="../qml/pages/DailyPage.qml" line="395"/>
         <source>Making today&apos;s set…</source>
         <translation>جارٍ إعداد مجموعة اليوم…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="411"/>
+        <location filename="../qml/pages/DailyPage.qml" line="417"/>
         <source>Daily · %1 of 5 · %2</source>
         <translation>اليومي · %1 من 5 · %2</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="412"/>
+        <location filename="../qml/pages/DailyPage.qml" line="418"/>
         <source>Next round</source>
         <translation>الجولة التالية</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="412"/>
+        <location filename="../qml/pages/DailyPage.qml" line="418"/>
         <source>See the result</source>
         <translation>عرض النتيجة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="452"/>
+        <location filename="../qml/pages/DailyPage.qml" line="458"/>
         <source>Daily #%1</source>
         <translation>اليومي #%1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="454"/>
+        <location filename="../qml/pages/DailyPage.qml" line="460"/>
         <source>out of %1</source>
         <translation>من %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="455"/>
+        <location filename="../qml/pages/DailyPage.qml" line="461"/>
         <source>Next set in %1.</source>
         <translation>المجموعة التالية بعد %1.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="459"/>
+        <location filename="../qml/pages/DailyPage.qml" line="465"/>
         <source>Daily %1. %2 out of %3 points.</source>
         <translation>اليومي %1. %2 من %3 نقطة.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="468"/>
+        <location filename="../qml/pages/DailyPage.qml" line="474"/>
         <source>Review a round</source>
         <translation>مراجعة جولة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="474"/>
+        <location filename="../qml/pages/DailyPage.qml" line="480"/>
         <source>%1. %2 · %3 points</source>
         <translation>%1. %2 · %3 نقطة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="480"/>
-        <location filename="../qml/pages/DailyPage.qml" line="497"/>
+        <location filename="../qml/pages/DailyPage.qml" line="486"/>
+        <location filename="../qml/pages/DailyPage.qml" line="503"/>
         <source>Share</source>
         <translation>مشاركة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="497"/>
+        <location filename="../qml/pages/DailyPage.qml" line="503"/>
         <source>Copied</source>
         <translation>تم النسخ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="497"/>
+        <location filename="../qml/pages/DailyPage.qml" line="503"/>
         <source>Copy result</source>
         <translation>نسخ النتيجة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="504"/>
+        <location filename="../qml/pages/DailyPage.qml" line="510"/>
         <source>Home</source>
         <translation>الرئيسية</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="521"/>
+        <location filename="../qml/pages/DailyPage.qml" line="527"/>
         <source>Back to the result</source>
         <translation>العودة إلى النتيجة</translation>
     </message>
@@ -405,6 +405,805 @@
         <location filename="../qml/pages/HomePage.qml" line="236"/>
         <source>Countdown Solver</source>
         <translation>حلّال Countdown</translation>
+    </message>
+</context>
+<context>
+    <name>HostChooser</name>
+    <message>
+        <location filename="../qml/rounds/HostChooser.qml" line="84"/>
+        <source>Pick vowels and consonants, one tile at a time.</source>
+        <translation>اختر الحروف المتحركة والساكنة، قطعة تلو الأخرى.</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/HostChooser.qml" line="85"/>
+        <source>Deal the letters.</source>
+        <translation>وزّع الأحرف.</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/HostChooser.qml" line="97"/>
+        <source>Letters so far: %1</source>
+        <translation>الأحرف حتى الآن: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/HostChooser.qml" line="119"/>
+        <source>Vowel</source>
+        <translation>حرف متحرك</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/HostChooser.qml" line="127"/>
+        <source>Consonant</source>
+        <translation>حرف ساكن</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/HostChooser.qml" line="140"/>
+        <source>Fill the rest</source>
+        <translation>إكمال الباقي</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/HostChooser.qml" line="148"/>
+        <source>Deal for me</source>
+        <translation>وزّع لي</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/HostChooser.qml" line="162"/>
+        <source>How many large numbers (25, 50, 75, 100)? The rest are small.</source>
+        <translation>كم عددًا كبيرًا (25 و50 و75 و100)؟ والباقي صغيرة.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/HostChooser.qml" line="178"/>
+        <source>%n large number(s)</source>
+        <translation>
+            <numerusform>لا أعداد كبيرة</numerusform>
+            <numerusform>عدد كبير واحد</numerusform>
+            <numerusform>عددان كبيران</numerusform>
+            <numerusform>%n أعداد كبيرة</numerusform>
+            <numerusform>%n عددًا كبيرًا</numerusform>
+            <numerusform>%n عدد كبير</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/HostChooser.qml" line="185"/>
+        <source>Random</source>
+        <translation>عشوائي</translation>
+    </message>
+</context>
+<context>
+    <name>HostPage</name>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="28"/>
+        <source>Player 1</source>
+        <translation>اللاعب 1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="28"/>
+        <source>Player 2</source>
+        <translation>اللاعب 2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="121"/>
+        <source>Host</source>
+        <translation>المضيف</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="122"/>
+        <source>Final scores</source>
+        <translation>النتائج النهائية</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="123"/>
+        <location filename="../qml/pages/HostPage.qml" line="1931"/>
+        <source>Round %1 of %2 · %3</source>
+        <translation>الجولة %1 من %2 · %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="141"/>
+        <source>Numbers</source>
+        <translation>الأرقام</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="141"/>
+        <source>Letters</source>
+        <translation>الأحرف</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="141"/>
+        <source>Conundrum</source>
+        <translation>اللغز</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="145"/>
+        <source>Player %1</source>
+        <translation>اللاعب %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="312"/>
+        <source>%1 chooses the numbers</source>
+        <translation>يختار %1 الأعداد</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="313"/>
+        <source>%1 chooses the letters</source>
+        <translation>يختار %1 الأحرف</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="375"/>
+        <source>Time is up.</source>
+        <translation>انتهى الوقت.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/HostPage.qml" line="379"/>
+        <source>%n second(s) left.</source>
+        <translation>
+            <numerusform>لا ثوانٍ متبقية.</numerusform>
+            <numerusform>ثانية واحدة متبقية.</numerusform>
+            <numerusform>ثانيتان متبقيتان.</numerusform>
+            <numerusform>%n ثوانٍ متبقية.</numerusform>
+            <numerusform>%n ثانية متبقية.</numerusform>
+            <numerusform>%n ثانية متبقية.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="407"/>
+        <source>Target %1. Your numbers: %2.</source>
+        <translation>الهدف %1. أعدادك: %2.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="408"/>
+        <source>Your letters: %1.</source>
+        <translation>أحرفك: %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="435"/>
+        <source>Enter what each player claims.</source>
+        <translation>أدخل ما يعلنه كل لاعب.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="530"/>
+        <source>%1, show your working to reach %2.</source>
+        <translation>%1، أظهر عملياتك للوصول إلى %2.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/HostPage.qml" line="531"/>
+        <source>%1, show your word of %n letter(s).</source>
+        <translation>
+            <numerusform>%1، أظهر كلمتك المكوّنة من %n حرف.</numerusform>
+            <numerusform>%1، أظهر كلمتك المكوّنة من حرف واحد.</numerusform>
+            <numerusform>%1، أظهر كلمتك المكوّنة من حرفين.</numerusform>
+            <numerusform>%1، أظهر كلمتك المكوّنة من %n أحرف.</numerusform>
+            <numerusform>%1، أظهر كلمتك المكوّنة من %n حرفًا.</numerusform>
+            <numerusform>%1، أظهر كلمتك المكوّنة من %n حرف.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="540"/>
+        <source>Too short: a word needs at least 3 letters.</source>
+        <translation>قصيرة جدًا: تحتاج الكلمة إلى 3 أحرف على الأقل.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="541"/>
+        <source>It uses a letter that is not on the rack, or one more than once.</source>
+        <translation>تستخدم حرفًا غير موجود في الصف أو حرفًا أكثر من مرة.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="542"/>
+        <source>It is not in the word list.</source>
+        <translation>ليست في قائمة الكلمات.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="543"/>
+        <source>It has a character this language does not use.</source>
+        <translation>تحتوي على حرف لا تستخدمه هذه اللغة.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="545"/>
+        <source>It does not count.</source>
+        <translation>لا تُحتسب.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/HostPage.qml" line="564"/>
+        <source>That word has %n letter(s), not %1.</source>
+        <translation>
+            <numerusform>تتكوّن هذه الكلمة من %n حرف، وليس %1.</numerusform>
+            <numerusform>تتكوّن هذه الكلمة من حرف واحد، وليس %1.</numerusform>
+            <numerusform>تتكوّن هذه الكلمة من حرفين، وليس %1.</numerusform>
+            <numerusform>تتكوّن هذه الكلمة من %n أحرف، وليس %1.</numerusform>
+            <numerusform>تتكوّن هذه الكلمة من %n حرفًا، وليس %1.</numerusform>
+            <numerusform>تتكوّن هذه الكلمة من %n حرف، وليس %1.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="604"/>
+        <source>%1&apos;s working does not reach %2.</source>
+        <translation>عمليات %1 لا تصل إلى %2.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="612"/>
+        <source>%1&apos;s answer counts.</source>
+        <translation>إجابة %1 تُحتسب.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="613"/>
+        <source>%1&apos;s answer does not count.</source>
+        <translation>إجابة %1 لا تُحتسب.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/HostPage.qml" line="648"/>
+        <source>%1 scores %n point(s)</source>
+        <translation>
+            <numerusform>يحصل %1 على %n نقطة</numerusform>
+            <numerusform>يحصل %1 على نقطة واحدة</numerusform>
+            <numerusform>يحصل %1 على نقطتين</numerusform>
+            <numerusform>يحصل %1 على %n نقاط</numerusform>
+            <numerusform>يحصل %1 على %n نقطة</numerusform>
+            <numerusform>يحصل %1 على %n نقطة</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="650"/>
+        <source>Nobody scores.</source>
+        <translation>لا أحد يحرز نقاطًا.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="660"/>
+        <source>%1 solved it.</source>
+        <translation>حلّها %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="660"/>
+        <source>Nobody solved it.</source>
+        <translation>لم يحلّها أحد.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="664"/>
+        <source>Best answer shown: %1.</source>
+        <translation>أفضل إجابة: %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="665"/>
+        <source>No answer counted.</source>
+        <translation>لم تُحتسب أي إجابة.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="668"/>
+        <source>Best word shown: %1.</source>
+        <translation>أفضل كلمة: %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="669"/>
+        <source>No word counted.</source>
+        <translation>لم تُحتسب أي كلمة.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="701"/>
+        <source>Round undone. Enter the claims again.</source>
+        <translation>أُلغيت الجولة. أدخل الإعلانات من جديد.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="730"/>
+        <source>Conundrum. Your letters: %1.</source>
+        <translation>اللغز. أحرفك: %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="747"/>
+        <source>%1 buzzed.</source>
+        <translation>ضغط %1 على الجرس.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="782"/>
+        <source>%1 is out of this round.</source>
+        <translation>%1 خارج هذه الجولة.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="812"/>
+        <source>%1 share first place.</source>
+        <translation>%1 يتشاركون المركز الأول.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/HostPage.qml" line="813"/>
+        <source>%1 wins with %n point(s).</source>
+        <translation>
+            <numerusform>يفوز %1 بـ%n نقطة.</numerusform>
+            <numerusform>يفوز %1 بـنقطة واحدة.</numerusform>
+            <numerusform>يفوز %1 بـنقطتين.</numerusform>
+            <numerusform>يفوز %1 بـ%n نقاط.</numerusform>
+            <numerusform>يفوز %1 بـ%n نقطة.</numerusform>
+            <numerusform>يفوز %1 بـ%n نقطة.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1009"/>
+        <source>The round could not be dealt.</source>
+        <translation>تعذّر توزيع الجولة.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1107"/>
+        <source>Target hidden</source>
+        <translation>الهدف مخفي</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1107"/>
+        <source>Target %1</source>
+        <translation>الهدف %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1125"/>
+        <source>Tiles hidden</source>
+        <translation>القطع مخفية</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1125"/>
+        <source>Tiles: %1</source>
+        <translation>القطع: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1158"/>
+        <source>Leave</source>
+        <translation>مغادرة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1180"/>
+        <location filename="../qml/pages/HostPage.qml" line="1929"/>
+        <source>Scores</source>
+        <translation>النتائج</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1189"/>
+        <source>Pause</source>
+        <translation>إيقاف مؤقت</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1205"/>
+        <source>A game is in progress</source>
+        <translation>هناك لعبة جارية</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/HostPage.qml" line="1213"/>
+        <source>%n player(s), round %1 of %2.</source>
+        <translation>
+            <numerusform>%n لاعب، الجولة %1 من %2.</numerusform>
+            <numerusform>لاعب واحد، الجولة %1 من %2.</numerusform>
+            <numerusform>لاعبان، الجولة %1 من %2.</numerusform>
+            <numerusform>%n لاعبين، الجولة %1 من %2.</numerusform>
+            <numerusform>%n لاعبًا، الجولة %1 من %2.</numerusform>
+            <numerusform>%n لاعب، الجولة %1 من %2.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1224"/>
+        <source>Resume the game</source>
+        <translation>استئناف اللعبة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1230"/>
+        <source>Start a new game</source>
+        <translation>ابدأ لعبة جديدة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1236"/>
+        <location filename="../qml/pages/HostPage.qml" line="1914"/>
+        <source>Home</source>
+        <translation>الرئيسية</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1248"/>
+        <source>Players</source>
+        <translation>اللاعبون</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1262"/>
+        <source>Name of player %1</source>
+        <translation>اسم اللاعب %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1269"/>
+        <source>Remove player %1</source>
+        <translation>إزالة اللاعب %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1278"/>
+        <source>Add a player</source>
+        <translation>إضافة لاعب</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1283"/>
+        <source>From 2 to 8 players. They take turns, in this order, to choose the tiles.</source>
+        <translation>من 2 إلى 8 لاعبين. يتناوبون بهذا الترتيب على اختيار القطع.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1287"/>
+        <source>The game</source>
+        <translation>اللعبة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1299"/>
+        <source>Short</source>
+        <translation>قصير</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1299"/>
+        <source>Full</source>
+        <translation>كامل</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1299"/>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1311"/>
+        <source>Four rounds: letters, numbers, letters and a conundrum.</source>
+        <translation>أربع جولات: أحرف وأرقام وأحرف ولغز.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1313"/>
+        <source>Seven rounds: letters, letters, numbers, letters, letters, numbers and a conundrum.</source>
+        <translation>سبع جولات: أحرف وأحرف وأرقام وأحرف وأحرف وأرقام ولغز.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/HostPage.qml" line="1314"/>
+        <source>%n round(s), in the order you choose.</source>
+        <translation>
+            <numerusform>%n جولة، بالترتيب الذي تختاره.</numerusform>
+            <numerusform>جولة واحدة، بالترتيب الذي تختاره.</numerusform>
+            <numerusform>جولتان، بالترتيب الذي تختاره.</numerusform>
+            <numerusform>%n جولات، بالترتيب الذي تختاره.</numerusform>
+            <numerusform>%n جولة، بالترتيب الذي تختاره.</numerusform>
+            <numerusform>%n جولة، بالترتيب الذي تختاره.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1331"/>
+        <source>%1. %2</source>
+        <translation>%1. %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1332"/>
+        <source>Remove round %1, %2</source>
+        <translation>إزالة الجولة %1، %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1351"/>
+        <source>Add %1</source>
+        <translation>إضافة %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1357"/>
+        <source>From 1 to 20 rounds. Tap a round to take it out.</source>
+        <translation>من 1 إلى 20 جولة. المس جولة لإزالتها.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1362"/>
+        <location filename="../qml/pages/HostPage.qml" line="1367"/>
+        <source>Clock</source>
+        <translation>المؤقت</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1368"/>
+        <source>30 seconds</source>
+        <translation>30 ثانية</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1368"/>
+        <source>60 seconds</source>
+        <translation>60 ثانية</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1368"/>
+        <source>No clock</source>
+        <translation>بلا مؤقت</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1372"/>
+        <location filename="../qml/pages/HostPage.qml" line="1377"/>
+        <source>Difficulty</source>
+        <translation>الصعوبة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1378"/>
+        <source>Easy</source>
+        <translation>سهل</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1378"/>
+        <source>Normal</source>
+        <translation>عادي</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1378"/>
+        <source>Hard</source>
+        <translation>صعب</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1387"/>
+        <source>Start the game</source>
+        <translation>ابدأ اللعبة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1424"/>
+        <source>Dealing…</source>
+        <translation>جارٍ التوزيع…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1435"/>
+        <source>Try again</source>
+        <translation>حاول مجددًا</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1466"/>
+        <source>No clock. Press Stop when the room is ready.</source>
+        <translation>بلا مؤقت. اضغط إيقاف عندما تكون الغرفة جاهزة.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1474"/>
+        <source>Stop</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1491"/>
+        <source>Paused</source>
+        <translation>متوقف مؤقتًا</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1503"/>
+        <location filename="../qml/pages/HostPage.qml" line="1788"/>
+        <source>Resume</source>
+        <translation>استئناف</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1527"/>
+        <source>What did everyone get?</source>
+        <translation>ماذا حقق كل لاعب؟</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1530"/>
+        <source>Enter the number each player says they reached (1 to 9999), or Nothing. Nothing is checked until every player has a claim.</source>
+        <translation>أدخل العدد الذي يقول كل لاعب إنه بلغه (من 1 إلى 9999)، أو لا شيء. لا يُتحقَّق من شيء حتى يكون لكل لاعب إعلان.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1531"/>
+        <source>Enter the length of the word each player says they have (3 to %1), or Nothing. Nothing is checked until every player has a claim.</source>
+        <translation>أدخل طول الكلمة التي يقول كل لاعب إنه يملكها (من 3 إلى %1)، أو لا شيء. لا يُتحقَّق من شيء حتى يكون لكل لاعب إعلان.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1563"/>
+        <location filename="../qml/pages/HostPage.qml" line="1580"/>
+        <source>Nothing</source>
+        <translation>لا شيء</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1569"/>
+        <source>%1: number reached</source>
+        <translation>%1: العدد الذي بلغه</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1570"/>
+        <source>%1: letters in the word</source>
+        <translation>%1: عدد أحرف الكلمة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1584"/>
+        <source>%1: nothing</source>
+        <translation>%1: لا شيء</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1595"/>
+        <source>Check answers</source>
+        <translation>تحقق من الإجابات</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1610"/>
+        <source>%1 shows their answer</source>
+        <translation>%1 يعرض إجابته</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1616"/>
+        <source>They said %1. Enter their working, step by step.</source>
+        <translation>أعلن %1. أدخل عملياته خطوة بخطوة.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/HostPage.qml" line="1617"/>
+        <source>They said %n letter(s). Type the word they show.</source>
+        <translation>
+            <numerusform>أعلن %n حرف. اكتب الكلمة التي يعرضها.</numerusform>
+            <numerusform>أعلن حرفًا واحدًا. اكتب الكلمة التي يعرضها.</numerusform>
+            <numerusform>أعلن حرفين. اكتب الكلمة التي يعرضها.</numerusform>
+            <numerusform>أعلن %n أحرف. اكتب الكلمة التي يعرضها.</numerusform>
+            <numerusform>أعلن %n حرفًا. اكتب الكلمة التي يعرضها.</numerusform>
+            <numerusform>أعلن %n حرف. اكتب الكلمة التي يعرضها.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1622"/>
+        <source>Answer %1 of %2 at this claim.</source>
+        <translation>الإجابة %1 من %2 عند هذا الإعلان.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1654"/>
+        <source>The word</source>
+        <translation>الكلمة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1657"/>
+        <source>The word shown</source>
+        <translation>الكلمة المعروضة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1669"/>
+        <location filename="../qml/pages/HostPage.qml" line="1820"/>
+        <source>Check the word</source>
+        <translation>تحقق من الكلمة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1678"/>
+        <source>Accept anyway</source>
+        <translation>اقبلها على أي حال</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1705"/>
+        <source>Can&apos;t show it</source>
+        <translation>لا يستطيع إظهارها</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1718"/>
+        <source>Round %1 scores</source>
+        <translation>نقاط الجولة %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1737"/>
+        <source>Show the answer</source>
+        <translation>أظهر الإجابة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1738"/>
+        <source>Show the best answer</source>
+        <translation>أظهر أفضل إجابة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1743"/>
+        <source>Undo this round</source>
+        <translation>تراجع عن هذه الجولة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1751"/>
+        <source>Next round</source>
+        <translation>الجولة التالية</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1751"/>
+        <source>See results</source>
+        <translation>عرض النتائج</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1778"/>
+        <source>No clock. Press a name or its number key (1 to %1) to buzz.</source>
+        <translation>بلا مؤقت. اضغط على اسم أو على مفتاحه الرقمي (من 1 إلى %1) للضغط على الجرس.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1779"/>
+        <source>Press your name, or its number key (1 to %1), to buzz.</source>
+        <translation>اضغط على اسمك أو على مفتاحه الرقمي (من 1 إلى %1) للضغط على الجرس.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1800"/>
+        <source>%1 buzzed</source>
+        <translation>ضغط %1 على الجرس</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1806"/>
+        <source>The word they say</source>
+        <translation>الكلمة التي يقولونها</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1809"/>
+        <source>The word said</source>
+        <translation>الكلمة المنطوقة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1828"/>
+        <source>Never mind</source>
+        <translation>لا يهم</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1851"/>
+        <source>%1 (out)</source>
+        <translation>%1 (خارج)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1852"/>
+        <source>%1  [%2]</source>
+        <translation>%1  [%2]</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1854"/>
+        <source>%1, out of this round</source>
+        <translation>%1، خارج هذه الجولة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1855"/>
+        <source>Buzz: %1, key %2</source>
+        <translation>الجرس: %1، المفتاح %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1864"/>
+        <source>End round</source>
+        <translation>إنهاء الجولة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1888"/>
+        <source>It is a tie</source>
+        <translation>تعادل</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1888"/>
+        <source>%1 wins</source>
+        <translation>يفوز %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1903"/>
+        <source>Play a deciding conundrum</source>
+        <translation>العب لغزًا حاسمًا</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1909"/>
+        <source>Play again</source>
+        <translation>العب مجددًا</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="1949"/>
+        <source>The best answer</source>
+        <translation>أفضل إجابة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="2001"/>
+        <source>Leave this game?</source>
+        <translation>مغادرة هذه اللعبة؟</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="2002"/>
+        <source>The game is saved. You can resume it from Host.</source>
+        <translation>حُفظت اللعبة. يمكنك استئنافها من المضيف.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="2003"/>
+        <source>Keep playing</source>
+        <translation>واصل اللعب</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HostPage.qml" line="2009"/>
+        <source>Leave game</source>
+        <translation>مغادرة اللعبة</translation>
+    </message>
+</context>
+<context>
+    <name>HostScoreboard</name>
+    <message>
+        <location filename="../qml/rounds/HostScoreboard.qml" line="35"/>
+        <source>Scores</source>
+        <translation>النتائج</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/HostScoreboard.qml" line="65"/>
+        <source>Place %1, %2, %n point(s), %3 this round</source>
+        <translation>
+            <numerusform>المركز %1، %2، %n نقطة، %3 في هذه الجولة</numerusform>
+            <numerusform>المركز %1، %2، نقطة واحدة، %3 في هذه الجولة</numerusform>
+            <numerusform>المركز %1، %2، نقطتان، %3 في هذه الجولة</numerusform>
+            <numerusform>المركز %1، %2، %n نقاط، %3 في هذه الجولة</numerusform>
+            <numerusform>المركز %1، %2، %n نقطة، %3 في هذه الجولة</numerusform>
+            <numerusform>المركز %1، %2، %n نقطة، %3 في هذه الجولة</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/HostScoreboard.qml" line="67"/>
+        <source>Place %1, %2, %n point(s)</source>
+        <translation>
+            <numerusform>المركز %1، %2، %n نقطة</numerusform>
+            <numerusform>المركز %1، %2، نقطة واحدة</numerusform>
+            <numerusform>المركز %1، %2، نقطتان</numerusform>
+            <numerusform>المركز %1، %2، %n نقاط</numerusform>
+            <numerusform>المركز %1، %2، %n نقطة</numerusform>
+            <numerusform>المركز %1، %2، %n نقطة</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -897,27 +1696,27 @@
         <translation>الرئيسية</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="185"/>
+        <location filename="../qml/Main.qml" line="187"/>
         <source>Countdown</source>
         <translation>Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="186"/>
+        <location filename="../qml/Main.qml" line="188"/>
         <source>SOLVER</source>
         <translation>الحلّال</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="197"/>
+        <location filename="../qml/Main.qml" line="199"/>
         <source>%1 words loaded</source>
         <translation>تم تحميل %1 كلمة</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="198"/>
+        <location filename="../qml/Main.qml" line="200"/>
         <source>Loading…</source>
         <translation>جارٍ التحميل…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="218"/>
+        <location filename="../qml/Main.qml" line="220"/>
         <source>dirty</source>
         <translation>غير مثبت</translation>
     </message>
