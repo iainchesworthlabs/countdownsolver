@@ -36,7 +36,6 @@ Item {
     function showAnswer() {
         if (result === null || !result.found || answerShown) return
         answerShown = true
-        Feedback.play("exact")
     }
     function hideAnswer() { answerShown = false }
     function addLetter(ch) {
@@ -51,9 +50,8 @@ Item {
     }
     // What a solve the person asked for sounds like. Not part of recalc(),
     // which also runs when a setting changes.
-    // The answer is not given away by the sound: "exact" is for when it is shown.
     function cueResult() {
-        Feedback.play(result && result.found ? "step" : "reject")
+        Feedback.play(result && result.found ? "exact" : "reject")
     }
     function backspace() { letters = letters.slice(0, -1); answerShown = false; invalidateIfStale() }
     function clearAll()  { letters = []; result = null; answerShown = false }
