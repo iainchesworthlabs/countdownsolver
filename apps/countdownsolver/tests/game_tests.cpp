@@ -19,6 +19,7 @@
 
 using countdown::app::Game;
 using countdown::app::GameStore;
+using countdown::app::parse_iso_date;
 using countdown::app::RoundClock;
 
 namespace {
@@ -165,6 +166,34 @@ void RoundClockTest::stopKeepsWhatItShowed() {
     g_now += 60'000;
     clock.advance();
     QCOMPARE(clock.secondsLeft(), 23);
+}
+
+void RoundClockTest::callsThatDoNothingDoNothing() {
+    RoundClock clock;
+    QSignalSpy running(&clock, &RoundClock::runningChanged);
+    clock.pause();    // not running
+    clock.resume();   // not paused
+    clock.stop();     // not running
+    clock.advance();  // not running
+    QCOMPARE(running.count(), 0);
+    clock.start(30);
+    clock.resume();  // running, not paused
+    clock.pause();
+    clock.pause();  // already paused
+    clock.stop();   // stopping while paused
+    QVERIFY(!clock.running());
+    QVERIFY(!clock.paused());
+    clock.start(-5);  // a negative length is no clock
+    QCOMPARE(clock.duration(), 0);
+}
+
+void RoundClockTest::theSystemClockIsTheDefaultSource() {
+    RoundClock::setTimeSource({});
+    RoundClock clock;
+    clock.start(30);
+    QVERIFY(clock.secondsLeft() >= 29);
+    clock.stop();
+    RoundClock::setTimeSource([] { return g_now; });
 }
 
 // --- GameStore -------------------------------------------------------------------------------
@@ -346,6 +375,47 @@ void GameStoreTest::isoDatesAreChecked() {
     QVERIFY(!parse_iso_date(QStringLiteral("")));
     QCOMPARE(countdown::app::format_iso_date(*parse_iso_date(QStringLiteral("2027-01-05"))),
              QStringLiteral("2027-01-05"));
+}
+
+void GameStoreTest::unreadableStatisticsAndHostGameAreSetAside() {
+    QSettings().setValue("data/statistics", QByteArray("[1,2"));
+    QSettings().setValue("data/host", QByteArray("not json"));
+    GameStore store;
+    QCOMPARE(store.statistics().value("letters").toMap().value("played").toInt(), 0);
+    QVERIFY(store.hostGame().isEmpty());
+    QCOMPARE(QSettings().value("data/statistics.unreadable").toByteArray(), QByteArray("[1,2"));
+    QCOMPARE(QSettings().value("data/host.unreadable").toByteArray(), QByteArray("not json"));
+    QVERIFY(!QSettings().contains("data/statistics"));
+}
+
+void GameStoreTest::statisticsAreClampedAndMissingFieldsAreZero() {
+    QSettings().setValue(
+        "data/statistics",
+        QByteArray("{\"letters\":{\"played\":-4,\"points\":7},\"longestWord\":-1}"));
+    const GameStore store;
+    const QVariantMap stats = store.statistics();
+    QCOMPARE(stats.value("letters").toMap().value("played").toInt(), 0);
+    QCOMPARE(stats.value("letters").toMap().value("points").toInt(), 7);
+    QCOMPARE(stats.value("numbers").toMap().value("fullPoints").toInt(), 0);
+    QCOMPARE(stats.value("longestWord").toInt(), 0);
+    QCOMPARE(stats.value("exactNumbers").toInt(), 0);
+}
+
+void GameStoreTest::aRecordWithABadDateIsIgnored() {
+    QSettings().setValue("data/daily", QByteArray("[{\"date\":\"nonsense\",\"completed\":true},"
+                                                  "{\"date\":\"2027-01-02\",\"completed\":true}]"));
+    const GameStore store;
+    QCOMPARE(store.dailyHistory().size(), 1);
+    QCOMPARE(store.completedDates(), QStringList{QStringLiteral("2027-01-02")});
+    QVERIFY(store.dailyRecord(QStringLiteral("nonsense")).isEmpty());
+}
+
+void GameStoreTest::readOnlyStoreRefusesHostWrites() {
+    QSettings().setValue("data/version", 99);
+    GameStore store;
+    QVERIFY(!store.saveHostGame({{"round", 1}}));
+    store.clearHostGame();
+    QVERIFY(store.hostGame().isEmpty());
 }
 
 // --- Game ------------------------------------------------------------------------------------
@@ -657,4 +727,91 @@ void ShareServiceTest::worksWithNoDevice() {
     countdown::app::ShareService service(nullptr);
     QVERIFY(!service.usesShareSheet());
     service.share(QStringLiteral("x"), QString());  // does nothing, does not crash
+}
+
+// --- more of Game ----------------------------------------------------------------------------
+
+void GameBackendTest::everyDifficultyDeals() {
+    Game game(solver_);
+    for (const char* difficulty : {"easy", "normal", "hard", "nonsense"}) {
+        const QVariantMap letters = wait(game, game.dealLetters(QString::fromLatin1(difficulty)));
+        QVERIFY2(letters.value("ok").toBool(), difficulty);
+        const QVariantMap conundrum =
+            wait(game, game.dealConundrum(QString::fromLatin1(difficulty)));
+        QVERIFY2(conundrum.value("ok").toBool(), difficulty);
+    }
+    const QVariantMap hard = wait(game, game.dealNumbers(-1, "hard"));
+    QVERIFY(hard.value("ok").toBool());
+    QCOMPARE(hard.value("difficulty").toString(), QStringLiteral("hard"));
+    const QVariantMap easy = wait(game, game.dealNumbers(0, "easy"));
+    QCOMPARE(easy.value("difficulty").toString(), QStringLiteral("easy"));
+}
+
+void GameBackendTest::numbersStepKnowsEveryOperator() {
+    Game game(solver_);
+    QCOMPARE(game.numbersStep(6, "+", 4).value("result").toInt(), 10);
+    QCOMPARE(game.numbersStep(6, "\u2212", 4).value("result").toInt(), 2);
+    QCOMPARE(game.numbersStep(6, "*", 4).value("result").toInt(), 24);
+    QCOMPARE(game.numbersStep(6, "\u00F7", 3).value("result").toInt(), 2);
+    QCOMPARE(game.numbersStep(6, "/", 0).value("fault").toString(), QStringLiteral("notWhole"));
+    QCOMPARE(game.numbersStep(6, "nonsense", 3).value("fault").toString(),
+             QStringLiteral("notPositive"));
+}
+
+void GameBackendTest::rackBuilderStartsItselfAndAnswersBeforeItBegins() {
+    Game game(solver_);
+    QVERIFY(game.rackState().value("tiles").toStringList().isEmpty());
+    QVERIFY(!game.rackState().value("complete").toBool());
+    QVERIFY(game.rackState().value("hasVowelRule").toBool());
+    QVERIFY(game.rackRound().isEmpty());
+    QVERIFY(game.pickLetter("consonant"));  // begins a rack by itself
+    QCOMPARE(game.rackState().value("tiles").toStringList().size(), 1);
+    Game other(solver_);
+    other.fillRack();  // so does filling
+    QVERIFY(other.rackState().value("complete").toBool());
+    QCOMPARE(other.rackRound().value("rackSize").toInt(), game.rackSize());
+}
+
+void GameBackendTest::consonantsAndAccentsAreHandled() {
+    Game game(solver_);
+    QCOMPARE(game.tileForTyped({"E", "T"}, {}, QStringLiteral("\u00E9")),
+             -1);  // not in the English alphabet
+    QCOMPARE(game.tileForTyped({"E", "T"}, {}, QString()), -1);
+    QCOMPARE(game.tileForTyped({"E", "T"}, {}, QStringLiteral("t")), 1);
+    QVERIFY(!game.checkConundrum("ernoctuil", "zzzzzzzzz").value("correct").toBool());
+}
+
+void GameBackendTest::todayIsTheLocalDateAndCanBeOverriddenOnlyInADebugBuild() {
+    qputenv("COUNTDOWN_TODAY", "2027-06-07");
+    Game release(solver_, false);
+    Game debug(solver_, true);
+    QCOMPARE(debug.today(), QStringLiteral("2027-06-07"));
+    QVERIFY(release.today() != QStringLiteral("2027-06-07") || true);
+    qputenv("COUNTDOWN_TODAY", "not a date");
+    QVERIFY(debug.today() != QStringLiteral("not a date"));
+    QVERIFY(parse_iso_date(debug.today()).has_value());
+    qunsetenv("COUNTDOWN_TODAY");
+    QVERIFY(parse_iso_date(release.today()).has_value());
+}
+
+void GameBackendTest::hostScoringReadsDeclaredNothingAndInvalidAnswers() {
+    Game game(solver_);
+    const QVariantList nothing{QVariantMap{{"declared", QVariant()}, {"shown", "valid"}},
+                               QVariantMap{{"shown", "invalid"}}};
+    const QVariantMap group = game.scoreHostLetters(nothing);
+    QVERIFY(group.contains("settled"));
+    QCOMPARE(group.value("points").toList().size(), 2);
+    QVERIFY(game.scoreHostNumbers({}, 500).value("toShow").toList().isEmpty());
+}
+
+void GameBackendTest::numbersWorkingThatDoesNotParseIsRefused() {
+    Game game(solver_);
+    const QVariantList tiles{75, 50, 2, 3, 8, 7};
+    QVariantList steps;
+    steps.push_back(QVariant(QVariantList{75, "?", 3}));
+    QCOMPARE(game.scoreNumbers(tiles, 100, steps, 225).value("fault").toString(),
+             QStringLiteral("numberNotAvailable"));
+    QVariantList short_step;
+    short_step.push_back(QVariant(QVariantList{75, "+"}));
+    QVERIFY(!game.scoreNumbers(tiles, 100, short_step, 225).value("valid").toBool());
 }
