@@ -129,6 +129,18 @@ endif()
 # Sound and haptics (platform/feedback_device.hpp): one implementation per
 # platform, each using what the system already has, so the app needs no Qt
 # module beyond the ones it had. macOS and iOS share their sound code.
+# Sharing the Daily result: the share sheet where there is one, the clipboard elsewhere.
+if(EMSCRIPTEN)
+    set(COUNTDOWN_SHARE_SOURCE platform/wasm/share_wasm.cpp)
+elseif(ANDROID)
+    set(COUNTDOWN_SHARE_SOURCE platform/android/share_android.cpp)
+elseif(IOS)
+    set(COUNTDOWN_SHARE_SOURCE platform/ios/share_ios.mm)
+    set_source_files_properties(platform/ios/share_ios.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+else()
+    set(COUNTDOWN_SHARE_SOURCE platform/desktop/share_desktop.cpp)
+endif()
+
 set(COUNTDOWN_FEEDBACK_LIBRARIES "")
 if(EMSCRIPTEN)
     set(COUNTDOWN_FEEDBACK_SOURCES platform/wasm/feedback_wasm.cpp)
@@ -161,6 +173,10 @@ qt_add_library(countdownsolver_core STATIC
     solver.hpp
     preferences.cpp
     preferences.hpp
+    share/share_service.cpp
+    share/share_service.hpp
+    platform/share_device.hpp
+    ${COUNTDOWN_SHARE_SOURCE}
     game/game.cpp
     game/game.hpp
     game/game_store.cpp
@@ -188,6 +204,7 @@ target_link_libraries(countdownsolver_core
     PUBLIC
         countdown::solver
         Qt6::Core
+        Qt6::Gui
         ${COUNTDOWN_ASYNC_LIBRARY}
     PRIVATE
         ${COUNTDOWN_FEEDBACK_LIBRARIES}
@@ -342,6 +359,20 @@ qt_add_qml_module(countdownsolver_qml
         qml/components/BottomTabBar.qml
         qml/components/ViewToggle.qml
         qml/components/PageHeader.qml
+        qml/components/LiveRegion.qml
+        qml/rounds/RoundPlayer.qml
+        qml/rounds/LettersEntry.qml
+        qml/rounds/LettersReveal.qml
+        qml/rounds/NumbersEntry.qml
+        qml/rounds/NumbersReveal.qml
+        qml/rounds/ConundrumEntry.qml
+        qml/rounds/ConundrumReveal.qml
+        qml/components/ShareCard.qml
+        qml/rounds/HostScoreboard.qml
+        qml/rounds/HostChooser.qml
+        qml/pages/HostPage.qml
+        qml/pages/DailyPage.qml
+        qml/pages/PlayPage.qml
         qml/pages/HomePage.qml
         qml/pages/SolvePage.qml
         qml/pages/NumbersPage.qml
