@@ -176,6 +176,160 @@
     </message>
 </context>
 <context>
+    <name>DailyPage</name>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="66"/>
+        <source>Numbers</source>
+        <translation>数字</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="66"/>
+        <source>Letters</source>
+        <translation>文字</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="66"/>
+        <source>Conundrum</source>
+        <translation>アナグラム</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="172"/>
+        <source>%1 h %2 min</source>
+        <translation>%1時間%2分</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="219"/>
+        <source>60 s</source>
+        <translation>60秒</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="220"/>
+        <source>no clock</source>
+        <translation>時計なし</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="268"/>
+        <source>The Daily set could not be saved on this device.</source>
+        <translation>このデバイスにデイリーのセットを保存できませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="300"/>
+        <source>Daily</source>
+        <translation>デイリー</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="302"/>
+        <source>Starts on %1.</source>
+        <translation>%1に開始します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="303"/>
+        <source>Same tiles for everyone. One try a day.</source>
+        <translation>全員が同じタイルです。挑戦は1日1回です。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="331"/>
+        <source>Five rounds: letters, numbers, letters, numbers and a conundrum, up to %1 points. Each round starts when you say so, and its clock keeps running if you close the app. Once started, today&apos;s set is played once.</source>
+        <translation>5つのラウンド(文字、数字、文字、数字、アナグラム)で、最大%1点です。各ラウンドはあなたが開始したときに始まり、アプリを閉じても時計は進み続けます。開始すると、今日のセットは1回だけ遊べます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="341"/>
+        <source>Start today&apos;s set</source>
+        <translation>今日のセットを始める</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="359"/>
+        <source>Round %1 of 5</source>
+        <translation>ラウンド %1/5</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="377"/>
+        <source>Start the clock</source>
+        <translation>時計をスタート</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="377"/>
+        <source>Start</source>
+        <translation>開始</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="389"/>
+        <source>Making today&apos;s set…</source>
+        <translation>今日のセットを作成中…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="411"/>
+        <source>Daily · %1 of 5 · %2</source>
+        <translation>デイリー · %1/5 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="412"/>
+        <source>Next round</source>
+        <translation>次のラウンド</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="412"/>
+        <source>See the result</source>
+        <translation>結果を見る</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="452"/>
+        <source>Daily #%1</source>
+        <translation>デイリー #%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="454"/>
+        <source>out of %1</source>
+        <translation>/%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="455"/>
+        <source>Next set in %1.</source>
+        <translation>次のセットまで%1です。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="459"/>
+        <source>Daily %1. %2 out of %3 points.</source>
+        <translation>デイリー %1。%3点中%2点です。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="468"/>
+        <source>Review a round</source>
+        <translation>ラウンドを振り返る</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="474"/>
+        <source>%1. %2 · %3 points</source>
+        <translation>%1. %2 · %3点</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="480"/>
+        <location filename="../qml/pages/DailyPage.qml" line="497"/>
+        <source>Share</source>
+        <translation>共有</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="497"/>
+        <source>Copied</source>
+        <translation>コピーしました</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="497"/>
+        <source>Copy result</source>
+        <translation>結果をコピー</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="504"/>
+        <source>Home</source>
+        <translation>ホーム</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="521"/>
+        <source>Back to the result</source>
+        <translation>結果に戻る</translation>
+    </message>
+</context>
+<context>
     <name>HomePage</name>
     <message>
         <location filename="../qml/pages/HomePage.qml" line="73"/>
@@ -698,27 +852,27 @@
         <translation>ホーム</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="183"/>
+        <location filename="../qml/Main.qml" line="185"/>
         <source>Countdown</source>
         <translation>Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="184"/>
+        <location filename="../qml/Main.qml" line="186"/>
         <source>SOLVER</source>
         <translation>ソルバー</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="195"/>
+        <location filename="../qml/Main.qml" line="197"/>
         <source>%1 words loaded</source>
         <translation>%1語を読み込み済み</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="196"/>
+        <location filename="../qml/Main.qml" line="198"/>
         <source>Loading…</source>
         <translation>読み込み中…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="216"/>
+        <location filename="../qml/Main.qml" line="218"/>
         <source>dirty</source>
         <translation>変更あり</translation>
     </message>
@@ -1381,46 +1535,46 @@
         <translation>あなたの文字: %1。</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="101"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="108"/>
         <source>Time is up.</source>
         <translation>時間切れです。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/rounds/RoundPlayer.qml" line="104"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="111"/>
         <source>%n second(s) left.</source>
         <translation>
             <numerusform>残り%n秒。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/rounds/RoundPlayer.qml" line="151"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="158"/>
         <source>%n point(s).</source>
         <translation>
             <numerusform>%n点。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="169"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="176"/>
         <source>Leave</source>
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="192"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="199"/>
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="246"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="253"/>
         <source>Paused</source>
         <translation>一時停止中</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="258"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="265"/>
         <source>Resume</source>
         <translation>再開</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="283"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="290"/>
         <source>No clock. Take your time; press Done when you are ready.</source>
         <translation>時間制限なし。ゆっくり考えて、準備ができたら「完了」を押してください。</translation>
     </message>
@@ -1677,6 +1831,67 @@
         <location filename="../qml/pages/SettingsPage.qml" line="775"/>
         <source>Third-party licences</source>
         <translation>サードパーティのライセンス</translation>
+    </message>
+</context>
+<context>
+    <name>ShareCard</name>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="36"/>
+        <source>full points</source>
+        <translation>満点</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="36"/>
+        <source>some points</source>
+        <translation>一部の点</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="36"/>
+        <source>no points</source>
+        <translation>0点</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="39"/>
+        <source>Numbers</source>
+        <translation>数字</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="39"/>
+        <source>Conundrum</source>
+        <translation>アナグラム</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="39"/>
+        <source>Letters</source>
+        <translation>文字</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="49"/>
+        <source>Countdown Solver Daily #%1 · %2 · %3</source>
+        <translation>Countdown Solver Daily #%1 · %2 · %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="50"/>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/ShareCard.qml" line="52"/>
+        <location filename="../qml/components/ShareCard.qml" line="158"/>
+        <source>%n day streak</source>
+        <translation>
+            <numerusform>%n日連続</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="62"/>
+        <source>Result card: %1 out of %2 points</source>
+        <translation>結果カード:%2点中%1点</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="79"/>
+        <source>Countdown Solver Daily</source>
+        <translation>Countdown Solver デイリー</translation>
     </message>
 </context>
 <context>

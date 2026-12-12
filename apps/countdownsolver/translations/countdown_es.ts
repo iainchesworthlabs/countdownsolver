@@ -177,6 +177,160 @@
     </message>
 </context>
 <context>
+    <name>DailyPage</name>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="66"/>
+        <source>Numbers</source>
+        <translation>Números</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="66"/>
+        <source>Letters</source>
+        <translation>Letras</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="66"/>
+        <source>Conundrum</source>
+        <translation>Anagrama</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="172"/>
+        <source>%1 h %2 min</source>
+        <translation>%1 h %2 min</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="219"/>
+        <source>60 s</source>
+        <translation>60 s</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="220"/>
+        <source>no clock</source>
+        <translation>sin reloj</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="268"/>
+        <source>The Daily set could not be saved on this device.</source>
+        <translation>No se pudo guardar el conjunto Diario en este dispositivo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="300"/>
+        <source>Daily</source>
+        <translation>Diario</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="302"/>
+        <source>Starts on %1.</source>
+        <translation>Empieza el %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="303"/>
+        <source>Same tiles for everyone. One try a day.</source>
+        <translation>Las mismas fichas para todos. Un intento al día.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="331"/>
+        <source>Five rounds: letters, numbers, letters, numbers and a conundrum, up to %1 points. Each round starts when you say so, and its clock keeps running if you close the app. Once started, today&apos;s set is played once.</source>
+        <translation>Cinco rondas: letras, números, letras, números y un anagrama, hasta %1 puntos. Cada ronda empieza cuando tú lo decides y su reloj sigue corriendo si cierras la aplicación. Una vez iniciado, el conjunto de hoy se juega una sola vez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="341"/>
+        <source>Start today&apos;s set</source>
+        <translation>Empezar el conjunto de hoy</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="359"/>
+        <source>Round %1 of 5</source>
+        <translation>Ronda %1 de 5</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="377"/>
+        <source>Start the clock</source>
+        <translation>Iniciar el reloj</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="377"/>
+        <source>Start</source>
+        <translation>Empezar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="389"/>
+        <source>Making today&apos;s set…</source>
+        <translation>Preparando el conjunto de hoy…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="411"/>
+        <source>Daily · %1 of 5 · %2</source>
+        <translation>Diario · %1 de 5 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="412"/>
+        <source>Next round</source>
+        <translation>Siguiente ronda</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="412"/>
+        <source>See the result</source>
+        <translation>Ver el resultado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="452"/>
+        <source>Daily #%1</source>
+        <translation>Diario #%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="454"/>
+        <source>out of %1</source>
+        <translation>de %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="455"/>
+        <source>Next set in %1.</source>
+        <translation>Próximo conjunto en %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="459"/>
+        <source>Daily %1. %2 out of %3 points.</source>
+        <translation>Diario %1. %2 de %3 puntos.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="468"/>
+        <source>Review a round</source>
+        <translation>Revisar una ronda</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="474"/>
+        <source>%1. %2 · %3 points</source>
+        <translation>%1. %2 · %3 puntos</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="480"/>
+        <location filename="../qml/pages/DailyPage.qml" line="497"/>
+        <source>Share</source>
+        <translation>Compartir</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="497"/>
+        <source>Copied</source>
+        <translation>Copiado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="497"/>
+        <source>Copy result</source>
+        <translation>Copiar el resultado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="504"/>
+        <source>Home</source>
+        <translation>Inicio</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="521"/>
+        <source>Back to the result</source>
+        <translation>Volver al resultado</translation>
+    </message>
+</context>
+<context>
     <name>HomePage</name>
     <message>
         <location filename="../qml/pages/HomePage.qml" line="73"/>
@@ -707,27 +861,27 @@
         <translation>Inicio</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="183"/>
+        <location filename="../qml/Main.qml" line="185"/>
         <source>Countdown</source>
         <translation>Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="184"/>
+        <location filename="../qml/Main.qml" line="186"/>
         <source>SOLVER</source>
         <translation>SOLUCIONADOR</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="195"/>
+        <location filename="../qml/Main.qml" line="197"/>
         <source>%1 words loaded</source>
         <translation>%1 palabras cargadas</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="196"/>
+        <location filename="../qml/Main.qml" line="198"/>
         <source>Loading…</source>
         <translation>Cargando…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="216"/>
+        <location filename="../qml/Main.qml" line="218"/>
         <source>dirty</source>
         <translation>modificado</translation>
     </message>
@@ -1397,12 +1551,12 @@
         <translation>Tus letras: %1.</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="101"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="108"/>
         <source>Time is up.</source>
         <translation>Se acabó el tiempo.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/rounds/RoundPlayer.qml" line="104"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="111"/>
         <source>%n second(s) left.</source>
         <translation>
             <numerusform>Queda %n segundo.</numerusform>
@@ -1410,7 +1564,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/rounds/RoundPlayer.qml" line="151"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="158"/>
         <source>%n point(s).</source>
         <translation>
             <numerusform>%n punto.</numerusform>
@@ -1418,27 +1572,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="169"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="176"/>
         <source>Leave</source>
         <translation>Salir</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="192"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="199"/>
         <source>Pause</source>
         <translation>Pausa</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="246"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="253"/>
         <source>Paused</source>
         <translation>En pausa</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="258"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="265"/>
         <source>Resume</source>
         <translation>Reanudar</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="283"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="290"/>
         <source>No clock. Take your time; press Done when you are ready.</source>
         <translation>Sin reloj. Tómate tu tiempo; pulsa Listo cuando estés preparado.</translation>
     </message>
@@ -1695,6 +1849,68 @@
         <location filename="../qml/pages/SettingsPage.qml" line="775"/>
         <source>Third-party licences</source>
         <translation>Licencias de terceros</translation>
+    </message>
+</context>
+<context>
+    <name>ShareCard</name>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="36"/>
+        <source>full points</source>
+        <translation>puntos completos</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="36"/>
+        <source>some points</source>
+        <translation>algunos puntos</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="36"/>
+        <source>no points</source>
+        <translation>sin puntos</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="39"/>
+        <source>Numbers</source>
+        <translation>Números</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="39"/>
+        <source>Conundrum</source>
+        <translation>Anagrama</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="39"/>
+        <source>Letters</source>
+        <translation>Letras</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="49"/>
+        <source>Countdown Solver Daily #%1 · %2 · %3</source>
+        <translation>Countdown Solver Daily #%1 · %2 · %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="50"/>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/ShareCard.qml" line="52"/>
+        <location filename="../qml/components/ShareCard.qml" line="158"/>
+        <source>%n day streak</source>
+        <translation>
+            <numerusform>Racha de %n día</numerusform>
+            <numerusform>Racha de %n días</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="62"/>
+        <source>Result card: %1 out of %2 points</source>
+        <translation>Tarjeta de resultado: %1 de %2 puntos</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="79"/>
+        <source>Countdown Solver Daily</source>
+        <translation>Countdown Solver Diario</translation>
     </message>
 </context>
 <context>

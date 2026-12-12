@@ -177,6 +177,160 @@
     </message>
 </context>
 <context>
+    <name>DailyPage</name>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="66"/>
+        <source>Numbers</source>
+        <translation>מספרים</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="66"/>
+        <source>Letters</source>
+        <translation>אותיות</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="66"/>
+        <source>Conundrum</source>
+        <translation>חידה</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="172"/>
+        <source>%1 h %2 min</source>
+        <translation>%1 ש׳ %2 דק׳</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="219"/>
+        <source>60 s</source>
+        <translation>60 שנ׳</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="220"/>
+        <source>no clock</source>
+        <translation>בלי שעון</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="268"/>
+        <source>The Daily set could not be saved on this device.</source>
+        <translation>לא ניתן היה לשמור את מערך היום במכשיר הזה.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="300"/>
+        <source>Daily</source>
+        <translation>יומי</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="302"/>
+        <source>Starts on %1.</source>
+        <translation>מתחיל ב-%1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="303"/>
+        <source>Same tiles for everyone. One try a day.</source>
+        <translation>אותם אריחים לכולם. ניסיון אחד ביום.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="331"/>
+        <source>Five rounds: letters, numbers, letters, numbers and a conundrum, up to %1 points. Each round starts when you say so, and its clock keeps running if you close the app. Once started, today&apos;s set is played once.</source>
+        <translation>חמישה סיבובים: אותיות, מספרים, אותיות, מספרים וחידה, עד %1 נקודות. כל סיבוב מתחיל כשתגיד, והשעון שלו ממשיך לרוץ גם אם תסגור את האפליקציה. אחרי ההתחלה, מערך היום משוחק פעם אחת בלבד.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="341"/>
+        <source>Start today&apos;s set</source>
+        <translation>התחל את מערך היום</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="359"/>
+        <source>Round %1 of 5</source>
+        <translation>סיבוב %1 מתוך 5</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="377"/>
+        <source>Start the clock</source>
+        <translation>הפעל את השעון</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="377"/>
+        <source>Start</source>
+        <translation>התחל</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="389"/>
+        <source>Making today&apos;s set…</source>
+        <translation>מכין את מערך היום…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="411"/>
+        <source>Daily · %1 of 5 · %2</source>
+        <translation>יומי · %1 מתוך 5 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="412"/>
+        <source>Next round</source>
+        <translation>הסיבוב הבא</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="412"/>
+        <source>See the result</source>
+        <translation>הצג את התוצאה</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="452"/>
+        <source>Daily #%1</source>
+        <translation>יומי #%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="454"/>
+        <source>out of %1</source>
+        <translation>מתוך %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="455"/>
+        <source>Next set in %1.</source>
+        <translation>המערך הבא בעוד %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="459"/>
+        <source>Daily %1. %2 out of %3 points.</source>
+        <translation>יומי %1. %2 מתוך %3 נקודות.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="468"/>
+        <source>Review a round</source>
+        <translation>סקירת סיבוב</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="474"/>
+        <source>%1. %2 · %3 points</source>
+        <translation>%1. %2 · %3 נקודות</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="480"/>
+        <location filename="../qml/pages/DailyPage.qml" line="497"/>
+        <source>Share</source>
+        <translation>שיתוף</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="497"/>
+        <source>Copied</source>
+        <translation>הועתק</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="497"/>
+        <source>Copy result</source>
+        <translation>העתק תוצאה</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="504"/>
+        <source>Home</source>
+        <translation>בית</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="521"/>
+        <source>Back to the result</source>
+        <translation>חזרה לתוצאה</translation>
+    </message>
+</context>
+<context>
     <name>HomePage</name>
     <message>
         <location filename="../qml/pages/HomePage.qml" line="73"/>
@@ -707,27 +861,27 @@
         <translation>בית</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="183"/>
+        <location filename="../qml/Main.qml" line="185"/>
         <source>Countdown</source>
         <translation>Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="184"/>
+        <location filename="../qml/Main.qml" line="186"/>
         <source>SOLVER</source>
         <translation>פותר</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="195"/>
+        <location filename="../qml/Main.qml" line="197"/>
         <source>%1 words loaded</source>
         <translation>%1 מילים נטענו</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="196"/>
+        <location filename="../qml/Main.qml" line="198"/>
         <source>Loading…</source>
         <translation>טוען…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="216"/>
+        <location filename="../qml/Main.qml" line="218"/>
         <source>dirty</source>
         <translation>לא מחויב</translation>
     </message>
@@ -1397,12 +1551,12 @@
         <translation>האותיות שלך: %1.</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="101"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="108"/>
         <source>Time is up.</source>
         <translation>הזמן נגמר.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/rounds/RoundPlayer.qml" line="104"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="111"/>
         <source>%n second(s) left.</source>
         <translation>
             <numerusform>נותרה %n שנייה.</numerusform>
@@ -1410,7 +1564,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/rounds/RoundPlayer.qml" line="151"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="158"/>
         <source>%n point(s).</source>
         <translation>
             <numerusform>%n נקודה.</numerusform>
@@ -1418,27 +1572,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="169"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="176"/>
         <source>Leave</source>
         <translation>יציאה</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="192"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="199"/>
         <source>Pause</source>
         <translation>השהיה</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="246"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="253"/>
         <source>Paused</source>
         <translation>מושהה</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="258"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="265"/>
         <source>Resume</source>
         <translation>המשך</translation>
     </message>
     <message>
-        <location filename="../qml/rounds/RoundPlayer.qml" line="283"/>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="290"/>
         <source>No clock. Take your time; press Done when you are ready.</source>
         <translation>ללא שעון. קח את הזמן; לחץ על סיום כשתהיה מוכן.</translation>
     </message>
@@ -1695,6 +1849,68 @@
         <location filename="../qml/pages/SettingsPage.qml" line="775"/>
         <source>Third-party licences</source>
         <translation>רישיונות צד שלישי</translation>
+    </message>
+</context>
+<context>
+    <name>ShareCard</name>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="36"/>
+        <source>full points</source>
+        <translation>נקודות מלאות</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="36"/>
+        <source>some points</source>
+        <translation>חלק מהנקודות</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="36"/>
+        <source>no points</source>
+        <translation>בלי נקודות</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="39"/>
+        <source>Numbers</source>
+        <translation>מספרים</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="39"/>
+        <source>Conundrum</source>
+        <translation>חידה</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="39"/>
+        <source>Letters</source>
+        <translation>אותיות</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="49"/>
+        <source>Countdown Solver Daily #%1 · %2 · %3</source>
+        <translation>Countdown Solver Daily #%1 · %2 · %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="50"/>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/ShareCard.qml" line="52"/>
+        <location filename="../qml/components/ShareCard.qml" line="158"/>
+        <source>%n day streak</source>
+        <translation>
+            <numerusform>רצף של יום %n</numerusform>
+            <numerusform>רצף של %n ימים</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="62"/>
+        <source>Result card: %1 out of %2 points</source>
+        <translation>כרטיס תוצאה: %1 מתוך %2 נקודות</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ShareCard.qml" line="79"/>
+        <source>Countdown Solver Daily</source>
+        <translation>Countdown Solver יומי</translation>
     </message>
 </context>
 <context>

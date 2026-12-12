@@ -91,8 +91,15 @@ Item {
         entryItem.finish()
     }
 
-    onRoundChanged: begin()
-    Component.onCompleted: begin()
+    // Started on the next turn of the event loop, so that whatever else the owner sets along with
+    // the round (startedAt, clockSeconds) has been set by then.
+    Timer {
+        id: beginSoon
+        interval: 0
+        onTriggered: root.begin()
+    }
+    onRoundChanged: beginSoon.restart()
+    Component.onCompleted: beginSoon.restart()
 
     RoundClock {
         id: clock

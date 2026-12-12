@@ -2,7 +2,30 @@
 
 The app opens on a home screen with a card for each mode: **Play**, **Daily**, **Host** and **Solve**.
 The navigation (the sidebar on a wide window, the tabs along the bottom of a phone) takes you back to
-it and on to Settings. Daily and Host are being added; at the moment their pages are empty.
+it and on to Settings. Host is being added; at the moment its page is empty.
+
+## Daily
+
+One set a day, the same tiles for everyone playing in the same language, made on your device from the
+date (so no connection is needed). The new set arrives at your own midnight; the set's number is on the
+share card. Today's set is five rounds: letters, numbers (one large number), letters, numbers (two large
+numbers) and a conundrum, up to 66 points. Every round is at Normal difficulty. Until a language has a word
+list big enough for its own Daily, every language plays the English one.
+
+- **Start today's set**, then start each round when you are ready. The round's clock is the one in Settings
+  (30 or 60 seconds, or none). If you close the app during a round, the clock keeps running; when you come
+  back you have the time that is left, and if there is none, what you had entered is your answer.
+- **One attempt.** A date can be played once, and past dates cannot be played. Moving the device's date back
+  does not let you replay a completed date.
+- **Streak.** A date counts when all five rounds are submitted, whatever the score. The streak is the number
+  of consecutive completed dates ending today (or yesterday, if today's set is not finished yet). There are
+  no freezes or repairs.
+- **Result.** Your score, any round to review, the time until the next set, and a card to share: the set's
+  number, the language, your total, one mark for each round (a letter for its kind, and a full, half or empty
+  bar for full points, some points or none) and the streak. It is sent as text and as an image through the share
+  sheet on iPhone, iPad, Android and in browsers that have one (text only on Android and in the browser), and
+  copied to the clipboard on Windows, macOS and Linux. It never contains letters, numbers or words, or a name.
+  A 60-second or no-clock round is noted on it.
 
 ## Play
 

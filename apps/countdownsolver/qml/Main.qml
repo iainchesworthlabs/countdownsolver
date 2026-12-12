@@ -131,6 +131,7 @@ ApplicationWindow {
     // The Solve screens, for the tests.
     property alias solvePage: solvePageItem
     property alias playPage: playPageItem
+    property alias dailyPage: dailyPageItem
     function activateTab(index) {
         currentIndex = index
         if (index === solveIndex) solvePageItem.current.view = "input"
@@ -138,6 +139,7 @@ ApplicationWindow {
 
     // The shell's navigation is hidden while a game is under way, so that nothing is left by accident.
     readonly property bool immersive: (currentIndex === playIndex && playPageItem.inGame)
+                                      || (currentIndex === dailyIndex && dailyPageItem.inRound)
 
     // A reveal asked for its round in Solve: { type, tiles, target, text }.
     function openInSolve(request) {
@@ -295,7 +297,11 @@ ApplicationWindow {
                         onGoHome: win.currentIndex = win.homeIndex
                         onOpenInSolve: request => win.openInSolve(request)
                     }
-                    Item { }  // Daily
+                    DailyPage {
+                        id: dailyPageItem
+                        onGoHome: win.currentIndex = win.homeIndex
+                        onOpenInSolve: request => win.openInSolve(request)
+                    }
                     Item { }  // Host
                     SolvePage { id: solvePageItem }
                     SettingsPage {
