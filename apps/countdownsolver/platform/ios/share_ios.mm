@@ -17,7 +17,7 @@ UIViewController* top_view_controller() {
             scene.activationState != UISceneActivationStateForegroundActive) {
             continue;
         }
-        for (UIWindow* candidate in ((UIWindowScene*)scene).windows) {
+        for (UIWindow* candidate in static_cast<UIWindowScene*>(scene).windows) {
             if (candidate.isKeyWindow) {
                 window = candidate;
             }

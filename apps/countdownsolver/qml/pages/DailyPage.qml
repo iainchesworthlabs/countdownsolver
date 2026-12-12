@@ -74,8 +74,9 @@ Item {
         return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))
     }
 
+    // The date as it is shown to the player, in full.
     function dateText(text) {
-        return parseDate(text).toLocaleDateString(Qt.locale(), Locale.ShortFormat)
+        return parseDate(text).toLocaleDateString(Qt.locale(), Locale.LongFormat)
     }
 
     // The points an answer earns, worked out again (for an answer saved before its score was).
@@ -488,7 +489,7 @@ Item {
                 id: card
                 objectName: "shareCard"
                 number: root.number
-                dateText: root.dateText(root.today)
+                dateText: root.today
                 language: (record.language || "en").toUpperCase()
                 total: root.total
                 maximum: root.maximum
