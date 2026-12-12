@@ -26,6 +26,9 @@ Item {
     // reach it. Expose it as a property alias instead, for
     // apps/countdownsolver/ui-tests/tst_SettingsPage.qml.
     property alias licensesDialog: licensesDialogInstance
+    // The confirmation for resetting the statistics and history, for the tests.
+    property alias resetSheet: resetSheet
+    property alias confirmResetButton: confirmReset
     // Set by Main.qml in a debug build: shows the way into the component gallery.
     property bool galleryAvailable: false
     signal galleryRequested()
@@ -475,6 +478,22 @@ Item {
                             }
                         }
                     }
+
+                    // Statistics and the Daily history are kept on this device; this clears them (and
+                    // nothing else: not the settings, words.txt or a Host game in progress).
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 8
+                        Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Statistics and history"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
+                        Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Your rounds played, points, streaks and Daily results are kept only on this device."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
+                        ArcadeButton {
+                            id: resetButton
+                            objectName: "resetButton"
+                            Layout.fillWidth: root.stackedHalfRows
+                            text: qsTr("Reset statistics and history")
+                            onClicked: resetSheet.open()
+                        }
+                    }
                 }
             }
 
@@ -787,6 +806,26 @@ Item {
             LicensesDialog { id: licensesDialogInstance }
 
             Item { Layout.preferredHeight: 4; Layout.columnSpan: Metrics.formFactor === FormFactor.phoneLandscape ? 2 : 1 }
+        }
+    }
+
+    Sheet {
+        id: resetSheet
+        objectName: "resetSheet"
+        parent: root
+        heading: qsTr("Reset statistics and history?")
+        subheading: qsTr("Your statistics, streaks and Daily results will be erased. Your settings are kept. This cannot be undone.")
+        closeText: qsTr("Cancel")
+        ArcadeButton {
+            id: confirmReset
+            objectName: "confirmReset"
+            Layout.fillWidth: true
+            primary: true
+            text: qsTr("Reset")
+            onClicked: {
+                gameStore.resetStatisticsAndHistory()
+                resetSheet.close()
+            }
         }
     }
 }

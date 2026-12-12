@@ -6,6 +6,8 @@ it and on to Settings. Solve and the other modes are described below.
 
 ## Host
 
+![The Host scoreboard](assets/screenshots/host-scoreboard.png)
+
 One device runs a game for 2 to 8 people in the same room; the players need nothing but paper. Mirror or cast
 the screen to a TV: nothing secret is ever on it before the reveal.
 
@@ -30,6 +32,8 @@ the screen to a TV: nothing secret is ever on it before the reveal.
 
 ## Daily
 
+![The Daily result and share card](assets/screenshots/daily-result.png)
+
 One set a day, the same tiles for everyone playing in the same language, made on your device from the
 date (so no connection is needed). The new set arrives at your own midnight; the set's number is on the
 share card. Today's set is five rounds: letters, numbers (one large number), letters, numbers (two large
@@ -51,7 +55,13 @@ list big enough for its own Daily, every language plays the English one.
   copied to the clipboard on Windows, macOS and Linux. It never contains letters, numbers or words, or a name.
   A 60-second or no-clock round is noted on it.
 
+![Home screen](assets/screenshots/home.png)
+
 ## Play
+
+![A Play round](assets/screenshots/play-round.png)
+
+![The coaching after a round](assets/screenshots/play-reveal.png)
 
 Choose **Difficulty** (Easy, Normal or Hard; it is remembered), then either **one round** (numbers,
 letters or a conundrum) or **Full game**: letters, letters, numbers, letters, letters, numbers and a
@@ -100,6 +110,14 @@ of the page. This section walks through each one: what to enter and how to read 
      six tiles is used at most once, and every intermediate result stays a
      positive whole number — same constraints as the TV show.
 
+   - A **difficulty** rating (Easy, Normal or Hard, by how many steps the shortest
+     exact solution needs), or "No exact solution" if the tiles cannot make the
+     target.
+4. **Show every solution** lists every distinct way to reach the target (or, if it
+   cannot be reached, every way to reach the closest values), shortest first. Two
+   solutions are the same if they differ only in the order the same sum or product
+   is worked in. Open a solution to read its working one step at a time.
+
 If a tile or the target is still empty, the card prompts you for what's
 missing instead of showing a result.
 
@@ -115,6 +133,10 @@ missing instead of showing a result.
    - Every other valid word, grouped by length (longest first) as outline
      chips, with a "showing X of Y" count if the list is capped (see
      *max results* in Settings below).
+   - A **difficulty** rating for the rack.
+3. **Check a word** tells you whether a particular word counts for the rack, and if not
+   why: it is too short, it needs a letter the rack does not have, or it is not in the
+   word list.
 
 ## Conundrum
 
@@ -122,15 +144,19 @@ missing instead of showing a result.
 
 1. Nine scrambled letters are shown as tiles — use the `↻` button to
    generate a new one, or type your own nine letters.
-2. Reveal the solution: a 3-column grid of accent tiles spells out the
-   single word that uses all nine letters. Any other valid nine-letter
-   answers are listed below it.
+2. The answer stays hidden, for a random conundrum as well, until you press
+   **Show the answer**: then a grid of accent tiles spells out the word that uses
+   every letter, with any other valid answers below it. A **difficulty** rating
+   (how much of the word is left recognisable in the scramble) is shown too.
 
 ## Settings
 
 ![Settings page](assets/screenshots/settings.png)
 
 - **Appearance** — light, dark, or system (follows your OS setting).
+- **Game** — the round length for Play, Daily and Host (30 seconds, 60 seconds or no clock), and
+  **Reset statistics and history**, which asks first and clears only the statistics and the Daily history
+  (not your settings, your word list or a Host game in progress).
 - **Sound and haptics** — short sound effects (off until you turn them on) and,
   on a phone, vibration (on until you turn it off).
 - **Solver** — minimum word length for Letters results, whether to flag

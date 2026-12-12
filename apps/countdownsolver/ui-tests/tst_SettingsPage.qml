@@ -192,4 +192,33 @@ TestCase {
         compare(dialog.visible, true)
         dialog.close()
     }
+
+    function test_resetStatisticsAndHistoryAsksFirstAndKeepsTheSettings() {
+        const page = createTemporaryObject(pageComponent, testCase)
+        verify(page !== null)
+        gameStore.recordRound({ type: "numbers", points: 10, maxPoints: 10, wordLength: 0, exact: true })
+        gameStore.saveDaily({ date: "2027-02-10", rounds: [] })
+        preferences.clockSeconds = 60
+
+        const button = findChild(page, "resetButton")
+        verify(button !== null)
+        compare(a11y.info(button).role, "Button")
+        compare(a11y.info(button).name, "Reset statistics and history")
+        verify(button.height >= Theme.touchTarget)
+
+        button.clicked()
+        tryVerify(function () { return page.resetSheet.visible }, 2000)
+        compare(gameStore.statistics().numbers.played, 1, "nothing is erased until it is confirmed")
+        page.resetSheet.close()
+        tryVerify(function () { return !page.resetSheet.visible }, 2000)
+        compare(gameStore.statistics().numbers.played, 1, "Cancel keeps everything")
+
+        button.clicked()
+        tryVerify(function () { return page.resetSheet.visible }, 2000)
+        page.confirmResetButton.clicked()
+        compare(gameStore.statistics().numbers.played, 0)
+        compare(gameStore.dailyHistory().length, 0)
+        compare(preferences.clockSeconds, 60, "the settings stay")
+        preferences.clockSeconds = 30
+    }
 }

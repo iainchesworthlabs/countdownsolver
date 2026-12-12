@@ -365,6 +365,9 @@ qt_add_qml_module(countdownsolver_qml
         qml/rounds/ConundrumEntry.qml
         qml/rounds/ConundrumReveal.qml
         qml/components/ShareCard.qml
+        qml/solve/RatingChip.qml
+        qml/solve/AllSolutions.qml
+        qml/solve/WordCheck.qml
         qml/rounds/HostScoreboard.qml
         qml/rounds/HostChooser.qml
         qml/pages/HostPage.qml

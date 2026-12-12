@@ -89,6 +89,9 @@ private slots:
     void todayIsTheLocalDateAndCanBeOverriddenOnlyInADebugBuild();
     void hostScoringReadsDeclaredNothingAndInvalidAnswers();
     void numbersWorkingThatDoesNotParseIsRefused();
+    void solveAllListsEveryDistinctSolutionShortestFirst();
+    void solveAllWithNoExactSolutionGivesTheClosest();
+    void ratingsFollowTheThresholds();
 
 private:
     [[nodiscard]] QVariantMap wait(countdown::app::Game& game, int id) const;

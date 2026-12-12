@@ -167,13 +167,14 @@ TestCase {
 
     function test_settingsControlsHaveTheRightRolesAndNames() {
         const page = open(settingsComponent)
-        const stops = tabStops(16)
+        const stops = tabStops(17)
 
         compare(names(stops), ["Light", "Dark", "System",
                                "Reduce motion",
                                "Display language",
                                "Sound effects",
                                "30 seconds", "60 seconds", "No clock",
+                               "Reset statistics and history",
                                "3+", "4+", "5+",
                                "Flag when no exact answer",
                                "Max words shown",
@@ -184,6 +185,7 @@ TestCase {
                  "ComboBox",
                  "CheckBox",
                  "RadioButton", "RadioButton", "RadioButton",
+                 "Button",
                  "RadioButton", "RadioButton", "RadioButton",
                  "CheckBox",
                  "Slider",
@@ -299,7 +301,7 @@ TestCase {
         const dialog = page.licensesDialog
 
         // Reach "Third-party licences" (the last stop) and open it with Enter.
-        tabStops(16)
+        tabStops(17)
         keyClick(Qt.Key_Return)
         tryVerify(function () { return dialog.visible }, 2000)
 
@@ -324,7 +326,7 @@ TestCase {
     function test_licenceTextScrollsFromTheKeyboard() {
         const page = open(settingsComponent)
         const dialog = page.licensesDialog
-        tabStops(16)
+        tabStops(17)
         keyClick(Qt.Key_Return)
         tryVerify(function () { return dialog.opened }, 2000)
 
@@ -440,7 +442,7 @@ TestCase {
 
     function test_licencesLinkOpensDialogFromKeyboard() {
         const page = open(settingsComponent)
-        tabStops(16)
+        tabStops(17)
         compare(a11y.info(focusedItem()).name, "Third-party licences")
         keyClick(Qt.Key_Space)
         tryVerify(function () { return page.licensesDialog.visible }, 2000)
@@ -564,7 +566,7 @@ TestCase {
         verify(flick !== undefined)
         compare(flick.contentY, 0)
 
-        tabStops(16)        // ...to the last control on the page
+        tabStops(17)        // ...to the last control on the page
         compare(a11y.info(focusedItem()).name, "Third-party licences")
         verify(flick.contentY > 0)
 
@@ -574,7 +576,7 @@ TestCase {
         verify(topLeft.y + ring.height <= flick.height + 0.01)
 
         // And back up again with Shift+Tab, the page following focus.
-        for (let i = 0; i < 15; ++i) keyClick(Qt.Key_Backtab, Qt.ShiftModifier)
+        for (let i = 0; i < 16; ++i) keyClick(Qt.Key_Backtab, Qt.ShiftModifier)
         compare(a11y.info(focusedItem()).name, "Light")
         const top = ringOf(focusedItem()).mapToItem(flick, 0, 0)
         verify(top.y >= -0.01)

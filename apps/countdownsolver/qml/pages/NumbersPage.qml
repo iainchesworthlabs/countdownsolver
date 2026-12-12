@@ -18,6 +18,10 @@ Item {
     // a worker thread (see Solver::solveNumbersAsync), so this guards against
     // starting a second overlapping request before the first one resolves.
     property bool   busy: false
+    // The tiles and target the result (and its rating and every-solution list) are for: what was
+    // entered when Solve was pressed, whatever has been typed since.
+    property var    solvedNumbers: []
+    property int    solvedTarget: 0
     // Digits typed on the physical keyboard, buffered until Enter/Space
     // commits them as one of the six numbers (values can be 1-3 digits, so a
     // single keypress can't be committed unambiguously on its own).
@@ -58,6 +62,8 @@ Item {
         if (root.busy) return
         if (numbers.length === 6 && targetIsValid()) {
             root.busy = true
+            root.solvedNumbers = numbers.slice()
+            root.solvedTarget = parseInt(target)
             solver.solveNumbersAsync(numbers, parseInt(target))
         } else {
             result = null
@@ -373,6 +379,23 @@ Item {
         }
     }
 
+    // How hard the round that was solved is.
+    component NumbersRating: RatingChip {
+        objectName: "ratingChip"
+        kind: "numbers"
+        tiles: root.solvedNumbers
+        target: root.solvedTarget
+        active: root.result !== null && !root.busy
+    }
+
+    // Every solution, loaded when asked for.
+    component NumbersAllSolutions: AllSolutions {
+        objectName: "allSolutions"
+        tiles: root.solvedNumbers
+        target: root.solvedTarget
+        active: root.result !== null && !root.busy
+    }
+
     component WorkingSteps: ColumnLayout {
         spacing: 10
         SectionLabel { text: qsTr("Working") }
@@ -533,7 +556,9 @@ Item {
                     visible: root.result !== null && !root.busy
 
                     ResultSummary { Layout.fillWidth: true; compact: resultsCard.height < 760 }
+                    NumbersRating {}
                     WorkingSteps { Layout.fillWidth: true }
+                    NumbersAllSolutions {}
                 }
 
                 ResultsBusyState { anchors.centerIn: parent; visible: root.busy }
@@ -608,7 +633,9 @@ Item {
                     anchors.margins: Metrics.cardPadding.value[Metrics.compactIndex] - Theme.shadowPanel
                     visible: root.result !== null && !root.busy
                     ResultSummary { Layout.fillWidth: true }
+                    NumbersRating {}
                     WorkingSteps { Layout.fillWidth: true }
+                    NumbersAllSolutions {}
                 }
                 ResultsBusyState { anchors.centerIn: parent; visible: root.busy }
                 ResultsEmptyState { anchors.centerIn: parent; visible: root.result === null && !root.busy }
@@ -694,11 +721,13 @@ Item {
                         Layout.fillWidth: false
                         Layout.fillHeight: true
                         ResultSummary { Layout.fillWidth: true; compact: true }
+                        NumbersRating {}
                     }
                     Rectangle { Layout.fillHeight: true; implicitWidth: Theme.outline; color: Theme.line }
                     InsetFlickable {
                         Layout.fillWidth: true; Layout.fillHeight: true
                         WorkingSteps { Layout.fillWidth: true }
+                        NumbersAllSolutions {}
                     }
                 }
                 ResultsBusyState { anchors.centerIn: parent; visible: root.busy }

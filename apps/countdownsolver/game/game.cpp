@@ -590,6 +590,81 @@ int Game::revealConundrum(const QString& scramble) {
     });
 }
 
+// --- Solve -----------------------------------------------------------------------------------
+
+int Game::solveAllNumbers(const QVariantList& tiles, int target, int limit) {
+    const std::vector<int> tile_values = ints_of(tiles);
+    const std::size_t wanted = limit > 0 ? static_cast<std::size_t>(limit) : numbers::kAllSolutions;
+    return submit([tile_values, target, wanted] {
+        const auto all = numbers::all_solutions(tile_values, target, wanted);
+        if (!all) {
+            return failure(all.error());
+        }
+        QVariantList solutions;
+        for (const numbers::Solution& solution : all->solutions) {
+            QStringList steps;
+            for (const numbers::Step& step : solution.steps()) {
+                steps << step_text(step);
+            }
+            solutions.push_back(steps);
+        }
+        QVariantMap result;
+        result[QStringLiteral("ok")] = true;
+        result[QStringLiteral("solutions")] = solutions;
+        result[QStringLiteral("total")] = static_cast<qulonglong>(all->total);
+        result[QStringLiteral("distance")] = static_cast<qlonglong>(all->distance);
+        result[QStringLiteral("exact")] = all->distance == 0;
+        return result;
+    });
+}
+
+int Game::rateLetters(const QString& rack) {
+    const auto dictionary = solver_.dictionaryHandle();
+    const std::string letters = rack.toLower().toStdString();
+    return submit([dictionary, letters] {
+        const LettersRating rating = rate_letters(*dictionary, letters);
+        QVariantMap result;
+        result[QStringLiteral("ok")] = true;
+        result[QStringLiteral("difficulty")] = difficulty_name(rating.difficulty);
+        result[QStringLiteral("longest")] = static_cast<qulonglong>(rating.longest);
+        result[QStringLiteral("words")] = static_cast<qulonglong>(rating.words);
+        return result;
+    });
+}
+
+int Game::rateNumbers(const QVariantList& tiles, int target) {
+    const std::vector<int> tile_values = ints_of(tiles);
+    return submit([tile_values, target] {
+        const auto rating = countdown::rate_numbers(tile_values, target);
+        if (!rating) {
+            return failure(rating.error());
+        }
+        QVariantMap result;
+        result[QStringLiteral("ok")] = true;
+        result[QStringLiteral("exact")] = rating->has_value();
+        result[QStringLiteral("fewestSteps")] = rating->has_value() ? (*rating)->fewest_steps : 0;
+        result[QStringLiteral("difficulty")] =
+            rating->has_value() ? difficulty_name((*rating)->difficulty) : QString();
+        return result;
+    });
+}
+
+int Game::rateConundrum(const QString& scramble) {
+    const auto dictionary = solver_.dictionaryHandle();
+    const std::string letters = scramble.toLower().toStdString();
+    return submit([dictionary, letters] {
+        QVariantMap result;
+        result[QStringLiteral("ok")] = true;
+        result[QStringLiteral("difficulty")] = QString();
+        const auto found = conundrum::ConundrumGame{*dictionary}.with_letters(letters).solve();
+        if (found && !found->empty()) {
+            result[QStringLiteral("difficulty")] =
+                difficulty_name(rate_conundrum(dictionary->alphabet(), found->front(), letters));
+        }
+        return result;
+    });
+}
+
 // --- Host ------------------------------------------------------------------------------------
 
 QVariantMap Game::scoreHostLetters(const QVariantList& claims) const {

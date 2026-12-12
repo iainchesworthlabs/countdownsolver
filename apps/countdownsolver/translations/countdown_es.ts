@@ -2,6 +2,129 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="es">
 <context>
+    <name>AllSolutions</name>
+    <message numerus="yes">
+        <location filename="../qml/solve/AllSolutions.qml" line="112"/>
+        <source>%n different solution(s)</source>
+        <translation>
+            <numerusform>%n solución distinta</numerusform>
+            <numerusform>%n soluciones distintas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/solve/AllSolutions.qml" line="113"/>
+        <source>%n different way(s) to get as close as possible</source>
+        <translation>
+            <numerusform>%n forma distinta de acercarse lo máximo posible</numerusform>
+            <numerusform>%n formas distintas de acercarse lo máximo posible</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="127"/>
+        <source>Step %1: %2</source>
+        <translation>Paso %1: %2</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/solve/AllSolutions.qml" line="180"/>
+        <source>Solution %1, %n step(s)</source>
+        <translation>
+            <numerusform>Solución %1, %n paso</numerusform>
+            <numerusform>Solución %1, %n pasos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="181"/>
+        <source>Open</source>
+        <translation>Abierto</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="181"/>
+        <source>Closed</source>
+        <translation>Cerrado</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="192"/>
+        <source>Solution %1</source>
+        <translation>Solución %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/solve/AllSolutions.qml" line="203"/>
+        <source>%n step(s)</source>
+        <translation>
+            <numerusform>%n paso</numerusform>
+            <numerusform>%n pasos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="228"/>
+        <source>Every closest solution</source>
+        <translation>Todas las soluciones más cercanas</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="229"/>
+        <source>Every solution</source>
+        <translation>Todas las soluciones</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="242"/>
+        <source>Try again</source>
+        <translation>Reintentar</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="242"/>
+        <source>Show every solution</source>
+        <translation>Mostrar todas las soluciones</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="251"/>
+        <source>Working out every solution</source>
+        <translation>Calculando todas las soluciones</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="258"/>
+        <source>The solutions could not be worked out.</source>
+        <translation>No se pudieron calcular las soluciones.</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="286"/>
+        <source>showing %1 of %2</source>
+        <translation>mostrando %1 de %2</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/solve/AllSolutions.qml" line="287"/>
+        <source>showing all %n solution(s)</source>
+        <translation>
+            <numerusform>mostrando todas: %n solución</numerusform>
+            <numerusform>mostrando todas: %n soluciones</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="300"/>
+        <source>%1 away</source>
+        <translation>a %1 de distancia</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="352"/>
+        <source>One of the numbers is already the closest; no working is needed.</source>
+        <translation>Uno de los números ya es el más cercano; no hace falta procedimiento.</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="368"/>
+        <source>Show the first step</source>
+        <translation>Mostrar el primer paso</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="368"/>
+        <source>Next step</source>
+        <translation>Siguiente paso</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/AllSolutions.qml" line="376"/>
+        <source>Show all</source>
+        <translation>Mostrar todo</translation>
+    </message>
+</context>
+<context>
     <name>ConundrumEntry</name>
     <message>
         <location filename="../qml/rounds/ConundrumEntry.qml" line="140"/>
@@ -59,53 +182,73 @@
 <context>
     <name>ConundrumPage</name>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="97"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="112"/>
         <source>Scrambled %1</source>
         <translation>%1 revueltas</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="129"/>
-        <location filename="../qml/pages/ConundrumPage.qml" line="129"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="144"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="144"/>
         <source>Random conundrum</source>
         <translation>Anagrama aleatorio</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="133"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="148"/>
         <source>Backspace</source>
         <translation>Retroceso</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="137"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="152"/>
         <source>Clear</source>
         <translation>Borrar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="147"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="162"/>
         <source>Solve</source>
         <translation>Resolver</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="188"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="213"/>
+        <source>The answer is %1</source>
+        <translation>La respuesta es %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConundrumPage.qml" line="234"/>
+        <source>Scrambled letters</source>
+        <translation>Letras desordenadas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConundrumPage.qml" line="272"/>
+        <source>Hide the answer</source>
+        <translation>Ocultar la respuesta</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConundrumPage.qml" line="272"/>
+        <source>Show the answer</source>
+        <translation>Mostrar la respuesta</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConundrumPage.qml" line="293"/>
         <source>Solution</source>
         <translation>Solución</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="217"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="323"/>
         <source>Also valid: %1</source>
         <translation>También válido: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="238"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="344"/>
         <source>Enter all %1 letters, then press Solve.</source>
         <translation>Introduzca las %1 letras y pulse Resolver.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="240"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="346"/>
         <source>Press Solve to reveal the solution.</source>
         <translation>Pulse Resolver para ver la solución.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="241"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="347"/>
         <source>No single word in the list uses these letters.</source>
         <translation>Ninguna palabra de la lista usa estas letras.</translation>
     </message>
@@ -194,138 +337,138 @@
         <translation>Anagrama</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="175"/>
+        <location filename="../qml/pages/DailyPage.qml" line="176"/>
         <source>%1 h %2 min</source>
         <translation>%1 h %2 min</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="222"/>
+        <location filename="../qml/pages/DailyPage.qml" line="223"/>
         <source>60 s</source>
         <translation>60 s</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="223"/>
+        <location filename="../qml/pages/DailyPage.qml" line="224"/>
         <source>no clock</source>
         <translation>sin reloj</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="271"/>
+        <location filename="../qml/pages/DailyPage.qml" line="272"/>
         <source>The Daily set could not be saved on this device.</source>
         <translation>No se pudo guardar el conjunto Diario en este dispositivo.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="306"/>
+        <location filename="../qml/pages/DailyPage.qml" line="307"/>
         <source>Daily</source>
         <translation>Diario</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="308"/>
+        <location filename="../qml/pages/DailyPage.qml" line="309"/>
         <source>Starts on %1.</source>
         <translation>Empieza el %1.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="309"/>
+        <location filename="../qml/pages/DailyPage.qml" line="310"/>
         <source>Same tiles for everyone. One try a day.</source>
         <translation>Las mismas fichas para todos. Un intento al día.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="337"/>
+        <location filename="../qml/pages/DailyPage.qml" line="338"/>
         <source>Five rounds: letters, numbers, letters, numbers and a conundrum, up to %1 points. Each round starts when you say so, and its clock keeps running if you close the app. Once started, today&apos;s set is played once.</source>
         <translation>Cinco rondas: letras, números, letras, números y un anagrama, hasta %1 puntos. Cada ronda empieza cuando tú lo decides y su reloj sigue corriendo si cierras la aplicación. Una vez iniciado, el conjunto de hoy se juega una sola vez.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="347"/>
+        <location filename="../qml/pages/DailyPage.qml" line="348"/>
         <source>Start today&apos;s set</source>
         <translation>Empezar el conjunto de hoy</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="365"/>
+        <location filename="../qml/pages/DailyPage.qml" line="366"/>
         <source>Round %1 of 5</source>
         <translation>Ronda %1 de 5</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="383"/>
+        <location filename="../qml/pages/DailyPage.qml" line="384"/>
         <source>Start the clock</source>
         <translation>Iniciar el reloj</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="383"/>
+        <location filename="../qml/pages/DailyPage.qml" line="384"/>
         <source>Start</source>
         <translation>Empezar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="395"/>
+        <location filename="../qml/pages/DailyPage.qml" line="396"/>
         <source>Making today&apos;s set…</source>
         <translation>Preparando el conjunto de hoy…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="417"/>
+        <location filename="../qml/pages/DailyPage.qml" line="418"/>
         <source>Daily · %1 of 5 · %2</source>
         <translation>Diario · %1 de 5 · %2</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="418"/>
+        <location filename="../qml/pages/DailyPage.qml" line="419"/>
         <source>Next round</source>
         <translation>Siguiente ronda</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="418"/>
+        <location filename="../qml/pages/DailyPage.qml" line="419"/>
         <source>See the result</source>
         <translation>Ver el resultado</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="458"/>
+        <location filename="../qml/pages/DailyPage.qml" line="459"/>
         <source>Daily #%1</source>
         <translation>Diario #%1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="460"/>
+        <location filename="../qml/pages/DailyPage.qml" line="461"/>
         <source>out of %1</source>
         <translation>de %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="461"/>
+        <location filename="../qml/pages/DailyPage.qml" line="462"/>
         <source>Next set in %1.</source>
         <translation>Próximo conjunto en %1.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="465"/>
+        <location filename="../qml/pages/DailyPage.qml" line="466"/>
         <source>Daily %1. %2 out of %3 points.</source>
         <translation>Diario %1. %2 de %3 puntos.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="474"/>
+        <location filename="../qml/pages/DailyPage.qml" line="475"/>
         <source>Review a round</source>
         <translation>Revisar una ronda</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="480"/>
+        <location filename="../qml/pages/DailyPage.qml" line="481"/>
         <source>%1. %2 · %3 points</source>
         <translation>%1. %2 · %3 puntos</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="486"/>
-        <location filename="../qml/pages/DailyPage.qml" line="503"/>
+        <location filename="../qml/pages/DailyPage.qml" line="487"/>
+        <location filename="../qml/pages/DailyPage.qml" line="504"/>
         <source>Share</source>
         <translation>Compartir</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="503"/>
+        <location filename="../qml/pages/DailyPage.qml" line="504"/>
         <source>Copied</source>
         <translation>Copiado</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="503"/>
+        <location filename="../qml/pages/DailyPage.qml" line="504"/>
         <source>Copy result</source>
         <translation>Copiar el resultado</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="510"/>
+        <location filename="../qml/pages/DailyPage.qml" line="511"/>
         <source>Home</source>
         <translation>Inicio</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="527"/>
+        <location filename="../qml/pages/DailyPage.qml" line="528"/>
         <source>Back to the result</source>
         <translation>Volver al resultado</translation>
     </message>
@@ -1235,43 +1378,43 @@
 <context>
     <name>LettersPage</name>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="101"/>
+        <location filename="../qml/pages/LettersPage.qml" line="106"/>
         <source>%1 letters</source>
         <translation>%1 letras</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="133"/>
-        <location filename="../qml/pages/LettersPage.qml" line="133"/>
+        <location filename="../qml/pages/LettersPage.qml" line="138"/>
+        <location filename="../qml/pages/LettersPage.qml" line="138"/>
         <source>Random rack</source>
         <translation>Letras aleatorias</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="137"/>
+        <location filename="../qml/pages/LettersPage.qml" line="142"/>
         <source>Backspace</source>
         <translation>Retroceso</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="141"/>
+        <location filename="../qml/pages/LettersPage.qml" line="146"/>
         <source>Clear</source>
         <translation>Borrar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="151"/>
+        <location filename="../qml/pages/LettersPage.qml" line="156"/>
         <source>Solve</source>
         <translation>Resolver</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="159"/>
+        <location filename="../qml/pages/LettersPage.qml" line="164"/>
         <source>Longest words</source>
         <translation>Palabras más largas</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="160"/>
+        <location filename="../qml/pages/LettersPage.qml" line="165"/>
         <source>Longest word</source>
         <translation>Palabra más larga</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/LettersPage.qml" line="161"/>
+        <location filename="../qml/pages/LettersPage.qml" line="166"/>
         <source>%n letter(s)</source>
         <translation>
             <numerusform>%n letra</numerusform>
@@ -1279,17 +1422,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="225"/>
+        <location filename="../qml/pages/LettersPage.qml" line="247"/>
         <source>All valid words</source>
         <translation>Todas las palabras válidas</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="231"/>
+        <location filename="../qml/pages/LettersPage.qml" line="253"/>
         <source>showing %1 of %2</source>
         <translation>mostrando %1 de %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/LettersPage.qml" line="232"/>
+        <location filename="../qml/pages/LettersPage.qml" line="254"/>
         <source>%n found</source>
         <translation>
             <numerusform>%n encontrada</numerusform>
@@ -1297,7 +1440,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/LettersPage.qml" line="262"/>
+        <location filename="../qml/pages/LettersPage.qml" line="284"/>
         <source>%n letter(s) (%1)</source>
         <translation>
             <numerusform>%n letra (%1)</numerusform>
@@ -1305,22 +1448,22 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="264"/>
+        <location filename="../qml/pages/LettersPage.qml" line="286"/>
         <source>showing %1</source>
         <translation>mostrando %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="332"/>
+        <location filename="../qml/pages/LettersPage.qml" line="354"/>
         <source>No words %1+ letters long. Try a random rack.</source>
         <translation>No hay palabras de %1 letras o más. Pruebe con letras aleatorias.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="334"/>
+        <location filename="../qml/pages/LettersPage.qml" line="356"/>
         <source>Press Solve to find words.</source>
         <translation>Pulse Resolver para encontrar palabras.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LettersPage.qml" line="335"/>
+        <location filename="../qml/pages/LettersPage.qml" line="357"/>
         <source>Type or tap %1 letters, then press Solve.</source>
         <translation>Escriba o toque %1 letras y pulse Resolver.</translation>
     </message>
@@ -1805,64 +1948,64 @@
 <context>
     <name>NumbersPage</name>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="178"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="184"/>
         <source>Your six numbers</source>
         <translation>Sus seis números</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="252"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="258"/>
         <source>Target</source>
         <translation>Objetivo</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="306"/>
-        <location filename="../qml/pages/NumbersPage.qml" line="306"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="312"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="312"/>
         <source>Random game</source>
         <translation>Partida aleatoria</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="310"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="316"/>
         <source>Backspace</source>
         <translation>Retroceso</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="315"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="321"/>
         <source>Clear</source>
         <translation>Borrar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="325"/>
-        <location filename="../qml/pages/NumbersPage.qml" line="463"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="331"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="486"/>
         <source>Solving…</source>
         <translation>Resolviendo…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="325"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="331"/>
         <source>Solve</source>
         <translation>Resolver</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="354"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="360"/>
         <source>Best result</source>
         <translation>Mejor resultado</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="364"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="370"/>
         <source>Exact</source>
         <translation>Exacto</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="364"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="370"/>
         <source>%1 away</source>
         <translation>a %1 de distancia</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="378"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="401"/>
         <source>Working</source>
         <translation>Procedimiento</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/NumbersPage.qml" line="485"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="508"/>
         <source>Choose %n more number(s), then set a target.</source>
         <translation>
             <numerusform>Elija %n número más y defina un objetivo.</numerusform>
@@ -1870,17 +2013,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="487"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="510"/>
         <source>Enter a 3-digit target (100–999), then press Solve.</source>
         <translation>Introduzca un objetivo de 3 cifras (100–999) y pulse Resolver.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="489"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="512"/>
         <source>Target must be between 100 and 999.</source>
         <translation>El objetivo debe estar entre 100 y 999.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="490"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="513"/>
         <source>Press Solve to see the best result.</source>
         <translation>Pulse Resolver para ver el mejor resultado.</translation>
     </message>
@@ -2284,6 +2427,39 @@
     </message>
 </context>
 <context>
+    <name>RatingChip</name>
+    <message>
+        <location filename="../qml/solve/RatingChip.qml" line="27"/>
+        <source>Easy</source>
+        <translation>Fácil</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/RatingChip.qml" line="28"/>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/RatingChip.qml" line="29"/>
+        <source>Hard</source>
+        <translation>Difícil</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/RatingChip.qml" line="30"/>
+        <source>No exact solution</source>
+        <translation>Sin solución exacta</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/RatingChip.qml" line="82"/>
+        <source>Difficulty</source>
+        <translation>Dificultad</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/RatingChip.qml" line="91"/>
+        <source>Difficulty: %1</source>
+        <translation>Dificultad: %1</translation>
+    </message>
+</context>
+<context>
     <name>RoundPlayer</name>
     <message>
         <location filename="../qml/rounds/RoundPlayer.qml" line="26"/>
@@ -2386,224 +2562,259 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="119"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="122"/>
         <source>Appearance</source>
         <translation>Apariencia</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="134"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="137"/>
         <source>Theme</source>
         <translation>Tema</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="135"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="138"/>
         <source>Applies across the whole window.</source>
         <translation>Se aplica a toda la ventana.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="142"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="145"/>
         <source>Light</source>
         <translation>Claro</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="142"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="145"/>
         <source>Dark</source>
         <translation>Oscuro</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="142"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="145"/>
         <source>System</source>
         <translation>Sistema</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="159"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="162"/>
         <source>Reduce motion</source>
         <translation>Reducir movimiento</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="160"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="163"/>
         <source>Turn off animations and effects.</source>
         <translation>Desactiva las animaciones y los efectos.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="190"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="193"/>
         <source>Language</source>
         <translation>Idioma</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="201"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="204"/>
         <source>Display language</source>
         <translation>Idioma de la interfaz</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="202"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="205"/>
         <source>Changes menus, labels and messages across the app.</source>
         <translation>Cambia los menús, etiquetas y mensajes de toda la aplicación.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="370"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="373"/>
         <source>Sound and haptics</source>
         <translation>Sonido y vibración</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="370"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="373"/>
         <source>Sound</source>
         <translation>Sonido</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="382"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="385"/>
         <source>Sound effects</source>
         <translation>Efectos de sonido</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="383"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
         <source>Short sounds for tiles, results and the timer.</source>
         <translation>Sonidos breves para las fichas, los resultados y el temporizador.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="420"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="423"/>
         <source>Haptics</source>
         <translation>Vibración</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="421"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="424"/>
         <source>Vibrate for tiles, results and the timer.</source>
         <translation>Vibrar con las fichas, los resultados y el temporizador.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="453"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="456"/>
         <source>Game</source>
         <translation>Juego</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="464"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="467"/>
         <source>Round length</source>
         <translation>Duración de la ronda</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="465"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="468"/>
         <source>For Play, Daily and Host. Longer or no clock changes nothing else.</source>
         <translation>Para Jugar, Diario y Anfitrión. Un reloj más largo o ninguno no cambia nada más.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="472"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
         <source>30 seconds</source>
         <translation>30 segundos</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="472"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
         <source>60 seconds</source>
         <translation>60 segundos</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="472"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
         <source>No clock</source>
         <translation>Sin reloj</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="490"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="487"/>
+        <source>Statistics and history</source>
+        <translation>Estadísticas e historial</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="488"/>
+        <source>Your rounds played, points, streaks and Daily results are kept only on this device.</source>
+        <translation>Tus rondas jugadas, puntos, rachas y resultados diarios se guardan solo en este dispositivo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="493"/>
+        <source>Reset statistics and history</source>
+        <translation>Restablecer estadísticas e historial</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="509"/>
         <source>Solver</source>
         <translation>Solucionador</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="502"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="521"/>
         <source>Minimum word length</source>
         <translation>Longitud mínima de palabra</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="503"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="522"/>
         <source>Shortest words shown in the letters game.</source>
         <translation>Palabras más cortas mostradas en el juego de letras.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="509"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="528"/>
         <source>3+</source>
         <translation>3+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="509"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="528"/>
         <source>4+</source>
         <translation>4+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="509"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="528"/>
         <source>5+</source>
         <translation>5+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="526"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="545"/>
         <source>Flag when no exact answer</source>
         <translation>Marcar cuando no haya solución exacta</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="527"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="546"/>
         <source>Highlight the closest result in the numbers game.</source>
         <translation>Resaltar el resultado más cercano en el juego de números.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="559"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="578"/>
         <source>Max words shown</source>
         <translation>Máximo de palabras mostradas</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="560"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="579"/>
         <source>Cap the letters-game result list.</source>
         <translation>Limita la lista de resultados del juego de letras.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="628"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="647"/>
         <source>Dictionary</source>
         <translation>Diccionario</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="635"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="654"/>
         <source>Word list</source>
         <translation>Lista de palabras</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="656"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="675"/>
         <source>Swap the built-in dictionary for your custom words.txt list.</source>
         <translation>Sustituya el diccionario integrado por su propia lista words.txt.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="666"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="685"/>
         <source>Default</source>
         <translation>Predeterminado</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="666"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="685"/>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="691"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="710"/>
         <source>About</source>
         <translation>Acerca de</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="730"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="749"/>
         <source>%1 words loaded</source>
         <translation>%1 palabras cargadas</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="731"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="750"/>
         <source>Loading…</source>
         <translation>Cargando…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="750"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="769"/>
         <source>dirty</source>
         <translation>modificado</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="768"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="787"/>
         <source>View on GitHub ↗</source>
         <translation>Ver en GitHub ↗</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="775"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="794"/>
         <source>Third-party licences</source>
         <translation>Licencias de terceros</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="816"/>
+        <source>Reset statistics and history?</source>
+        <translation>¿Restablecer estadísticas e historial?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="817"/>
+        <source>Your statistics, streaks and Daily results will be erased. Your settings are kept. This cannot be undone.</source>
+        <translation>Se borrarán tus estadísticas, rachas y resultados diarios. Tus ajustes se conservan. No se puede deshacer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="818"/>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="824"/>
+        <source>Reset</source>
+        <translation>Restablecer</translation>
     </message>
 </context>
 <context>
@@ -2737,6 +2948,85 @@
         <location filename="../qml/components/ViewToggle.qml" line="22"/>
         <source>Results</source>
         <translation>Resultados</translation>
+    </message>
+</context>
+<context>
+    <name>WordCheck</name>
+    <message>
+        <location filename="../qml/solve/WordCheck.qml" line="26"/>
+        <source>Type a word to check.</source>
+        <translation>Escribe una palabra para comprobarla.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/solve/WordCheck.qml" line="30"/>
+        <source>%1 counts. It has %n letter(s).</source>
+        <translation>
+            <numerusform>%1 cuenta. Tiene %n letra.</numerusform>
+            <numerusform>%1 cuenta. Tiene %n letras.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/solve/WordCheck.qml" line="31"/>
+        <source>It would score %n point(s).</source>
+        <translation>
+            <numerusform>Sumaría %n punto.</numerusform>
+            <numerusform>Sumaría %n puntos.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/WordCheck.qml" line="33"/>
+        <source>%1 does not count. %2</source>
+        <translation>%1 no cuenta. %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/WordCheck.qml" line="41"/>
+        <source>Too short: a word needs at least 3 letters.</source>
+        <translation>Demasiado corta: una palabra necesita al menos 3 letras.</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/WordCheck.qml" line="43"/>
+        <source>It uses a letter that is not on the rack, or one more than once.</source>
+        <translation>Usa una letra que no está en el atril, o una más de una vez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/WordCheck.qml" line="45"/>
+        <source>It is not in the word list.</source>
+        <translation>No está en la lista de palabras.</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/WordCheck.qml" line="47"/>
+        <source>It has a character this language does not use.</source>
+        <translation>Tiene un carácter que este idioma no usa.</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/WordCheck.qml" line="49"/>
+        <source>It does not count.</source>
+        <translation>No cuenta.</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/WordCheck.qml" line="71"/>
+        <source>Check a word</source>
+        <translation>Comprobar una palabra</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/WordCheck.qml" line="88"/>
+        <source>Type a word</source>
+        <translation>Escribe una palabra</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/WordCheck.qml" line="97"/>
+        <source>Word to check</source>
+        <translation>Palabra que comprobar</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/WordCheck.qml" line="114"/>
+        <source>Check</source>
+        <translation>Comprobar</translation>
+    </message>
+    <message>
+        <location filename="../qml/solve/WordCheck.qml" line="115"/>
+        <source>Check the word</source>
+        <translation>Comprobar la palabra</translation>
     </message>
 </context>
 <context>
