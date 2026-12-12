@@ -44,7 +44,7 @@ set(COUNTDOWN_VERSION_PRERELEASE "" CACHE STRING "Pre-release suffix of the vers
 # The build number of an Apple bundle (CFBundleVersion), which TestFlight needs to rise with
 # every upload of a version. The release workflow passes the run number; empty keeps CMake's
 # default, the project version.
-set(COUNTDOWN_BUILD_NUMBER "" CACHE STRING "CFBundleVersion of the macOS and iOS bundles")
+set(COUNTDOWN_BUILD_NUMBER "" CACHE STRING "CFBundleVersion of the macOS and iOS bundles, versionCode of the Android package")
 
 # ---------------------------------------------------------------------------
 # Global language settings: C++23 only, no compiler extensions.

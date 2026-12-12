@@ -47,9 +47,11 @@
   },
   "environments": {
     "release": {
-      "reviewers": [
-        "__OWNER_USER__"
-      ],
+      "reviewers": [],
+      "prevent_self_review": false
+    },
+    "site-release": {
+      "reviewers": [],
       "prevent_self_review": false
     }
   }

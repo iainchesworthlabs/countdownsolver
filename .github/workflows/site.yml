@@ -2,8 +2,8 @@ name: Site
 
 # https://iainchesworthlabs.com/countdownsolver/: the pages from docs/, and the web version of the app under app/
 # (docs/web.md, "Hosting"). Runs on a push to the branch `site` and nothing else. That branch is moved only with the
-# release bot's token: by a final release (the job `site` of release.yml) and by publish-site.yml (site files only,
-# after the owner approves). A merge to develop publishes nothing.
+# release bot's token: by a final release (the job `site` of release.yml) and by publish-site.yml (site files only).
+# A merge to develop publishes nothing but those site files.
 
 on:
   push:

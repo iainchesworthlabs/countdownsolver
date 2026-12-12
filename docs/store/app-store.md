@@ -1,0 +1,197 @@
+# App Store listing
+
+Everything to paste into App Store Connect for the first release, with the reasons for each questionnaire answer. English only.
+Checked against Apple's pages on 2026-12-12; the lines marked **verify** are checked again on the day of submission, because
+Apple changes these forms often. Wording about what the app does follows the [product specification](../product/spec.md); read
+it against the finished build before pasting.
+
+| Item | Value |
+|---|---|
+| App record | "ICL Countdown Solver" (already chosen by the owner) |
+| Bundle identifier | `com.iainchesworthlabs.countdownsolver` |
+| SKU | `countdownsolver` |
+| Primary language | English (U.K.) |
+| Price | Free, no in-app purchases, no ads |
+| Devices | iPhone and iPad |
+
+## Name, subtitle and text
+
+The name on the Home Screen stays "Countdown Solver" (`CFBundleDisplayName`). The App Store name must be unique across the
+store, which is why the record is "ICL Countdown Solver". If App Store Connect accepts plain "Countdown Solver", use that.
+See [name and licences](name-and-licences.md) for the risk in the word "Countdown".
+
+**Name** (30 characters at most)
+
+```text
+ICL Countdown Solver
+```
+
+**Subtitle** (30)
+
+```text
+Numbers, letters, daily play
+```
+
+**Promotional text** (170; can be changed at any time without a new build)
+
+```text
+Play a timed numbers or letters round, then see what the solver found. A new Daily puzzle every day. Free, no ads, no account.
+```
+
+**Description** (4,000)
+
+```text
+Countdown Solver is a free word and number puzzle game with a built-in solver. Play a round against the clock, then see the best answer and how to reach it.
+
+PLAY
+Deal a numbers, letters or nine-letter round and race a 30-second clock. When time is up the solver shows what it found: the best answer, how close you came and the working, step by step.
+
+DAILY
+One puzzle set a day, the same for everyone, made on your device from the date. Keep your streak and share your result with friends.
+
+HOST
+Turn a tablet or a laptop into the game board for a game night. It deals the tiles, runs the clock, checks each player's answer and keeps score.
+
+SOLVE
+Stuck on a numbers puzzle or a rack of letters? Type it in and read every solution, a difficulty rating and the working.
+
+NO STRINGS
+Free. No ads, no accounts, no purchases and no tracking. The app collects nothing and works without a connection. Your settings and scores stay on your device.
+
+LANGUAGES
+The app speaks English, French, German, Spanish, Arabic, Hebrew, Yiddish, Japanese and Simplified Chinese.
+
+Countdown Solver is an unofficial app. It is not affiliated with or endorsed by the television programme Countdown, its broadcaster or its producers.
+
+Privacy: https://iainchesworthlabs.com/countdownsolver/privacy/
+Support: https://iainchesworthlabs.com/countdownsolver/support/
+```
+
+!!! note "Words to keep out"
+    Do not add "official", "as seen on TV", the programme's name outside the statement above, the names of its presenters, or
+    the name of its segments to any field (guidelines 2.3.7, 4.1(c), 5.2.1). The statement above is the only place the
+    programme is named.
+
+**Keywords** (100 bytes at most, comma-separated, no spaces; this is 93)
+
+```text
+anagram,arithmetic,brain,daily,letters,maths,numbers,puzzle,solver,spelling,word,game,trainer
+```
+
+**What's New** (4,000; for 1.0 it is the first release's text)
+
+```text
+First release. Play timed numbers and letters rounds, take on the Daily puzzle, host a game night, or use the solver on any puzzle. Free, no ads, no account, and nothing is collected.
+```
+
+**Copyright**
+
+```text
+2026 Iain Chesworth
+```
+
+## Categories
+
+| Field | Value | Why |
+|---|---|---|
+| Primary | Games, subcategory Word | Letters and conundrum rounds are word play. |
+| Secondary | Games, subcategory Puzzle | The numbers rounds. |
+
+Not the Kids category: the app is for everyone, and the Kids category brings extra rules (no external links without a parental
+gate) that this app does not need.
+
+## URLs
+
+| Field | Value |
+|---|---|
+| Support URL | `https://iainchesworthlabs.com/countdownsolver/support/` |
+| Marketing URL | `https://iainchesworthlabs.com/countdownsolver/` |
+| Privacy Policy URL | `https://iainchesworthlabs.com/countdownsolver/privacy/` |
+
+These pages publish from `docs/` when the site is released (see [releasing](../releasing.md#the-website)). Open all three in a
+private window before submitting. Guideline 5.1.1 also wants the privacy policy reachable inside the app: see
+[what the app must add](name-and-licences.md#what-the-app-must-add-for-review).
+
+## App Review information
+
+| Field | Value |
+|---|---|
+| Sign-in required | No. There are no accounts. |
+| Contact | The owner's name, phone and e-mail (owner enters them). |
+
+**Notes for the reviewer**
+
+```text
+Countdown Solver is a free word and number puzzle game. It has no accounts, no network access of its own, no ads and no purchases, so nothing needs a login or a test account.
+
+Modes: Play (a timed round, then the solver explains the best answer), Daily (one set per day, made on the device from the date), Host (a scoreboard for a game in the room) and Solve (type a puzzle in and read every solution).
+
+The app is unofficial and says so on its About screen. It uses no name, logo, music, clock design or image from any television programme. The word list for English comes from SCOWL, an open list; its licence is shown under Settings, About, Third-party licences.
+```
+
+## Age rating
+
+Apple's questionnaire has new questions and five ratings (4+, 9+, 13+, 16+, 18+) since 2025. All answers are None or No, which
+gives **4+**.
+
+| Question group | Answer | Reason |
+|---|---|---|
+| Violent themes, cartoon or realistic violence, weapons | None | A number and word game. |
+| Sexual content, nudity | None | |
+| Profanity or crude humour | None | The English list drops slurs (`tools/build_word_list.py`). The app shows only words the player's rack spells, never a list to browse. If a reviewer disagrees the rating would be 9+; accept it. |
+| Horror, fear themes | None | |
+| Alcohol, tobacco, drugs | None | |
+| Simulated gambling, contests | None | Scores are for fun; no prizes. |
+| Medical or wellness topics | None | |
+| In-app controls: parental controls, age assurance | No | |
+| Unrestricted web access | No | Links open in the system browser only when chosen. |
+| User-generated content, messaging, chat | No | |
+| Capabilities: location, shared location, dating | No | The app asks for no permission. |
+
+**verify** Apple added two descriptors, Shared Location and Dating and Relationships, on 16 November 2026, to be answered by
+12 January 2027. Answer No to both.
+
+## App Privacy
+
+Answer **"No, we do not collect data from this app"**. The label then reads "Data Not Collected".
+
+Reasons: the app has no accounts, analytics, advertising, crash reporting or server and makes no network request of its own.
+Settings and scores stay in the app's storage on the device. Sharing a Daily result uses the system share sheet and sends what
+the player sees to where they choose, which is not collection by the developer. Apple's "tracking" answer is also no.
+
+A Privacy Policy URL is still required (above).
+
+## Export compliance
+
+`ITSAppUsesNonExemptEncryption` is `false` in `Info.plist`, so App Store Connect does not ask on each build. The reasoning:
+the app's own code has no cryptography and makes no network connection. Any encryption in the operating system's libraries
+is exempt. No French declaration or Encryption Registration is needed. If a later version adds a network feature, review
+this before shipping it.
+
+## Privacy manifest
+
+`PrivacyInfo.xcprivacy` ships in the app bundle (added by the release automation). It declares no tracking and no collected
+data, and the four required-reason categories Qt's static build can hit: User Defaults `CA92.1`, File Timestamp `C617.1`,
+System Boot Time `35F9.1` and Disk Space `E174.1`. Apple rejects an upload that misses a category (ITMS-91053), and the upload
+validation in the release run reports it. Reason codes come from Apple's documentation of required-reason APIs; re-check them
+if the upload complains.
+
+## Assets for package H
+
+| Asset | Exact size | Notes |
+|---|---|---|
+| App icon | 1024 x 1024 px PNG, sRGB, no transparency, no rounded corners | Replaces `platform/ios/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png`. |
+| iPhone screenshots | 1290 x 2796 px or 1320 x 2868 px (6.7" or 6.9"), portrait; 3 to 10 | Required. Apple scales them to smaller iPhones. Use one of the two sizes for all. **verify** the accepted sizes in App Store Connect. |
+| iPad screenshots | 2064 x 2752 px or 2048 x 2732 px (13"), portrait; 3 to 10 | Required, because the app runs on iPad. |
+| App preview video (optional) | iPhone 886 x 1920 px; iPad 1200 x 1600 px; 15 to 30 s, H.264 or ProRes, at most 30 fps, 500 MB | Up to 3 per size; shows the app only. |
+| Launch screen | Plain background (`UILaunchScreen` in `Info.plist`) | |
+
+Screenshots: PNG or JPEG, no alpha, no device frames needed. Each shows the real app. Suggested set, in order: Play (numbers
+round), Play (letters round), the solver's answer after a round, Daily with the streak, Host, Solve. A caption line on each
+is allowed but must not name the programme. No screenshot may show a clock face resembling the programme's.
+
+## Later languages
+
+App Store Connect takes a localisation per language. The app is translated into French, German, Spanish, Arabic, Hebrew,
+Yiddish, Japanese and Simplified Chinese already. Translate the fields above and add them after 1.0, and only after a
+native speaker has read them (Yiddish has none yet).
