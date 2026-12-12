@@ -208,17 +208,20 @@ add_dependencies(countdownsolver_core countdown_version)
 # object file directly, so a plain link would let the archive-member-elision
 # linker default drop it and QFile(":/dictionary/words_en.txt") would silently
 # open nothing.
+#
+# A list that tools/build_word_list_<code>.py builds also has a words_<code>.json beside it, which
+# holds the licence entry for the third-party licences screen (Solver::wordListLicences).
+set(countdown_word_list_files resources/dictionary/words_en.txt)
+foreach(code IN ITEMS fr de es ar he yi)
+    list(APPEND countdown_word_list_files resources/dictionary/words_${code}.txt)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/resources/dictionary/words_${code}.json")
+        list(APPEND countdown_word_list_files resources/dictionary/words_${code}.json)
+    endif()
+endforeach()
 qt_add_resources(countdownsolver_core "dictionary"
     PREFIX "/dictionary"
     BASE "resources/dictionary"
-    FILES
-        resources/dictionary/words_en.txt
-        resources/dictionary/words_fr.txt
-        resources/dictionary/words_de.txt
-        resources/dictionary/words_es.txt
-        resources/dictionary/words_ar.txt
-        resources/dictionary/words_he.txt
-        resources/dictionary/words_yi.txt)
+    FILES ${countdown_word_list_files})
 
 # The sound effects, synthesised by tools/build_sounds.py (resources/sounds/README.md).
 qt_add_resources(countdownsolver_core "sounds"

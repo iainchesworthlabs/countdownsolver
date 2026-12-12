@@ -6,7 +6,7 @@ import QtQuick.Layouts
 
 // Third-party licence attributions, opened from the About card in Settings.
 // Add an entry to `entries` for each library or data set bundled in the shipped
-// app. An entry may carry a `copyright` line, shown as written, and a `notice`,
+// app; the non-English word lists add their own, from their words_<code>.json files. An entry may carry a `copyright` line, shown as written, and a `notice`,
 // the licence text itself, which the reader can unfold and scroll.
 //
 // Everything a person reads here is translated (qsTr), except what is a
@@ -69,7 +69,7 @@ Dialog {
             licenseUrl: "http://wordlist.aspell.net/scowl-readme/",
             notice: solver.wordListNotice()
         }
-    ]
+    ].concat(solver.wordListLicences())
 
     Overlay.modal: Rectangle { color: Qt.alpha(Theme.shadow, 0.65) }
 
