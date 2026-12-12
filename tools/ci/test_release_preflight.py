@@ -10,6 +10,7 @@ import release_preflight as rp
 ALL_PUBLISH = {n: "true" for n in rp.PUBLISH}
 ALL_ANDROID = {n: "true" for n in rp.ANDROID}
 ALL_IOS = {n: "true" for n in rp.IOS}
+ALL_PLAY = {n: "true" for n in rp.PLAY}
 
 
 class Preflight(unittest.TestCase):
@@ -40,6 +41,39 @@ class Preflight(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertFalse(android)
         self.assertTrue(any("Android package is skipped" in n for n in notes))
+
+    def test_play_track_unset_or_false_is_off(self):
+        for value in ("", "false", "False"):
+            env = {"REF_TYPE": "tag", **ALL_PUBLISH, **ALL_ANDROID, "PLAY_TRACK": value}
+            errors, _, _ = rp.evaluate(env, True)
+            self.assertEqual(errors, [])
+            self.assertEqual(rp.play_track(env), "")
+
+    def test_play_track_true_means_internal(self):
+        self.assertEqual(rp.play_track({"PLAY_TRACK": "true"}), "internal")
+        self.assertEqual(rp.play_track({"PLAY_TRACK": " Production "}), "production")
+
+    def test_play_track_with_everything_passes(self):
+        env = {"REF_TYPE": "tag", **ALL_PUBLISH, **ALL_ANDROID, **ALL_PLAY, "PLAY_TRACK": "internal"}
+        errors, _, _ = rp.evaluate(env, True)
+        self.assertEqual(errors, [])
+
+    def test_play_track_without_service_account_fails_and_names_it(self):
+        env = {"REF_TYPE": "tag", **ALL_PUBLISH, **ALL_ANDROID, "PLAY_TRACK": "internal"}
+        errors, _, _ = rp.evaluate(env, True)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("PLAY_SERVICE_ACCOUNT_JSON", errors[0])
+
+    def test_play_track_without_android_secrets_fails(self):
+        env = {"REF_TYPE": "branch", **ALL_PLAY, "PLAY_TRACK": "internal"}
+        errors, _, _ = rp.evaluate(env, True)
+        self.assertTrue(any("ANDROID_KEYSTORE_BASE64" in e for e in errors))
+
+    def test_play_track_with_a_wrong_value_fails(self):
+        env = {"REF_TYPE": "branch", **ALL_ANDROID, **ALL_PLAY, "PLAY_TRACK": "prod"}
+        errors, _, _ = rp.evaluate(env, True)
+        self.assertTrue(any("PLAY_TRACK is 'prod'" in e for e in errors))
+        self.assertIsNone(rp.play_track(env))
 
     def test_partial_android_secrets_fail(self):
         env = {"REF_TYPE": "branch", **ALL_ANDROID}

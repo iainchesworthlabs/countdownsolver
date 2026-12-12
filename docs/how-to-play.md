@@ -1,8 +1,11 @@
 # How to play
 
-CountdownSolver has one screen per round, picked from the sidebar, plus a
-Settings screen. This page walks through each one: what to enter and how
-to read the result.
+The app opens on a home screen with a card for each mode: **Play**, **Daily**, **Host** and **Solve**.
+The navigation (the sidebar on a wide window, the tabs along the bottom of a phone) takes you back to
+it and on to Settings. Play, Daily and Host are being added; at the moment their pages are empty.
+
+**Solve** holds the three solver screens below, one screen per round, chosen with the switch at the top
+of the page. This section walks through each one: what to enter and how to read the result.
 
 ## Numbers
 

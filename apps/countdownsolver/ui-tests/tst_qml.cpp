@@ -11,6 +11,7 @@
 #include <QMetaEnum>
 #include <QQmlComponent>
 #include <QQmlContext>
+#include <QQmlEngine>
 #include <QQuickStyle>
 #include <QSettings>
 #include <QString>
@@ -122,6 +123,11 @@ void Setup::qmlEngineAvailable(QQmlEngine* engine) {
     }
 
     engine->rootContext()->setContextProperty(QStringLiteral("solver"), &solver_);
+    // The game's backend and saved data, as main() installs them, and the clock type.
+    game_store_.emplace();
+    engine->rootContext()->setContextProperty(QStringLiteral("game"), &game_);
+    engine->rootContext()->setContextProperty(QStringLiteral("gameStore"), &*game_store_);
+    qmlRegisterType<countdown::app::RoundClock>("Countdown", 1, 0, "RoundClock");
     engine->rootContext()->setContextProperty(QStringLiteral("appRestart"), &restart_);
     engine->rootContext()->setContextProperty(QStringLiteral("a11y"), &probe_);
 
