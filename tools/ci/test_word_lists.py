@@ -20,6 +20,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+import build_word_list_es as es  # noqa: E402
 import hunspell_lib  # noqa: E402
 import word_list_lib as lib  # noqa: E402
 
@@ -143,6 +144,57 @@ class Hunspell(unittest.TestCase):
 
     def test_forbidden_words_are_left_out(self):
         self.assertEqual(hunspell_lib.expand(lines("1", "bad/!"), "FORBIDDENWORD !"), set())
+
+
+class Spanish(unittest.TestCase):
+    AFF = lines("SET UTF-8", "FLAG UTF-8", "SFX A Y 2", "SFX A ar o ar$", "SFX A ar amos ar$",
+                "SFX À Y 2", "SFX À 0 lo ar$", "SFX À 0 selos ar$",
+                "SFX N Y 1", "SFX N a illa a$")
+
+    def test_flags_whose_rules_all_add_a_pronoun_are_found(self):
+        self.assertEqual(es.pronoun_flags(self.AFF), frozenset({"À"}))
+
+    def test_stems_lose_those_flags_and_the_forms_with_a_pronoun_go(self):
+        dic = lines("2", "hablar/AÀ", "casa/N")
+        self.assertEqual(
+            hunspell_lib.expand(dic, self.AFF),
+            {"hablar", "hablo", "hablamos", "hablarlo", "hablarselos", "casa", "casilla"},
+        )
+        self.assertEqual(
+            hunspell_lib.expand(es.without_flags(dic, es.pronoun_flags(self.AFF)), self.AFF),
+            {"hablar", "hablo", "hablamos", "casa", "casilla"},
+        )
+
+    def test_the_tiles_keep_n_tilde_and_fold_accents(self):
+        self.assertEqual(es.tiles("pingüino"), "pinguino")
+        self.assertEqual(es.tiles("niño"), "niño")
+        self.assertIsNone(es.tiles("ça"))
+        self.assertIsNone(es.tiles("a-b"))
+
+    def test_keep_applies_the_filter(self):
+        for word in ("hablo", "niño", "canción", "mi", "vi", "xi", "ya", "ño"):
+            with self.subTest(word=word):
+                self.assertTrue(es.keep(word))
+        for word in ("Madrid", "a", "kg", "cl", "dix", "etc", "pág", "maricón", "negratas",
+                     "desesperanzado", "cœur", "a-b"):
+            with self.subTest(word=word):
+                self.assertFalse(es.keep(word))
+
+    def test_the_built_list_has_conjugations_and_no_pronoun_forms(self):
+        words = set(lib.words_path("es").read_text(encoding="utf-8").split())
+        for word in ("hablo", "hablaban", "hablarán", "comías", "comiendo", "vivieron", "viviré",
+                     "casas", "niñas", "gatas", "rápidos", "pingüinos", "lápices", "incierto"):
+            with self.subTest(word=word):
+                self.assertIn(word, words)
+        for word in ("hacerlo", "amarte", "comiéndose", "kg", "pts", "madrid"):
+            with self.subTest(word=word):
+                self.assertNotIn(word, words)
+
+    def test_the_built_list_fits_the_tiles(self):
+        for word in lib.words_path("es").read_text(encoding="utf-8").split():
+            tiles = es.tiles(word)
+            self.assertIsNotNone(tiles, word)
+            self.assertTrue(es.MIN_TILES <= len(tiles) <= es.MAX_TILES, word)
 
 
 @unittest.skipUnless(os.environ.get("COUNTDOWN_CHECK_WORD_LISTS"), "downloads every release")
