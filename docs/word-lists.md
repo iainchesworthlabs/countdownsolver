@@ -16,7 +16,7 @@ Japanese and Simplified Chinese have no list of their own and play the English r
 | German | `words_de.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
 | Spanish | `words_es.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
 | Arabic | `words_ar.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
-| Hebrew | `words_he.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
+| Hebrew | `words_he.txt` | [Hspell](https://hspell.sourceforge.net/) 1.4, as the LibreOffice `he_IL` dictionary (about 434,000 words) | AGPL-3.0-only | `words_he.json`; Settings, Third-party licences; `LICENSES/AGPL-3.0-only.txt` | `python3 tools/build_word_list_he.py` |
 | Yiddish | `words_yi.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
 
 Each row changes when the list it describes is replaced. The tools:

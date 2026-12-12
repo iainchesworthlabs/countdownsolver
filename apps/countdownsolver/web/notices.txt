@@ -9,3 +9,6 @@ This web version includes:
 - The Cairo typeface, Copyright 2009 The Cairo Project Authors, under the SIL Open Font License 1.1.
 - The Noto Sans Hebrew typeface, Copyright 2022 The Noto Project Authors, under the SIL Open Font License 1.1.
 - An English word list built from SCOWL (word-list-licence.txt).
+- A Hebrew word list built from Hspell (https://hspell.sourceforge.net/), Copyright 2000-2017 Nadav Har'El and Dan
+  Kenigsberg, under the GNU Affero General Public License, version 3 (https://www.gnu.org/licenses/agpl-3.0.html). Its
+  notice is under Settings, Third-party licences.

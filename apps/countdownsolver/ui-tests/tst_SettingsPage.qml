@@ -170,6 +170,20 @@ TestCase {
         verify(entry.notice.indexOf("LICENSING INFORMATION") >= 0)
     }
 
+    // The Hebrew list's licence asks for its notice to travel with it, and it is read from
+    // words_he.json rather than written into the dialog.
+    function test_licensesDialogCarriesTheHebrewWordListNotice() {
+        const page = createTemporaryObject(pageComponent, testCase)
+        verify(page !== null)
+
+        const entry = page.licensesDialog.entries.filter(function (e) { return e.name.indexOf("Hspell") === 0 })[0]
+        verify(entry !== undefined)
+        compare(entry.licenseName, "GNU Affero General Public License, version 3")
+        verify(entry.copyright.indexOf("Nadav Har'El") >= 0)
+        verify(entry.notice.indexOf("Hspell version 1.4 was used") >= 0)
+        verify(entry.notice.indexOf("Affero General Public License") >= 0)
+    }
+
     function test_licensesLinkOpensDialog() {
         const page = createTemporaryObject(pageComponent, testCase)
         verify(page !== null)
