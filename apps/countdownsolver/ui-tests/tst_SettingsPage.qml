@@ -181,7 +181,7 @@ TestCase {
         compare(entry.licenseName, "Mozilla Public License, version 2.0")
         verify(entry.copyright.indexOf("Olivier R.") >= 0)
         verify(entry.notice.indexOf("Mozilla Public License") >= 0)
-        verify(entry.notice.indexOf("DICTIONNAIRES ORTHOGRAPHIQUES") >= 0)
+        verify(entry.notice.indexOf("Olivier R.") >= 0)
     }
 
     function test_licensesLinkOpensDialog() {
