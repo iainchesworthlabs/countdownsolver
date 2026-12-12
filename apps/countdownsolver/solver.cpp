@@ -412,8 +412,24 @@ QVariantMap Solver::solveConundrum(const QString& letters) const {
     return result;
 }
 
+std::vector<std::vector<char32_t>> Solver::conundrumCandidates(
+    const std::vector<std::string>& words, std::size_t length) {
+    // A word of `length` tiles is shown as that many letters, so a word with a letter that is
+    // two tiles (the French ligatures œ and æ, the German ß) is left out: it would show one
+    // letter short of a full rack. Such words are still valid answers in the Letters game.
+    std::vector<std::vector<char32_t>> candidates;
+    for (const std::string& word : words) {
+        std::vector<char32_t> codepoints = letters::decode_utf8(word);
+        if (codepoints.size() == length) {
+            candidates.push_back(std::move(codepoints));
+        }
+    }
+    return candidates;
+}
+
 QString Solver::shuffledWord(std::size_t length) const {
-    const std::vector<std::string> candidates = active_dictionary().words_of_length(length);
+    std::vector<std::vector<char32_t>> candidates =
+        conundrumCandidates(active_dictionary().words_of_length(length), length);
     if (candidates.empty()) {
         return {};
     }
@@ -423,7 +439,7 @@ QString Solver::shuffledWord(std::size_t length) const {
     // splitting its continuation bytes across the string. Only matters once
     // a non-English dictionary can supply this word, but it's just as wrong
     // for English in principle - fixed generally rather than special-cased.
-    std::vector<char32_t> codepoints = letters::decode_utf8(candidates[pick(rng_)]);
+    std::vector<char32_t> codepoints = std::move(candidates[pick(rng_)]);
     std::ranges::shuffle(codepoints, rng_);
     return QString::fromUcs4(codepoints.data(), static_cast<qsizetype>(codepoints.size()))
         .toUpper();

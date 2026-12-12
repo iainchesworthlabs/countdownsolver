@@ -15,6 +15,8 @@ files it writes, and calls main(). Both of these run it:
 Without --archive the release is downloaded. Either way its SHA-256 has to match. Archives are read,
 never unpacked or run. --check writes nothing and fails if a committed file differs.
 
+A list built from several separate files (the Hebrew one) calls main_many() instead, with --archive-dir.
+
 The filter each builder applies is described in apps/countdownsolver/resources/dictionary/README.md.
 """
 
@@ -115,3 +117,28 @@ def main(
     parser.add_argument("--check", action="store_true", help="compare, write nothing")
     args = parser.parse_args(argv)
     return write_or_check(build(fetch(url, sha256, args.archive)), args.check)
+
+
+def main_many(
+    description: str,
+    sources: Mapping[str, tuple[str, str]],
+    build: Callable[[Mapping[str, bytes]], Mapping[Path, str]],
+    argv: list[str] | None = None,
+) -> int:
+    """main() for a list built from several pinned files, not one release.
+
+    sources maps a name to (URL, SHA-256). build gets each file's bytes by that name. With
+    --archive-dir DIR, the files are read from DIR under those names instead of downloaded; each
+    still has to match its SHA-256.
+    """
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument(
+        "--archive-dir", type=Path, help="a folder with downloaded copies, named as the sources"
+    )
+    parser.add_argument("--check", action="store_true", help="compare, write nothing")
+    args = parser.parse_args(argv)
+    files = {
+        name: fetch(url, sha256, None if args.archive_dir is None else args.archive_dir / name)
+        for name, (url, sha256) in sources.items()
+    }
+    return write_or_check(build(files), args.check)

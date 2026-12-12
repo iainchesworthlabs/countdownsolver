@@ -9,7 +9,7 @@ One list per language, `words_<code>.txt`, one word per line, embedded in the ap
 | `words_de.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
 | `words_es.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
 | `words_ar.txt` | about 352,000 | Generated from the [Ayaspell](http://ayaspell.sourceforge.net/) Arabic dictionary 3.5 (`ar.dic`). | [GPL-2.0-or-later](../../../../LICENSES/GPL-2.0-or-later.txt) |
-| `words_he.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
+| `words_he.txt` | about 434,000 | Generated from the word forms of [Hspell](https://hspell.sourceforge.net/) 1.4. | [AGPL-3.0-only](../../../../LICENSES/AGPL-3.0-only.txt) |
 | `words_yi.txt` | about 46,500 | Generated from Simcha Taub's [YIVO Yiddish spell checker](https://extensions.libreoffice.org/extensions/yiddish-spell-checker-yivo) 0.0.3. | [GPL-3.0-or-later](../../../../LICENSES/GPL-3.0-or-later.txt) |
 
 Every source, version, licence and notice is in [word lists](../../../../docs/word-lists.md). A person can use their own list instead: see [Getting started](../../../../docs/getting-started.md#using-your-own-word-list).
@@ -120,7 +120,44 @@ the app. The text is [`LICENSES/GPL-2.0-or-later.txt`](../../../../LICENSES/GPL-
 
 ## The Hebrew list
 
-A hand-written placeholder, to be replaced: see [word lists](../../../../docs/word-lists.md).
+`python3 tools/build_word_list_he.py` writes `words_he.txt` and `words_he.json` (the entry that Settings, Third-party
+licences shows, with Hspell's notice and the AGPL link). `--check` confirms the committed files match. Hspell's own
+release holds stems and Perl generators, which the tool does not run; it reads the files that the LibreOffice
+dictionaries repository generated from Hspell 1.4 (`he_IL.dic`, `he_IL.aff`, `README_he_IL.txt`) and Hspell's `LICENSE`
+file, each pinned and checksummed. `--archive-dir DIR` reads copies of them from a folder. The script takes:
+
+- The 469,509 entries of `he_IL.dic`. Each is already a whole word form, so no affix rules are applied; the flags after
+  the slash only say which prefixes may be added, and are ignored. The list is Hspell's largest build: it has every
+  form of a verb with its object suffixes (*שריכתכן*) and of a noun with its possessive suffixes, so it holds many forms
+  that nobody writes.
+- Words made only of the 22 Hebrew letters, 2 to 9 letters long. The five final letters (ך ם ן ף ץ) stay as written, and
+  play as the ordinary letters. There is no niqqud. An entry with a quote or an apostrophe (an abbreviation such as
+  *א"י*) is dropped. Words are in the composed form (NFC), which changes nothing for Hebrew.
+
+It then removes what is not a word:
+
+- A word that ends in the ordinary כ, מ, נ or צ (110 of them, such as *וכשבכ*): Hebrew uses the final form there, and these
+  are strings of prefixes. Words that end in an ordinary פ stay, because foreign words (*טיפ*, *סקופ*) are written so.
+- A two-letter string made of two prefix letters (ו ה ב כ ל מ ש), such as *וב* or *מב*, other than the real words *בה בו
+  בל בם הב הם וו כה כל לב לה לו לש מה מל מש שב שה של שם שש*. This reads the 265 two-letter entries; 8 more were removed
+  this way.
+- 137 names of countries, cities, regions and people with no other meaning (*ירושלים*, *אברהם*, *פריז*), from a short list in
+  the script. Hspell does not mark names, so no rule finds them. Many given names, surnames and place names remain,
+  and so do names that are also words (*דוד*, *טל*, *שרה*).
+- Slurs: *כושי* with its feminine and plural forms, the one word that is certain. No Hebrew list of slurs under a
+  compatible licence exists (LDNOOBW has none for Hebrew). Swear words (*זונה*, *שרמוטה*, *חרא*) stay. A native speaker
+  should review the list, and may want to add *יהודון* and *פגוט*, which are in the source.
+
+**The spelling is Hspell's, which follows the Academy's rules before 2017.** Hspell 1.4 is the last release to do so, and
+no later one exists. Some common words in today's spelling are therefore missing: *אמא* (the list has *אימא*), *חוכמה*
+(*חכמה*), *מוזיאון* (*מוזאון*), *מטריה* (*מטרייה*). A player who types the new spelling is told it is not a word.
+
+The list is under the GNU Affero General Public License, version 3 ("version 3", not "or later", in Hspell's own
+`LICENSE`). It is compatible with this project's GPL-3.0-or-later (GPLv3, section 13), and it adds the AGPL's request
+that a user of a changed version over a network be offered its source. The app is already offered as source, including
+the web build. The notice is in `words_he.json` and appears in the app. The text is
+[`LICENSES/AGPL-3.0-only.txt`](../../../../LICENSES/AGPL-3.0-only.txt). **This needs the owner's decision**: see
+[word lists](../../../../docs/word-lists.md).
 
 ## The Yiddish list
 
