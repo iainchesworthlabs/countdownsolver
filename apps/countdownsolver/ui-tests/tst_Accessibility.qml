@@ -593,22 +593,25 @@ TestCase {
 
     function test_shellTabOrderIsNavigationThenPage() {
         openShell()
-        // At launch the Numbers page itself has focus (so typing works at
-        // once); Tab runs through the sidebar, then into the page.
-        compare(shellTabStops(8), ["Numbers", "Letters", "Conundrum", "Settings",
-                                   "25", "50", "75", "100"])
+        // At launch the home screen is showing; Tab runs through the sidebar, then into the
+        // cards: Play first, then the kinds of round on it.
+        compare(shellTabStops(8), ["Home", "Play", "Daily", "Host", "Solve", "Settings",
+                                   "Play", "Numbers"])
     }
 
     function test_shellEnterOnATabSwitchesPageAndHandsTypingToIt() {
         openShell()
         compare(shell.currentIndex, 0)
 
-        shellTabStops(2)                           // Numbers, Letters
+        shellTabStops(5)                           // Home, Play, Daily, Host, Solve
         a11y.keyClick(shell, Qt.Key_Return)
-        compare(shell.currentIndex, 1)
+        compare(shell.currentIndex, 4)
 
-        // The page that came up takes focus, so letters typed next land in
-        // its rack - the same hand-off a mouse click on the tab gives.
+        // The solver screen that came up takes focus, so digits typed next land in it - the
+        // same hand-off a mouse click on the tab gives.
+        compare(shell.activeFocusItem, shell.activePage)
+        shell.activateTab(shell.solveIndex)
+        shell.solvePage.show(1)
         compare(shell.activeFocusItem, shell.activePage)
         a11y.keyClick(shell, Qt.Key_A)
         compare(shell.activePage.letters, ["A"])
@@ -616,8 +619,8 @@ TestCase {
 
     function test_shellSpaceOnATabSwitchesPage() {
         openShell()
-        shellTabStops(4)                           // ... Settings
+        shellTabStops(6)                           // ... Settings
         a11y.keyClick(shell, Qt.Key_Space)
-        compare(shell.currentIndex, 3)
+        compare(shell.currentIndex, 5)
     }
 }

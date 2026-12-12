@@ -56,6 +56,79 @@
     </message>
 </context>
 <context>
+    <name>HomePage</name>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="73"/>
+        <source>Starts on %1.</source>
+        <translation>הייבט זיך אָן דעם %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="74"/>
+        <source>Done for today. The next set comes at midnight.</source>
+        <translation>פֿאַרטיק פֿאַר הײַנט. דער קומענדיקער סעט קומט אין האַלבער נאַכט.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="75"/>
+        <source>Same tiles for everyone. Today is waiting.</source>
+        <translation>די זעלבע שטיינער פֿאַר אַלעמען. הײַנט וואַרט.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="81"/>
+        <source>Play</source>
+        <translation>שפּיל</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="82"/>
+        <source>Quick rounds, then the solver coaches you.</source>
+        <translation>שנעלע ראָונדן, דערנאָך טרענירט דער לייזער דיך.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="92"/>
+        <source>Numbers</source>
+        <translation>נומערן</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="93"/>
+        <source>Letters</source>
+        <translation>אותיות</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="94"/>
+        <source>Conundrum</source>
+        <translation>רעטעניש</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="115"/>
+        <source>Daily</source>
+        <translation>טעגלעך</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="177"/>
+        <source>Host</source>
+        <translation>גאַסטגעבער</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="178"/>
+        <source>Game night for 2 to 8.</source>
+        <translation>שפּיל־נאַכט פֿאַר 2 ביז 8.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="187"/>
+        <source>Solve</source>
+        <translation>לייזן</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="188"/>
+        <source>Every answer, step by step.</source>
+        <translation>יעדע ענטפער, שריט פֿאַר שריט.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="236"/>
+        <source>Countdown Solver</source>
+        <translation>Countdown לייזער</translation>
+    </message>
+</context>
+<context>
     <name>LettersPage</name>
     <message>
         <location filename="../qml/pages/LettersPage.qml" line="101"/>
@@ -215,75 +288,125 @@
     <name>Main</name>
     <message>
         <location filename="../qml/Main.qml" line="63"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Countdown Solver</source>
         <translation>Countdown לייזער</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="94"/>
-        <location filename="../qml/Main.qml" line="102"/>
         <source>Numbers</source>
-        <translation>נומערן</translation>
+        <translation type="vanished">נומערן</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="94"/>
         <source>Reach the target using each number at most once.</source>
-        <translation>דערגרייכט דעם ציל מיט יעדער נומער העכסטנס איין מאָל.</translation>
+        <translation type="vanished">דערגרייכט דעם ציל מיט יעדער נומער העכסטנס איין מאָל.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
-        <location filename="../qml/Main.qml" line="102"/>
         <source>Letters</source>
-        <translation>אותיות</translation>
+        <translation type="vanished">אותיות</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
         <source>Find every word hiding in your nine letters.</source>
-        <translation>געפֿינט יעדעס וואָרט וואָס באַהאַלט זיך אין אײַערע נײַן אותיות.</translation>
+        <translation type="vanished">געפֿינט יעדעס וואָרט וואָס באַהאַלט זיך אין אײַערע נײַן אותיות.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="96"/>
-        <location filename="../qml/Main.qml" line="103"/>
         <source>Conundrum</source>
-        <translation>רעטעניש</translation>
+        <translation type="vanished">רעטעניש</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="96"/>
         <source>Unscramble the nine letters into one word.</source>
-        <translation>שטעלט צונויף די נײַן אותיות אין איין וואָרט.</translation>
+        <translation type="vanished">שטעלט צונויף די נײַן אותיות אין איין וואָרט.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="97"/>
-        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="107"/>
+        <location filename="../qml/Main.qml" line="113"/>
         <source>Settings</source>
         <translation>אײַנשטעלונגען</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="97"/>
         <source>Tune the solver and how results are shown.</source>
-        <translation>פֿאַרריכט דעם לייזער און ווי רעזולטאַטן ווערן געוויזן.</translation>
+        <translation type="vanished">פֿאַרריכט דעם לייזער און ווי רעזולטאַטן ווערן געוויזן.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="151"/>
+        <location filename="../qml/Main.qml" line="102"/>
+        <source>A word and numbers puzzle game, with a solver inside.</source>
+        <translation>אַ וואָרט־ און צאָל־שפּיל מיט אַן אײַנגעבויטן לייזער.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="112"/>
+        <source>Play</source>
+        <translation>שפּיל</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="103"/>
+        <source>Quick rounds, then the solver coaches you.</source>
+        <translation>שנעלע ראָונדן, דערנאָך טרענירט דער לייזער דיך.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="104"/>
+        <location filename="../qml/Main.qml" line="112"/>
+        <source>Daily</source>
+        <translation>טעגלעך</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="104"/>
+        <source>The same tiles for everyone, once a day.</source>
+        <translation>די זעלבע שטיינער פֿאַר אַלעמען, אײן מאָל אַ טאָג.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="105"/>
+        <location filename="../qml/Main.qml" line="113"/>
+        <source>Host</source>
+        <translation>גאַסטגעבער</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="105"/>
+        <source>Game night for 2 to 8.</source>
+        <translation>שפּיל־נאַכט פֿאַר 2 ביז 8.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="106"/>
+        <location filename="../qml/Main.qml" line="113"/>
+        <source>Solve</source>
+        <translation>לייזן</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="106"/>
+        <source>Every answer, step by step.</source>
+        <translation>יעדע ענטפער, שריט פֿאַר שריט.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="107"/>
+        <source>Tune the game and how it looks and sounds.</source>
+        <translation>סטײַל דאָס שפּיל, ווי עס זעט אויס און קלינגט.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="112"/>
+        <source>Home</source>
+        <translation>היים</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="170"/>
         <source>Countdown</source>
         <translation>Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="152"/>
+        <location filename="../qml/Main.qml" line="171"/>
         <source>SOLVER</source>
         <translation>לייזער</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="163"/>
+        <location filename="../qml/Main.qml" line="182"/>
         <source>%1 words loaded</source>
         <translation>%1 ווערטער אַרײַנגעלאָדן</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="164"/>
+        <location filename="../qml/Main.qml" line="183"/>
         <source>Loading…</source>
         <translation>לאָדט…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="184"/>
+        <location filename="../qml/Main.qml" line="203"/>
         <source>dirty</source>
         <translation>נישט אָפּגעהיט</translation>
     </message>
@@ -604,6 +727,29 @@
     </message>
 </context>
 <context>
+    <name>SolvePage</name>
+    <message>
+        <location filename="../qml/pages/SolvePage.qml" line="35"/>
+        <source>Kind of round</source>
+        <translation>סאָרט ראָונד</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SolvePage.qml" line="36"/>
+        <source>Numbers</source>
+        <translation>נומערן</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SolvePage.qml" line="36"/>
+        <source>Letters</source>
+        <translation>אותיות</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SolvePage.qml" line="36"/>
+        <source>Conundrum</source>
+        <translation>רעטעניש</translation>
+    </message>
+</context>
+<context>
     <name>StreakBadge</name>
     <message>
         <location filename="../qml/components/StreakBadge.qml" line="27"/>
@@ -646,17 +792,17 @@
 <context>
     <name>countdown::app::Solver</name>
     <message>
-        <location filename="../solver.cpp" line="480"/>
+        <location filename="../solver.cpp" line="519"/>
         <source>A custom dictionary is available.</source>
         <translation>אַ באַזונדער ווערטערבוך איז פֿאַראַן.</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="483"/>
+        <location filename="../solver.cpp" line="522"/>
         <source>A words.txt file was found in the config folder, but it contained no usable words.</source>
         <translation>אַ words.txt דאַטײ איז געפֿונען געוואָרן אין דעם קאָנפֿיגוראַציע-מאַפּע, אָבער זי האָט נישט אַנטהאַלטן קיין ניצלעכע ווערטער.</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="486"/>
+        <location filename="../solver.cpp" line="525"/>
         <source>Add a words.txt file to the config folder to enable a custom dictionary.</source>
         <translation>לייגט צו אַ words.txt דאַטײ צום קאָנפֿיגוראַציע-מאַפּע צו אַקטיווירן אַ באַזונדער ווערטערבוך.</translation>
     </message>

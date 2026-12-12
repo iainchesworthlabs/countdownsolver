@@ -342,6 +342,8 @@ qt_add_qml_module(countdownsolver_qml
         qml/components/BottomTabBar.qml
         qml/components/ViewToggle.qml
         qml/components/PageHeader.qml
+        qml/pages/HomePage.qml
+        qml/pages/SolvePage.qml
         qml/pages/NumbersPage.qml
         qml/pages/LettersPage.qml
         qml/pages/ConundrumPage.qml

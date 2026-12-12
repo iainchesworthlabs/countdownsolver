@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "game/game.hpp"
+#include "game/game_store.hpp"
+#include "game/round_clock.hpp"
 #include "language_manager.hpp"
 #include "preferences.hpp"
 #include "solver.hpp"
@@ -80,6 +83,8 @@ private:
     QTemporaryDir settings_dir_;
 
     countdown::app::Solver solver_;
+    countdown::app::Game game_{solver_, true};
+    std::optional<countdown::app::GameStore> game_store_;
 
     // Constructed lazily in qmlEngineAvailable() rather than as plain
     // members: LanguageManager holds reference members (to the application
