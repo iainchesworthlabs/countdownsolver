@@ -24,6 +24,8 @@ private slots:
     void startAtResumesWhereItWas();
     void startAtAfterTheTimeIsUpExpiresAtOnce();
     void stopKeepsWhatItShowed();
+    void callsThatDoNothingDoNothing();
+    void theSystemClockIsTheDefaultSource();
 };
 
 // countdown::app::GameStore: the Daily history, statistics and Host game, and what happens to
@@ -48,6 +50,10 @@ private slots:
     void hostGameRoundTrips();
     void settingsFromTheCurrentReleaseSurviveAnUpgrade();
     void isoDatesAreChecked();
+    void unreadableStatisticsAndHostGameAreSetAside();
+    void statisticsAreClampedAndMissingFieldsAreZero();
+    void aRecordWithABadDateIsIgnored();
+    void readOnlyStoreRefusesHostWrites();
 
 private:
     QTemporaryDir store_dir_;
@@ -76,6 +82,13 @@ private slots:
     void dailySetIsTheSameForTheSameDate();
     void dailySetBeforeTheFirstDateFails();
     void dailyUsesEnglishWhereTheListIsSmall();
+    void everyDifficultyDeals();
+    void numbersStepKnowsEveryOperator();
+    void rackBuilderStartsItselfAndAnswersBeforeItBegins();
+    void consonantsAndAccentsAreHandled();
+    void todayIsTheLocalDateAndCanBeOverriddenOnlyInADebugBuild();
+    void hostScoringReadsDeclaredNothingAndInvalidAnswers();
+    void numbersWorkingThatDoesNotParseIsRefused();
 
 private:
     [[nodiscard]] QVariantMap wait(countdown::app::Game& game, int id) const;
