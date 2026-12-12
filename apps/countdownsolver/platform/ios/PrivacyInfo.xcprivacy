@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  SPDX-FileCopyrightText: 2026 Iain Chesworth
+  SPDX-License-Identifier: GPL-3.0-or-later
+
+  Apple's privacy manifest for the app (docs/store/app-store.md, "Privacy manifest").
+  The app collects no data and does not track, so there are no tracking domains and no
+  collected data types. Qt is linked into the executable on iOS, so the app declares the
+  required-reason APIs that Qt's code uses:
+
+    UserDefaults   CA92.1  QSettings keeps the settings in the app's own defaults
+    FileTimestamp  C617.1  QFile and QFileInfo read timestamps of files in the app's container
+    SystemBootTime 35F9.1  QElapsedTimer measures elapsed time within the app
+    DiskSpace      E174.1  Qt checks free space before it writes a file
+
+  The reason codes come from Apple's required-reason API documentation. If App Store
+  Connect rejects an upload with ITMS-91053, the e-mail names the missing category.
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>C617.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>35F9.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryDiskSpace</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>E174.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

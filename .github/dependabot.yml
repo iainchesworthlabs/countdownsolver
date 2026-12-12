@@ -43,8 +43,23 @@ updates:
     cooldown:
       default-days: 7
     rebase-strategy: disabled
+    groups:
+      ci-tooling:
+        update-types: [minor, patch]
 
   - package-ecosystem: "pip"
+    directory: "/.clusterfuzzlite"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    rebase-strategy: disabled
+
+  # The base image of the ClusterFuzzLite build (.clusterfuzzlite/Dockerfile) is pinned by
+  # digest. Dependabot moves the digest; the update is left for a person (the auto-merge
+  # workflow covers github_actions and pip only).
+  - package-ecosystem: "docker"
     directory: "/.clusterfuzzlite"
     target-branch: "develop"
     schedule:

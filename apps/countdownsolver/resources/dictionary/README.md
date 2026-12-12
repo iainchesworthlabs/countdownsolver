@@ -5,9 +5,19 @@ One list per language, `words_<code>.txt`, one word per line, embedded in the ap
 | File | Words | Origin | Licence |
 |---|---|---|---|
 | `words_en.txt` | about 140,000 | Generated from [SCOWL](http://wordlist.aspell.net/) 2020.12.07. | [`LicenseRef-SCOWL`](../../../../LICENSES/LicenseRef-SCOWL.txt) |
-| `words_fr.txt`, `words_de.txt`, `words_es.txt`, `words_ar.txt`, `words_he.txt`, `words_yi.txt` | a few hundred each | Short lists the repository has carried since the languages were added, to give each language a working game. | GPL-3.0-or-later |
+| `words_fr.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
+| `words_de.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
+| `words_es.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
+| `words_ar.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
+| `words_he.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
+| `words_yi.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
 
-A person can use their own list instead: see [Getting started](../../../../docs/getting-started.md#using-your-own-word-list).
+Every source, version, licence and notice is in [word lists](../../../../docs/word-lists.md). A person can use their own list instead: see [Getting started](../../../../docs/getting-started.md#using-your-own-word-list).
+
+## The other lists
+
+`tools/build_word_list_<code>.py` builds each of them, and `words_<code>.json` beside it, from one pinned release (`--check`
+confirms the committed files match). `tools/word_list_lib.py` holds what they share. Each list's filter is below.
 
 ## The English list
 
@@ -37,3 +47,27 @@ SCOWL may be used, changed, distributed and sold provided its copyright and perm
 includes words from the UK Advanced Cryptics Dictionary, whose licence asks for its copyright notice to be displayed
 prominently and its document to be included word for word. `LICENSES/LicenseRef-SCOWL.txt` holds both, and the app
 shows it under Settings, Third-party licences.
+
+## The French list
+
+A hand-written placeholder, to be replaced: see [word lists](../../../../docs/word-lists.md).
+
+## The German list
+
+A hand-written placeholder, to be replaced: see [word lists](../../../../docs/word-lists.md).
+
+## The Spanish list
+
+A hand-written placeholder, to be replaced: see [word lists](../../../../docs/word-lists.md).
+
+## The Arabic list
+
+A hand-written placeholder, to be replaced: see [word lists](../../../../docs/word-lists.md).
+
+## The Hebrew list
+
+A hand-written placeholder, to be replaced: see [word lists](../../../../docs/word-lists.md).
+
+## The Yiddish list
+
+A hand-written placeholder, to be replaced: see [word lists](../../../../docs/word-lists.md).
