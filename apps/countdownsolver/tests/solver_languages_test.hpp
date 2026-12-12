@@ -23,6 +23,8 @@ private slots:
     void conundrumRound_data();
     void conundrumRound();
 
+    void conundrumNeverHoldsATwoTileLetter();
+
     void rackLettersBelongToTheLanguage_data();
     void rackLettersBelongToTheLanguage();
 };
