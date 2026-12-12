@@ -76,6 +76,11 @@ nav:
       - Engine requirements: product/engine-requirements.md
   - For maintainers:
       - Releasing: releasing.md
+      - Release checklist: release-checklist.md
+      - Store listings:
+          - App Store: store/app-store.md
+          - Google Play: store/google-play.md
+          - Name and licences: store/name-and-licences.md
       - CI & dependencies: ci.md
       - Branch protection: branch-protection.md
       - Template alignment: template-alignment.md
