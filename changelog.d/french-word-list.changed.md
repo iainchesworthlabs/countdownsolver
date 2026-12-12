@@ -1,0 +1,1 @@
+**New French word list.** The French Letters and Conundrum rounds use a list built from Dicollecte, the French spelling dictionary: about 237,000 words, up from 618. It leaves out abbreviations and slurs, and its licence is shown under Settings, Third-party licences.
