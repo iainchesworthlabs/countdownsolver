@@ -170,6 +170,21 @@ TestCase {
         verify(entry.notice.indexOf("LICENSING INFORMATION") >= 0)
     }
 
+    // The Spanish list's licence statement and credits travel with it, and are read from
+    // words_es.json rather than written into the dialog.
+    function test_licensesDialogCarriesTheSpanishWordListNotice() {
+        const page = createTemporaryObject(pageComponent, testCase)
+        verify(page !== null)
+
+        const entry = page.licensesDialog.entries.filter(function (e) { return e.name.indexOf("RLA-ES") === 0 })[0]
+        verify(entry !== undefined)
+        compare(entry.licenseName, "GNU General Public License, version 3 or later")
+        verify(entry.copyright.indexOf("Santiago Bosio") >= 0)
+        verify(entry.notice.indexOf("triple esquema de") >= 0)
+        verify(entry.notice.indexOf("Santiago Bosio") >= 0)
+        verify(entry.notice.indexOf("expanding its affix rules") >= 0)
+    }
+
     // The Hebrew list's licence asks for its notice to travel with it, and it is read from
     // words_he.json rather than written into the dialog.
     function test_licensesDialogCarriesTheHebrewWordListNotice() {
