@@ -11,6 +11,9 @@ This web version includes:
 - An English word list built from SCOWL (word-list-licence.txt).
 - A Spanish word list built from RLA-ES (https://github.com/sbosio/rla-es), under the GNU General Public License
   3 or later (https://www.gnu.org/licenses/gpl-3.0.html). Its notice is under Settings, Third-party licences.
+- A Hebrew word list built from Hspell (https://hspell.sourceforge.net/), Copyright 2000-2017 Nadav Har'El and Dan
+  Kenigsberg, under the GNU Affero General Public License, version 3 (https://www.gnu.org/licenses/agpl-3.0.html). Its
+  notice is under Settings, Third-party licences.
 - A French word list built from the Dicollecte French dictionary (https://grammalecte.net/), under the Mozilla Public
   License 2.0 (https://www.mozilla.org/MPL/2.0/). Its notice is under Settings, Third-party licences.
 - A Yiddish word list built from Simcha Taub's YIVO Yiddish spell checker (http://jidysz.net/), used under the GNU

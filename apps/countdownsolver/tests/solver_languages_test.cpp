@@ -161,6 +161,20 @@ void LanguageRoundTest::conundrumRound() {
     }
 }
 
+// A word with a letter that is two tiles (œ, æ, ß) shows one letter short of a full rack,
+// so it is never a Conundrum. The new French and German lists hold many such words.
+void LanguageRoundTest::conundrumNeverHoldsATwoTileLetter() {
+    // Words of five tiles: "chats", and "cœur" (four letters, written here as UTF-8 bytes).
+    const std::vector<std::string> fiveTiles = {"chats", "c\xC5\x93ur"};
+    const auto french = Solver::conundrumCandidates(fiveTiles, 5);
+    QCOMPARE(french.size(), std::size_t{1});
+    QCOMPARE(french.front().size(), std::size_t{5});
+
+    // Words of nine tiles: "abfliesen" and "abfließe" (eight letters).
+    const std::vector<std::string> nineTiles = {"abfliesen", "abflie\xC3\x9F" "e"};
+    QCOMPARE(Solver::conundrumCandidates(nineTiles, 9).size(), std::size_t{1});
+}
+
 void LanguageRoundTest::rackLettersBelongToTheLanguage_data() {
     addLanguages();
 }

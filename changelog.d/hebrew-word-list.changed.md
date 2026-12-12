@@ -1,0 +1,1 @@
+**New Hebrew word list.** The Hebrew Letters and Conundrum rounds use a list built from Hspell, the Hebrew spell checker: about 434,000 word forms, up from 324. It follows the spelling before the Academy's 2017 rules (so it has אימא, not אמא), leaves out abbreviations, names and slurs, and its licence is shown under Settings, Third-party licences.

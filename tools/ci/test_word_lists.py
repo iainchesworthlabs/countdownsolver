@@ -6,13 +6,16 @@ Run by CI with the other tests here. To also rebuild every list from its pinned 
 (it downloads each one), set COUNTDOWN_CHECK_WORD_LISTS=1.
 """
 
+import hashlib
 import json
 import os
 import subprocess
 import sys
+import tempfile
 import unicodedata
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -78,6 +81,49 @@ class Library(unittest.TestCase):
             )
         )
         self.assertEqual(entry["notice"], "a\nb\n")
+
+
+class MainMany(unittest.TestCase):
+    """main_many() reads several pinned files, by name, from a folder; no network."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.root = Path(self.dir.name)
+        (self.root / "a.txt").write_bytes(b"one")
+        (self.root / "b.txt").write_bytes(b"two")
+        self.sources = {
+            "a.txt": ("https://example.invalid/a", hashlib.sha256(b"one").hexdigest()),
+            "b.txt": ("https://example.invalid/b", hashlib.sha256(b"two").hexdigest()),
+        }
+        self.out = lib.words_path("xx")
+
+    def run_main(self, sources, *flags):
+        seen = {}
+
+        def build(files):
+            seen.update(files)
+            return {self.out: "text"}
+
+        with mock.patch.object(lib, "write_or_check", return_value=0) as write:
+            code = lib.main_many("d", sources, build, ["--archive-dir", str(self.root), *flags])
+        return code, seen, write
+
+    def test_build_gets_each_file_by_name_and_the_check_flag_is_passed_on(self):
+        code, seen, write = self.run_main(self.sources, "--check")
+        self.assertEqual(code, 0)
+        self.assertEqual(seen, {"a.txt": b"one", "b.txt": b"two"})
+        write.assert_called_once_with({self.out: "text"}, True)
+
+    def test_a_file_that_is_not_the_pinned_one_stops_the_build(self):
+        sources = dict(self.sources, **{"b.txt": ("https://example.invalid/b", "0" * 64)})
+        with self.assertRaises(SystemExit):
+            self.run_main(sources)
+
+    def test_a_missing_file_is_an_error(self):
+        sources = dict(self.sources, **{"c.txt": ("https://example.invalid/c", "0" * 64)})
+        with self.assertRaises(FileNotFoundError):
+            self.run_main(sources)
 
 
 def lines(*parts):
