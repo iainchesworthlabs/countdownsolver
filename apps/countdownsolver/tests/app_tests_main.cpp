@@ -3,6 +3,7 @@
 #include "solver.hpp"
 
 #include "feedback_test.hpp"
+#include "game_tests.hpp"
 #include "language_codes_test.hpp"
 #include "preferences_test.hpp"
 #include "solver_conundrum_test.hpp"
@@ -14,6 +15,7 @@
 #include "solver_rack_test.hpp"
 #include "solver_version_test.hpp"
 
+#include <QCoreApplication>
 #include <QTest>
 
 // countdownsolver_tests bundles several one-class-per-concern QtTest suites
@@ -25,6 +27,10 @@
 // constructed here, matching what QTEST_APPLESS_MAIN would have done.
 int main(int argc, char* argv[]) {
     int status = 0;
+
+    // The game backend deals rounds off the interface thread and reports back through the event
+    // loop, which needs an application object.
+    QCoreApplication app(argc, argv);
 
     // Built once and shared (by reference) across every test class that only
     // needs a default-dictionary Solver: constructing one re-parses, sorts
@@ -62,6 +68,18 @@ int main(int argc, char* argv[]) {
     }
     {
         PreferencesTest test;
+        status |= QTest::qExec(&test, argc, argv);
+    }
+    {
+        RoundClockTest test;
+        status |= QTest::qExec(&test, argc, argv);
+    }
+    {
+        GameStoreTest test;
+        status |= QTest::qExec(&test, argc, argv);
+    }
+    {
+        GameBackendTest test(solver);
         status |= QTest::qExec(&test, argc, argv);
     }
     {

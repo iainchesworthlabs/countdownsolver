@@ -182,6 +182,19 @@ TestCase {
         verify(entry.copyright.indexOf("Mohamed Kebdani") >= 0)
         verify(entry.notice.indexOf("GPL 2.0/LGPL 2.1/MPL 1.1 tri-license") >= 0)
         verify(entry.notice.indexOf("Mohamed Kebdani") >= 0)
+
+    // The Yiddish list's licence statement and authors travel with it, and are read from
+    // words_yi.json rather than written into the dialog.
+    function test_licensesDialogCarriesTheYiddishWordListNotice() {
+        const page = createTemporaryObject(pageComponent, testCase)
+        verify(page !== null)
+
+        const entry = page.licensesDialog.entries.filter(function (e) { return e.name.indexOf("YIVO") === 0 })[0]
+        verify(entry !== undefined)
+        compare(entry.licenseName, "GNU General Public License, version 3 or later")
+        verify(entry.copyright.indexOf("Simcha") >= 0)
+        verify(entry.notice.indexOf("GPLv3+ and Creative Commons BY-SA 3.0") >= 0)
+        verify(entry.notice.indexOf("Finkel") >= 0)
     }
 
     function test_licensesLinkOpensDialog() {

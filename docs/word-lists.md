@@ -17,7 +17,7 @@ Japanese and Simplified Chinese have no list of their own and play the English r
 | Spanish | `words_es.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
 | Arabic | `words_ar.txt` | [Ayaspell](http://ayaspell.sourceforge.net/) Arabic dictionary 3.5, `ar.dic` (about 352,000 words) | GPL-2.0-or-later, chosen from its GPL, LGPL and MPL options | `words_ar.json`; Settings, Third-party licences; `LICENSES/GPL-2.0-or-later.txt` | `python3 tools/build_word_list_ar.py` |
 | Hebrew | `words_he.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
-| Yiddish | `words_yi.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
+| Yiddish | `words_yi.txt` | [YIVO Yiddish spell checker](https://extensions.libreoffice.org/extensions/yiddish-spell-checker-yivo) 0.0.3 by Simcha Taub (about 46,500 words) | GPL-3.0-or-later, chosen from GPL-3.0-or-later and CC BY-SA 3.0 | `words_yi.json`; Settings, Third-party licences; `LICENSES/GPL-3.0-or-later.txt` | `python3 tools/build_word_list_yi.py` |
 
 Each row changes when the list it describes is replaced. The tools:
 

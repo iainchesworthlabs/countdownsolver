@@ -24,6 +24,7 @@ private slots:
     void reduceMotionIsOffByDefaultAndPersists();
     void soundIsOffAndHapticsOnByDefault();
     void feedbackSettingsPersist();
+    void clockAndDifficultyDefaultPersistAndRejectBadValues();
 
 private:
     QTemporaryDir store_dir_;
