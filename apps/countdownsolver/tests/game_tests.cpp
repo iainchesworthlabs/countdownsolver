@@ -5,12 +5,17 @@
 #include "game/game.hpp"
 #include "game/game_store.hpp"
 #include "game/round_clock.hpp"
+#include "platform/share_device.hpp"
 #include "preferences.hpp"
+#include "share/share_service.hpp"
 
 #include <QCoreApplication>
+#include <QFileInfo>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QTest>
+
+#include <memory>
 
 using countdown::app::Game;
 using countdown::app::GameStore;
@@ -664,6 +669,64 @@ void GameBackendTest::dailyUsesEnglishWhereTheListIsSmall() {
     QCOMPARE(game.dailyLanguage(), QStringLiteral("en"));
     QVERIFY(solver_.dictionaryHandle() != nullptr);
     QVERIFY(solver_.englishDictionaryHandle() != nullptr);
+}
+
+// --- ShareService ------------------------------------------------------------------------------
+
+namespace {
+
+struct Shared {
+    QString text;
+    QString image;
+    int calls = 0;
+};
+
+class FakeShareDevice final : public countdown::platform::ShareDevice {
+public:
+    FakeShareDevice(Shared& log, bool sheet) : log_(log), sheet_(sheet) {}
+    [[nodiscard]] bool uses_share_sheet() const override { return sheet_; }
+    void share(const QString& text, const QString& image_path) override {
+        log_.text = text;
+        log_.image = image_path;
+        ++log_.calls;
+    }
+
+private:
+    Shared& log_;
+    bool sheet_;
+};
+
+}  // namespace
+
+void ShareServiceTest::handsTextAndImageToTheDevice() {
+    Shared log;
+    countdown::app::ShareService service(std::make_unique<FakeShareDevice>(log, false));
+    QSignalSpy spy(&service, &countdown::app::ShareService::shared);
+    service.share(QStringLiteral("Daily #7"), QStringLiteral("card.png"));
+    QCOMPARE(log.calls, 1);
+    QCOMPARE(log.text, QStringLiteral("Daily #7"));
+    QCOMPARE(log.image, QStringLiteral("card.png"));
+    QCOMPARE(spy.count(), 1);
+}
+
+void ShareServiceTest::saysWhetherItUsesAShareSheet() {
+    Shared log;
+    QVERIFY(countdown::app::ShareService(std::make_unique<FakeShareDevice>(log, true))
+                .usesShareSheet());
+    QVERIFY(!countdown::app::ShareService(std::make_unique<FakeShareDevice>(log, false))
+                 .usesShareSheet());
+}
+
+void ShareServiceTest::imagePathIsAPngInTheTemporaryFolder() {
+    const countdown::app::ShareService service(nullptr);
+    QVERIFY(service.imagePath().endsWith(QStringLiteral(".png")));
+    QVERIFY(QFileInfo(service.imagePath()).absoluteDir().exists());
+}
+
+void ShareServiceTest::worksWithNoDevice() {
+    countdown::app::ShareService service(nullptr);
+    QVERIFY(!service.usesShareSheet());
+    service.share(QStringLiteral("x"), QString());  // does nothing, does not crash
 }
 
 // --- more of Game ----------------------------------------------------------------------------
