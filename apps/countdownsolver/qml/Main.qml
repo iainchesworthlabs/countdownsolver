@@ -123,16 +123,28 @@ ApplicationWindow {
     property real safeRight: shell.SafeArea.margins.right
     property real safeBottom: shell.SafeArea.margins.bottom
 
-    readonly property bool showBottomTabs: formFactor !== FormFactor.desktop && formFactor !== FormFactor.tabletLandscape
+    readonly property bool showBottomTabs: formFactor !== FormFactor.desktop && formFactor !== FormFactor.tabletLandscape && !immersive
     // Only Solve has an Input/Results split.
     readonly property bool showViewToggle: showBottomTabs && currentIndex === solveIndex
     readonly property var activePage: currentIndex === solveIndex ? solvePageItem.current : null
 
     // The Solve screens, for the tests.
     property alias solvePage: solvePageItem
+    property alias playPage: playPageItem
     function activateTab(index) {
         currentIndex = index
         if (index === solveIndex) solvePageItem.current.view = "input"
+    }
+
+    // The shell's navigation is hidden while a game is under way, so that nothing is left by accident.
+    readonly property bool immersive: (currentIndex === playIndex && playPageItem.inGame)
+
+    // A reveal asked for its round in Solve: { type, tiles, target, text }.
+    function openInSolve(request) {
+        const kind = ["numbers", "letters", "conundrum"].indexOf(request.type)
+        solvePageItem.show(kind)
+        solvePageItem.load(request)
+        currentIndex = solveIndex
     }
 
     // A card on the home screen was chosen.
@@ -141,6 +153,7 @@ ApplicationWindow {
         if (index === undefined) return
         if (mode === "solve" && kind !== "") solvePageItem.show(["numbers", "letters", "conundrum"].indexOf(kind))
         currentIndex = index
+        if (mode === "play" && kind !== "") playPageItem.start([kind], false)
     }
 
     ColumnLayout {
@@ -161,7 +174,7 @@ ApplicationWindow {
 
             // ---------- sidebar ----------
             SideRail {
-                visible: formFactor === FormFactor.desktop || formFactor === FormFactor.tabletLandscape
+                visible: (formFactor === FormFactor.desktop || formFactor === FormFactor.tabletLandscape) && !win.immersive
                 Layout.preferredWidth: 214
                 Layout.fillHeight: true
                 tabs: win.navTabs
@@ -219,7 +232,7 @@ ApplicationWindow {
                 // for both as separate rows in ~390px of window height.
                 PageHeader {
                     Layout.fillWidth: true
-                    visible: formFactor === FormFactor.phoneLandscape
+                    visible: formFactor === FormFactor.phoneLandscape && !win.immersive
                     title: win.pages[win.currentIndex].title
                     subtitle: win.pages[win.currentIndex].sub
                     showToggle: win.showViewToggle
@@ -230,7 +243,7 @@ ApplicationWindow {
 
                 ColumnLayout {
                     Layout.fillWidth: true
-                    visible: formFactor !== FormFactor.phoneLandscape && win.currentIndex !== win.homeIndex
+                    visible: formFactor !== FormFactor.phoneLandscape && win.currentIndex !== win.homeIndex && !win.immersive
                     Layout.topMargin: Metrics.compactIndex < 0 ? (Theme.rtlScript ? 12 : 24)
                                                                  : Metrics.headerPadding.top[Metrics.compactIndex]
                     Layout.leftMargin: Metrics.compactIndex < 0 ? 24 : Metrics.headerPadding.side[Metrics.compactIndex]
@@ -277,7 +290,11 @@ ApplicationWindow {
                     Layout.fillHeight: true
                     currentIndex: win.currentIndex
                     HomePage { onModeRequested: (mode, kind) => win.openMode(mode, kind) }
-                    Item { }  // Play
+                    PlayPage {
+                        id: playPageItem
+                        onGoHome: win.currentIndex = win.homeIndex
+                        onOpenInSolve: request => win.openInSolve(request)
+                    }
                     Item { }  // Daily
                     Item { }  // Host
                     SolvePage { id: solvePageItem }

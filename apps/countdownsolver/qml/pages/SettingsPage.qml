@@ -441,6 +441,43 @@ Item {
                 }
             }
 
+            // ---- Game ----
+            Card {
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignTop
+                implicitHeight: gm.implicitHeight + 2 * root.cardPad
+                ColumnLayout {
+                    id: gm
+                    anchors.fill: parent; anchors.margins: root.cardPad
+                    spacing: 16
+                    SectionLabel { text: qsTr("Game") }
+                    Item {
+                        Layout.fillWidth: true
+                        implicitHeight: clockRow.implicitHeight
+                        GridLayout {
+                            id: clockRow
+                            anchors.fill: parent
+                            columns: root.stackedHalfRows ? 1 : 2
+                            rowSpacing: 8; columnSpacing: 16
+                            ColumnLayout {
+                                Layout.fillWidth: true; spacing: 2
+                                Text { id: clockLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Round length"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
+                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("For Play, Daily and Host. Longer or no clock changes nothing else."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
+                            }
+                            SegControl {
+                                id: clockSeg
+                                objectName: "clockSeg"
+                                accessibleName: clockLabel.text
+                                Layout.fillWidth: root.stackedHalfRows
+                                options: [qsTr("30 seconds"), qsTr("60 seconds"), qsTr("No clock")]
+                                currentIndex: preferences ? (preferences.clockSeconds === 60 ? 1 : preferences.clockSeconds === 0 ? 2 : 0) : 0
+                                onActivated: index => { if (preferences) preferences.clockSeconds = [30, 60, 0][index] }
+                            }
+                        }
+                    }
+                }
+            }
+
             // ---- Solver ----
             Card {
                 Layout.fillWidth: true

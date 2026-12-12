@@ -342,6 +342,15 @@ qt_add_qml_module(countdownsolver_qml
         qml/components/BottomTabBar.qml
         qml/components/ViewToggle.qml
         qml/components/PageHeader.qml
+        qml/components/LiveRegion.qml
+        qml/rounds/RoundPlayer.qml
+        qml/rounds/LettersEntry.qml
+        qml/rounds/LettersReveal.qml
+        qml/rounds/NumbersEntry.qml
+        qml/rounds/NumbersReveal.qml
+        qml/rounds/ConundrumEntry.qml
+        qml/rounds/ConundrumReveal.qml
+        qml/pages/PlayPage.qml
         qml/pages/HomePage.qml
         qml/pages/SolvePage.qml
         qml/pages/NumbersPage.qml
