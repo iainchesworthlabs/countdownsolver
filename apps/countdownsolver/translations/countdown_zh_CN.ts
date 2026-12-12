@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN">
 <context>
+    <name>ConundrumEntry</name>
+    <message>
+        <location filename="../qml/rounds/ConundrumEntry.qml" line="140"/>
+        <source>Use every letter</source>
+        <translation>使用每个字母</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumEntry.qml" line="147"/>
+        <source>Not it</source>
+        <translation>不对</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumEntry.qml" line="259"/>
+        <location filename="../qml/rounds/ConundrumEntry.qml" line="277"/>
+        <source>Your try</source>
+        <translation>你的尝试</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumEntry.qml" line="301"/>
+        <source>Tap to remove</source>
+        <translation>点按移除</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumEntry.qml" line="330"/>
+        <location filename="../qml/rounds/ConundrumEntry.qml" line="347"/>
+        <source>Scrambled</source>
+        <translation>打乱的字母</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumEntry.qml" line="379"/>
+        <source>Done</source>
+        <translation>完成</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumEntry.qml" line="387"/>
+        <source>Backspace</source>
+        <translation>退格</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumEntry.qml" line="395"/>
+        <source>Clear</source>
+        <translation>清除</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumEntry.qml" line="405"/>
+        <source>Try it</source>
+        <translation>试试</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumEntry.qml" line="419"/>
+        <source>Your tries</source>
+        <translation>你的尝试</translation>
+    </message>
+</context>
+<context>
     <name>ConundrumPage</name>
     <message>
         <location filename="../qml/pages/ConundrumPage.qml" line="97"/>
@@ -53,6 +108,71 @@
         <location filename="../qml/pages/ConundrumPage.qml" line="241"/>
         <source>No single word in the list uses these letters.</source>
         <translation>词表中没有恰好用完这些字母的单词。</translation>
+    </message>
+</context>
+<context>
+    <name>ConundrumReveal</name>
+    <message>
+        <location filename="../qml/rounds/ConundrumReveal.qml" line="77"/>
+        <source>Got it!</source>
+        <translation>答对了！</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumReveal.qml" line="77"/>
+        <source>Not this time</source>
+        <translation>这次没猜中</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumReveal.qml" line="79"/>
+        <source>point</source>
+        <translation>分</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumReveal.qml" line="79"/>
+        <source>points</source>
+        <translation>分</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumReveal.qml" line="81"/>
+        <source>You did not try a word.</source>
+        <translation>你没有尝试任何单词。</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/ConundrumReveal.qml" line="82"/>
+        <source>%n try(s)</source>
+        <translation>
+            <numerusform>尝试 %n 次</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumReveal.qml" line="99"/>
+        <source>Looking for the answer…</source>
+        <translation>正在查找答案…</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumReveal.qml" line="115"/>
+        <source>The answers</source>
+        <translation>答案</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumReveal.qml" line="115"/>
+        <source>The answer</source>
+        <translation>答案</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumReveal.qml" line="146"/>
+        <source>Your tries</source>
+        <translation>你的尝试</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumReveal.qml" line="163"/>
+        <source>Correct</source>
+        <translation>正确</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/ConundrumReveal.qml" line="173"/>
+        <source>Open in Solve</source>
+        <translation>在“求解”中打开</translation>
     </message>
 </context>
 <context>
@@ -126,6 +246,79 @@
         <location filename="../qml/pages/HomePage.qml" line="236"/>
         <source>Countdown Solver</source>
         <translation>Countdown Solver</translation>
+    </message>
+</context>
+<context>
+    <name>LettersEntry</name>
+    <message>
+        <location filename="../qml/rounds/LettersEntry.qml" line="234"/>
+        <location filename="../qml/rounds/LettersEntry.qml" line="263"/>
+        <source>Your word</source>
+        <translation>你的单词</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/LettersEntry.qml" line="246"/>
+        <source>%n letter(s)</source>
+        <translation>
+            <numerusform>%n 个字母</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersEntry.qml" line="278"/>
+        <source>Tap to remove</source>
+        <translation>点按移除</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersEntry.qml" line="292"/>
+        <source>Kept</source>
+        <translation>已保留</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersEntry.qml" line="304"/>
+        <location filename="../qml/rounds/LettersEntry.qml" line="421"/>
+        <source>Kept word: %1</source>
+        <translation>已保留的单词：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersEntry.qml" line="316"/>
+        <location filename="../qml/rounds/LettersEntry.qml" line="333"/>
+        <source>Rack</source>
+        <translation>字母架</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersEntry.qml" line="366"/>
+        <source>Keep</source>
+        <translation>保留</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersEntry.qml" line="367"/>
+        <source>Set this word aside and keep looking</source>
+        <translation>先留下这个单词，继续寻找</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersEntry.qml" line="375"/>
+        <source>Backspace</source>
+        <translation>退格</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersEntry.qml" line="383"/>
+        <source>Clear</source>
+        <translation>清除</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersEntry.qml" line="393"/>
+        <source>Done</source>
+        <translation>完成</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersEntry.qml" line="408"/>
+        <source>Which word do you want to submit?</source>
+        <translation>你要提交哪个单词？</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersEntry.qml" line="429"/>
+        <source>Word on the line: %1</source>
+        <translation>当前提交的单词：%1</translation>
     </message>
 </context>
 <context>
@@ -216,6 +409,128 @@
         <location filename="../qml/pages/LettersPage.qml" line="335"/>
         <source>Type or tap %1 letters, then press Solve.</source>
         <translation>输入或点选 %1 个字母，然后点按“求解”。</translation>
+    </message>
+</context>
+<context>
+    <name>LettersReveal</name>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="41"/>
+        <source>Too short: a word needs at least 3 letters.</source>
+        <translation>太短：单词至少需要 3 个字母。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="43"/>
+        <source>It uses a letter that is not on the rack, or one more than once.</source>
+        <translation>使用了字母架上没有的字母，或重复使用了某个字母。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="45"/>
+        <source>It is not in the word list.</source>
+        <translation>不在单词表中。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="47"/>
+        <source>It has a character this language does not use.</source>
+        <translation>包含此语言不使用的字符。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="49"/>
+        <source>It does not count.</source>
+        <translation>不计分。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="122"/>
+        <source>No word</source>
+        <translation>无单词</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="123"/>
+        <source>Best possible</source>
+        <translation>最佳答案</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="124"/>
+        <source>It counts</source>
+        <translation>计分</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="125"/>
+        <source>Doesn&apos;t count</source>
+        <translation>不计分</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="127"/>
+        <source>point</source>
+        <translation>分</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="127"/>
+        <source>points</source>
+        <translation>分</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="128"/>
+        <source>You did not enter a word.</source>
+        <translation>你没有输入单词。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="129"/>
+        <source>Your word: %1</source>
+        <translation>你的单词：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="130"/>
+        <source>Your word: %1. %2</source>
+        <translation>你的单词：%1。%2</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="167"/>
+        <source>Looking for the best words…</source>
+        <translation>正在查找最佳单词…</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="185"/>
+        <source>No word could be made from this rack.</source>
+        <translation>用这些字母组不出单词。</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/LettersReveal.qml" line="186"/>
+        <source>Longest: %n letter(s)</source>
+        <translation>
+            <numerusform>最长：%n 个字母</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="216"/>
+        <source>Words by length</source>
+        <translation>按长度分类的单词</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/LettersReveal.qml" line="233"/>
+        <location filename="../qml/rounds/LettersReveal.qml" line="236"/>
+        <source>%n letter(s)</source>
+        <translation>
+            <numerusform>%n 个字母</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/LettersReveal.qml" line="237"/>
+        <source>%n word(s)</source>
+        <translation>
+            <numerusform>%n 个单词</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/LettersReveal.qml" line="265"/>
+        <source>and %n more</source>
+        <translation>
+            <numerusform>另有 %n 个</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/LettersReveal.qml" line="276"/>
+        <source>Open in Solve</source>
+        <translation>在“求解”中打开</translation>
     </message>
 </context>
 <context>
@@ -383,29 +698,189 @@
         <translation>主页</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="170"/>
+        <location filename="../qml/Main.qml" line="183"/>
         <source>Countdown</source>
         <translation>Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="171"/>
+        <location filename="../qml/Main.qml" line="184"/>
         <source>SOLVER</source>
         <translation>求解器</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="182"/>
+        <location filename="../qml/Main.qml" line="195"/>
         <source>%1 words loaded</source>
         <translation>已加载 %1 个单词</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="183"/>
+        <location filename="../qml/Main.qml" line="196"/>
         <source>Loading…</source>
         <translation>正在加载…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="203"/>
+        <location filename="../qml/Main.qml" line="216"/>
         <source>dirty</source>
         <translation>已修改</translation>
+    </message>
+</context>
+<context>
+    <name>NumbersEntry</name>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="66"/>
+        <source>Numbers answer</source>
+        <translation>数字题答案</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="155"/>
+        <source>The result must be a positive number.</source>
+        <translation>结果必须是正数。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="156"/>
+        <source>That does not divide exactly.</source>
+        <translation>除不尽。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="157"/>
+        <source>That number is too big.</source>
+        <translation>这个数太大了。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="582"/>
+        <source>Target hidden</source>
+        <translation>目标已隐藏</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="582"/>
+        <source>Target %1</source>
+        <translation>目标 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="591"/>
+        <source>Target</source>
+        <translation>目标</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="627"/>
+        <source>Your closest: %1</source>
+        <translation>你最接近的结果：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="629"/>
+        <source>on the target</source>
+        <translation>正中目标</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/NumbersEntry.qml" line="630"/>
+        <source>%n away</source>
+        <translation>
+            <numerusform>相差 %n</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="672"/>
+        <source>Hidden</source>
+        <translation>已隐藏</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="674"/>
+        <source>Result</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="675"/>
+        <source>Used</source>
+        <translation>已使用</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="676"/>
+        <source>Marked as your answer</source>
+        <translation>已标记为你的答案</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="677"/>
+        <source>First number of the step</source>
+        <translation>这一步的第一个数</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="693"/>
+        <source>Typing %1</source>
+        <translation>正在输入 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="706"/>
+        <source>Add</source>
+        <translation>加</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="707"/>
+        <source>Subtract</source>
+        <translation>减</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="708"/>
+        <source>Multiply</source>
+        <translation>乘</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="709"/>
+        <source>Divide</source>
+        <translation>除</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="750"/>
+        <source>Working</source>
+        <translation>计算过程</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="770"/>
+        <source>Step %1: %2</source>
+        <translation>第 %1 步：%2</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="791"/>
+        <source>Step being made: %1</source>
+        <translation>当前步骤：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="797"/>
+        <source>Pick a number, an operator, then another number</source>
+        <translation>依次选择一个数、一个运算符、再选一个数</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="823"/>
+        <source>Undo</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="832"/>
+        <source>Clear</source>
+        <translation>清除</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="842"/>
+        <source>Unmark</source>
+        <translation>取消标记</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="842"/>
+        <source>Mark answer</source>
+        <translation>标记为答案</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="843"/>
+        <source>Unmark the answer</source>
+        <translation>取消标记答案</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="844"/>
+        <source>Mark the chosen number as your answer</source>
+        <translation>将所选的数标记为你的答案</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersEntry.qml" line="855"/>
+        <source>Lock it in</source>
+        <translation>确定</translation>
     </message>
 </context>
 <context>
@@ -488,6 +963,466 @@
         <location filename="../qml/pages/NumbersPage.qml" line="490"/>
         <source>Press Solve to see the best result.</source>
         <translation>点按“求解”查看最佳结果。</translation>
+    </message>
+</context>
+<context>
+    <name>NumbersReveal</name>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="54"/>
+        <source>Numbers result</source>
+        <translation>数字题结果</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="78"/>
+        <source>A step used a number that you did not have.</source>
+        <translation>有一步用了你没有的数。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="79"/>
+        <source>A step gave a result that was not positive.</source>
+        <translation>有一步的结果不是正数。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="80"/>
+        <source>A step did not divide exactly.</source>
+        <translation>有一步除不尽。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="81"/>
+        <source>A step gave a number that was too big.</source>
+        <translation>有一步的结果太大。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="82"/>
+        <source>The answer was not one of the numbers you had.</source>
+        <translation>答案不是你手上有的数。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="84"/>
+        <source>The working was not valid.</source>
+        <translation>计算过程无效。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="178"/>
+        <source>Step %1: %2</source>
+        <translation>第 %1 步：%2</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="242"/>
+        <source>No answer</source>
+        <translation>无答案</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="243"/>
+        <source>Spot on!</source>
+        <translation>正中目标！</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="244"/>
+        <source>Working not valid</source>
+        <translation>计算过程无效</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="245"/>
+        <source>Very close</source>
+        <translation>非常接近</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="246"/>
+        <source>Close</source>
+        <translation>接近</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="247"/>
+        <source>Not this time</source>
+        <translation>这次没猜中</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="253"/>
+        <source>away</source>
+        <translation>差</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="260"/>
+        <source>Your answer %1, the target %2.</source>
+        <translation>你的答案是 %1，目标是 %2。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="263"/>
+        <source>You did not give an answer. The target was %1.</source>
+        <translation>你没有给出答案。目标是 %1。</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/NumbersReveal.qml" line="266"/>
+        <source>%n point(s)</source>
+        <translation>
+            <numerusform>%n 分</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="272"/>
+        <source>Your working</source>
+        <translation>你的计算过程</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="278"/>
+        <source>An answer that cannot be made from the numbers scores nothing.</source>
+        <translation>无法用这些数得出的答案不得分。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="302"/>
+        <source>You used one of the numbers as it was.</source>
+        <translation>你直接使用了其中一个数。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="303"/>
+        <source>There was no working.</source>
+        <translation>没有计算过程。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="313"/>
+        <source>The best that could be done</source>
+        <translation>最佳结果</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="319"/>
+        <source>Working out the best answer</source>
+        <translation>正在计算最佳答案</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="325"/>
+        <source>The best answer could not be worked out.</source>
+        <translation>无法算出最佳答案。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="339"/>
+        <source>The target can be made exactly.</source>
+        <translation>可以恰好得到目标数。</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/NumbersReveal.qml" line="340"/>
+        <source>The closest that can be made is %1, which is %n away.</source>
+        <translation>
+            <numerusform>最接近的结果是 %1，相差 %n。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="366"/>
+        <source>One of the numbers is already the closest; no working is needed.</source>
+        <translation>其中一个数已是最接近的，无需计算。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="382"/>
+        <source>Show the first step</source>
+        <translation>显示第一步</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="382"/>
+        <source>Next step</source>
+        <translation>下一步</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="390"/>
+        <source>Show all</source>
+        <translation>显示全部</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/NumbersReveal.qml" line="402"/>
+        <source>%n different solution(s)</source>
+        <translation>
+            <numerusform>另有 %n 种解法</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/NumbersReveal.qml" line="403"/>
+        <source>%n different way(s) to get as close as possible</source>
+        <translation>
+            <numerusform>有 %n 种方式能最接近</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/NumbersReveal.qml" line="416"/>
+        <source>Open in Solve</source>
+        <translation>在“求解”中打开</translation>
+    </message>
+</context>
+<context>
+    <name>PlayPage</name>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="52"/>
+        <source>Numbers</source>
+        <translation>数字</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="52"/>
+        <source>Letters</source>
+        <translation>字母</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="52"/>
+        <source>Conundrum</source>
+        <translation>字谜</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="185"/>
+        <location filename="../qml/pages/PlayPage.qml" line="190"/>
+        <source>Difficulty</source>
+        <translation>难度</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="191"/>
+        <source>Easy</source>
+        <translation>简单</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="191"/>
+        <source>Normal</source>
+        <translation>普通</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="191"/>
+        <source>Hard</source>
+        <translation>困难</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="197"/>
+        <source>Difficulty changes which rounds are dealt, never the rules, the clock or the scoring.</source>
+        <translation>难度只改变出现的题目，不会改变规则、计时或计分。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="205"/>
+        <source>One round</source>
+        <translation>单轮</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="226"/>
+        <source>A game</source>
+        <translation>一局</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="231"/>
+        <source>Full game</source>
+        <translation>完整游戏</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="232"/>
+        <source>Seven rounds: letters, letters, numbers, letters, letters, numbers and a conundrum. Up to %1 points.</source>
+        <translation>共七轮：字母、字母、数字、字母、字母、数字和一道字谜。最高 %1 分。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="265"/>
+        <source>Leave</source>
+        <translation>离开</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="271"/>
+        <location filename="../qml/pages/PlayPage.qml" line="430"/>
+        <source>Round %1 of %2 · %3</source>
+        <translation>第 %1 轮，共 %2 轮 · %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="295"/>
+        <source>Pick vowels and consonants, one tile at a time.</source>
+        <translation>逐个选择元音和辅音。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="296"/>
+        <source>Deal the letters.</source>
+        <translation>发出字母。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="307"/>
+        <source>Letters so far: %1</source>
+        <translation>目前的字母：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="329"/>
+        <source>Vowel</source>
+        <translation>元音</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="337"/>
+        <source>Consonant</source>
+        <translation>辅音</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="350"/>
+        <source>Fill the rest</source>
+        <translation>补全其余</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="358"/>
+        <source>Deal for me</source>
+        <translation>自动发牌</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="372"/>
+        <source>How many large numbers (25, 50, 75, 100)? The rest are small.</source>
+        <translation>要几个大数（25、50、75、100）？其余为小数。</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/PlayPage.qml" line="387"/>
+        <source>%n large number(s)</source>
+        <translation>
+            <numerusform>%n 个大数</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="394"/>
+        <source>Random</source>
+        <translation>随机</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="413"/>
+        <source>Dealing…</source>
+        <translation>发牌中…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="432"/>
+        <source>Next round</source>
+        <translation>下一轮</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="433"/>
+        <source>See results</source>
+        <translation>查看结果</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="433"/>
+        <source>Done</source>
+        <translation>完成</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="439"/>
+        <source>Another</source>
+        <translation>再来一题</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="466"/>
+        <source>Game over</source>
+        <translation>游戏结束</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="468"/>
+        <source>out of %1</source>
+        <translation>满分 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="472"/>
+        <source>Game over. %1 out of %2 points.</source>
+        <translation>游戏结束。%2 分中得 %1 分。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="475"/>
+        <source>Review a round</source>
+        <translation>回顾一轮</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="481"/>
+        <source>%1. %2 · %3 points</source>
+        <translation>%1. %2 · %3 分</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="495"/>
+        <source>Play again</source>
+        <translation>再玩一次</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="502"/>
+        <source>Home</source>
+        <translation>主页</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="520"/>
+        <source>Back to results</source>
+        <translation>返回结果</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="551"/>
+        <source>Leave this game?</source>
+        <translation>离开这局游戏？</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="552"/>
+        <source>Your game so far will be lost.</source>
+        <translation>当前进度将会丢失。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="553"/>
+        <source>Keep playing</source>
+        <translation>继续游戏</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PlayPage.qml" line="559"/>
+        <source>Leave game</source>
+        <translation>离开游戏</translation>
+    </message>
+</context>
+<context>
+    <name>RoundPlayer</name>
+    <message>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="26"/>
+        <source>Next</source>
+        <translation>下一步</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="79"/>
+        <source>Target %1. Your numbers: %2.</source>
+        <translation>目标 %1。你的数：%2。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="81"/>
+        <source>Conundrum. Your letters: %1.</source>
+        <translation>字谜。你的字母：%1。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="82"/>
+        <source>Your letters: %1.</source>
+        <translation>你的字母：%1。</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="101"/>
+        <source>Time is up.</source>
+        <translation>时间到。</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/RoundPlayer.qml" line="104"/>
+        <source>%n second(s) left.</source>
+        <translation>
+            <numerusform>剩余 %n 秒。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/rounds/RoundPlayer.qml" line="151"/>
+        <source>%n point(s).</source>
+        <translation>
+            <numerusform>%n 分。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="169"/>
+        <source>Leave</source>
+        <translation>离开</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="192"/>
+        <source>Pause</source>
+        <translation>暂停</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="246"/>
+        <source>Paused</source>
+        <translation>已暂停</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="258"/>
+        <source>Resume</source>
+        <translation>继续</translation>
+    </message>
+    <message>
+        <location filename="../qml/rounds/RoundPlayer.qml" line="283"/>
+        <source>No clock. Take your time; press Done when you are ready.</source>
+        <translation>不限时。慢慢来，准备好后点“完成”。</translation>
     </message>
 </context>
 <context>
@@ -610,106 +1545,136 @@
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="453"/>
+        <source>Game</source>
+        <translation>游戏</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="464"/>
+        <source>Round length</source>
+        <translation>每轮时长</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="465"/>
+        <source>For Play, Daily and Host. Longer or no clock changes nothing else.</source>
+        <translation>适用于“游玩”“每日”和“主持”。更长的时间或不计时不会改变其他任何内容。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="472"/>
+        <source>30 seconds</source>
+        <translation>30 秒</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="472"/>
+        <source>60 seconds</source>
+        <translation>60 秒</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="472"/>
+        <source>No clock</source>
+        <translation>不限时</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="490"/>
         <source>Solver</source>
         <translation>求解器</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="465"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="502"/>
         <source>Minimum word length</source>
         <translation>单词最小长度</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="466"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="503"/>
         <source>Shortest words shown in the letters game.</source>
         <translation>字母游戏中显示的最短单词长度。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="472"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="509"/>
         <source>3+</source>
         <translation>3 个以上</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="472"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="509"/>
         <source>4+</source>
         <translation>4 个以上</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="472"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="509"/>
         <source>5+</source>
         <translation>5 个以上</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="489"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="526"/>
         <source>Flag when no exact answer</source>
         <translation>没有精确答案时提示</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="490"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="527"/>
         <source>Highlight the closest result in the numbers game.</source>
         <translation>在数字游戏中突出显示最接近的结果。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="522"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="559"/>
         <source>Max words shown</source>
         <translation>最多显示单词数</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="523"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="560"/>
         <source>Cap the letters-game result list.</source>
         <translation>限制字母游戏结果列表的长度。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="591"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="628"/>
         <source>Dictionary</source>
         <translation>词典</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="598"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="635"/>
         <source>Word list</source>
         <translation>词表</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="619"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="656"/>
         <source>Swap the built-in dictionary for your custom words.txt list.</source>
         <translation>用你自己的 words.txt 词表替换内置词典。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="629"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="666"/>
         <source>Default</source>
         <translation>默认</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="629"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="666"/>
         <source>Custom</source>
         <translation>自定义</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="654"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="691"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="693"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="730"/>
         <source>%1 words loaded</source>
         <translation>已加载 %1 个单词</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="694"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="731"/>
         <source>Loading…</source>
         <translation>正在加载…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="713"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="750"/>
         <source>dirty</source>
         <translation>已修改</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="731"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="768"/>
         <source>View on GitHub ↗</source>
         <translation>在 GitHub 上查看 ↗</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="738"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="775"/>
         <source>Third-party licences</source>
         <translation>第三方许可证</translation>
     </message>
@@ -725,22 +1690,22 @@
 <context>
     <name>SolvePage</name>
     <message>
-        <location filename="../qml/pages/SolvePage.qml" line="35"/>
+        <location filename="../qml/pages/SolvePage.qml" line="50"/>
         <source>Kind of round</source>
         <translation>回合类型</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SolvePage.qml" line="36"/>
+        <location filename="../qml/pages/SolvePage.qml" line="51"/>
         <source>Numbers</source>
         <translation>数字</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SolvePage.qml" line="36"/>
+        <location filename="../qml/pages/SolvePage.qml" line="51"/>
         <source>Letters</source>
         <translation>字母</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SolvePage.qml" line="36"/>
+        <location filename="../qml/pages/SolvePage.qml" line="51"/>
         <source>Conundrum</source>
         <translation>字谜</translation>
     </message>
