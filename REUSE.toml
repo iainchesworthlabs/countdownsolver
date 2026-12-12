@@ -48,3 +48,10 @@ path = ["apps/countdownsolver/resources/dictionary/words_he.txt", "apps/countdow
 precedence = "override"
 SPDX-FileCopyrightText = "2000-2017 Nadav Har'El and Dan Kenigsberg (Hspell, https://hspell.sourceforge.net/)"
 SPDX-License-Identifier = "AGPL-3.0-only"
+
+# The Yiddish list is generated from the YIVO Yiddish spell checker by tools/build_word_list_yi.py.
+[[annotations]]
+path = ["apps/countdownsolver/resources/dictionary/words_yi.txt", "apps/countdownsolver/resources/dictionary/words_yi.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "Simcha Taub and contributors (YIVO Yiddish spell checker, http://jidysz.net/)"
+SPDX-License-Identifier = "GPL-3.0-or-later"
