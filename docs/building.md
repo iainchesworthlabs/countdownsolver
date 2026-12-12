@@ -44,7 +44,8 @@ Every preset states its build type explicitly:
 `<toolchain>-debug` or `<toolchain>-release`, e.g. `windows-msvc-debug`,
 `linux-gcc-release`, `linux-clang-debug`, `macos-clang-release`,
 `windows-clang-debug`, `android-arm64-v8a-debug`,
-`android-arm64-v8a-release`, `ios-debug`, `ios-release`. `linux-gcc-coverage` and
+`android-arm64-v8a-release`, `ios-debug`, `ios-release`. The Android presets link with 16 KB page alignment
+(`-Wl,-z,max-page-size=16384`), which Google Play requires of apps that target API 35 or later. `linux-gcc-coverage` and
 `linux-gcc-codeql` are for CI (coverage, and the nightly CodeQL build of the library and tests). The coverage
 preset counts atomically (`-fprofile-update=atomic`): the game backend deals rounds on worker threads, and
 with plain counters two threads can leave a line with a negative hit count, which `gcovr` refuses to read.
