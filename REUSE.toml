@@ -49,6 +49,13 @@ precedence = "override"
 SPDX-FileCopyrightText = "2000-2017 Nadav Har'El and Dan Kenigsberg (Hspell, https://hspell.sourceforge.net/)"
 SPDX-License-Identifier = "AGPL-3.0-only"
 
+# The French list is generated from the Dicollecte French dictionary by tools/build_word_list_fr.py.
+[[annotations]]
+path = ["apps/countdownsolver/resources/dictionary/words_fr.txt", "apps/countdownsolver/resources/dictionary/words_fr.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "Olivier R. and contributors (Dicollecte, https://grammalecte.net/)"
+SPDX-License-Identifier = "MPL-2.0"
+
 # The Yiddish list is generated from the YIVO Yiddish spell checker by tools/build_word_list_yi.py.
 [[annotations]]
 path = ["apps/countdownsolver/resources/dictionary/words_yi.txt", "apps/countdownsolver/resources/dictionary/words_yi.json"]

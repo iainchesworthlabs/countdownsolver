@@ -184,6 +184,20 @@ TestCase {
         verify(entry.notice.indexOf("Affero General Public License") >= 0)
     }
 
+    // The French list's licence asks for its notice to travel with it, and it is read from
+    // words_fr.json rather than written into the dialog.
+    function test_licensesDialogCarriesTheFrenchWordListNotice() {
+        const page = createTemporaryObject(pageComponent, testCase)
+        verify(page !== null)
+
+        const entry = page.licensesDialog.entries.filter(function (e) { return e.name.indexOf("Dicollecte") === 0 })[0]
+        verify(entry !== undefined)
+        compare(entry.licenseName, "Mozilla Public License, version 2.0")
+        verify(entry.copyright.indexOf("Olivier R.") >= 0)
+        verify(entry.notice.indexOf("Mozilla Public License") >= 0)
+        verify(entry.notice.indexOf("Olivier R.") >= 0)
+    }
+
     // The Yiddish list's licence statement and authors travel with it, and are read from
     // words_yi.json rather than written into the dialog.
     function test_licensesDialogCarriesTheYiddishWordListNotice() {

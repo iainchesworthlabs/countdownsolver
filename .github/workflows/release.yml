@@ -9,7 +9,7 @@ name: Release
 # `workflow_dispatch` builds and uploads the packages from any branch without publishing,
 # to try the packaging (`gh workflow run release.yml --ref <branch>`). The version check
 # and the publish job run for tags only. The Android and iOS jobs run in the `release`
-# environment, so a run on a branch that would reach the signing secrets waits for approval.
+# environment, which has no required reviewer, so no run waits for approval.
 #
 # Repository variables (all start as false): SIGN_WINDOWS (false or test; production is
 # refused), SIGN_MACOS (false; production is refused), SIGN_IOS_UPLOAD (true builds the
@@ -374,8 +374,8 @@ jobs:
     name: Package (Android arm64-v8a, signed)
     needs: [preflight, version]
     # Skipped, not failed, until the four ANDROID_* secrets exist (the preflight job says
-    # which are missing). The job runs in the release environment, so the maintainer
-    # approves it before it reaches the signing key.
+    # which are missing). The job runs in the release environment, which does not wait
+    # for approval.
     if: ${{ !cancelled() && needs.preflight.result == 'success' && (needs.version.result == 'success' || needs.version.result == 'skipped') && needs.preflight.outputs.android == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
