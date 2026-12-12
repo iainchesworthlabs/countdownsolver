@@ -110,6 +110,32 @@ same result on every platform. The long-running ones take a `std::stop_token`.
 | `daily.hpp` | `daily::make_set`: the five rounds for a date and language. The caller passes the player's local date. |
 | `statistics.hpp` | Current and best streak, and totals by round type, from a history the app keeps. |
 
+## Game backend
+
+`apps/countdownsolver/game/` and `async/` put the engine in front of QML. Nothing in them draws.
+
+| Object (QML name) | What it does |
+| --- | --- |
+| `Game` (`game`) | Deals rounds, checks and scores what a player enters, builds the Daily set, scores Host rounds and prepares the reveal. It keeps no round state: the screens hold the round and the answers so far. A round is a plain map, `{ type, tiles, ... }`. |
+| `GameStore` (`gameStore`) | The Daily history and the Daily round under way, the statistics, and the Host game under way, in the same `QSettings` store as the settings but under `data/*` keys no earlier release used. The data is versioned (`data/version`). A value it cannot read is copied to `<key>.unreadable` and not used; data from a newer version is left alone and read-only. |
+| `RoundClock` (QML type) | One round's clock. It keeps the moment the round started, so a late tick cannot make it drift, a pause comes off exactly, and Daily can start it again after the app was closed. |
+| `Preferences` | Gains `clockSeconds` (30, 60 or 0 for no clock) and `difficulty`, which apply to Play, Daily and Host. |
+
+Anything that scans a word list or searches numbers goes through `run_async()`: the call returns an
+id and `Game::finished(id, result)` follows. With threads (every build but the browser) the work
+runs on the thread pool. In the browser it runs on the page's one thread just after the call
+returns, as the Numbers solve already does, so the page does not respond for that moment and the
+screen shows its "working" state first. Which implementation is built is chosen by CMake
+(`async/threaded`, `async/single_thread`). Workers hold the word list by `shared_ptr`, so a change of
+language cannot pull it out from under them.
+
+A header from the library that has a member called `slots` must be included before any Qt header
+(Qt's `slots` keyword macro breaks it); `game.cpp` does that and `game.hpp` only declares.
+
+Daily's first date is `daily::kFirstDate` in the library, a placeholder (2027-01-01) until the
+release date is known. Before it there is no set; in a debug build the `COUNTDOWN_TODAY` environment
+variable (`YYYY-MM-DD`) stands in for today's date.
+
 ## Design decisions
 
 The choices above aren't arbitrary — here's the reasoning, for anyone

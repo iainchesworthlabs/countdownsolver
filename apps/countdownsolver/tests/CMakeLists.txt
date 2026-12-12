@@ -48,6 +48,8 @@ if(COUNTDOWN_BUILD_APP)
         preferences_test.cpp
         preferences_test.hpp
         feedback_test.cpp
+        game_tests.cpp
+        game_tests.hpp
         feedback_test.hpp
         language_codes_test.cpp
         language_codes_test.hpp
@@ -207,7 +209,7 @@ if(COUNTDOWN_BUILD_APP)
     # needed); Qt Quick Test's "-input dir/file" option accepts a single QML
     # file as well as a directory, so each entry just restricts that shared
     # binary to its own tst_*.qml file.
-    set(COUNTDOWN_QML_TEST_PAGES ConundrumPage LettersPage NumbersPage SettingsPage Theme Motion Feedback Tile RoundTimer Buttons Badges Containers Navigation Gallery ThemePersistence Accessibility LanguageManager LanguageSwitching SafeArea)
+    set(COUNTDOWN_QML_TEST_PAGES HomePage SolvePage ConundrumPage LettersPage NumbersPage SettingsPage Theme Motion Feedback Tile RoundTimer Buttons Badges Containers Navigation Gallery ThemePersistence Accessibility LanguageManager LanguageSwitching SafeArea)
 
     foreach(page IN LISTS COUNTDOWN_QML_TEST_PAGES)
         add_test(NAME countdown_qml_tests_${page}

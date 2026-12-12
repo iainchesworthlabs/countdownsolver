@@ -1,0 +1,1 @@
+**The app now keeps the data the game modes need.** Round clocks, the Daily history and the statistics are saved on the device in their own versioned store, beside the existing settings, which are unchanged. Settings also remembers a round length (30 seconds, 60 seconds or no clock) and a difficulty, ready for the game modes.
