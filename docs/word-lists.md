@@ -15,7 +15,7 @@ Japanese and Simplified Chinese have no list of their own and play the English r
 | French | `words_fr.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
 | German | `words_de.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
 | Spanish | `words_es.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
-| Arabic | `words_ar.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
+| Arabic | `words_ar.txt` | [Ayaspell](http://ayaspell.sourceforge.net/) Arabic dictionary 3.5, `ar.dic` (about 352,000 words) | GPL-2.0-or-later, chosen from its GPL, LGPL and MPL options | `words_ar.json`; Settings, Third-party licences; `LICENSES/GPL-2.0-or-later.txt` | `python3 tools/build_word_list_ar.py` |
 | Hebrew | `words_he.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
 | Yiddish | `words_yi.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
 
