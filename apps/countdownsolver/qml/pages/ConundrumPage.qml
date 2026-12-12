@@ -12,6 +12,11 @@ Item {
     focus: StackLayout.isCurrentItem
     property var letters: []
     property var result: null   // { found, answers[] }
+    // The scramble the result is for, lower-case: what was entered when Solve was pressed.
+    property string solvedScramble: ""
+    // The answer stays hidden until it is asked for, including for a random conundrum. Anything
+    // that changes the letters or the result hides it again.
+    property bool answerShown: false
 
     property string view: "input"
     readonly property bool hasResult: result !== null
@@ -24,11 +29,19 @@ Item {
 
     function recalc() {
         if (typeof solver === "undefined" || !solver) { result = null; return }
+        answerShown = false
+        solvedScramble = letters.join("").toLowerCase()
         result = solver.solveConundrum(letters.join(""))
     }
+    function showAnswer() {
+        if (result === null || !result.found || answerShown) return
+        answerShown = true
+    }
+    function hideAnswer() { answerShown = false }
     function addLetter(ch) {
         if (letters.length < (solver.dictionariesReady, solver.rackSize())) {
             letters = letters.concat([ch])
+            answerShown = false
             invalidateIfStale()
             Feedback.play("pick")
         } else {
@@ -40,8 +53,8 @@ Item {
     function cueResult() {
         Feedback.play(result && result.found ? "exact" : "reject")
     }
-    function backspace() { letters = letters.slice(0, -1); invalidateIfStale() }
-    function clearAll()  { letters = []; result = null }
+    function backspace() { letters = letters.slice(0, -1); answerShown = false; invalidateIfStale() }
+    function clearAll()  { letters = []; result = null; answerShown = false }
     function randomConundrum() {
         if (typeof solver !== "undefined" && solver && solver.randomConundrum)
             letters = solver.randomConundrum().split("")
@@ -150,8 +163,29 @@ Item {
         }
     }
 
-    // Solution + "also valid" content, centered - the same shape at every
-    // form factor, just resized via Metrics. Give it the width it may use.
+    // The scrolling area of a results card: its content is centred when it is short and scrolls
+    // when it is not. It reaches past `padding` by the room a shadow needs and insets its content
+    // by as much, so the shadows are not clipped.
+    component ResultsScroller: Flickable {
+        id: scroller
+        property int padding: 22
+        default property alias rows: holder.data
+        anchors.fill: parent
+        anchors.margins: padding - Theme.shadowPanel
+        clip: true
+        contentHeight: holder.implicitHeight + 2 * Theme.shadowPanel
+        boundsBehavior: Flickable.StopAtBounds
+        ColumnLayout {
+            id: holder
+            x: Theme.shadowPanel
+            y: Math.max(Theme.shadowPanel, (scroller.height - implicitHeight) / 2)
+            width: scroller.width - 2 * Theme.shadowPanel
+            spacing: Metrics.compactIndex < 0 ? 20 : 14
+        }
+    }
+
+    // The scrambled letters, how hard it is, and a button for the answer; then, once asked for,
+    // the answer and any others. The same shape at every form factor, resized via Metrics.
     component SolutionContent: ColumnLayout {
         id: solution
         spacing: Metrics.compactIndex < 0 ? 20 : 14
@@ -170,8 +204,77 @@ Item {
             return count <= fit ? count : Math.min(fit, Math.ceil(count / 2))
         }
 
+        Connections {
+            target: root
+            function onAnswerShownChanged() {
+                if (root.answerShown && root.result && root.result.found)
+                    live.say(qsTr("The answer is %1").arg(root.result.answers.join(", ").toUpperCase()))
+            }
+        }
+
+        // What was asked: the letters as they were entered.
         ArcadeSurface {
             Layout.fillWidth: true
+            implicitHeight: scramble.implicitHeight + 2 * solution.fieldPadding
+            fill: Theme.bg
+            shadowOffset: Theme.shadowPanel
+
+            LiveRegion { id: live }
+            ColumnLayout {
+                id: scramble
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.margins: solution.fieldPadding
+                spacing: 12
+                SectionLabel {
+                    Layout.alignment: Qt.AlignHCenter
+                    text: qsTr("Scrambled letters")
+                }
+                GridLayout {
+                    objectName: "scrambledLetters"
+                    Layout.alignment: Qt.AlignHCenter
+                    columns: solution.perRow
+                    columnSpacing: solution.tileGap
+                    rowSpacing: solution.tileGap + 2
+                    Repeater {
+                        model: root.letters
+                        delegate: Tile {
+                            Layout.preferredWidth: solution.tileWidth
+                            Layout.preferredHeight: solution.tileHeight
+                            mono: false
+                            fontSize: Metrics.compactIndex < 0 ? 44 : Metrics.conundrumTile.font[Metrics.compactIndex]
+                            leftPadding: 2
+                            rightPadding: 2
+                            label: modelData
+                        }
+                    }
+                }
+            }
+        }
+
+        RatingChip {
+            objectName: "ratingChip"
+            Layout.alignment: Qt.AlignHCenter
+            kind: "conundrum"
+            subject: root.solvedScramble
+            active: root.result !== null && root.result.found
+        }
+
+        FlatButton {
+            objectName: "showAnswerButton"
+            Layout.fillWidth: true
+            implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.actionButton.size, 44))
+            primary: !root.answerShown
+            fontSize: 20
+            text: root.answerShown ? qsTr("Hide the answer") : qsTr("Show the answer")
+            onClicked: root.answerShown ? root.hideAnswer() : root.showAnswer()
+        }
+
+        ArcadeSurface {
+            objectName: "answerField"
+            Layout.fillWidth: true
+            visible: root.answerShown
             implicitHeight: field.implicitHeight + 2 * solution.fieldPadding
             fill: Theme.violet
             shadowOffset: Theme.shadowPanel
@@ -194,7 +297,7 @@ Item {
                     columnSpacing: solution.tileGap
                     rowSpacing: solution.tileGap + 2
                     Repeater {
-                        model: solution.answerLetters
+                        model: root.answerShown ? solution.answerLetters : []
                         delegate: Tile {
                             Layout.preferredWidth: solution.tileWidth
                             Layout.preferredHeight: solution.tileHeight
@@ -210,10 +313,11 @@ Item {
             }
         }
         Text {
+            objectName: "alsoValid"
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
-            visible: root.result && root.result.answers && root.result.answers.length > 1
+            visible: root.answerShown && root.result && root.result.answers && root.result.answers.length > 1
             text: qsTr("Also valid: %1").arg(root.result && root.result.answers ? root.result.answers.slice(1).join(", ").toUpperCase() : "")
             color: Theme.ink; font.family: Theme.sans
             font.pixelSize: Theme.sizeBody; font.weight: Font.Bold
@@ -279,7 +383,10 @@ Item {
             Card {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                SolutionContent { anchors.centerIn: parent; width: parent.width - 2 * 22 }
+                ResultsScroller {
+                    padding: 22
+                    SolutionContent { Layout.fillWidth: true }
+                }
                 ResultsEmptyState { anchors.centerIn: parent }
             }
         }
@@ -348,9 +455,9 @@ Item {
                 anchors.bottomMargin: Metrics.headerPadding.bottom[Metrics.compactIndex]
                 cornerRadius: Metrics.cardRadius.value[Metrics.compactIndex]
                 visible: root.view === "results"
-                SolutionContent {
-                    anchors.centerIn: parent
-                    width: parent.width - 2 * Metrics.cardPadding.value[Metrics.compactIndex]
+                ResultsScroller {
+                    padding: Metrics.cardPadding.value[Metrics.compactIndex]
+                    SolutionContent { Layout.fillWidth: true }
                 }
                 ResultsEmptyState { anchors.centerIn: parent }
             }
@@ -411,9 +518,9 @@ Item {
                 anchors.margins: Metrics.headerPadding.side[Metrics.compactIndex]
                 cornerRadius: Metrics.cardRadius.value[Metrics.compactIndex]
                 visible: root.view === "results"
-                SolutionContent {
-                    anchors.centerIn: parent
-                    width: parent.width - 2 * Metrics.cardPadding.value[Metrics.compactIndex]
+                ResultsScroller {
+                    padding: Metrics.cardPadding.value[Metrics.compactIndex]
+                    SolutionContent { Layout.fillWidth: true }
                 }
                 ResultsEmptyState { anchors.centerIn: parent }
             }

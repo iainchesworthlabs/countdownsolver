@@ -111,6 +111,20 @@ public:
     // Every answer to a conundrum, as the dictionary has them: { answers: [..] }.
     Q_INVOKABLE int revealConundrum(const QString& scramble);
 
+    // --- Solve ---------------------------------------------------------------------------------
+    // Every distinct way to reach `target` with `tiles` (or, if it cannot be reached, the closest
+    // values), shortest first, at most `limit` of them: { solutions: [["75 × 9 = 675", ..], ..],
+    // total, distance, exact }. Two solutions are the same if they differ only in the order the
+    // same sum or product is worked in.
+    Q_INVOKABLE int solveAllNumbers(const QVariantList& tiles, int target, int limit);
+    // How hard a round is, "easy", "normal" or "hard", by the thresholds the game deals with:
+    // letters { difficulty, longest, words }; numbers { difficulty, fewestSteps, exact } (exact
+    // false when the tiles cannot make the target); conundrum { difficulty } ("" when the letters
+    // make no word).
+    Q_INVOKABLE int rateLetters(const QString& rack);
+    Q_INVOKABLE int rateNumbers(const QVariantList& tiles, int target);
+    Q_INVOKABLE int rateConundrum(const QString& scramble);
+
     // --- Host --------------------------------------------------------------------------------
     // `claims` is [{ declared: int or null, shown: "notYet"|"valid"|"invalid" }, ..]. Returns
     // { toShow: [index..], points: [..], settled }.
