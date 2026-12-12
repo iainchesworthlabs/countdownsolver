@@ -42,6 +42,13 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2000-2018 Kevin Atkinson", "1993-2000 J Ross Beresford"]
 SPDX-License-Identifier = "LicenseRef-SCOWL"
 
+# The Arabic list is generated from the Ayaspell Arabic dictionary by tools/build_word_list_ar.py.
+[[annotations]]
+path = ["apps/countdownsolver/resources/dictionary/words_ar.txt", "apps/countdownsolver/resources/dictionary/words_ar.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2006-2008 Mohamed Kebdani and contributors (Ayaspell, http://ayaspell.sourceforge.net/)"
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
 # The Spanish list is generated from RLA-ES by tools/build_word_list_es.py.
 [[annotations]]
 path = ["apps/countdownsolver/resources/dictionary/words_es.txt", "apps/countdownsolver/resources/dictionary/words_es.json"]
