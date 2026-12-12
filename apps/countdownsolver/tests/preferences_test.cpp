@@ -195,3 +195,23 @@ void PreferencesTest::feedbackSettingsPersist() {
     QCOMPARE(restarted.soundEnabled(), true);
     QCOMPARE(restarted.hapticsEnabled(), false);
 }
+
+void PreferencesTest::clockAndDifficultyDefaultPersistAndRejectBadValues() {
+    {
+        Preferences preferences;
+        QCOMPARE(preferences.clockSeconds(), 30);
+        QCOMPARE(preferences.difficulty(), QStringLiteral("normal"));
+        preferences.setClockSeconds(45);  // not one of 0, 30, 60
+        preferences.setDifficulty(QStringLiteral("brutal"));
+        QCOMPARE(preferences.clockSeconds(), 30);
+        QCOMPARE(preferences.difficulty(), QStringLiteral("normal"));
+        preferences.setClockSeconds(0);
+        preferences.setDifficulty(QStringLiteral("hard"));
+    }
+    const QSettings settings;
+    QCOMPARE(settings.value("game/clockSeconds").toInt(), 0);
+    QCOMPARE(settings.value("game/difficulty").toString(), QStringLiteral("hard"));
+    const Preferences again;
+    QCOMPARE(again.clockSeconds(), 0);
+    QCOMPARE(again.difficulty(), QStringLiteral("hard"));
+}

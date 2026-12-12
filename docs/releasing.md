@@ -5,8 +5,7 @@ A release is a tag `vMAJOR.MINOR.PATCH[-suffix]` on a commit of `develop`. The t
 which builds and signs the packages, and then calls the shared `release-publish.yml` of
 `icl-common-infra`. That workflow checks the tag, signs the checksums with GPG, makes an SBOM and build
 provenance, creates the GitHub Release, and, for a final release, fast-forwards `main` to the tag with the
-release bot. The tag is pushed by the maintainer. The `release` environment has no required reviewer, so the run
-does not wait for approval.
+release bot. The tag is pushed by the maintainer. The `release` environment has no required reviewer, so the jobs in it run without an approval.
 
 ## What is in a release
 
@@ -76,7 +75,8 @@ have, without showing any value, and fails early when one is missing.
     git push origin v0.3.0-beta.5
     ```
 
-4. Read the finished run's summary. The release page lists the files, the iOS build appears in TestFlight a few
+4. The jobs in the `release` environment (Android, iOS and publish) run without an approval.
+5. Read the finished run's summary. The release page lists the files, the iOS build appears in TestFlight a few
    minutes after Apple processes it, and a pre-release does not move `main`.
 
 ## Making a final release
@@ -99,10 +99,10 @@ gh workflow run release.yml --ref <branch>
 ```
 
 This builds and uploads the packages as workflow artifacts and publishes nothing. The version check and the publish
-job run for tags only. The Android and iOS jobs run without approval and use the signing secrets. With
-`SIGN_IOS_UPLOAD` set, a run on a branch has Apple validate the iOS build without uploading it; add
-`-f upload_testflight=true` to upload it. With `PLAY_TRACK` set, add `-f upload_play=true` to upload the Android
-bundle to the `internal` track.
+job run for tags only. The Android and iOS jobs run in the `release` environment, which needs no approval. With
+`SIGN_IOS_UPLOAD` set, a run on a branch has Apple validate the iOS build
+without uploading it; add `-f upload_testflight=true` to upload it. With `PLAY_TRACK` set, add `-f upload_play=true` to
+upload the Android bundle to the `internal` track.
 
 ## Names the release needs
 
