@@ -15,6 +15,8 @@
 #   * the executable is for arm64 and links nothing outside the system: Qt is
 #     static on iOS, so a link to a Qt framework or to a path on the build
 #     machine means the wrong kit was used;
+#   * PrivacyInfo.xcprivacy is in the bundle: no tracking, and the required-reason categories
+#     Qt's static build uses;
 #   * Info.plist declares that the app uses no encryption beyond the system's, and a
 #     build number, as TestFlight asks;
 #   * with --signed: the code signature verifies, the profile is embedded, it is an
@@ -34,7 +36,7 @@ while [ $# -gt 0 ]; do
     --version) version="${2:?}"; shift 2 ;;
     --signed) signed=true; shift ;;
     --store) store=true; shift ;;
-    -h|--help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "verify_app.sh: unknown argument '$1'" >&2; exit 2 ;;
     *) target="$1"; shift ;;
   esac
@@ -87,6 +89,17 @@ for required in \
   [ -e "$required" ] || fail "missing ${required#"$app"/}"
 done
 echo "    executable and asset catalogue"
+
+# Apple refuses an upload whose code uses a required-reason API without a declaration
+# (ITMS-91053), and the privacy label says "Data Not Collected": the manifest must agree.
+manifest="$app/PrivacyInfo.xcprivacy"
+[ -f "$manifest" ] || fail "no PrivacyInfo.xcprivacy: App Store Connect would refuse the upload"
+plutil -lint "$manifest" >/dev/null || fail "PrivacyInfo.xcprivacy is not a valid property list"
+[ "$(/usr/libexec/PlistBuddy -c "Print :NSPrivacyTracking" "$manifest" 2>/dev/null || true)" = "false" ]   || fail "PrivacyInfo.xcprivacy does not declare NSPrivacyTracking false"
+for category in UserDefaults FileTimestamp SystemBootTime DiskSpace; do
+  grep -q "NSPrivacyAccessedAPICategory$category" "$manifest" || fail "PrivacyInfo.xcprivacy lacks the $category category"
+done
+echo "    privacy manifest: no tracking, required-reason categories declared"
 
 archs="$(lipo -archs "$app/countdownsolver" 2>/dev/null || true)"
 [ "$archs" = "arm64" ] || fail "the executable is for '$archs', expected arm64"

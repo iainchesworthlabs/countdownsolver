@@ -41,3 +41,10 @@ path = ["apps/countdownsolver/resources/dictionary/words_en.txt"]
 precedence = "override"
 SPDX-FileCopyrightText = ["2000-2018 Kevin Atkinson", "1993-2000 J Ross Beresford"]
 SPDX-License-Identifier = "LicenseRef-SCOWL"
+
+# The Yiddish list is generated from the YIVO Yiddish spell checker by tools/build_word_list_yi.py.
+[[annotations]]
+path = ["apps/countdownsolver/resources/dictionary/words_yi.txt", "apps/countdownsolver/resources/dictionary/words_yi.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "Simcha Taub and contributors (YIVO Yiddish spell checker, http://jidysz.net/)"
+SPDX-License-Identifier = "GPL-3.0-or-later"

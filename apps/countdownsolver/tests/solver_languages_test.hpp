@@ -12,6 +12,11 @@ class LanguageRoundTest : public QObject {
     Q_OBJECT
 
 private slots:
+    void cleanupTestCase();
+
+    void everyWordOfTheListLoads_data();
+    void everyWordOfTheListLoads();
+
     void lettersRound_data();
     void lettersRound();
 

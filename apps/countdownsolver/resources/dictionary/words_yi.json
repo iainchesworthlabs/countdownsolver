@@ -1,0 +1,9 @@
+{
+  "name": "YIVO Yiddish spell checker, the Yiddish word list",
+  "version": "0.0.3",
+  "summary": "The Yiddish word list: Simcha Taub's YIVO spelling dictionary, filtered for the game's tiles.",
+  "copyright": "Simcha (Simche) Taub and contributors, with words from Raphael A. Finkel's dictionary.",
+  "licenseName": "GNU General Public License, version 3 or later",
+  "licenseUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "notice": "Yiddish spell checker (YIVO), version 0.0.3, by Simche Taub of the ייִדיש לעבט project (http://jidysz.net/), from the LibreOffice extension at https://extensions.libreoffice.org/extensions/yiddish-spell-checker-yivo.\n\nThe extension's page says: \"The Yiddish spell checker (YIVO) was created and is actualised by Simcha Taub of the ייִדיש לעבט project. [...] First versions of the spell checker, which were unnumbered and weren't widely spread, were based partly on Raphael A. Finkel's MySpell dictionary available under LGPLv2+, GPLv2+ or MPLv1.1 licenses. [...] Each of them is available under double licenses: GPLv3+ and Creative Commons BY-SA 3.0.\"\n\nThe extension holds the text of the GNU General Public License, version 3 (LICENSE.txt), and has no copyright notice of its own. This app uses the dictionary under the GNU General Public License, version 3 or later (https://www.gnu.org/licenses/gpl-3.0.html), the first of the two licences.\n\nThe list in this app was made from the dictionary, yi.dic, by keeping the words that the Yiddish tiles can spell, 2 to 9 letters. The points are removed (so words that differ only in them become one), the ligature letters are written as two letters, and compounds with a hyphen, entries with any other character and a short list of proper names are left out. The unmodified extension is at https://extensions.libreoffice.org/assets/downloads/z/jidysz-net-ooo-spellchecker.oxt.\n"
+}

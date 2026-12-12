@@ -5,19 +5,25 @@
 #include "solver.hpp"
 
 #include <QChar>
+#include <QFile>
+#include <QIODevice>
+#include <QSet>
 #include <QString>
 #include <QStringList>
 #include <QTest>
 #include <QVariant>
 #include <QVariantMap>
 
+#include <map>
 #include <memory>
 
 namespace {
 
 using countdown::app::Solver;
 
-constexpr int kRoundsPerLanguage = 40;
+// Each round solves a rack against a list of hundreds of thousands of words, which is slow in a
+// debug build, so a handful of rounds is enough to show the wiring.
+constexpr int kRoundsPerLanguage = 8;
 
 // Each language with the size of its rack and the script its letters are written in.
 struct LanguageCase {
@@ -43,15 +49,48 @@ void addLanguages() {
 }
 
 // One Solver per language, built the way main.cpp does at start-up (a language first, then the
-// dictionaries), so the shared English fixture of the other test classes is left alone.
-[[nodiscard]] std::unique_ptr<Solver> solverFor(const QString& code) {
-    auto solver = std::make_unique<Solver>(nullptr, Solver::DictionaryLoad::kDeferred);
-    solver->setLanguageCode(code);
-    solver->loadDictionaries();
-    return solver;
+// dictionaries), so the shared English fixture of the other test classes is left alone. A
+// language's Solver is kept for the three tests that use it: loading a list of a few hundred
+// thousand words is most of what each of them costs.
+std::map<QString, std::unique_ptr<Solver>> g_solvers;
+
+[[nodiscard]] Solver* solverFor(const QString& code) {
+    std::unique_ptr<Solver>& solver = g_solvers[code];
+    if (!solver) {
+        solver = std::make_unique<Solver>(nullptr, Solver::DictionaryLoad::kDeferred);
+        solver->setLanguageCode(code);
+        solver->loadDictionaries();
+    }
+    return solver.get();
 }
 
 }  // namespace
+
+void LanguageRoundTest::cleanupTestCase() {
+    g_solvers.clear();
+}
+
+void LanguageRoundTest::everyWordOfTheListLoads_data() {
+    addLanguages();
+}
+
+// Every line of the language's bundled list is a word its tiles can spell, so the loader keeps all
+// of them. A word it rejects is a word the list's tool should have filtered out.
+void LanguageRoundTest::everyWordOfTheListLoads() {
+    QFETCH(QString, code);
+    Solver* const solver = solverFor(code);
+
+    QFile file(QStringLiteral(":/dictionary/words_%1.txt").arg(code));
+    QVERIFY(file.open(QIODevice::ReadOnly));
+    QSet<QByteArray> lines;
+    for (const QByteArray& line : file.readAll().split('\n')) {
+        if (!line.trimmed().isEmpty()) {
+            lines.insert(line.trimmed());
+        }
+    }
+    QVERIFY(!lines.isEmpty());
+    QCOMPARE(solver->dictionaryWordCount(), static_cast<int>(lines.size()));
+}
 
 void LanguageRoundTest::lettersRound_data() {
     addLanguages();
@@ -60,7 +99,7 @@ void LanguageRoundTest::lettersRound_data() {
 void LanguageRoundTest::lettersRound() {
     QFETCH(QString, code);
     QFETCH(int, rackSize);
-    const auto solver = solverFor(code);
+    Solver* const solver = solverFor(code);
 
     QVERIFY(solver->dictionaryWordCount() > 0);
     QCOMPARE(solver->rackSize(), rackSize);
@@ -108,7 +147,7 @@ void LanguageRoundTest::conundrumRound_data() {
 void LanguageRoundTest::conundrumRound() {
     QFETCH(QString, code);
     QFETCH(int, rackSize);
-    const auto solver = solverFor(code);
+    Solver* const solver = solverFor(code);
 
     for (int round = 0; round < kRoundsPerLanguage; ++round) {
         const QString letters = solver->randomConundrum();
@@ -129,7 +168,7 @@ void LanguageRoundTest::rackLettersBelongToTheLanguage_data() {
 void LanguageRoundTest::rackLettersBelongToTheLanguage() {
     QFETCH(QString, code);
     QFETCH(int, script);
-    const auto solver = solverFor(code);
+    Solver* const solver = solverFor(code);
 
     for (int round = 0; round < kRoundsPerLanguage; ++round) {
         for (const QString& rack : {solver->randomRack(), solver->randomConundrum()}) {

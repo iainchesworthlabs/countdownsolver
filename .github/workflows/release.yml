@@ -9,12 +9,15 @@ name: Release
 # `workflow_dispatch` builds and uploads the packages from any branch without publishing,
 # to try the packaging (`gh workflow run release.yml --ref <branch>`). The version check
 # and the publish job run for tags only. The Android and iOS jobs run in the `release`
-# environment, so a run on a branch that would reach the signing secrets waits for approval.
+# environment, which has no required reviewer, so no run waits for approval.
 #
 # Repository variables (all start as false): SIGN_WINDOWS (false or test; production is
 # refused), SIGN_MACOS (false; production is refused), SIGN_IOS_UPLOAD (true builds the
 # iOS archive for TestFlight and has Apple validate it; a tag, or a manual run with
-# `upload_testflight`, uploads it).
+# `upload_testflight`, uploads it), PLAY_TRACK (unset or false: no upload to Google Play; true or
+# internal, alpha, beta or production: the track that receives the signed .aab on a tag, or on a
+# manual run with `upload_play`; a pre-release or a branch is always held to internal) and
+# PLAY_RELEASE_STATUS (draft, the default, or completed).
 
 on:
   push:
@@ -25,6 +28,12 @@ on:
         description: >-
           Upload the iOS build to TestFlight (a tag always does). Without it a run on a branch only has
           Apple validate the build. Needs SIGN_IOS_UPLOAD=true.
+        type: boolean
+        default: false
+      upload_play:
+        description: >-
+          Upload the signed Android bundle to Google Play, to the internal track (a tag uploads to PLAY_TRACK).
+          Needs PLAY_TRACK set and the secret PLAY_SERVICE_ACCOUNT_JSON.
         type: boolean
         default: false
 
@@ -41,6 +50,7 @@ jobs:
       contents: read
     outputs:
       android: ${{ steps.check.outputs.android }}
+      play_track: ${{ steps.check.outputs.play_track }}
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -54,6 +64,8 @@ jobs:
           SIGN_WINDOWS: ${{ vars.SIGN_WINDOWS }}
           SIGN_MACOS: ${{ vars.SIGN_MACOS }}
           SIGN_IOS_UPLOAD: ${{ vars.SIGN_IOS_UPLOAD }}
+          PLAY_TRACK: ${{ vars.PLAY_TRACK }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
           REPO_GPG_PRIVATE_KEY: ${{ secrets.REPO_GPG_PRIVATE_KEY != '' }}
           REPO_GPG_PASSPHRASE: ${{ secrets.REPO_GPG_PASSPHRASE != '' }}
           RELEASE_BOT_APP_ID: ${{ secrets.RELEASE_BOT_APP_ID != '' }}
@@ -362,8 +374,8 @@ jobs:
     name: Package (Android arm64-v8a, signed)
     needs: [preflight, version]
     # Skipped, not failed, until the four ANDROID_* secrets exist (the preflight job says
-    # which are missing). The job runs in the release environment, so the maintainer
-    # approves it before it reaches the signing key.
+    # which are missing). The job runs in the release environment, which does not wait
+    # for approval.
     if: ${{ !cancelled() && needs.preflight.result == 'success' && (needs.version.result == 'success' || needs.version.result == 'skipped') && needs.preflight.outputs.android == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -416,13 +428,16 @@ jobs:
         run: |
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "${{ runner.temp }}/release.keystore"
 
+      # Google Play refuses a versionCode it has seen, so the number of the run (which only grows) is the code.
       - name: Configure
         env:
           QT_HOST_PATH: ${{ env.COUNTDOWN_QT_HOST_ROOT }}
           QT_ANDROID_ROOT: ${{ env.COUNTDOWN_QT_ANDROID_ROOT }}
+          BUILD_NUMBER: ${{ github.run_number }}
         run: >
           cmake --preset android-arm64-v8a-release
           -DCMAKE_PREFIX_PATH=$QT_ANDROID_ROOT
+          -DCOUNTDOWN_BUILD_NUMBER="$BUILD_NUMBER"
 
       - name: Build
         run: cmake --build --preset android-arm64-v8a-release
@@ -493,9 +508,68 @@ jobs:
             exit 1
           fi
 
+      # Play requires the native libraries of an app that targets API 35 or later to be aligned for 16 KB
+      # memory pages. The preset links ours that way; this fails the job if any library in the package is not.
+      - name: Check the 16 KB page alignment
+        run: |
+          zipalign=$(find "$ANDROID_HOME/build-tools" -name "zipalign" -type f | sort -V | tail -1)
+          [ -n "$zipalign" ] || { echo "::error::zipalign not found under ANDROID_HOME/build-tools"; exit 1; }
+          if ! "$zipalign" -c -P 16 -v 4 dist-android/CountdownSolver-android-arm64-v8a.apk > "${{ runner.temp }}/zipalign.txt"; then
+            tail -n 30 "${{ runner.temp }}/zipalign.txt"
+            echo "::error::A native library in the APK is not aligned for 16 KB pages (Google Play requires it)"
+            exit 1
+          fi
+          tail -n 3 "${{ runner.temp }}/zipalign.txt"
+
       - name: Remove decoded keystore
         if: always()
         run: rm -f "${{ runner.temp }}/release.keystore"
+
+      # Which Play track this run may upload to: none unless PLAY_TRACK is set; a pre-release or a run on
+      # a branch is held to internal, whatever PLAY_TRACK says, so a test tag cannot reach production.
+      - name: Choose the Play track
+        id: play
+        env:
+          PLAY_TRACK: ${{ needs.preflight.outputs.play_track }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          MANUAL: ${{ inputs.upload_play == true }}
+        run: |
+          set -euo pipefail
+          track=""
+          if [ -n "$PLAY_TRACK" ] && { [ "$REF_TYPE" = tag ] || [ "$MANUAL" = true ]; }; then
+            track="$PLAY_TRACK"
+            if [ "$REF_TYPE" != tag ] || [[ "$REF_NAME" == *-* ]]; then track=internal; fi
+          fi
+          echo "track=$track" >> "$GITHUB_OUTPUT"
+
+      # The signed bundle goes to the track as a draft release unless PLAY_RELEASE_STATUS is completed: a new
+      # app's first release must be a draft, and the owner presses Roll out in Play Console.
+      - name: Upload to Google Play
+        if: ${{ steps.play.outputs.track != '' }}
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.iainchesworthlabs.countdownsolver
+          releaseFiles: dist-android/CountdownSolver-android-arm64-v8a.aab
+          track: ${{ steps.play.outputs.track }}
+          status: ${{ vars.PLAY_RELEASE_STATUS || 'draft' }}
+
+      - name: Say what happened
+        shell: bash
+        env:
+          TRACK: ${{ steps.play.outputs.track }}
+          BUILD_NUMBER: ${{ github.run_number }}
+          STATUS: ${{ vars.PLAY_RELEASE_STATUS || 'draft' }}
+        run: |
+          {
+            echo "### Android bundle for Google Play"
+            if [ -n "$TRACK" ]; then
+              echo "Uploaded to the \`$TRACK\` track as versionCode $BUILD_NUMBER, release status \`$STATUS\`. Open Play Console, Testing, to roll it out."
+            else
+              echo "Not uploaded to Google Play (PLAY_TRACK is not set, or this run is not a tag and did not ask for it). The signed bundle is in the \`release-android\` artifact."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload package artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -506,10 +580,10 @@ jobs:
             dist-android/*.aab
           if-no-files-found: error
 
-  # The iOS archive for TestFlight. Off until SIGN_IOS_UPLOAD is true, which needs the
+  # The iOS archive for App Store Connect. Off until SIGN_IOS_UPLOAD is true, which needs the
   # Apple secrets and the App Store profile (docs/releasing.md). On a branch, Apple only
-  # validates the build; a tag, or a manual run with `upload_testflight`, uploads it.
-  # Testers install it from the TestFlight app. The job runs in the release environment.
+  # validates the build; a tag, or a manual run with `upload_testflight`, uploads it. An
+  # uploaded build is in TestFlight and can also be chosen for an App Store version. The job runs in the release environment.
   ios:
     name: Package (iOS)
     needs: [preflight, version]
