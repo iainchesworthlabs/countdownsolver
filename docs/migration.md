@@ -58,7 +58,7 @@ Pull requests target `develop`. Each pull request is checked green before the ne
 | 16 | Release tooling: `changelog.d`, release workflow on `release-publish.yml`, SBOM, GPG, glibc floor check | 13 | Merged (#132, #133) |
 | 17 | Documentation: required pages, README badges, releasing and signing | 16 | In progress: `docs/releasing.md` and `SECURITY.md` merged (#133) |
 
-The release workflow has had a dry run from a branch, which builds and checks the Linux, Windows and macOS packages and publishes nothing. The Android and iOS jobs wait for the maintainer's approval of the `release` environment and were not approved. The first iOS run is the test of that job.
+The release workflow has had a dry run from a branch, which builds and checks the Linux, Windows and macOS packages and publishes nothing. The Android and iOS jobs run in the `release` environment, which has no required reviewer, and did not run. The first iOS run is the test of that job.
 
 ## Owner actions
 
@@ -73,7 +73,7 @@ Each is the maintainer's. The settings and the secrets stay with the maintainer.
 7. After the TestFlight build runs on the phone: revoke or let expire the ad-hoc provisioning profile, delete the old App ID `org.iainchesworth.countdownsolver` if nothing else uses it, and remove the old app from the phone.
 8. Delete the old repository secrets `IOS_DIST_CERTIFICATE_BASE64`, `IOS_DIST_CERTIFICATE_PASSWORD`, `APPLE_TEAM_ID` and `APPLE_PROVISIONING_PROFILE_NAME` once the new iOS job has passed.
 9. Done: the public release key is committed as `docs/signing-key.asc`, `SECURITY.md` quotes its fingerprint, and the organisation secrets `REPO_GPG_*` and `RELEASE_BOT_*` are open to the repository.
-10. Push the release tags and approve the `release` environment for each release.
+10. Push the release tags. The `release` environment no longer has a required reviewer, so nothing is approved.
 
 ## Done on the maintainer's approval
 

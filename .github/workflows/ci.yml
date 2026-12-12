@@ -321,8 +321,16 @@ jobs:
           cmake --preset android-arm64-v8a-debug
           -DCMAKE_PREFIX_PATH=$QT_ANDROID_ROOT
 
+      # Gradle fetches the Android plugin from Maven Central, which now and then answers
+      # HTTP 429 to a shared runner address. Try again before calling the build broken.
       - name: Build
-        run: cmake --build --preset android-arm64-v8a-debug
+        run: |
+          for attempt in 1 2 3; do
+            if cmake --build --preset android-arm64-v8a-debug; then exit 0; fi
+            echo "::warning::Android build attempt $attempt failed"
+            sleep $((attempt * 30))
+          done
+          exit 1
 
   ios-build:
     name: iOS (device, build-only, unsigned)

@@ -1,7 +1,8 @@
 name: Publish the site
 
-# Puts a change that touches only the site's pages live between releases, after the owner approves the
-# `site-release` environment. The paths below are those of tools/docs/site_paths.json.
+# Puts a change that touches only the site's pages live between releases. The job runs in the
+# `site-release` environment, which has no required reviewer, so it publishes without waiting. The paths
+# below are those of tools/docs/site_paths.json.
 
 on:
   push:
