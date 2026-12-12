@@ -13,7 +13,7 @@ Japanese and Simplified Chinese have no list of their own and play the English r
 |---|---|---|---|---|---|
 | English | `words_en.txt` | [SCOWL](http://wordlist.aspell.net/) 2020.12.07, sizes up to 80 | `LicenseRef-SCOWL` (permissive, with the UKACD notice) | `LICENSES/LicenseRef-SCOWL.txt`; Settings, Third-party licences | `python3 tools/build_word_list.py` |
 | French | `words_fr.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
-| German | `words_de.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
+| German | `words_de.txt` | [enz/german-wordlist](https://github.com/enz/german-wordlist), tag `tanglet-20260903` (about 211,000 words) | CC0-1.0 | `words_de.json`; Settings, Third-party licences; `LICENSES/CC0-1.0.txt` | `python3 tools/build_word_list_de.py` |
 | Spanish | `words_es.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
 | Arabic | `words_ar.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |
 | Hebrew | `words_he.txt` | Hand-written placeholder, July 2026. No source recorded. | Unconfirmed | None | Not rebuilt. To be replaced. |

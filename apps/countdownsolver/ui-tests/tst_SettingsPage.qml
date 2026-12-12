@@ -170,6 +170,20 @@ TestCase {
         verify(entry.notice.indexOf("LICENSING INFORMATION") >= 0)
     }
 
+    // The German list's licence text travels with it, and is read from words_de.json rather than
+    // written into the dialog.
+    function test_licensesDialogCarriesTheGermanWordListNotice() {
+        const page = createTemporaryObject(pageComponent, testCase)
+        verify(page !== null)
+
+        const entry = page.licensesDialog.entries.filter(function (e) { return e.name.indexOf("enz/german-wordlist") === 0 })[0]
+        verify(entry !== undefined)
+        compare(entry.licenseName, "CC0 1.0 Universal")
+        verify(entry.copyright.indexOf("public domain") >= 0)
+        verify(entry.notice.indexOf("tanglet-20260903") >= 0)
+        verify(entry.notice.indexOf("CC0 1.0 Universal") >= 0)
+    }
+
     function test_licensesLinkOpensDialog() {
         const page = createTemporaryObject(pageComponent, testCase)
         verify(page !== null)
