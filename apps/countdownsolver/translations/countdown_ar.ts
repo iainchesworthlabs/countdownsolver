@@ -56,6 +56,79 @@
     </message>
 </context>
 <context>
+    <name>HomePage</name>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="73"/>
+        <source>Starts on %1.</source>
+        <translation>يبدأ في %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="74"/>
+        <source>Done for today. The next set comes at midnight.</source>
+        <translation>انتهيت لهذا اليوم. المجموعة التالية عند منتصف الليل.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="75"/>
+        <source>Same tiles for everyone. Today is waiting.</source>
+        <translation>البلاطات نفسها للجميع. اليوم بانتظارك.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="81"/>
+        <source>Play</source>
+        <translation>العب</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="82"/>
+        <source>Quick rounds, then the solver coaches you.</source>
+        <translation>جولات سريعة، ثم يرشدك الحلّال.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="92"/>
+        <source>Numbers</source>
+        <translation>الأرقام</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="93"/>
+        <source>Letters</source>
+        <translation>الأحرف</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="94"/>
+        <source>Conundrum</source>
+        <translation>اللغز</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="115"/>
+        <source>Daily</source>
+        <translation>اليومي</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="177"/>
+        <source>Host</source>
+        <translation>المضيف</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="178"/>
+        <source>Game night for 2 to 8.</source>
+        <translation>أمسية ألعاب لـ 2 إلى 8 لاعبين.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="187"/>
+        <source>Solve</source>
+        <translation>الحل</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="188"/>
+        <source>Every answer, step by step.</source>
+        <translation>كل إجابة، خطوة بخطوة.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="236"/>
+        <source>Countdown Solver</source>
+        <translation>حلّال Countdown</translation>
+    </message>
+</context>
+<context>
     <name>LettersPage</name>
     <message>
         <location filename="../qml/pages/LettersPage.qml" line="101"/>
@@ -227,75 +300,125 @@
     <name>Main</name>
     <message>
         <location filename="../qml/Main.qml" line="63"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Countdown Solver</source>
         <translation>حلّال Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="94"/>
-        <location filename="../qml/Main.qml" line="102"/>
         <source>Numbers</source>
-        <translation>الأرقام</translation>
+        <translation type="vanished">الأرقام</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="94"/>
         <source>Reach the target using each number at most once.</source>
-        <translation>حقّق الهدف باستخدام كل رقم مرة واحدة على الأكثر.</translation>
+        <translation type="vanished">حقّق الهدف باستخدام كل رقم مرة واحدة على الأكثر.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
-        <location filename="../qml/Main.qml" line="102"/>
         <source>Letters</source>
-        <translation>الأحرف</translation>
+        <translation type="vanished">الأحرف</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
         <source>Find every word hiding in your nine letters.</source>
-        <translation>ابحث عن كل كلمة مختبئة في أحرفك التسعة.</translation>
+        <translation type="vanished">ابحث عن كل كلمة مختبئة في أحرفك التسعة.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="96"/>
-        <location filename="../qml/Main.qml" line="103"/>
         <source>Conundrum</source>
-        <translation>اللغز</translation>
+        <translation type="vanished">اللغز</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="96"/>
         <source>Unscramble the nine letters into one word.</source>
-        <translation>أعد ترتيب الأحرف التسعة لتكوين كلمة واحدة.</translation>
+        <translation type="vanished">أعد ترتيب الأحرف التسعة لتكوين كلمة واحدة.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="97"/>
-        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="107"/>
+        <location filename="../qml/Main.qml" line="113"/>
         <source>Settings</source>
         <translation>الإعدادات</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="97"/>
         <source>Tune the solver and how results are shown.</source>
-        <translation>اضبط الحلّال وطريقة عرض النتائج.</translation>
+        <translation type="vanished">اضبط الحلّال وطريقة عرض النتائج.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="151"/>
+        <location filename="../qml/Main.qml" line="102"/>
+        <source>A word and numbers puzzle game, with a solver inside.</source>
+        <translation>لعبة كلمات وأرقام مع حلّال مدمج.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="112"/>
+        <source>Play</source>
+        <translation>العب</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="103"/>
+        <source>Quick rounds, then the solver coaches you.</source>
+        <translation>جولات سريعة، ثم يرشدك الحلّال.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="104"/>
+        <location filename="../qml/Main.qml" line="112"/>
+        <source>Daily</source>
+        <translation>اليومي</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="104"/>
+        <source>The same tiles for everyone, once a day.</source>
+        <translation>البلاطات نفسها للجميع، مرة في اليوم.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="105"/>
+        <location filename="../qml/Main.qml" line="113"/>
+        <source>Host</source>
+        <translation>المضيف</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="105"/>
+        <source>Game night for 2 to 8.</source>
+        <translation>أمسية ألعاب لـ 2 إلى 8 لاعبين.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="106"/>
+        <location filename="../qml/Main.qml" line="113"/>
+        <source>Solve</source>
+        <translation>الحل</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="106"/>
+        <source>Every answer, step by step.</source>
+        <translation>كل إجابة، خطوة بخطوة.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="107"/>
+        <source>Tune the game and how it looks and sounds.</source>
+        <translation>اضبط اللعبة ومظهرها وأصواتها.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="112"/>
+        <source>Home</source>
+        <translation>الرئيسية</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="170"/>
         <source>Countdown</source>
         <translation>Countdown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="152"/>
+        <location filename="../qml/Main.qml" line="171"/>
         <source>SOLVER</source>
         <translation>الحلّال</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="163"/>
+        <location filename="../qml/Main.qml" line="182"/>
         <source>%1 words loaded</source>
         <translation>تم تحميل %1 كلمة</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="164"/>
+        <location filename="../qml/Main.qml" line="183"/>
         <source>Loading…</source>
         <translation>جارٍ التحميل…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="184"/>
+        <location filename="../qml/Main.qml" line="203"/>
         <source>dirty</source>
         <translation>غير مثبت</translation>
     </message>
@@ -620,6 +743,29 @@
     </message>
 </context>
 <context>
+    <name>SolvePage</name>
+    <message>
+        <location filename="../qml/pages/SolvePage.qml" line="35"/>
+        <source>Kind of round</source>
+        <translation>نوع الجولة</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SolvePage.qml" line="36"/>
+        <source>Numbers</source>
+        <translation>الأرقام</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SolvePage.qml" line="36"/>
+        <source>Letters</source>
+        <translation>الأحرف</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SolvePage.qml" line="36"/>
+        <source>Conundrum</source>
+        <translation>اللغز</translation>
+    </message>
+</context>
+<context>
     <name>StreakBadge</name>
     <message>
         <location filename="../qml/components/StreakBadge.qml" line="27"/>
@@ -662,17 +808,17 @@
 <context>
     <name>countdown::app::Solver</name>
     <message>
-        <location filename="../solver.cpp" line="480"/>
+        <location filename="../solver.cpp" line="519"/>
         <source>A custom dictionary is available.</source>
         <translation>يتوفر قاموس مخصص.</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="483"/>
+        <location filename="../solver.cpp" line="522"/>
         <source>A words.txt file was found in the config folder, but it contained no usable words.</source>
         <translation>تم العثور على ملف words.txt في مجلد الإعدادات، لكنه لم يحتوِ على كلمات قابلة للاستخدام.</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="486"/>
+        <location filename="../solver.cpp" line="525"/>
         <source>Add a words.txt file to the config folder to enable a custom dictionary.</source>
         <translation>أضف ملف words.txt إلى مجلد الإعدادات لتفعيل قاموس مخصص.</translation>
     </message>

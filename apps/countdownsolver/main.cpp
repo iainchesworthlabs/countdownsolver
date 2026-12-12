@@ -1,6 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "feedback/feedback_controller.hpp"
+#include "game/game.hpp"
+#include "game/game_store.hpp"
+#include "game/round_clock.hpp"
 #include "language_manager.hpp"
 #include "preferences.hpp"
 #include "solver.hpp"
@@ -16,6 +19,7 @@
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QQmlEngine>
 #include <QQmlError>
 #include <QQuickStyle>
 #include <QQuickWindow>
@@ -121,6 +125,11 @@ int main(int argc, char* argv[]) {
     // the first frame is already the saved theme rather than the default.
     countdown::app::Preferences preferences;
 
+    // The game's saved data (Daily history, statistics, the Host game) and its backend.
+    countdown::app::GameStore game_store;
+    countdown::app::Game game(solver, COUNTDOWN_DEBUG_BUILD != 0);
+    qmlRegisterType<countdown::app::RoundClock>("Countdown", 1, 0, "RoundClock");
+
     // Plays the sounds and haptics, as far as those preferences allow.
     countdown::app::FeedbackController feedback_player(preferences,
                                                        countdown::platform::make_feedback_device());
@@ -136,6 +145,8 @@ int main(int argc, char* argv[]) {
                      });
 
     engine->rootContext()->setContextProperty(QStringLiteral("solver"), &solver);
+    engine->rootContext()->setContextProperty(QStringLiteral("game"), &game);
+    engine->rootContext()->setContextProperty(QStringLiteral("gameStore"), &game_store);
     engine->rootContext()->setContextProperty(QStringLiteral("languageManager"), &language_manager);
     engine->rootContext()->setContextProperty(QStringLiteral("preferences"), &preferences);
     engine->rootContext()->setContextProperty(QStringLiteral("feedbackPlayer"), &feedback_player);

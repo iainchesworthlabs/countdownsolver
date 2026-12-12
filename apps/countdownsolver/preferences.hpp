@@ -23,7 +23,7 @@ namespace countdown::app {
 //
 // Keys follow the "group/name" style `language/code` already uses:
 // appearance/theme, appearance/reduceMotion, solver/minLen, solver/maxResults,
-// solver/flagInexact, feedback/sound, feedback/haptics.
+// solver/flagInexact, feedback/sound, feedback/haptics, game/clockSeconds, game/difficulty.
 //
 // The "use the full dictionary" choice is deliberately not persisted: it's
 // only meaningful once the deferred dictionary load has finished and a
@@ -39,6 +39,8 @@ class Preferences : public QObject {
     Q_PROPERTY(bool soundEnabled READ soundEnabled WRITE setSoundEnabled NOTIFY soundEnabledChanged)
     Q_PROPERTY(bool hapticsEnabled READ hapticsEnabled WRITE setHapticsEnabled NOTIFY
                    hapticsEnabledChanged)
+    Q_PROPERTY(int clockSeconds READ clockSeconds WRITE setClockSeconds NOTIFY clockSecondsChanged)
+    Q_PROPERTY(QString difficulty READ difficulty WRITE setDifficulty NOTIFY difficultyChanged)
 
 public:
     // The defaults a fresh install starts with (also what AppState.qml and
@@ -49,6 +51,11 @@ public:
     static constexpr int kDefaultMaxResults = 60;
     static constexpr int kMaxResultsLow = 20;
     static constexpr int kMaxResultsHigh = 150;
+
+    // Play, Daily and Host: the length of a round in seconds (30, 60, or 0 for no clock), and the
+    // difficulty of the rounds Play and Host deal ("easy", "normal", "hard").
+    static constexpr int kDefaultClockSeconds = 30;
+    static constexpr const char* kDefaultDifficulty = "normal";
 
     explicit Preferences(QObject* parent = nullptr);
 
@@ -65,6 +72,9 @@ public:
     // On by default; it only does anything on a device that can vibrate.
     [[nodiscard]] bool hapticsEnabled() const noexcept { return haptics_enabled_; }
 
+    [[nodiscard]] int clockSeconds() const noexcept { return clock_seconds_; }
+    [[nodiscard]] QString difficulty() const { return difficulty_; }
+
     // Each returns without changing anything if `value` isn't valid, or is
     // already the current value.
     void setTheme(const QString& value);
@@ -74,6 +84,8 @@ public:
     void setReduceMotion(bool value);
     void setSoundEnabled(bool value);
     void setHapticsEnabled(bool value);
+    void setClockSeconds(int value);
+    void setDifficulty(const QString& value);
 
 signals:
     void themeChanged();
@@ -83,6 +95,8 @@ signals:
     void reduceMotionChanged();
     void soundEnabledChanged();
     void hapticsEnabledChanged();
+    void clockSecondsChanged();
+    void difficultyChanged();
 
 private:
     QString theme_;
@@ -92,6 +106,8 @@ private:
     bool reduce_motion_;
     bool sound_enabled_;
     bool haptics_enabled_;
+    int clock_seconds_;
+    QString difficulty_;
 };
 
 }  // namespace countdown::app
