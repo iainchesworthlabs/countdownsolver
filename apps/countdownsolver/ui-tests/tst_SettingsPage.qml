@@ -182,6 +182,7 @@ TestCase {
         verify(entry.copyright.indexOf("Mohamed Kebdani") >= 0)
         verify(entry.notice.indexOf("GPL 2.0/LGPL 2.1/MPL 1.1 tri-license") >= 0)
         verify(entry.notice.indexOf("Mohamed Kebdani") >= 0)
+    }
 
     // The Yiddish list's licence statement and authors travel with it, and are read from
     // words_yi.json rather than written into the dialog.
