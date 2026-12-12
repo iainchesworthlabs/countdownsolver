@@ -270,7 +270,8 @@ int Game::rackSize() const {
 
 int Game::maxPoints(const QString& type) const {
     if (type == QLatin1String("letters")) {
-        return scoring::letters(solver_.rackSize(), static_cast<std::size_t>(solver_.rackSize()));
+        const auto rack = static_cast<std::size_t>(solver_.rackSize());
+        return scoring::letters(rack, rack);
     }
     return 10;
 }
