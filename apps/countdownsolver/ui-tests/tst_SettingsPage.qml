@@ -183,6 +183,7 @@ TestCase {
         verify(entry.notice.indexOf("triple esquema de") >= 0)
         verify(entry.notice.indexOf("Santiago Bosio") >= 0)
         verify(entry.notice.indexOf("expanding its affix rules") >= 0)
+    }
 
     // The Yiddish list's licence statement and authors travel with it, and are read from
     // words_yi.json rather than written into the dialog.

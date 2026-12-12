@@ -47,6 +47,7 @@ SPDX-License-Identifier = "LicenseRef-SCOWL"
 path = ["apps/countdownsolver/resources/dictionary/words_es.txt", "apps/countdownsolver/resources/dictionary/words_es.json"]
 precedence = "override"
 SPDX-FileCopyrightText = "Santiago Bosio and contributors (RLA-ES, https://github.com/sbosio/rla-es)"
+SPDX-License-Identifier = "GPL-3.0-or-later"
 
 # The Yiddish list is generated from the YIVO Yiddish spell checker by tools/build_word_list_yi.py.
 [[annotations]]
