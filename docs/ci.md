@@ -101,8 +101,31 @@ If none of these is set, the Android release job is skipped; if only some are, t
 `Release preflight` job fails and names the missing ones. See
 [Installing](installing.md) for the end-user install flow.
 
-The `ios` job builds the app for TestFlight and is off until the repository variable
-`SIGN_IOS_UPLOAD` is `true` ([Releasing](releasing.md) lists what it needs). The
+### Google Play upload
+
+The same job uploads the signed `.aab` to Google Play when the repository variable `PLAY_TRACK` is `true`,
+`internal`, `alpha`, `beta` or `production` (unset or `false` means no upload) and the repository secret
+`PLAY_SERVICE_ACCOUNT_JSON` holds the JSON key of a service account that may release to testing tracks. The upload
+step is `r0adkll/upload-google-play`, pinned to a full SHA. It uploads on a tag, or on a manual run that asks for it
+(`upload_play`). A pre-release tag, or a run on a branch, is held to the `internal` track, so a test tag cannot
+reach production. The release status is `draft` unless the repository variable `PLAY_RELEASE_STATUS` is
+`completed`: a new app's first release must be a draft, and the owner rolls it out in Play Console. The
+`Release preflight` job fails a run whose `PLAY_TRACK` is not one of those values, or whose secrets are not all there,
+and reports the track it chose in its `play_track` output.
+
+Two things in the package serve the Play requirements. The workflow passes the run number as `COUNTDOWN_BUILD_NUMBER`,
+which the app target uses as the Android `versionCode` (Qt's default is 1, and Play refuses a code it has seen). The
+Android presets link with `-Wl,-z,max-page-size=16384`, because the NDK in use (r27) does not align to 16 KB by
+default and Play requires that for an app that targets API 35 or later; a step runs `zipalign -c -P 16` on the signed APK
+and fails the job otherwise. The target level is 36, as Play requires for new apps from 31 August 2026.
+
+What the checks cannot prove before a real tag run: that the service account's permissions reach this app, that Play
+accepts the first bundle as a draft, and that every Qt library in the kit is already 16 KB aligned.
+
+The `ios` job builds the app for App Store Connect (TestFlight, and a build an App Store version can use) and is off
+until the repository variable `SIGN_IOS_UPLOAD` is `true` ([Releasing](releasing.md) lists what it needs). The app
+bundle carries `PrivacyInfo.xcprivacy`, and `verify_app.sh` fails an IPA without it or without the four required-reason
+categories Qt's static build needs. The
 earlier ad-hoc IPA path (a provisioning profile that listed registered devices, a
 `manifest.plist` and an install page) has been withdrawn.
 
@@ -257,6 +280,10 @@ The Python tools of CI and the docs build are pinned with hashes in `requirement
 `docs.txt`, `gcovr.txt` and `qt.txt` (the Qt installer of `ci/install-qt.sh`). Each is
 compiled from the `.in` file of the same name with `pip-compile --generate-hashes`; the
 command is at the top of the file. ClusterFuzzLite keeps its own beside its `Dockerfile`.
+
+Dependabot (`.github/dependabot.yml`) watches the workflows, the vcpkg manifest, `requirements/`,
+`.clusterfuzzlite/` (pip and the `Dockerfile` base image). The `Android` job retries its build three
+times because Maven Central sometimes answers HTTP 429.
 
 ## Checks before a push
 

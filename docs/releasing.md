@@ -14,8 +14,8 @@ release bot. The tag is pushed by the maintainer. The `release` environment has 
 | Windows | `.zip` and an installer `.exe` | `SIGN_WINDOWS`: `false` names them `-unsigned`; `test` signs with the personal CA's certificate and names them `-testsigned`. |
 | macOS | `.zip` and `.dmg` | Not signed or notarised yet, so they are named `-unsigned`. |
 | Linux | `.tar.gz`, `.zip`, `.deb` and `.rpm`, each with its own Qt | Not signed by the platform. |
-| Android | a signed `.apk` and `.aab` | The project's own keystore, held as repository secrets. |
-| iOS | not on the release | A build goes to TestFlight when `SIGN_IOS_UPLOAD` is `true`. |
+| Android | a signed `.apk` and `.aab` | The project's own keystore, held as repository secrets. The `.aab` also goes to Google Play when `PLAY_TRACK` is set. |
+| iOS | not on the release | A build goes to App Store Connect (TestFlight, and selectable for an App Store version) when `SIGN_IOS_UPLOAD` is `true`. |
 
 Every file also gets a detached GPG signature (`.asc`), and the release carries `SHA512SUMS` (signed too),
 `sbom.spdx.json` and build provenance attestations. [Security](SECURITY.md#verifying-a-release) says how to
@@ -29,7 +29,19 @@ check them.
    `RELEASE_BOT_PRIVATE_KEY` are open to this repository.
 3. For Android: the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
    `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Without all four, the Android package is skipped.
-4. For iOS (TestFlight):
+4. For Google Play (off until `PLAY_TRACK` is set; the owner's steps are in the
+   release checklist (`docs/release-checklist.md`, section 3)):
+    - create the app in Play Console and keep Play App Signing on, with the keystore of step 3 as the upload key;
+    - make a service account with the permission to release to testing tracks, and store its JSON key as the repository
+      secret `PLAY_SERVICE_ACCOUNT_JSON`;
+    - set the repository variable `PLAY_TRACK` to `internal` (or `true`, the same), `alpha` (closed testing), `beta`
+      or `production`;
+    - optionally set `PLAY_RELEASE_STATUS` to `completed`. The default is `draft`: Play shows the release in the track
+      and the owner presses **Roll out**, which a new app's first release needs.
+
+   A pre-release tag, and any run that is not a tag, uploads to `internal` whatever `PLAY_TRACK` says. A build number
+   (the number of the workflow run) is the Android `versionCode`, since Play refuses one it has seen.
+5. For iOS (TestFlight and the App Store):
     - register the App ID `com.iainchesworthlabs.countdownsolver` in the Apple developer portal;
     - make an App Store Connect distribution profile for it and store it as the repository secret
       `IOS_PROVISIONING_PROFILE_BASE64`;
@@ -37,7 +49,12 @@ check them.
     - open the organisation secrets `IOS_DIST_CERT_P12_BASE64`, `IOS_DIST_CERT_PASSWORD`,
       `APPSTORE_API_KEY_ID`, `APPSTORE_API_ISSUER_ID` and `APPSTORE_API_PRIVATE_KEY` to the repository;
     - set the repository variable `SIGN_IOS_UPLOAD` to `true`.
-5. For Windows test signing: set `SIGN_WINDOWS` to `test`, with the organisation secrets
+
+   An uploaded build appears in App Store Connect under TestFlight and, once Apple has processed it, under **Build** on
+   a version in the App Store tab. The release does not submit it for review: the owner does, after the listing is
+   filled in (`docs/release-checklist.md`, section 6). The build carries Apple's privacy manifest
+   (`apps/countdownsolver/platform/ios/PrivacyInfo.xcprivacy`), and `verify_app.sh` fails a build without it.
+6. For Windows test signing: set `SIGN_WINDOWS` to `test`, with the organisation secrets
    `WIN_TESTSIGN_PFX_BASE64` and `WIN_TESTSIGN_PFX_PASSWORD` open to the repository. `production` and the macOS
    `SIGN_MACOS=production` are refused until a signing service is configured.
 
@@ -82,8 +99,10 @@ gh workflow run release.yml --ref <branch>
 ```
 
 This builds and uploads the packages as workflow artifacts and publishes nothing. The version check and the publish
-job run for tags only. The Android and iOS jobs run in the `release` environment, which needs no approval. With `SIGN_IOS_UPLOAD` set, a run on a branch has Apple validate the iOS build
-without uploading it; add `-f upload_testflight=true` to upload it.
+job run for tags only. The Android and iOS jobs run in the `release` environment, which needs no approval. With
+`SIGN_IOS_UPLOAD` set, a run on a branch has Apple validate the iOS build
+without uploading it; add `-f upload_testflight=true` to upload it. With `PLAY_TRACK` set, add `-f upload_play=true` to
+upload the Android bundle to the `internal` track.
 
 ## Names the release needs
 
@@ -93,7 +112,8 @@ without uploading it; add `-f upload_testflight=true` to upload it.
 | Android | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | repository secrets |
 | iOS | `IOS_DIST_CERT_P12_BASE64`, `IOS_DIST_CERT_PASSWORD`, `APPSTORE_API_KEY_ID`, `APPSTORE_API_ISSUER_ID`, `APPSTORE_API_PRIVATE_KEY` (organisation); `IOS_PROVISIONING_PROFILE_BASE64` (repository) | secrets |
 | Windows test signing | `WIN_TESTSIGN_PFX_BASE64`, `WIN_TESTSIGN_PFX_PASSWORD` | organisation secrets |
-| Switches | `SIGN_WINDOWS`, `SIGN_MACOS`, `SIGN_IOS_UPLOAD` | repository variables, all `false` to start |
+| Google Play | `PLAY_SERVICE_ACCOUNT_JSON` | repository secret |
+| Switches | `SIGN_WINDOWS`, `SIGN_MACOS`, `SIGN_IOS_UPLOAD`, `PLAY_TRACK` (and optionally `PLAY_RELEASE_STATUS`) | repository variables, all `false` or unset to start |
 
 ## The website
 
