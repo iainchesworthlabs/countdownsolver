@@ -10,7 +10,7 @@ One list per language, `words_<code>.txt`, one word per line, embedded in the ap
 | `words_es.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
 | `words_ar.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
 | `words_he.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
-| `words_yi.txt` | a few hundred | Hand-written placeholder (July 2026). No source recorded; being replaced. | Unconfirmed |
+| `words_yi.txt` | about 46,500 | Generated from Simcha Taub's [YIVO Yiddish spell checker](https://extensions.libreoffice.org/extensions/yiddish-spell-checker-yivo) 0.0.3. | [GPL-3.0-or-later](../../../../LICENSES/GPL-3.0-or-later.txt) |
 
 Every source, version, licence and notice is in [word lists](../../../../docs/word-lists.md). A person can use their own list instead: see [Getting started](../../../../docs/getting-started.md#using-your-own-word-list).
 
@@ -98,4 +98,33 @@ A hand-written placeholder, to be replaced: see [word lists](../../../../docs/wo
 
 ## The Yiddish list
 
-A hand-written placeholder, to be replaced: see [word lists](../../../../docs/word-lists.md).
+`python3 tools/build_word_list_yi.py` writes `words_yi.txt` and `words_yi.json` (the entry that Settings, Third-party
+licences shows, with the licence statement and the authors). `--check` confirms the committed files match. The
+script takes:
+
+- The words of `yi.dic` in the LibreOffice extension for the YIVO Yiddish spell checker, version 0.0.3 by Simcha
+  Taub. It is a flat list of words with no affix rules, in the standard YIVO spelling.
+- Words that the Yiddish tiles can spell, 2 to 9 letters. The points (pasekh, komets, dagesh, rafe, shin dot) are
+  removed, as the game ignores them, so words that differ only in them become one. The ligature letters *ײ*, *ױ* and
+  *װ* are written as two letters, which are the same tiles. Compounds joined with a maqaf (U+05BE) are left out,
+  because the game ignores that mark and would join the two words; so is any entry with a digit, a geresh or
+  gershayim (an abbreviation) or another character that is not a letter.
+- It then removes 84 proper names, from a short list in the script: countries, large cities, rivers, biblical figures,
+  given names and a few historical figures. Hebrew script has no capitals, so the dictionary does not mark names and no
+  rule finds the rest; the names of smaller towns and many given names remain.
+
+No slurs are removed. No Yiddish list of them exists under a compatible licence, and none was written for this list.
+Swear words stay. A person who reads Yiddish should review the list.
+
+**This is a spelling checker's list, not a list of common words.** It holds the forms a speller must accept: verbs with
+every prefix and ending, participles as adjectives with every case ending, and words with a clitic attached
+(*שטירכעסטו*). Many are rare or unfamiliar. It follows the YIVO standard, so words in other spellings (the Hasidic
+or Soviet ones) are not in it, and some words the old placeholder had, such as *בוימער* and *שווין*, are not.
+
+The list is under the GNU General Public License, version 3 or later. The extension's distribution page says it is
+"available under double licenses: GPLv3+ and Creative Commons BY-SA 3.0", and the app uses the first. The file itself
+has no licence header or copyright notice, only the text of the GPL version 3, so the owner should ask the author to
+confirm the licence in writing. The extension was first based partly on Raphael A. Finkel's MySpell dictionary
+(LGPLv2+, GPLv2+ or MPLv1.1). The extension's address does not name its version, so the script pins the file by its
+SHA-256; if the author publishes a new file there, the download fails until it is reviewed. The notice is in
+`words_yi.json` and appears in the app.

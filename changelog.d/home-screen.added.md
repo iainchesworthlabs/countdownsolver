@@ -1,0 +1,1 @@
+**A home screen with the four modes.** Opening the app now shows Play, Daily, Host and Solve as cards, with Settings beside them. Solve holds the Numbers, Letters and Conundrum solver screens that used to be the app's main navigation, unchanged. Play, Daily and Host open empty pages until their screens arrive in later updates.

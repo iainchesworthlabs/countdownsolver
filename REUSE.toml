@@ -48,3 +48,10 @@ path = ["apps/countdownsolver/resources/dictionary/words_de.txt", "apps/countdow
 precedence = "override"
 SPDX-FileCopyrightText = "None claimed; dedicated to the public domain by the maintainer of enz/german-wordlist (https://github.com/enz/german-wordlist)"
 SPDX-License-Identifier = "CC0-1.0"
+
+# The Yiddish list is generated from the YIVO Yiddish spell checker by tools/build_word_list_yi.py.
+[[annotations]]
+path = ["apps/countdownsolver/resources/dictionary/words_yi.txt", "apps/countdownsolver/resources/dictionary/words_yi.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "Simcha Taub and contributors (YIVO Yiddish spell checker, http://jidysz.net/)"
+SPDX-License-Identifier = "GPL-3.0-or-later"

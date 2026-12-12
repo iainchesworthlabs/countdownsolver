@@ -24,7 +24,7 @@ python3 -m http.server --directory build/wasm-release/site
 | | In the browser |
 |---|---|
 | Window | Fills the page, with the phone, tablet or desktop layout that suits its size |
-| Numbers solve | Runs on the only thread, so the page does not respond until it finishes |
+| Numbers solve, dealing a round, the reveal, building the Daily set | Run on the only thread, so the page does not respond until they finish (a moment, with a "working" state drawn first) |
 | Custom `words.txt` | Not available: a page has no folder that lasts |
 | Settings | Kept in the browser's storage |
 | Japanese and Chinese | No bundled font, and a browser gives Qt no system fonts, so the characters do not show |
@@ -41,10 +41,9 @@ The site is `https://iainchesworthlabs.com/countdownsolver/`: these pages, with 
 | What | How |
 |---|---|
 | A final release | The `site` job of `release.yml` moves the branch `site` to the tag, which publishes the pages and the app |
-| A change to pages between releases | `publish-site.yml` waits for the owner to approve `site-release`, then copies the files in `tools/docs/site_paths.json` to `site` |
+| A change to pages between releases | `publish-site.yml` runs in `site-release` (no approval needed) and copies the files in `tools/docs/site_paths.json` to `site` |
 | The deploy itself | `site.yml`, on a push to `site`: it assumes this repository's role in the company's AWS account (no stored keys) |
 
 The AWS roles (in `icl-site`), the `DOCS_*` secrets, the repository's OIDC subject claim and the `site-release`
-environment are set up. Two rulesets in `.github/rulesets/` still have to be applied: `branch-names`, which
-allows the branch `site`, and `site-publish-only`, which lets only the release bot move it. Until the branch
-exists, nothing is published.
+environment (no required reviewer) are set up. Two rulesets in `.github/rulesets/` are applied: `branch-names`, which
+allows the branch `site`, and `site-publish-only`, which lets only the release bot move it.
