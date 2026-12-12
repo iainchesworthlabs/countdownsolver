@@ -182,6 +182,7 @@ TestCase {
         verify(entry.copyright.indexOf("Nadav Har'El") >= 0)
         verify(entry.notice.indexOf("Hspell version 1.4 was used") >= 0)
         verify(entry.notice.indexOf("Affero General Public License") >= 0)
+    }
 
     // The Yiddish list's licence statement and authors travel with it, and are read from
     // words_yi.json rather than written into the dialog.
