@@ -49,6 +49,13 @@ precedence = "override"
 SPDX-FileCopyrightText = "None claimed; dedicated to the public domain by the maintainer of enz/german-wordlist (https://github.com/enz/german-wordlist)"
 SPDX-License-Identifier = "CC0-1.0"
 
+# The French list is generated from the Dicollecte French dictionary by tools/build_word_list_fr.py.
+[[annotations]]
+path = ["apps/countdownsolver/resources/dictionary/words_fr.txt", "apps/countdownsolver/resources/dictionary/words_fr.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "Olivier R. and contributors (Dicollecte, https://grammalecte.net/)"
+SPDX-License-Identifier = "MPL-2.0"
+
 # The Yiddish list is generated from the YIVO Yiddish spell checker by tools/build_word_list_yi.py.
 [[annotations]]
 path = ["apps/countdownsolver/resources/dictionary/words_yi.txt", "apps/countdownsolver/resources/dictionary/words_yi.json"]
