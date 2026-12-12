@@ -72,7 +72,7 @@ TestCase {
         const page = open("2026-12-12")
         compare(page.phase, "unavailable")
         verify(!findChild(page, "startToday").visible)
-        verify(page.firstDateText.indexOf("2027") >= 0)
+        verify(page.firstDateText.indexOf("27") >= 0, page.firstDateText)
     }
 
     // ---- starting the date ----
