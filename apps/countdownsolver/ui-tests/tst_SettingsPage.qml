@@ -182,6 +182,7 @@ TestCase {
         verify(entry.copyright.indexOf("Olivier R.") >= 0)
         verify(entry.notice.indexOf("Mozilla Public License") >= 0)
         verify(entry.notice.indexOf("Olivier R.") >= 0)
+    }
 
     // The Yiddish list's licence statement and authors travel with it, and are read from
     // words_yi.json rather than written into the dialog.
