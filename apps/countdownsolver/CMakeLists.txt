@@ -10,11 +10,11 @@ find_package(Qt6 6.5 REQUIRED COMPONENTS Core Quick Gui QuickControls2 LinguistT
 # single-threaded Qt kit has no threads: a host would have to send cross-origin
 # isolation headers for the threaded one. CMake picks the file; there is no #if.
 if(EMSCRIPTEN)
-    set(COUNTDOWN_ASYNC_SOURCE async/single_thread/solve_numbers_async.cpp)
+    set(COUNTDOWN_ASYNC_SOURCE async/single_thread/solve_numbers_async.cpp async/single_thread/run_async.cpp)
     set(COUNTDOWN_ASYNC_LIBRARY "")
 else()
     find_package(Qt6 6.5 REQUIRED COMPONENTS Concurrent)
-    set(COUNTDOWN_ASYNC_SOURCE async/threaded/solve_numbers_async.cpp)
+    set(COUNTDOWN_ASYNC_SOURCE async/threaded/solve_numbers_async.cpp async/threaded/run_async.cpp)
     set(COUNTDOWN_ASYNC_LIBRARY Qt6::Concurrent)
 endif()
 
@@ -161,6 +161,13 @@ qt_add_library(countdownsolver_core STATIC
     solver.hpp
     preferences.cpp
     preferences.hpp
+    game/game.cpp
+    game/game.hpp
+    game/game_store.cpp
+    game/game_store.hpp
+    game/round_clock.cpp
+    game/round_clock.hpp
+    async/run_async.hpp
     language_codes.cpp
     language_codes.hpp
     platform/platform.hpp

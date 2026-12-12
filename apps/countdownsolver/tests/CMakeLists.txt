@@ -48,6 +48,8 @@ if(COUNTDOWN_BUILD_APP)
         preferences_test.cpp
         preferences_test.hpp
         feedback_test.cpp
+        game_tests.cpp
+        game_tests.hpp
         feedback_test.hpp
         language_codes_test.cpp
         language_codes_test.hpp

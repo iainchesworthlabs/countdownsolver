@@ -24,7 +24,7 @@ python3 -m http.server --directory build/wasm-release/site
 | | In the browser |
 |---|---|
 | Window | Fills the page, with the phone, tablet or desktop layout that suits its size |
-| Numbers solve | Runs on the only thread, so the page does not respond until it finishes |
+| Numbers solve, dealing a round, the reveal, building the Daily set | Run on the only thread, so the page does not respond until they finish (a moment, with a "working" state drawn first) |
 | Custom `words.txt` | Not available: a page has no folder that lasts |
 | Settings | Kept in the browser's storage |
 | Japanese and Chinese | No bundled font, and a browser gives Qt no system fonts, so the characters do not show |
