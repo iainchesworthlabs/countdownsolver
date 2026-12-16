@@ -26,6 +26,9 @@ Item {
     // reach it. Expose it as a property alias instead, for
     // apps/countdownsolver/ui-tests/tst_SettingsPage.qml.
     property alias licensesDialog: licensesDialogInstance
+    // The confirmation for resetting the statistics and history, for the tests.
+    property alias resetSheet: resetSheet
+    property alias confirmResetButton: confirmReset
     // Set by Main.qml in a debug build: shows the way into the component gallery.
     property bool galleryAvailable: false
     signal galleryRequested()
@@ -441,6 +444,59 @@ Item {
                 }
             }
 
+            // ---- Game ----
+            Card {
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignTop
+                implicitHeight: gm.implicitHeight + 2 * root.cardPad
+                ColumnLayout {
+                    id: gm
+                    anchors.fill: parent; anchors.margins: root.cardPad
+                    spacing: 16
+                    SectionLabel { text: qsTr("Game") }
+                    Item {
+                        Layout.fillWidth: true
+                        implicitHeight: clockRow.implicitHeight
+                        GridLayout {
+                            id: clockRow
+                            anchors.fill: parent
+                            columns: root.stackedHalfRows ? 1 : 2
+                            rowSpacing: 8; columnSpacing: 16
+                            ColumnLayout {
+                                Layout.fillWidth: true; spacing: 2
+                                Text { id: clockLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Round length"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
+                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("For Play, Daily and Host. Longer or no clock changes nothing else."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
+                            }
+                            SegControl {
+                                id: clockSeg
+                                objectName: "clockSeg"
+                                accessibleName: clockLabel.text
+                                Layout.fillWidth: root.stackedHalfRows
+                                options: [qsTr("30 seconds"), qsTr("60 seconds"), qsTr("No clock")]
+                                currentIndex: preferences ? (preferences.clockSeconds === 60 ? 1 : preferences.clockSeconds === 0 ? 2 : 0) : 0
+                                onActivated: index => { if (preferences) preferences.clockSeconds = [30, 60, 0][index] }
+                            }
+                        }
+                    }
+
+                    // Statistics and the Daily history are kept on this device; this clears them (and
+                    // nothing else: not the settings, words.txt or a Host game in progress).
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 8
+                        Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Statistics and history"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
+                        Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Your rounds played, points, streaks and Daily results are kept only on this device."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
+                        ArcadeButton {
+                            id: resetButton
+                            objectName: "resetButton"
+                            Layout.fillWidth: root.stackedHalfRows
+                            text: qsTr("Reset statistics and history")
+                            onClicked: resetSheet.open()
+                        }
+                    }
+                }
+            }
+
             // ---- Solver ----
             Card {
                 Layout.fillWidth: true
@@ -750,6 +806,26 @@ Item {
             LicensesDialog { id: licensesDialogInstance }
 
             Item { Layout.preferredHeight: 4; Layout.columnSpan: Metrics.formFactor === FormFactor.phoneLandscape ? 2 : 1 }
+        }
+    }
+
+    Sheet {
+        id: resetSheet
+        objectName: "resetSheet"
+        parent: root
+        heading: qsTr("Reset statistics and history?")
+        subheading: qsTr("Your statistics, streaks and Daily results will be erased. Your settings are kept. This cannot be undone.")
+        closeText: qsTr("Cancel")
+        ArcadeButton {
+            id: confirmReset
+            objectName: "confirmReset"
+            Layout.fillWidth: true
+            primary: true
+            text: qsTr("Reset")
+            onClicked: {
+                gameStore.resetStatisticsAndHistory()
+                resetSheet.close()
+            }
         }
     }
 }

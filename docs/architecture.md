@@ -129,6 +129,12 @@ screen shows its "working" state first. Which implementation is built is chosen 
 (`async/threaded`, `async/single_thread`). Workers hold the word list by `shared_ptr`, so a change of
 language cannot pull it out from under them.
 
+`ShareService` (`shareService`) hands a result to the platform: `platform/share_device.hpp` has one
+implementation for each. iOS opens the share sheet with the text and the image; Android opens its chooser
+with the text (sharing the image too needs a `FileProvider`, which is not set up); the browser calls
+`navigator.share` with the text, or writes it to the clipboard; Windows, macOS and Linux share one
+implementation (`platform/desktop/`) that puts the text and the image on the clipboard.
+
 A header from the library that has a member called `slots` must be included before any Qt header
 (Qt's `slots` keyword macro breaks it); `game.cpp` does that and `game.hpp` only declares.
 

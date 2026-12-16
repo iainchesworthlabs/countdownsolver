@@ -13,6 +13,10 @@ Item {
     property var letters: []
     property var result: null   // { total, shown, maxLen, longest[], groups[{len,words[]}] }
 
+    // The rack the result is for, lower-case: what was entered when Solve was pressed. The rating
+    // and the word check use it.
+    property string solvedRack: ""
+
     property string view: "input"
     readonly property bool hasResult: result !== null
     // See NumbersPage.qml's identical helper - only invalidates on the three
@@ -24,6 +28,7 @@ Item {
 
     function recalc() {
         if (typeof solver === "undefined" || !solver) { result = null; return }
+        solvedRack = letters.join("").toLowerCase()
         result = solver.solveLetters(letters.join(""), AppState.minLen, AppState.maxResults)
     }
     function addLetter(ch) {
@@ -217,6 +222,23 @@ Item {
         }
     }
 
+    // The rack's difficulty, and a way to check a word against it.
+    component LettersExtras: ColumnLayout {
+        Layout.fillWidth: true
+        spacing: 14
+        RatingChip {
+            objectName: "ratingChip"
+            kind: "letters"
+            subject: root.solvedRack
+            active: root.result !== null
+        }
+        WordCheck {
+            objectName: "wordCheck"
+            Layout.fillWidth: true
+            rack: root.solvedRack
+        }
+    }
+
     component AllWordsHeader: RowLayout {
         Layout.fillWidth: true
         spacing: 10
@@ -379,6 +401,7 @@ Item {
                     padding: 22
                     rowSpacing: 18
                     LongestWordsStacked {}
+                    LettersExtras {}
                     AllWordsHeader {}
                     WordGroups {}
                 }
@@ -454,6 +477,7 @@ Item {
                 ResultsList {
                     padding: Metrics.cardPadding.value[Metrics.compactIndex]
                     LongestWordsStacked {}
+                    LettersExtras {}
                     AllWordsHeader {}
                     WordGroups {}
                 }
@@ -521,6 +545,7 @@ Item {
                     padding: Metrics.cardPadding.value[Metrics.compactIndex]
                     rowSpacing: 14
                     LongestWordsRow {}
+                    LettersExtras {}
                     AllWordsHeader {}
                     WordGroups {}
                 }

@@ -5,7 +5,9 @@
 #include "game/game_store.hpp"
 #include "game/round_clock.hpp"
 #include "language_manager.hpp"
+#include "platform/share_device.hpp"
 #include "preferences.hpp"
+#include "share/share_service.hpp"
 #include "solver.hpp"
 
 #include "logging/logging.hpp"
@@ -128,6 +130,7 @@ int main(int argc, char* argv[]) {
     // The game's saved data (Daily history, statistics, the Host game) and its backend.
     countdown::app::GameStore game_store;
     countdown::app::Game game(solver, COUNTDOWN_DEBUG_BUILD != 0);
+    countdown::app::ShareService share_service(countdown::platform::make_share_device());
     qmlRegisterType<countdown::app::RoundClock>("Countdown", 1, 0, "RoundClock");
 
     // Plays the sounds and haptics, as far as those preferences allow.
@@ -147,6 +150,7 @@ int main(int argc, char* argv[]) {
     engine->rootContext()->setContextProperty(QStringLiteral("solver"), &solver);
     engine->rootContext()->setContextProperty(QStringLiteral("game"), &game);
     engine->rootContext()->setContextProperty(QStringLiteral("gameStore"), &game_store);
+    engine->rootContext()->setContextProperty(QStringLiteral("shareService"), &share_service);
     engine->rootContext()->setContextProperty(QStringLiteral("languageManager"), &language_manager);
     engine->rootContext()->setContextProperty(QStringLiteral("preferences"), &preferences);
     engine->rootContext()->setContextProperty(QStringLiteral("feedbackPlayer"), &feedback_player);

@@ -1,0 +1,1 @@
+**Play: rounds against the clock, with coaching.** Choose a difficulty, then play one round of numbers, letters or a conundrum, or a full seven-round game. Each round has a 30-second clock (or 60 seconds, or none, in Settings), and afterwards the solver shows the best answer, how far off you were and how to get there. Rounds count towards your statistics.

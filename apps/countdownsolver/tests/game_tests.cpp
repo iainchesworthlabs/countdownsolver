@@ -5,12 +5,17 @@
 #include "game/game.hpp"
 #include "game/game_store.hpp"
 #include "game/round_clock.hpp"
+#include "platform/share_device.hpp"
 #include "preferences.hpp"
+#include "share/share_service.hpp"
 
 #include <QCoreApplication>
+#include <QFileInfo>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QTest>
+
+#include <memory>
 
 using countdown::app::Game;
 using countdown::app::GameStore;
@@ -666,6 +671,64 @@ void GameBackendTest::dailyUsesEnglishWhereTheListIsSmall() {
     QVERIFY(solver_.englishDictionaryHandle() != nullptr);
 }
 
+// --- ShareService ------------------------------------------------------------------------------
+
+namespace {
+
+struct Shared {
+    QString text;
+    QString image;
+    int calls = 0;
+};
+
+class FakeShareDevice final : public countdown::platform::ShareDevice {
+public:
+    FakeShareDevice(Shared& log, bool sheet) : log_(log), sheet_(sheet) {}
+    [[nodiscard]] bool uses_share_sheet() const override { return sheet_; }
+    void share(const QString& text, const QString& image_path) override {
+        log_.text = text;
+        log_.image = image_path;
+        ++log_.calls;
+    }
+
+private:
+    Shared& log_;
+    bool sheet_;
+};
+
+}  // namespace
+
+void ShareServiceTest::handsTextAndImageToTheDevice() {
+    Shared log;
+    countdown::app::ShareService service(std::make_unique<FakeShareDevice>(log, false));
+    QSignalSpy spy(&service, &countdown::app::ShareService::shared);
+    service.share(QStringLiteral("Daily #7"), QStringLiteral("card.png"));
+    QCOMPARE(log.calls, 1);
+    QCOMPARE(log.text, QStringLiteral("Daily #7"));
+    QCOMPARE(log.image, QStringLiteral("card.png"));
+    QCOMPARE(spy.count(), 1);
+}
+
+void ShareServiceTest::saysWhetherItUsesAShareSheet() {
+    Shared log;
+    QVERIFY(countdown::app::ShareService(std::make_unique<FakeShareDevice>(log, true))
+                .usesShareSheet());
+    QVERIFY(!countdown::app::ShareService(std::make_unique<FakeShareDevice>(log, false))
+                 .usesShareSheet());
+}
+
+void ShareServiceTest::imagePathIsAPngInTheTemporaryFolder() {
+    const countdown::app::ShareService service(nullptr);
+    QVERIFY(service.imagePath().endsWith(QStringLiteral(".png")));
+    QVERIFY(QFileInfo(service.imagePath()).absoluteDir().exists());
+}
+
+void ShareServiceTest::worksWithNoDevice() {
+    countdown::app::ShareService service(nullptr);
+    QVERIFY(!service.usesShareSheet());
+    service.share(QStringLiteral("x"), QString());  // does nothing, does not crash
+}
+
 // --- more of Game ----------------------------------------------------------------------------
 
 void GameBackendTest::everyDifficultyDeals() {
@@ -751,4 +814,59 @@ void GameBackendTest::numbersWorkingThatDoesNotParseIsRefused() {
     QVariantList short_step;
     short_step.push_back(QVariant(QVariantList{75, "+"}));
     QVERIFY(!game.scoreNumbers(tiles, 100, short_step, 225).value("valid").toBool());
+}
+
+// --- Solve -----------------------------------------------------------------------------------
+
+void GameBackendTest::solveAllListsEveryDistinctSolutionShortestFirst() {
+    Game game(solver_);
+    const QVariantList tiles{25, 50, 75, 100, 3, 6};
+    const QVariantMap all = wait(game, game.solveAllNumbers(tiles, 952, 0));
+    QVERIFY2(all.value("ok").toBool(), qPrintable(all.value("error").toString()));
+    QVERIFY(all.value("exact").toBool());
+    QCOMPARE(all.value("distance").toInt(), 0);
+    const QVariantList solutions = all.value("solutions").toList();
+    QVERIFY(!solutions.isEmpty());
+    QCOMPARE(static_cast<qulonglong>(solutions.size()), all.value("total").toULongLong());
+    for (qsizetype i = 1; i < solutions.size(); ++i) {
+        QVERIFY(solutions[i].toStringList().size() >= solutions[i - 1].toStringList().size());
+    }
+    QVERIFY(solutions.first().toStringList().last().endsWith(QStringLiteral("= 952")));
+    // A limit keeps the shortest and still says how many there are.
+    const QVariantMap few = wait(game, game.solveAllNumbers(tiles, 952, 2));
+    QCOMPARE(few.value("solutions").toList().size(), 2);
+    QCOMPARE(few.value("total"), all.value("total"));
+    // Bad input is reported, not thrown.
+    QVERIFY(!wait(game, game.solveAllNumbers(QVariantList{1, 2}, 5, 0)).value("ok").toBool());
+}
+
+void GameBackendTest::solveAllWithNoExactSolutionGivesTheClosest() {
+    Game game(solver_);
+    const QVariantMap all = wait(game, game.solveAllNumbers(QVariantList{2, 2}, 999, 0));
+    QVERIFY(all.value("ok").toBool());
+    QVERIFY(!all.value("exact").toBool());
+    QVERIFY(all.value("distance").toInt() > 0);
+    QVERIFY(!all.value("solutions").toList().isEmpty());
+}
+
+void GameBackendTest::ratingsFollowTheThresholds() {
+    Game game(solver_);
+    const QStringList levels{"easy", "normal", "hard"};
+    const QVariantMap letters = wait(game, game.rateLetters("tronkeasd"));
+    QVERIFY(letters.value("ok").toBool());
+    QVERIFY(levels.contains(letters.value("difficulty").toString()));
+    QVERIFY(letters.value("longest").toInt() >= 5);
+    const QVariantMap none = wait(game, game.rateLetters("qqqqqqqqq"));
+    QCOMPARE(none.value("difficulty").toString(), QStringLiteral("hard"));
+    const QVariantMap numbers = wait(game, game.rateNumbers(QVariantList{75, 25, 3, 6, 2, 1}, 532));
+    QVERIFY(numbers.value("ok").toBool());
+    QVERIFY(numbers.value("exact").toBool());
+    QVERIFY(levels.contains(numbers.value("difficulty").toString()));
+    QVERIFY(numbers.value("fewestSteps").toInt() >= 1);
+    const QVariantMap unreachable = wait(game, game.rateNumbers(QVariantList{2, 2}, 999));
+    QVERIFY(!unreachable.value("exact").toBool());
+    QCOMPARE(unreachable.value("difficulty").toString(), QString());
+    const QVariantMap conundrum = wait(game, game.rateConundrum("tuneadver"));
+    QVERIFY(levels.contains(conundrum.value("difficulty").toString()));
+    QCOMPARE(wait(game, game.rateConundrum("qqqqqqqqq")).value("difficulty").toString(), QString());
 }

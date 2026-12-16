@@ -11,7 +11,7 @@ import QtQuick.Shapes
 //
 // Names: "back", "forward", "backspace", "shuffle", "close", "check",
 // "external", "numbers", "letters", "conundrum", "settings", "play", "daily",
-// "host", "solve", "home".
+// "host", "solve", "home", "pause".
 Item {
     id: icon
 
@@ -37,6 +37,7 @@ Item {
         "letters": "M9.5 3 L14.5 3 L21 21 L16.8 21 L15.6 17 L8.4 17 L7.2 21 L3 21 Z M9.4 13.6 L14.6 13.6 L12 7.5 Z",
         "conundrum": "M5 8 C5 0 19 0 19 8 C19 12.500 14 12.500 14 16 L10 16 C10 10.500 15 10.500 15 8 C15 5 9 5 9 8 Z M10 18 L14 18 L14 22 L10 22 Z",
         "settings": "M2 4 L13 4 L13 2 L18 2 L18 4 L22 4 L22 7 L18 7 L18 9 L13 9 L13 7 L2 7 Z M2 17 L6 17 L6 15 L11 15 L11 17 L22 17 L22 20 L11 20 L11 22 L6 22 L6 20 L2 20 Z",
+        "pause": "M5 3 L10 3 L10 21 L5 21 Z M14 3 L19 3 L19 21 L14 21 Z",
         "home": "M12 2 L22 11 L19 11 L19 21 L14 21 L14 14 L10 14 L10 21 L5 21 L5 11 L2 11 Z",
         "play": "M5 3 L21 12 L5 21 Z",
         "daily": "M3 5 L7 5 L7 2 L10 2 L10 5 L14 5 L14 2 L17 2 L17 5 L21 5 L21 22 L3 22 Z M6 11 L6 19 L18 19 L18 11 Z",

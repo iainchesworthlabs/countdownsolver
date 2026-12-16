@@ -136,7 +136,8 @@
       ],
       "cacheVariables": {
         "ICL_ENABLE_COVERAGE": "ON",
-        "COUNTDOWN_ENABLE_SANITIZERS": "OFF"
+        "COUNTDOWN_ENABLE_SANITIZERS": "OFF",
+        "CMAKE_CXX_FLAGS": "-fprofile-update=atomic"
       }
     },
     {
