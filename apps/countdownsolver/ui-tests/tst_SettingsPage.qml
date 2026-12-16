@@ -184,6 +184,20 @@ TestCase {
         verify(entry.notice.indexOf("CC0 1.0 Universal") >= 0)
     }
 
+    // The Arabic list's licence and authors travel with it, and are read from words_ar.json
+    // rather than written into the dialog.
+    function test_licensesDialogCarriesTheArabicWordListNotice() {
+        const page = createTemporaryObject(pageComponent, testCase)
+        verify(page !== null)
+
+        const entry = page.licensesDialog.entries.filter(function (e) { return e.name.indexOf("Ayaspell") === 0 })[0]
+        verify(entry !== undefined)
+        compare(entry.licenseName, "GNU General Public License, version 2 or later")
+        verify(entry.copyright.indexOf("Mohamed Kebdani") >= 0)
+        verify(entry.notice.indexOf("GPL 2.0/LGPL 2.1/MPL 1.1 tri-license") >= 0)
+        verify(entry.notice.indexOf("Mohamed Kebdani") >= 0)
+    }
+
     // The Spanish list's licence statement and credits travel with it, and are read from
     // words_es.json rather than written into the dialog.
     function test_licensesDialogCarriesTheSpanishWordListNotice() {
@@ -262,5 +276,34 @@ TestCase {
         dialog.open()
         compare(dialog.visible, true)
         dialog.close()
+    }
+
+    function test_resetStatisticsAndHistoryAsksFirstAndKeepsTheSettings() {
+        const page = createTemporaryObject(pageComponent, testCase)
+        verify(page !== null)
+        gameStore.recordRound({ type: "numbers", points: 10, maxPoints: 10, wordLength: 0, exact: true })
+        gameStore.saveDaily({ date: "2027-02-10", rounds: [] })
+        preferences.clockSeconds = 60
+
+        const button = findChild(page, "resetButton")
+        verify(button !== null)
+        compare(a11y.info(button).role, "Button")
+        compare(a11y.info(button).name, "Reset statistics and history")
+        verify(button.height >= Theme.touchTarget)
+
+        button.clicked()
+        tryVerify(function () { return page.resetSheet.visible }, 2000)
+        compare(gameStore.statistics().numbers.played, 1, "nothing is erased until it is confirmed")
+        page.resetSheet.close()
+        tryVerify(function () { return !page.resetSheet.visible }, 2000)
+        compare(gameStore.statistics().numbers.played, 1, "Cancel keeps everything")
+
+        button.clicked()
+        tryVerify(function () { return page.resetSheet.visible }, 2000)
+        page.confirmResetButton.clicked()
+        compare(gameStore.statistics().numbers.played, 0)
+        compare(gameStore.dailyHistory().length, 0)
+        compare(preferences.clockSeconds, 60, "the settings stay")
+        preferences.clockSeconds = 30
     }
 }

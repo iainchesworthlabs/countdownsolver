@@ -127,6 +127,7 @@ void Setup::qmlEngineAvailable(QQmlEngine* engine) {
     game_store_.emplace();
     engine->rootContext()->setContextProperty(QStringLiteral("game"), &game_);
     engine->rootContext()->setContextProperty(QStringLiteral("gameStore"), &*game_store_);
+    engine->rootContext()->setContextProperty(QStringLiteral("shareService"), &share_service_);
     qmlRegisterType<countdown::app::RoundClock>("Countdown", 1, 0, "RoundClock");
     engine->rootContext()->setContextProperty(QStringLiteral("appRestart"), &restart_);
     engine->rootContext()->setContextProperty(QStringLiteral("a11y"), &probe_);

@@ -7,6 +7,7 @@
 #include "game/round_clock.hpp"
 #include "language_manager.hpp"
 #include "preferences.hpp"
+#include "share/share_service.hpp"
 #include "solver.hpp"
 
 #include <QObject>
@@ -85,6 +86,7 @@ private:
     countdown::app::Solver solver_;
     countdown::app::Game game_{solver_, true};
     std::optional<countdown::app::GameStore> game_store_;
+    countdown::app::ShareService share_service_{nullptr};
 
     // Constructed lazily in qmlEngineAvailable() rather than as plain
     // members: LanguageManager holds reference members (to the application

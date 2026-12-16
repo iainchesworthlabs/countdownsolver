@@ -21,6 +21,21 @@ Item {
         if (visible) current.forceActiveFocus()
     }
 
+    // Fills the screen for a round from Play or Daily: { type, tiles, target, text }.
+    function load(request) {
+        if (request.type === "numbers") {
+            numbersPage.clearAll()
+            numbersPage.numbers = request.tiles.slice()
+            numbersPage.target = String(request.target)
+        } else if (request.type === "letters" && request.text !== "") {
+            lettersPage.clearAll()
+            lettersPage.letters = request.text.toUpperCase().split("")
+        } else if (request.type === "conundrum" && request.text !== "") {
+            conundrumPage.clearAll()
+            conundrumPage.letters = request.text.toUpperCase().split("")
+        }
+    }
+
     ColumnLayout {
         anchors.fill: parent
         spacing: Metrics.pick(Metrics.cardSpacing.inner, 12)

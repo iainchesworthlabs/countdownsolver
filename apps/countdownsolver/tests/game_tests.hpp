@@ -89,8 +89,22 @@ private slots:
     void todayIsTheLocalDateAndCanBeOverriddenOnlyInADebugBuild();
     void hostScoringReadsDeclaredNothingAndInvalidAnswers();
     void numbersWorkingThatDoesNotParseIsRefused();
+    void solveAllListsEveryDistinctSolutionShortestFirst();
+    void solveAllWithNoExactSolutionGivesTheClosest();
+    void ratingsFollowTheThresholds();
 
 private:
     [[nodiscard]] QVariantMap wait(countdown::app::Game& game, int id) const;
     countdown::app::Solver& solver_;
+};
+
+// countdown::app::ShareService with a device that records what it is given.
+class ShareServiceTest : public QObject {
+    Q_OBJECT
+
+private slots:
+    void handsTextAndImageToTheDevice();
+    void saysWhetherItUsesAShareSheet();
+    void imagePathIsAPngInTheTemporaryFolder();
+    void worksWithNoDevice();
 };

@@ -49,6 +49,13 @@ precedence = "override"
 SPDX-FileCopyrightText = "None claimed; dedicated to the public domain by the maintainer of enz/german-wordlist (https://github.com/enz/german-wordlist)"
 SPDX-License-Identifier = "CC0-1.0"
 
+# The Arabic list is generated from the Ayaspell Arabic dictionary by tools/build_word_list_ar.py.
+[[annotations]]
+path = ["apps/countdownsolver/resources/dictionary/words_ar.txt", "apps/countdownsolver/resources/dictionary/words_ar.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2006-2008 Mohamed Kebdani and contributors (Ayaspell, http://ayaspell.sourceforge.net/)"
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
 # The Spanish list is generated from RLA-ES by tools/build_word_list_es.py.
 [[annotations]]
 path = ["apps/countdownsolver/resources/dictionary/words_es.txt", "apps/countdownsolver/resources/dictionary/words_es.json"]

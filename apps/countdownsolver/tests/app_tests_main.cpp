@@ -79,6 +79,10 @@ int main(int argc, char* argv[]) {
         status |= QTest::qExec(&test, argc, argv);
     }
     {
+        ShareServiceTest test;
+        status |= QTest::qExec(&test, argc, argv);
+    }
+    {
         GameBackendTest test(solver);
         status |= QTest::qExec(&test, argc, argv);
     }
