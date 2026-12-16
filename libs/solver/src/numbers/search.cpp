@@ -339,7 +339,9 @@ private:
             return;
         }
         ExpressionKey key{chain.operands, chain.kind};
-        std::ranges::sort(std::span(key.operands).first(chain.count));
+        // The count is at most kMaxTiles; min() tells GCC 16, whose -Warray-bounds
+        // would otherwise flag the inlined sort as running past the array.
+        std::ranges::sort(std::span(key.operands).first(std::min(chain.count, kMaxTiles)));
         if (!seen_.insert(key).second) {
             return;
         }
@@ -370,7 +372,9 @@ void write_steps(const Enumerator& enumerator, std::uint32_t index, std::vector<
         return;
     }
     std::array<std::uint32_t, kMaxTiles> ordered = expression.operands;
-    const auto operands = std::span(ordered).first(expression.operand_count);
+    // operand_count is at most kMaxTiles; min() tells GCC 16's -Warray-bounds so.
+    const auto operands =
+        std::span(ordered).first(std::min<std::size_t>(expression.operand_count, kMaxTiles));
     std::ranges::sort(operands, [&](std::uint32_t a, std::uint32_t b) {
         if ((a & 1U) != (b & 1U)) {
             return (a & 1U) < (b & 1U);
