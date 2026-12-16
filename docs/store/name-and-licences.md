@@ -29,7 +29,8 @@ to answer; a rename of the store name and the display name is a metadata change 
 "Conundrum", which is the programme's name for its final round. "Conundrum" is an ordinary English word, so the risk is small,
 but the specification and the product disagree. Recommendation: rename the round in the app and in the listings to a plain term
 ("Nine-letter puzzle" is what the listing text above says), or keep the word and amend the specification. The listing text on
-these pages avoids it, and so does the keyword list. **Owner decides**; package G changes the app if it wants the rename.
+these pages avoids it, and so does the keyword list. **Decided 2026-12-16:** the owner keeps the name "Conundrum" in the app,
+and the specification allows it. The listings and screenshots may use it.
 
 ## Word lists and other bundled material
 

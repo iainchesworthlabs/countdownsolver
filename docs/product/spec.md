@@ -379,7 +379,8 @@ These must never appear in the app, its assets, its store listings or its web pa
 - the programme's logo, lettering, set, colours as a scheme, or any image from it
 - its clock face, or anything drawn to resemble it
 - its theme or clock music, or sounds made to resemble them
-- the names, likenesses or voices of its presenters or contestants, or the names of its segments
+- the names, likenesses or voices of its presenters or contestants, or the names of its segments (one exception: the third round is called "Conundrum", an ordinary English word, which the
+  owner decided to keep on 2026-12-16)
 - "official", "as seen on TV", or any wording that suggests a connection
 - the broadcaster's or producers' names, except in the statement above
 
