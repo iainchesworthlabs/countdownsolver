@@ -278,9 +278,28 @@ qt_add_resources(countdownsolver_core "sounds"
 # dialog shows it.
 set_source_files_properties("${PROJECT_SOURCE_DIR}/LICENSES/LicenseRef-SCOWL.txt"
     PROPERTIES QT_RESOURCE_ALIAS "word-list.txt")
+# The texts of the licences that apply to the app itself, to Qt and to the typefaces are bundled
+# the same way, so that the licences dialog can show them (Solver::licenceText).
+# Qt's licence text is bundled from resources/licences, where REUSE.toml puts it under the LGPL:
+# the copy in LICENSES is only used by that tag, and the REUSE check wants a file under each text.
+set_source_files_properties("${PROJECT_SOURCE_DIR}/LICENSES/GPL-3.0-or-later.txt"
+    PROPERTIES QT_RESOURCE_ALIAS "GPL-3.0-or-later.txt")
+set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/resources/licences/LGPL-3.0-only.txt"
+    PROPERTIES QT_RESOURCE_ALIAS "LGPL-3.0-only.txt")
+foreach(font IN ITEMS Barlow BarlowCondensed Cairo NotoSansHebrew)
+    set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts/${font}-OFL.txt"
+        PROPERTIES QT_RESOURCE_ALIAS "${font}-OFL.txt")
+endforeach()
 qt_add_resources(countdownsolver_core "licences"
     PREFIX "/licences"
-    FILES "${PROJECT_SOURCE_DIR}/LICENSES/LicenseRef-SCOWL.txt")
+    FILES
+        "${PROJECT_SOURCE_DIR}/LICENSES/LicenseRef-SCOWL.txt"
+        "${PROJECT_SOURCE_DIR}/LICENSES/GPL-3.0-or-later.txt"
+        "${CMAKE_CURRENT_SOURCE_DIR}/resources/licences/LGPL-3.0-only.txt"
+        "${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts/Barlow-OFL.txt"
+        "${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts/BarlowCondensed-OFL.txt"
+        "${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts/Cairo-OFL.txt"
+        "${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts/NotoSansHebrew-OFL.txt")
 
 # ---------------------------------------------------------------------------
 # countdownsolver_qml - the "Countdown" QML module (Main shell, Theme/AppState

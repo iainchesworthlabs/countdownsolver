@@ -69,7 +69,7 @@ The web build uses Qt under GPL-3.0 (`web/notices.txt`) and links the source, wh
 
 ## What the app must add for review
 
-For package G (changes to the app, not made here). Each is a requirement from a store rule or a licence.
+Each is a requirement from a store rule or a licence. Items 1 to 7 are in the app from 2026-12-17: the statement and the links are in Settings, About, and the licence texts, copyrights and source links are in Third-party licences. The Qt entry cites the LGPL-3.0 text and links to the source of the Qt release in use, which is what a dynamically linked build needs; the owner has settled the Qt licence for iOS (see the [release checklist](../release-checklist.md)), so check that this wording matches it before a first iOS submission.
 
 | # | Requirement | Where it comes from |
 |---|---|---|

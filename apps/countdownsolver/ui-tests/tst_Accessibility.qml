@@ -167,7 +167,7 @@ TestCase {
 
     function test_settingsControlsHaveTheRightRolesAndNames() {
         const page = open(settingsComponent)
-        const stops = tabStops(17)
+        const stops = tabStops(19)
 
         compare(names(stops), ["Light", "Dark", "System",
                                "Reduce motion",
@@ -178,6 +178,7 @@ TestCase {
                                "3+", "4+", "5+",
                                "Flag when no exact answer",
                                "Max words shown",
+                               "Privacy policy ↗", "Support ↗",
                                "View on GitHub ↗", "Third-party licences"])
         compare(stops.map(function (s) { return s.role }),
                 ["RadioButton", "RadioButton", "RadioButton",
@@ -189,7 +190,7 @@ TestCase {
                  "RadioButton", "RadioButton", "RadioButton",
                  "CheckBox",
                  "Slider",
-                 "Link", "Link"])
+                 "Link", "Link", "Link", "Link"])
     }
 
     function test_segmentedControlsAreNamedGroupsWithOneChecked() {
@@ -301,7 +302,7 @@ TestCase {
         const dialog = page.licensesDialog
 
         // Reach "Third-party licences" (the last stop) and open it with Enter.
-        tabStops(17)
+        tabStops(19)
         keyClick(Qt.Key_Return)
         tryVerify(function () { return dialog.visible }, 2000)
 
@@ -309,11 +310,11 @@ TestCase {
         // the way out), then the licence links top to bottom.
         const stops = tabStops(6)
         compare(names(stops), ["Close",
+                               "GNU General Public License, version 3 or later ↗",
+                               "Source code ↗",
+                               "Show licence text",
                                "GNU Lesser General Public License v3.0 ↗",
-                               "SIL Open Font License, Version 1.1 ↗",
-                               "SIL Open Font License, Version 1.1 ↗",
-                               "SIL Open Font License, Version 1.1 ↗",
-                               "SIL Open Font License, Version 1.1 ↗"])
+                               "Source code ↗"])
         compare(stops.map(function (s) { return s.role }),
                 ["Button", "Link", "Link", "Link", "Link", "Link"])
 
@@ -326,7 +327,7 @@ TestCase {
     function test_licenceTextScrollsFromTheKeyboard() {
         const page = open(settingsComponent)
         const dialog = page.licensesDialog
-        tabStops(17)
+        tabStops(19)
         keyClick(Qt.Key_Return)
         tryVerify(function () { return dialog.opened }, 2000)
 
@@ -340,7 +341,7 @@ TestCase {
         // The next Tab goes into the text itself, with the ring around it.
         keyClick(Qt.Key_Tab)
         const box = focusedItem()
-        compare(a11y.info(box).name, "SCOWL licence text")
+        compare(a11y.info(box).name, "Countdown Solver licence text")
         verify(ringOf(box).visible)
         const list = dialog.contentItem
         const ring = ringOf(box).mapToItem(list, 0, 0)
@@ -442,7 +443,7 @@ TestCase {
 
     function test_licencesLinkOpensDialogFromKeyboard() {
         const page = open(settingsComponent)
-        tabStops(17)
+        tabStops(19)
         compare(a11y.info(focusedItem()).name, "Third-party licences")
         keyClick(Qt.Key_Space)
         tryVerify(function () { return page.licensesDialog.visible }, 2000)
@@ -566,7 +567,7 @@ TestCase {
         verify(flick !== undefined)
         compare(flick.contentY, 0)
 
-        tabStops(17)        // ...to the last control on the page
+        tabStops(19)        // ...to the last control on the page
         compare(a11y.info(focusedItem()).name, "Third-party licences")
         verify(flick.contentY > 0)
 
@@ -576,7 +577,7 @@ TestCase {
         verify(topLeft.y + ring.height <= flick.height + 0.01)
 
         // And back up again with Shift+Tab, the page following focus.
-        for (let i = 0; i < 16; ++i) keyClick(Qt.Key_Backtab, Qt.ShiftModifier)
+        for (let i = 0; i < 18; ++i) keyClick(Qt.Key_Backtab, Qt.ShiftModifier)
         compare(a11y.info(focusedItem()).name, "Light")
         const top = ringOf(focusedItem()).mapToItem(flick, 0, 0)
         verify(top.y >= -0.01)

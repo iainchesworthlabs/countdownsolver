@@ -20,6 +20,8 @@ Item {
     // Where "View on GitHub" goes: the repository's home since it moved to the
     // iainchesworthlabs organisation.
     readonly property url repositoryUrl: "https://github.com/iainchesworthlabs/countdownsolver"
+    readonly property url privacyUrl: "https://iainchesworthlabs.com/countdownsolver/privacy/"
+    readonly property url supportUrl: "https://iainchesworthlabs.com/countdownsolver/support/"
 
     // Popup/Dialog isn't a QQuickItem, so it never shows up in another
     // Item's `children` list - TestCase.findChild (a `.children` walk) can't
@@ -734,6 +736,14 @@ Item {
                             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                         }
                     }
+                    // The statement the specification and the store listings carry as well.
+                    Text {
+                        objectName: "unofficialStatement"
+                        Layout.fillWidth: true
+                        text: qsTr("Countdown Solver is an unofficial app. It is not affiliated with or endorsed by the television programme Countdown, its broadcaster or its producers.")
+                        color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall
+                        wrapMode: Text.WordWrap
+                    }
                     // Word count/version/dirty badge - the sidebar footer
                     // (Main.qml) that shows this on desktop/tablet-landscape
                     // has no home in a bottom-tab shell, so mobile form
@@ -779,6 +789,20 @@ Item {
                         Layout.topMargin: 4
                         implicitHeight: Theme.outline
                         color: Theme.ghost
+                    }
+                    LinkButton {
+                        id: privacyLink
+                        objectName: "privacyLink"
+                        Layout.preferredHeight: 32
+                        text: qsTr("Privacy policy ↗")
+                        onClicked: Qt.openUrlExternally(root.privacyUrl)
+                    }
+                    LinkButton {
+                        id: supportLink
+                        objectName: "supportLink"
+                        Layout.preferredHeight: 32
+                        text: qsTr("Support ↗")
+                        onClicked: Qt.openUrlExternally(root.supportUrl)
                     }
                     LinkButton {
                         id: repoLink

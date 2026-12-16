@@ -528,6 +528,20 @@ QString Solver::wordListNotice() const {
     return QString::fromUtf8(file.readAll());
 }
 
+QString Solver::licenceText(const QString& fileName) const {
+    // A file name, never a path: only what the licences resource holds can be read.
+    if (fileName.isEmpty() || fileName.contains(u'/') || fileName.contains(u'\\')) {
+        return {};
+    }
+    QFile file(QStringLiteral(":/licences/") + fileName);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        qCCritical(lcDictionary) << "failed to open the licence resource" << fileName
+                                 << file.errorString();
+        return {};
+    }
+    return QString::fromUtf8(file.readAll());
+}
+
 QVariantMap Solver::readWordListLicence(const QString& path) {
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly)) {
