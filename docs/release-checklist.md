@@ -20,8 +20,9 @@ them, so re-read the **verify** lines on [Apple](store/app-store.md) and [Google
 - [ ] **[agent]** Privacy manifest, export-compliance key, Android target level and 16 KB alignment in the packaging files, and
   the upload steps in `release.yml` (each off until its variable is set): see [releasing](releasing.md).
 - [ ] **[owner]** Settle the decisions in [name and licences](store/name-and-licences.md): sole authorship of the code; Qt licence
-  for the iOS build; the provenance of the non-English word lists; the wording of the "unofficial" statement; whether the third
-  round keeps the name "Conundrum"; and the register search for COUNTDOWN.
+  for the iOS build; the provenance of the non-English word lists; the wording of the "unofficial" statement; and the register
+  search for COUNTDOWN. Decided 2026-12-16: the "unofficial" wording in the specification stands, the Qt licence for iOS is
+  settled, and the third round keeps the name "Conundrum".
 - [ ] **[agent]** The app changes in [what the app must add](store/name-and-licences.md#what-the-app-must-add-for-review)
   (package G): the statement, the privacy and support links and the licence screen.
 - [ ] **[agent]** The icon, screenshots, feature graphic and preview video in the sizes the listing pages give (package H).
