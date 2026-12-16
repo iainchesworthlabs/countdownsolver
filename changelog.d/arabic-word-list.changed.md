@@ -1,0 +1,1 @@
+**New Arabic word list.** The Arabic Letters and Conundrum rounds use a list built from Ayaspell, the Arabic spelling dictionary: about 352,000 words, up from 345. It is a spelling checker's list, so it holds many rare verb and noun forms, and its licence is shown under Settings, Third-party licences.
