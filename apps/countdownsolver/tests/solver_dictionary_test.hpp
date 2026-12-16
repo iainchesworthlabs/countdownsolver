@@ -16,6 +16,7 @@ private slots:
     void dictionaryWordCount_matchesActiveDictionary();
     void englishList_loadsEveryWord();
     void wordListLicence_readsAnEntryAndRejectsBadFiles();
+    void licenceText_readsABundledLicenceAndNothingElse();
     void fullDictionary_defaultInvariant();
 #ifdef Q_OS_LINUX
     void fullDictionary_foundOnDisk();

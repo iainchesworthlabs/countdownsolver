@@ -98,6 +98,9 @@ public:
     Q_INVOKABLE QString qtVersion() const;
     // The bundled English word list's licence text, for the third-party licences display.
     Q_INVOKABLE QString wordListNotice() const;
+    // The text of a licence bundled for the third-party licences display, by its file name in the
+    // `:/licences` resource ("GPL-3.0-or-later.txt"). Empty if there is no such file.
+    Q_INVOKABLE QString licenceText(const QString& fileName) const;
     // The licence entries of the bundled non-English word lists, one map each (name, version,
     // summary, copyright, licenseName, licenseUrl, notice), read from the
     // `words_<code>.json` file that tools/build_word_list_<code>.py writes beside each list.

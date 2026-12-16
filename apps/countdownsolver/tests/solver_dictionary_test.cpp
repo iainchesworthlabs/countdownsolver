@@ -6,6 +6,7 @@
 
 #include <QFile>
 #include <QIODevice>
+#include <QRegularExpression>
 #include <QSet>
 #include <QTemporaryDir>
 #include <QTest>
@@ -72,11 +73,33 @@ void DictionaryTest::wordListLicence_readsAnEntryAndRejectsBadFiles() {
     Solver solver;
     for (const QVariant& each : solver.wordListLicences()) {
         const QVariantMap licence = each.toMap();
-        for (const char* key : {"name", "version", "summary", "copyright", "licenseName",
-                                "licenseUrl", "notice"}) {
+        for (const char* key :
+             {"name", "version", "summary", "copyright", "licenseName", "licenseUrl", "notice"}) {
             QVERIFY2(!licence.value(QLatin1String(key)).toString().isEmpty(), key);
         }
     }
+}
+
+void DictionaryTest::licenceText_readsABundledLicenceAndNothingElse() {
+    Solver solver;
+
+    // Each text the licences dialog shows is in the resource, and is the licence it names.
+    QVERIFY(solver.licenceText(QStringLiteral("GPL-3.0-or-later.txt"))
+                .contains(QStringLiteral("GNU GENERAL PUBLIC LICENSE")));
+    QVERIFY(solver.licenceText(QStringLiteral("LGPL-3.0-only.txt"))
+                .contains(QStringLiteral("GNU LESSER GENERAL PUBLIC LICENSE")));
+    for (const char* font : {"Barlow", "BarlowCondensed", "Cairo", "NotoSansHebrew"}) {
+        const QString text =
+            solver.licenceText(QStringLiteral("%1-OFL.txt").arg(QLatin1String(font)));
+        QVERIFY2(text.contains(QStringLiteral("SIL OPEN FONT LICENSE Version 1.1")), font);
+    }
+
+    // A name that is not in the resource, or that is a path, gives nothing.
+    QTest::ignoreMessage(QtCriticalMsg, QRegularExpression(QStringLiteral("failed to open")));
+    QVERIFY(solver.licenceText(QStringLiteral("no-such-licence.txt")).isEmpty());
+    QVERIFY(solver.licenceText(QString()).isEmpty());
+    QVERIFY(solver.licenceText(QStringLiteral("../words_en.txt")).isEmpty());
+    QVERIFY(solver.licenceText(QStringLiteral("..\\words_en.txt")).isEmpty());
 }
 
 void DictionaryTest::fullDictionary_defaultInvariant() {
