@@ -251,7 +251,12 @@ runs on pull requests, merge-queue entries and pushes to `develop` and `main`.
   skips the build jobs; a path the file does not list builds everything. It also
   checks that the vendored `cmake/icl/` matches the pinned infra commit.
 - The build jobs (`build-and-test`, `android-build`, `ios-build`, `coverage`) run
-  when the plan asks for them, and not on a draft pull request.
+  when the plan asks for them, and not on a draft pull request. `build-and-test`
+  includes `Linux (GCC 16, release, library)`, which builds only the solver
+  library and its tests (no Qt) with `linux-gcc-release`. The other Linux legs
+  build unoptimised, and warnings such as `-Warray-bounds` appear only once the
+  optimiser runs, so this leg is what catches a GCC 16 release-build break (the
+  one fixed in #227 compiled everywhere else) before a release job does.
 - `Translations complete` and `Toolchain pins` always run.
 - `CI Status` aggregates all of these. A failed or cancelled job fails it, and so
   does a skipped job that the plan asked for.

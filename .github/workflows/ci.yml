@@ -94,6 +94,14 @@ jobs:
             os: ubuntu-26.04
             preset: linux-gcc-debug
             cxx: g++-16
+          # Optimised GCC 16 build of the solver library and its tests, without the Qt
+          # app. -Warray-bounds and the other warnings that need the optimiser only
+          # fire at -O2 and above, which the Debug legs never reach (docs/ci.md).
+          - name: Linux (GCC 16, release, library)
+            os: ubuntu-26.04
+            preset: linux-gcc-release
+            cxx: g++-16
+            app: "off"
           - name: Linux (Clang 23)
             os: ubuntu-26.04
             preset: linux-clang-debug
@@ -149,6 +157,7 @@ jobs:
       # Qt from source. Sets QT_ROOT_DIR for find_package(Qt6). The version and
       # the Windows aqtinstall source come from .github/toolchain-versions.json.
       - name: Install Qt (prebuilt)
+        if: matrix.app != 'off'
         uses: iainchesworthlabs/icl-common-infra/actions/setup-qt@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
 
       # Builds the library, tests AND the Qt app (COUNTDOWN_BUILD_APP defaults
@@ -167,11 +176,13 @@ jobs:
           CMAKE_PRESET: ${{ matrix.preset }}
           EXTRA_CXX_COMPILER: ${{ matrix.cxx && format('-DCMAKE_CXX_COMPILER={0}', matrix.cxx) || '' }}
           EXTRA_CXX_FLAGS: ${{ matrix.cxxflags && format('-DCMAKE_CXX_FLAGS={0}', matrix.cxxflags) || '' }}
+          EXTRA_APP: ${{ matrix.app == 'off' && '-DCOUNTDOWN_BUILD_APP=OFF' || '' }}
         run: >
           cmake --preset "$CMAKE_PRESET"
           -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
           $EXTRA_CXX_COMPILER
           $EXTRA_CXX_FLAGS
+          $EXTRA_APP
 
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }}
