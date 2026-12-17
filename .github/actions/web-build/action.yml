@@ -21,11 +21,11 @@ runs:
         PY
 
     - name: Set up CMake
-      uses: iainchesworthlabs/icl-common-infra/actions/setup-cmake@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
+      uses: iainchesworthlabs/icl-common-infra/actions/setup-cmake@2a5d8f888875ec2e09b32ccf6effc107be88160b # v0.1.44
 
     # Qt runs its own tools (moc, rcc, qmlcachegen, lrelease) from a desktop kit while it builds for the browser.
     - name: Set up Qt (desktop kit)
-      uses: iainchesworthlabs/icl-common-infra/actions/setup-qt@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
+      uses: iainchesworthlabs/icl-common-infra/actions/setup-qt@2a5d8f888875ec2e09b32ccf6effc107be88160b # v0.1.44
 
     # Each setup-qt run sets QT_ROOT_DIR, so each path is kept as a step output.
     - name: Remember the desktop kit
@@ -34,7 +34,7 @@ runs:
       run: echo "root=$QT_ROOT_DIR" >> "$GITHUB_OUTPUT"
 
     - name: Set up Qt (WebAssembly kit, single-threaded)
-      uses: iainchesworthlabs/icl-common-infra/actions/setup-qt@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
+      uses: iainchesworthlabs/icl-common-infra/actions/setup-qt@2a5d8f888875ec2e09b32ccf6effc107be88160b # v0.1.44
       with:
         host: all_os
         target: wasm
@@ -46,7 +46,7 @@ runs:
       run: echo "root=$QT_ROOT_DIR" >> "$GITHUB_OUTPUT"
 
     - name: Install Emscripten
-      uses: iainchesworthlabs/icl-common-infra/actions/setup-emscripten@62629d3758e8fb846f6e1d32796d98795d010ebf # v0.1.42
+      uses: iainchesworthlabs/icl-common-infra/actions/setup-emscripten@2a5d8f888875ec2e09b32ccf6effc107be88160b # v0.1.44
       with:
         emsdk-version: ${{ steps.pins.outputs.emscripten }}
         emsdk-repo-commit: ${{ steps.pins.outputs.emsdk_commit }}
