@@ -24,17 +24,37 @@ Dialog {
     width: Math.min(560, (parent ? parent.width : 560) - 80)
     height: Math.min(460, (parent ? parent.height : 460) - 80)
 
+    // Where the source of the Qt release in use is kept: .../qt/6.12/6.12.0/single/
+    readonly property string qtSourceUrl: "https://download.qt.io/official_releases/qt/"
+        + solver.qtVersion().split(".").slice(0, 2).join(".") + "/" + solver.qtVersion() + "/single/"
+
     readonly property var entries: [
+        {
+            name: "Countdown Solver",
+            version: "",
+            summary: qsTr("This app's own code and original material: the sounds, the icon, the word list builders and the translations. Its source code is at the link below."),
+            copyright: "Copyright 2026 Iain Chesworth",
+            licenseName: "GNU General Public License, version 3 or later",
+            licenseUrl: "https://www.gnu.org/licenses/gpl-3.0.html",
+            notice: solver.licenceText("GPL-3.0-or-later.txt"),
+            sourceUrl: "https://github.com/iainchesworthlabs/countdownsolver"
+        },
         {
             name: "Qt 6",
             version: solver.qtVersion(),
             summary: qsTr("Application framework and GUI toolkit (Core, Gui, Quick, QuickControls2, Concurrent)."),
+            copyright: "Copyright (C) The Qt Company Ltd. and other contributors.",
             licenseName: "GNU Lesser General Public License v3.0",
-            licenseUrl: "https://www.gnu.org/licenses/lgpl-3.0.html"
+            licenseUrl: "https://www.gnu.org/licenses/lgpl-3.0.html",
+            notice: solver.licenceText("LGPL-3.0-only.txt"),
+            sourceNote: qsTr("The source code of the Qt libraries in this app is at the link below. The third-party components that Qt includes have their own licences, which Qt lists on its website."),
+            sourceUrl: root.qtSourceUrl
         },
         {
             name: "Barlow",
             version: "",
+            copyright: "Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)",
+            notice: solver.licenceText("Barlow-OFL.txt"),
             summary: qsTr("Bundled font used for the app's text in Latin script."),
             licenseName: "SIL Open Font License, Version 1.1",
             licenseUrl: "https://scripts.sil.org/OFL"
@@ -42,6 +62,8 @@ Dialog {
         {
             name: "Barlow Condensed",
             version: "",
+            copyright: "Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)",
+            notice: solver.licenceText("BarlowCondensed-OFL.txt"),
             summary: qsTr("Bundled font used for headings, numbers and tiles."),
             licenseName: "SIL Open Font License, Version 1.1",
             licenseUrl: "https://scripts.sil.org/OFL"
@@ -49,6 +71,8 @@ Dialog {
         {
             name: "Cairo",
             version: "",
+            copyright: "Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)",
+            notice: solver.licenceText("Cairo-OFL.txt"),
             summary: qsTr("Bundled font providing Arabic script coverage for the Arabic display language."),
             licenseName: "SIL Open Font License, Version 1.1",
             licenseUrl: "https://scripts.sil.org/OFL"
@@ -56,6 +80,8 @@ Dialog {
         {
             name: "Noto Sans Hebrew",
             version: "",
+            copyright: "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/hebrew)",
+            notice: solver.licenceText("NotoSansHebrew-OFL.txt"),
             summary: qsTr("Bundled font providing Hebrew script coverage for the Hebrew and Yiddish display languages."),
             licenseName: "SIL Open Font License, Version 1.1",
             licenseUrl: "https://scripts.sil.org/OFL"
@@ -143,6 +169,18 @@ Dialog {
                     LinkButton {
                         text: modelData.licenseName + " ↗"
                         onClicked: Qt.openUrlExternally(modelData.licenseUrl)
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        visible: !!modelData.sourceNote
+                        text: modelData.sourceNote || ""
+                        color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13
+                        wrapMode: Text.WordWrap
+                    }
+                    LinkButton {
+                        visible: !!modelData.sourceUrl
+                        text: qsTr("Source code ↗")
+                        onClicked: Qt.openUrlExternally(modelData.sourceUrl)
                     }
                     LinkButton {
                         visible: !!modelData.notice

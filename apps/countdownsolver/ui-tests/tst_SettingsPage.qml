@@ -157,6 +157,57 @@ TestCase {
         compare(sw.checked, true)
     }
 
+    // The store rules want the unofficial statement and the privacy and support pages in the app.
+    function test_aboutCarriesTheUnofficialStatementAndTheLinks() {
+        const page = createTemporaryObject(pageComponent, testCase)
+        verify(page !== null)
+
+        const statement = findChild(page, "unofficialStatement")
+        verify(statement !== null)
+        compare(statement.text, "Countdown Solver is an unofficial app. It is not affiliated with or endorsed by the television programme Countdown, its broadcaster or its producers.")
+
+        const privacy = findChild(page, "privacyLink")
+        verify(privacy !== null)
+        compare(page.privacyUrl.toString(), "https://iainchesworthlabs.com/countdownsolver/privacy/")
+        compare(a11y.info(privacy).role, "Link")
+        const support = findChild(page, "supportLink")
+        verify(support !== null)
+        compare(page.supportUrl.toString(), "https://iainchesworthlabs.com/countdownsolver/support/")
+        compare(a11y.info(support).role, "Link")
+    }
+
+    // The Open Font Licence asks for each typeface's copyright and licence to travel with it.
+    function test_licensesDialogCarriesTheFontNotices() {
+        const page = createTemporaryObject(pageComponent, testCase)
+        verify(page !== null)
+
+        for (const name of ["Barlow", "Barlow Condensed", "Cairo", "Noto Sans Hebrew"]) {
+            const entry = page.licensesDialog.entries.filter(function (e) { return e.name === name })[0]
+            verify(entry !== undefined, name)
+            verify(entry.copyright.indexOf("Copyright") === 0, name)
+            verify(entry.notice.indexOf("SIL OPEN FONT LICENSE Version 1.1") >= 0, name)
+        }
+    }
+
+    // The app's own licence, and Qt's with its copyright and where its source is.
+    function test_licensesDialogCarriesTheAppAndQtNotices() {
+        const page = createTemporaryObject(pageComponent, testCase)
+        verify(page !== null)
+
+        const own = page.licensesDialog.entries.filter(function (e) { return e.name === "Countdown Solver" })[0]
+        verify(own !== undefined)
+        verify(own.copyright.indexOf("Iain Chesworth") >= 0)
+        verify(own.notice.indexOf("GNU GENERAL PUBLIC LICENSE") >= 0)
+        verify(own.sourceUrl.indexOf("https://github.com/iainchesworthlabs/countdownsolver") === 0)
+
+        const qt = page.licensesDialog.entries.filter(function (e) { return e.name === "Qt 6" })[0]
+        verify(qt !== undefined)
+        verify(qt.copyright.indexOf("The Qt Company") >= 0)
+        verify(qt.notice.indexOf("GNU LESSER GENERAL PUBLIC LICENSE") >= 0)
+        verify(qt.sourceUrl.indexOf("https://download.qt.io/official_releases/qt/6.") === 0)
+        verify(qt.sourceNote.length > 0)
+    }
+
     // The English word list's licences ask for their text to travel with the app.
     function test_licensesDialogCarriesTheWordListNotice() {
         const page = createTemporaryObject(pageComponent, testCase)
@@ -256,8 +307,9 @@ TestCase {
         // confirms the QML<->Solver wiring works, not just that the array
         // literal itself is non-empty.
         verify(dialog.entries.length > 0)
-        compare(dialog.entries[0].name, "Qt 6")
-        verify(dialog.entries[0].version.length > 0)
+        const qt = dialog.entries.filter(function (e) { return e.name === "Qt 6" })[0]
+        verify(qt !== undefined)
+        verify(qt.version.length > 0)
 
         dialog.open()
         compare(dialog.visible, true)

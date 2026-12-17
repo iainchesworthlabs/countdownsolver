@@ -202,73 +202,73 @@
 <context>
     <name>ConundrumPage</name>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="112"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="110"/>
         <source>Scrambled %1</source>
         <translation>%1 مبعثرة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="144"/>
-        <location filename="../qml/pages/ConundrumPage.qml" line="144"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="142"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="142"/>
         <source>Random conundrum</source>
         <translation>لغز عشوائي</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="148"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="146"/>
         <source>Backspace</source>
         <translation>حذف للخلف</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="152"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="150"/>
         <source>Clear</source>
         <translation>مسح</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="162"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="160"/>
         <source>Solve</source>
         <translation>حل</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="213"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="211"/>
         <source>The answer is %1</source>
         <translation>الإجابة هي %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="234"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="232"/>
         <source>Scrambled letters</source>
         <translation>أحرف مبعثرة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="272"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="270"/>
         <source>Hide the answer</source>
         <translation>أخفِ الإجابة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="272"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="270"/>
         <source>Show the answer</source>
         <translation>أظهر الإجابة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="293"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="291"/>
         <source>Solution</source>
         <translation>الحل</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="323"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="321"/>
         <source>Also valid: %1</source>
         <translation>صالحة أيضًا: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="344"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="342"/>
         <source>Enter all %1 letters, then press Solve.</source>
         <translation>أدخل الأحرف الـ%1 كاملة، ثم اضغط حل.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="346"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="344"/>
         <source>Press Solve to reveal the solution.</source>
         <translation>اضغط حل لإظهار الإجابة.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConundrumPage.qml" line="347"/>
+        <location filename="../qml/pages/ConundrumPage.qml" line="345"/>
         <source>No single word in the list uses these letters.</source>
         <translation>لا توجد كلمة واحدة في القائمة تستخدم هذه الأحرف.</translation>
     </message>
@@ -1697,62 +1697,77 @@
 <context>
     <name>LicensesDialog</name>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="31"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="35"/>
+        <source>This app&apos;s own code and original material: the sounds, the icon, the word list builders and the translations. Its source code is at the link below.</source>
+        <translation>الشيفرة الخاصة بهذا التطبيق ومواده الأصلية: الأصوات والأيقونة وأدوات إنشاء قوائم الكلمات والترجمات. شيفرته المصدرية متاحة عبر الرابط أدناه.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="45"/>
         <source>Application framework and GUI toolkit (Core, Gui, Quick, QuickControls2, Concurrent).</source>
         <translation>إطار عمل للتطبيقات وحزمة أدوات للواجهة الرسومية (Core، Gui، Quick، QuickControls2، Concurrent).</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="38"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="50"/>
+        <source>The source code of the Qt libraries in this app is at the link below. The third-party components that Qt includes have their own licences, which Qt lists on its website.</source>
+        <translation>الشيفرة المصدرية لمكتبات Qt المستخدمة في هذا التطبيق متاحة عبر الرابط أدناه. للمكوّنات الخارجية التي تتضمنها Qt تراخيصها الخاصة، وتعرضها Qt على موقعها.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="58"/>
         <source>Bundled font used for the app&apos;s text in Latin script.</source>
         <translation>خط مضمّن يُستخدم لنص التطبيق بالحروف اللاتينية.</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="45"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="67"/>
         <source>Bundled font used for headings, numbers and tiles.</source>
         <translation>خط مضمّن يُستخدم للعناوين والأرقام والبطاقات.</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="52"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="76"/>
         <source>Bundled font providing Arabic script coverage for the Arabic display language.</source>
         <translation>خط مضمّن يوفّر دعم الكتابة العربية للغة العرض العربية.</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="59"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="85"/>
         <source>Bundled font providing Hebrew script coverage for the Hebrew and Yiddish display languages.</source>
         <translation>خط مضمّن يوفّر دعم الكتابة العبرية للغتي العرض العبرية واليديشية.</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="66"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="92"/>
         <source>The English word list, including words from the UK Advanced Cryptics Dictionary.</source>
         <translation>قائمة الكلمات الإنجليزية، وتتضمن كلمات من UK Advanced Cryptics Dictionary.</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="88"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="114"/>
         <source>Third-party licences</source>
         <translation>تراخيص الجهات الخارجية</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="89"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="115"/>
         <source>Libraries, fonts and data bundled with Countdown Solver.</source>
         <translation>المكتبات والخطوط والبيانات المضمّنة في Countdown Solver.</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="149"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="182"/>
+        <source>Source code ↗</source>
+        <translation>الشيفرة المصدرية ↗</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LicensesDialog.qml" line="187"/>
         <source>Hide licence text</source>
         <translation>إخفاء نص الترخيص</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="149"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="187"/>
         <source>Show licence text</source>
         <translation>عرض نص الترخيص</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="165"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="203"/>
         <source>%1 licence text</source>
         <translation>نص ترخيص %1</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="232"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="270"/>
         <source>Close</source>
         <translation>إغلاق</translation>
     </message>
@@ -2698,257 +2713,272 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="122"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="124"/>
         <source>Appearance</source>
         <translation>المظهر</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="137"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="139"/>
         <source>Theme</source>
         <translation>السمة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="138"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="140"/>
         <source>Applies across the whole window.</source>
         <translation>يُطبَّق على النافذة بأكملها.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="145"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="147"/>
         <source>Light</source>
         <translation>فاتح</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="145"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="147"/>
         <source>Dark</source>
         <translation>داكن</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="145"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="147"/>
         <source>System</source>
         <translation>النظام</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="162"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="164"/>
         <source>Reduce motion</source>
         <translation>تقليل الحركة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="163"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="165"/>
         <source>Turn off animations and effects.</source>
         <translation>إيقاف الرسوم المتحركة والمؤثرات.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="193"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="195"/>
         <source>Language</source>
         <translation>اللغة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="204"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="206"/>
         <source>Display language</source>
         <translation>لغة العرض</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="205"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="207"/>
         <source>Changes menus, labels and messages across the app.</source>
         <translation>يغيّر القوائم والتسميات والرسائل في جميع أنحاء التطبيق.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="373"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="375"/>
         <source>Sound and haptics</source>
         <translation>الصوت والاهتزاز</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="373"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="375"/>
         <source>Sound</source>
         <translation>الصوت</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="385"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="387"/>
         <source>Sound effects</source>
         <translation>المؤثرات الصوتية</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="388"/>
         <source>Short sounds for tiles, results and the timer.</source>
         <translation>أصوات قصيرة للبطاقات والنتائج والمؤقّت.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="423"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="425"/>
         <source>Haptics</source>
         <translation>الاهتزاز</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="424"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="426"/>
         <source>Vibrate for tiles, results and the timer.</source>
         <translation>اهتزاز مع البطاقات والنتائج والمؤقّت.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="456"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="458"/>
         <source>Game</source>
         <translation>اللعبة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="467"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="469"/>
         <source>Round length</source>
         <translation>مدة الجولة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="468"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="470"/>
         <source>For Play, Daily and Host. Longer or no clock changes nothing else.</source>
         <translation>للعب واليومي والمضيف. لا يغيّر الوقت الأطول أو بلا مؤقت أي شيء آخر.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="477"/>
         <source>30 seconds</source>
         <translation>30 ثانية</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="477"/>
         <source>60 seconds</source>
         <translation>60 ثانية</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="477"/>
         <source>No clock</source>
         <translation>بلا مؤقت</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="487"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="489"/>
         <source>Statistics and history</source>
         <translation>الإحصاءات والسجل</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="488"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="490"/>
         <source>Your rounds played, points, streaks and Daily results are kept only on this device.</source>
         <translation>جولاتك التي لعبتها ونقاطك وسلاسل أيامك ونتائج اليومي تُحفظ على هذا الجهاز فقط.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="493"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="495"/>
         <source>Reset statistics and history</source>
         <translation>إعادة ضبط الإحصاءات والسجل</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="509"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="511"/>
         <source>Solver</source>
         <translation>الحلّال</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="521"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="523"/>
         <source>Minimum word length</source>
         <translation>الحد الأدنى لطول الكلمة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="522"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="524"/>
         <source>Shortest words shown in the letters game.</source>
         <translation>أقصر الكلمات المعروضة في لعبة الأحرف.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="528"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="530"/>
         <source>3+</source>
         <translation>3+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="528"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="530"/>
         <source>4+</source>
         <translation>4+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="528"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="530"/>
         <source>5+</source>
         <translation>5+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="545"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="547"/>
         <source>Flag when no exact answer</source>
         <translation>تنبيه عند عدم وجود حل دقيق</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="546"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="548"/>
         <source>Highlight the closest result in the numbers game.</source>
         <translation>إبراز أقرب نتيجة في لعبة الأرقام.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="578"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="580"/>
         <source>Max words shown</source>
         <translation>الحد الأقصى للكلمات المعروضة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="579"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="581"/>
         <source>Cap the letters-game result list.</source>
         <translation>تحديد سقف قائمة نتائج لعبة الأحرف.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="647"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="649"/>
         <source>Dictionary</source>
         <translation>القاموس</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="654"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="656"/>
         <source>Word list</source>
         <translation>قائمة الكلمات</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="675"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="677"/>
         <source>Swap the built-in dictionary for your custom words.txt list.</source>
         <translation>استبدل القاموس المدمج بقائمة words.txt الخاصة بك.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="685"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="687"/>
         <source>Default</source>
         <translation>الافتراضي</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="685"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="687"/>
         <source>Custom</source>
         <translation>مخصص</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="710"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="712"/>
         <source>About</source>
         <translation>حول</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="749"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="743"/>
+        <source>Countdown Solver is an unofficial app. It is not affiliated with or endorsed by the television programme Countdown, its broadcaster or its producers.</source>
+        <translation>‏Countdown Solver تطبيق غير رسمي. وهو غير تابع للبرنامج التلفزيوني Countdown ولا لقناته ولا لمنتجيه، ولا يحظى بتأييدهم.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="759"/>
         <source>%1 words loaded</source>
         <translation>تم تحميل %1 كلمة</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="750"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="760"/>
         <source>Loading…</source>
         <translation>جارٍ التحميل…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="769"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="779"/>
         <source>dirty</source>
         <translation>غير مثبت</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="787"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="797"/>
+        <source>Privacy policy ↗</source>
+        <translation>سياسة الخصوصية ↗</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="804"/>
+        <source>Support ↗</source>
+        <translation>الدعم ↗</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="811"/>
         <source>View on GitHub ↗</source>
         <translation>عرض على GitHub ↗</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="794"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="818"/>
         <source>Third-party licences</source>
         <translation>تراخيص الجهات الخارجية</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="816"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="840"/>
         <source>Reset statistics and history?</source>
         <translation>هل تريد إعادة ضبط الإحصاءات والسجل؟</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="817"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="841"/>
         <source>Your statistics, streaks and Daily results will be erased. Your settings are kept. This cannot be undone.</source>
         <translation>سيتم مسح إحصاءاتك وسلاسل أيامك ونتائج اليومي. تبقى إعداداتك كما هي. لا يمكن التراجع عن هذا.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="818"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="842"/>
         <source>Cancel</source>
         <translation>إلغاء</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="824"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="848"/>
         <source>Reset</source>
         <translation>إعادة ضبط</translation>
     </message>
@@ -3180,17 +3210,17 @@
 <context>
     <name>countdown::app::Solver</name>
     <message>
-        <location filename="../solver.cpp" line="519"/>
+        <location filename="../solver.cpp" line="578"/>
         <source>A custom dictionary is available.</source>
         <translation>يتوفر قاموس مخصص.</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="522"/>
+        <location filename="../solver.cpp" line="581"/>
         <source>A words.txt file was found in the config folder, but it contained no usable words.</source>
         <translation>تم العثور على ملف words.txt في مجلد الإعدادات، لكنه لم يحتوِ على كلمات قابلة للاستخدام.</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="525"/>
+        <location filename="../solver.cpp" line="584"/>
         <source>Add a words.txt file to the config folder to enable a custom dictionary.</source>
         <translation>أضف ملف words.txt إلى مجلد الإعدادات لتفعيل قاموس مخصص.</translation>
     </message>
