@@ -274,6 +274,16 @@ which builds the site with `mkdocs build --strict`, so a broken link or navigati
 before the merge. The same workflow publishes the site when `main` moves. Both use the shared
 `docs.yml` and `docs-deploy.yml`.
 
+## The pull request footer
+
+A pull request that a cloud coding session opens gets a tool footer at the end of its body, which `Policy`
+rejects. `Strip pull request footer` (`strip-pr-footer.yml`) removes the footer when a pull request is opened,
+edited or reopened, so it does not reach the squash commit. It needs only `pull-requests: write`, and it leaves
+pull requests from forks alone.
+
+`Policy` reads the body from the event that started it, so its first run on such a pull request still fails.
+Running the job again does not help. The next push to the branch does.
+
 ## The web build
 
 `WebAssembly build` (`wasm-build.yml`) builds the [web version](web.md) when code, CMake or the pins

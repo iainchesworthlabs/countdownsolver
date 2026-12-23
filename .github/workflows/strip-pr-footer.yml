@@ -1,0 +1,68 @@
+name: Strip pull request footer
+
+# Removes the tool footer that a cloud coding session adds to the end of a pull request
+# body. The merge queue uses the body as the squash commit message, and the Policy check
+# rejects the footer there (docs/ci.md). Only the footer at the very end is removed; the
+# rest of the body stays as it is.
+#
+# The job checks out nothing and uses no actions. The body is untrusted text: the script
+# reads it from the API and never puts it in a shell command. The edit is made with the
+# Actions token, so it starts no other workflow, and this one does not start itself again.
+
+on:
+  pull_request:
+    branches: [develop]
+    types: [opened, edited, reopened]
+
+permissions: {}
+
+concurrency:
+  group: strip-pr-footer-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  strip:
+    name: Strip footer
+    # The token is read-only for a pull request from a fork, so those are left alone.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.body, '[Claude Code](https://claude.')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write # to edit the body
+    steps:
+      - name: Remove the footer from the body
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}
+        run: |
+          import json
+          import os
+          import re
+          import subprocess
+
+          # An optional rule, the credit line, and an optional session link below it.
+          FOOTER = re.compile(
+              r"(?:^|\n)[ \t]*(?:-{3,}\s*\n\s*)?"
+              r"(?:\U0001F916[ \t]*)?_?Generated\s+(?:by|with)\s+"
+              r"\[Claude Code\]\(https://claude\.(?:ai|com)/[^)\s]*\)_?"
+              r"(?:\s+https://claude\.ai/code/\S+)?\s*\Z")
+
+          def gh(*args, **kwargs):
+              return subprocess.run(["gh", "api", *args], check=True, text=True,
+                                    stdout=subprocess.PIPE, **kwargs).stdout
+
+          pull = os.environ["PULL"]
+          # The current body, because it can be newer than the one in the event.
+          body = json.loads(gh(pull))["body"] or ""
+          stripped = body
+          while (match := FOOTER.search(stripped)):
+              stripped = stripped[:match.start()].rstrip()
+
+          if stripped == body:
+              print("No footer at the end of the body.")
+          else:
+              gh("--method", "PATCH", pull, "--input", "-", input=json.dumps({"body": stripped}))
+              print("Removed the footer.")
