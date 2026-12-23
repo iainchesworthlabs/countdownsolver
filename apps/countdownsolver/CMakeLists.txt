@@ -209,6 +209,7 @@ target_link_libraries(countdownsolver_core
     PRIVATE
         ${COUNTDOWN_FEEDBACK_LIBRARIES}
         icl::warnings
+        icl::hardening
         countdown::sanitizers
         icl::coverage)
 
@@ -616,6 +617,7 @@ target_link_libraries(countdownsolver
         $<LINK_LIBRARY:WHOLE_ARCHIVE,countdownsolver_core>
         $<LINK_LIBRARY:WHOLE_ARCHIVE,countdownsolver_qml>
         icl::warnings
+        icl::hardening
         countdown::sanitizers
         icl::coverage
         Qt6::Quick

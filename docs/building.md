@@ -126,6 +126,11 @@ Debug configurations enable, via
 All of this is gated on `$<CONFIG:Debug>`, so Release builds are
 unaffected. Turn it off with `-DCOUNTDOWN_ENABLE_SANITIZERS=OFF`.
 
+All builds of the library and the app also link `icl::hardening`
+([`IclHardening.cmake`](https://github.com/iainchesworthlabs/countdownsolver/blob/develop/cmake/icl/IclHardening.cmake)):
+stack protection, control-flow protection where the processor has it, `_FORTIFY_SOURCE=3` in optimised builds, and
+read-only relocations on Linux and Android. It does not cover Qt, which is a prebuilt kit.
+
 ## Packaging
 
 `cpack` builds a redistributable package from an existing build directory.

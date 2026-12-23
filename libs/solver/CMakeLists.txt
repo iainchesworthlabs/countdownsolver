@@ -81,4 +81,4 @@ if(NOT COUNTDOWN_HAS_STOP_TOKEN)
     target_link_options(countdown_solver PUBLIC -fexperimental-library)
 endif()
 
-target_link_libraries(countdown_solver PRIVATE icl::warnings countdown::sanitizers icl::coverage)
+target_link_libraries(countdown_solver PRIVATE icl::warnings icl::hardening countdown::sanitizers icl::coverage)

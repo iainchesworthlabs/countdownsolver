@@ -67,6 +67,7 @@ list(APPEND CMAKE_MODULE_PATH
 # Lets FindQt6 honour COUNTDOWN_QT_ROOT as well as ICL_QT_ROOT.
 set(ICL_PROJECT_PREFIX COUNTDOWN)
 include(IclWarnings)
+include(IclHardening)
 include(Sanitizers)
 include(IclCoverage)
 
