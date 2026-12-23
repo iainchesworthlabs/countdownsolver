@@ -36,7 +36,7 @@ project(CountdownSolver
 # and the name the other platforms' identifiers are written to match.
 set(COUNTDOWN_APPLICATION_ID "com.iainchesworthlabs.countdownsolver")
 
-# The part of a release's version after the dash ("beta.5" for 0.3.0-beta.5),
+# The part of a release's version after the dash ("beta.1" for 1.0.0-beta.1),
 # empty for a final release. The release workflow passes it from the tag; the
 # Linux packages use it to sort a pre-release before the release.
 set(COUNTDOWN_VERSION_PRERELEASE "" CACHE STRING "Pre-release suffix of the version being packaged")
