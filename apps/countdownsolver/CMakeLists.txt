@@ -209,6 +209,7 @@ target_link_libraries(countdownsolver_core
     PRIVATE
         ${COUNTDOWN_FEEDBACK_LIBRARIES}
         icl::warnings
+        $<$<NOT:$<CONFIG:Debug>>:icl::hardening>
         countdown::sanitizers
         icl::coverage)
 
@@ -402,6 +403,9 @@ qt_add_qml_module(countdownsolver_qml
         qml/pages/ConundrumPage.qml
         qml/pages/SettingsPage.qml
         qml/gallery/ComponentGallery.qml)
+
+# The C++ that Qt generates from the QML ships as well.
+target_link_libraries(countdownsolver_qml PRIVATE $<$<NOT:$<CONFIG:Debug>>:icl::hardening>)
 
 # The window icon (taskbar/titlebar chrome at runtime, all platforms) is
 # bundled as a Qt resource so main.cpp can load it as ":/icon/app_256.png"
@@ -634,6 +638,7 @@ target_link_libraries(countdownsolver
         $<LINK_LIBRARY:WHOLE_ARCHIVE,countdownsolver_core>
         $<LINK_LIBRARY:WHOLE_ARCHIVE,countdownsolver_qml>
         icl::warnings
+        $<$<NOT:$<CONFIG:Debug>>:icl::hardening>
         countdown::sanitizers
         icl::coverage
         Qt6::Quick
