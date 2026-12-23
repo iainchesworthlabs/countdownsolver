@@ -40,7 +40,9 @@ public:
     // clock.
     [[nodiscard]] int secondsLeft() const noexcept { return seconds_left_; }
     // Seconds that remain, to a hundredth; 0 once expired and with no clock.
-    [[nodiscard]] double remaining() const noexcept { return remaining_; }
+    [[nodiscard]] double remaining() const noexcept {
+        return static_cast<double>(remaining_hundredths_) / 100.0;
+    }
     [[nodiscard]] int elapsedSeconds() const noexcept { return elapsed_seconds_; }
     [[nodiscard]] bool running() const noexcept { return running_; }
     [[nodiscard]] bool paused() const noexcept { return paused_; }
@@ -81,7 +83,7 @@ private:
     qint64 started_at_ = 0;
     qint64 paused_at_ = 0;
     int seconds_left_ = -1;
-    double remaining_ = 0;
+    qint64 remaining_hundredths_ = 0;
     int elapsed_seconds_ = 0;
     bool running_ = false;
     bool paused_ = false;

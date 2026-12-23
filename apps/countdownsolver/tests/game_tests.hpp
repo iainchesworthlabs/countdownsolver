@@ -18,6 +18,7 @@ private slots:
 
     void countsDownAndExpiresOnce();
     void secondsLeftRoundsUp();
+    void remainingIsToAHundredth();
     void warnsAtTenAndFive();
     void pauseTakesTheTimeOff();
     void noClockCountsUpAndNeverExpires();
