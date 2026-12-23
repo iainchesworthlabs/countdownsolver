@@ -36,6 +36,9 @@ loads the matching `.qm` when a language is selected.
 
 ## Updating an existing translation
 
+Write the English text in the [writing style](writing-style.md). `python3 tools/ci/check_ste.py` reads it from
+`countdown_fr.ts`, so refresh the catalogues before you run the check.
+
 1. Regenerate the `.ts` files from current source strings — this is the
    same target CI runs:
 
