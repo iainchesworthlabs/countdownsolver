@@ -336,6 +336,18 @@ jobs:
           cmake --preset android-arm64-v8a-debug
           -DCMAKE_PREFIX_PATH=$QT_ANDROID_ROOT
 
+      # Maven Central rate limits the shared runner addresses for longer than the retries below wait, so
+      # Gradle's downloads are kept. They change only with the Qt kit, whose template names the versions.
+      - name: Restore the Gradle downloads
+        id: gradle
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('.github/toolchain-versions.json') }}
+          restore-keys: gradle-${{ runner.os }}-
+
       # Gradle fetches the Android plugin from Maven Central, which now and then answers
       # HTTP 429 to a shared runner address. Try again before calling the build broken.
       - name: Build
@@ -346,6 +358,17 @@ jobs:
             sleep $((attempt * 30))
           done
           exit 1
+
+      # A cache that a pull request saves is not visible to the others, so only a push to develop saves.
+      - name: Save the Gradle downloads
+        if: github.event_name == 'push' && steps.gradle.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('.github/toolchain-versions.json') }}
 
   ios-build:
     name: iOS (device, build-only, unsigned)

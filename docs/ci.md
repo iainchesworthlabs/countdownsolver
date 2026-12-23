@@ -230,6 +230,10 @@ repositories in this family (cubeulator, ICL Forge, aqualink-automate) build
 OpenCV, ONNX Runtime and OpenSSL and use a different, content-addressed scheme
 that is also saved when a job fails; none of it is needed here.
 
+The Android job keeps Gradle's downloads (`gradle-Linux-<hash of the pins file>`),
+because Maven Central often answers HTTP 429 to the shared runners. Only a push to
+`develop` saves the entry.
+
 ## The pull request gate
 
 [`ci.yml`](https://github.com/iainchesworthlabs/countdownsolver/blob/develop/.github/workflows/ci.yml)
@@ -265,6 +269,9 @@ runs on pull requests, merge-queue entries and pushes to `develop` and `main`.
 The required checks are `CI Status` and `Scan dependency diff`, both jobs of `ci.yml`. Other
 workflows (CodeQL, OSV-Scanner, the weekly zizmor run, Scorecard) report findings and do not
 block.
+
+The merge queue waits 359 minutes for the checks of an entry, not the shared default of 180: a
+macOS job can wait two hours for a runner, and an entry that times out restarts every entry behind it.
 
 The CodeQL build runs with CMake's C++ module scan off, which the shared `codeql.yml` sets, because CodeQL skips
 every file compiled with the flags the scan adds and the run still passes. The log of the `Analyze (cpp)` job says
