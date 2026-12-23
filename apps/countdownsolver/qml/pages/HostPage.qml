@@ -309,8 +309,8 @@ Item {
         phase = "choose"
         chooserBox.kind = currentKind
         chooserBox.prompt = currentKind === "numbers"
-                            ? qsTr("%1 chooses the numbers").arg(chooserName)
-                            : qsTr("%1 chooses the letters").arg(chooserName)
+                            ? qsTr("%1 selects the numbers").arg(chooserName)
+                            : qsTr("%1 selects the letters").arg(chooserName)
         chooserBox.begin()
         say(chooserBox.prompt)
         saveGame()
@@ -1006,7 +1006,7 @@ Item {
             }
             root.pendingDeal = 0
             if (!result.ok) {
-                root.error = result.error ? result.error : qsTr("The round could not be dealt.")
+                root.error = result.error ? result.error : qsTr("The app cannot deal the round.")
                 return
             }
             root.roundDealt(result)
@@ -1280,7 +1280,7 @@ Item {
                 onClicked: root.addPlayer()
             }
             Note {
-                text: qsTr("From 2 to 8 players. They take turns, in this order, to choose the tiles.")
+                text: qsTr("From 2 to 8 players. They take turns, in this order, to select the tiles.")
                 font.pixelSize: Theme.sizeSmall
             }
 
@@ -1311,7 +1311,7 @@ Item {
                       ? qsTr("Four rounds: letters, numbers, letters and a conundrum.")
                       : root.gameKind === "full"
                         ? qsTr("Seven rounds: letters, letters, numbers, letters, letters, numbers and a conundrum.")
-                        : qsTr("%n round(s), in the order you choose.", "", root.customPlan.length)
+                        : qsTr("%n round(s), in the order you select.", "", root.customPlan.length)
             }
 
             ColumnLayout {
@@ -1702,7 +1702,7 @@ Item {
             ArcadeButton {
                 objectName: "cannotShow"
                 Layout.fillWidth: true
-                text: qsTr("Can't show it")
+                text: qsTr("Cannot show it")
                 onClicked: root.cannotShow()
             }
             Item { Layout.preferredHeight: 4 }

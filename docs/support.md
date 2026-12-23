@@ -2,12 +2,12 @@
 
 Start with the [questions and answers](faq.md) and [how to play](how-to-play.md).
 
-- Found a bug, or have an idea? Open an
+- To report a bug or give an idea, open an
   [issue on GitHub](https://github.com/iainchesworthlabs/countdownsolver/issues/new/choose).
-- Anything else, or if you prefer not to use GitHub: [support@iainchesworthlabs.com](mailto:support@iainchesworthlabs.com).
-  Say which device and system you use, the version (Settings, About) and what happened. Do not send anything private:
-  the app holds nothing that we need.
-- How your data is handled: [privacy](privacy.md). The short answer is that nothing is collected.
+- For other questions, or if you do not want to use GitHub, write to [support@iainchesworthlabs.com](mailto:support@iainchesworthlabs.com).
+  Tell us your device, your system, the version of the app (Settings, About) and what occurred. Do not send private data.
+  We do not need it.
+- The app collects no data. The [privacy](privacy.md) page gives the details.
 
-Countdown Solver is free, with no ads and no accounts, and is made by Iain Chesworth Labs. It is an unofficial app and
+Iain Chesworth Labs makes Countdown Solver. The app is free, with no ads and no accounts. It is an unofficial app and
 is not affiliated with or endorsed by the television programme Countdown, its broadcaster or its producers.

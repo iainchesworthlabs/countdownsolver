@@ -28,7 +28,7 @@ ColumnLayout {
         const shown = checkedWord.toUpperCase()
         if (check.valid) {
             return qsTr("%1 counts. It has %n letter(s).", "", check.length).arg(shown) + " "
-                   + qsTr("It would score %n point(s).", "", check.points)
+                   + qsTr("It scores %n point(s).", "", check.points)
         }
         return qsTr("%1 does not count. %2").arg(shown).arg(faultText(check.fault))
     }

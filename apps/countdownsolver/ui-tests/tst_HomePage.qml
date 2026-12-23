@@ -108,7 +108,7 @@ TestCase {
         compare(page.streak, 3)
         compare(page.dailyDone, false)
         compare(findChild(findChild(page, "dailyCard"), "modeBadge").text, "#41")
-        verify(page.dailySummary.indexOf("waiting") >= 0)
+        verify(page.dailySummary.indexOf("ready") >= 0)
         compare(findChild(page, "streakDays").text, "3")
         compare(a11y.info(findChild(page, "dailyCard")).description, page.dailySummary)
     }

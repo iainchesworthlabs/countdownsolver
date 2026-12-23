@@ -310,7 +310,7 @@ Item {
             }
 
             // The coaching.
-            SectionLabel { text: qsTr("The best that could be done") }
+            SectionLabel { text: qsTr("The best possible answer") }
             BusyIndicator {
                 objectName: "coachingBusy"
                 Layout.alignment: Qt.AlignHCenter
@@ -322,7 +322,7 @@ Item {
                 objectName: "coachingFailedText"
                 Layout.fillWidth: true
                 visible: root.coachingFailed
-                text: qsTr("The best answer could not be worked out.")
+                text: qsTr("The solver cannot find the best answer.")
                 horizontalAlignment: Text.AlignLeft
                 color: Theme.ink
                 font.family: Theme.sans
@@ -363,7 +363,7 @@ Item {
                 Text {
                     Layout.fillWidth: true
                     visible: !!root.best && root.best.steps.length === 0
-                    text: qsTr("One of the numbers is already the closest; no working is needed.")
+                    text: qsTr("One of the numbers is already the closest. No working is necessary.")
                     horizontalAlignment: Text.AlignLeft
                     color: Theme.muted
                     font.family: Theme.sans

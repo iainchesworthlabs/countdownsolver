@@ -72,7 +72,7 @@ Item {
     readonly property string dailySummary:
         dailyNumber === 0 ? qsTr("Starts on %1.").arg(firstDateText)
         : dailyDone ? qsTr("Done for today. The next set comes at midnight.")
-        : qsTr("Same tiles for everyone. Today is waiting.")
+        : qsTr("Same tiles for everyone. Today's set is ready.")
 
     // ---- the cards ----
 

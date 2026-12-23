@@ -17,7 +17,7 @@ ColumnLayout {
 
     // "letters" | "numbers"
     property string kind: "letters"
-    // "Ann chooses the letters".
+    // "Ann selects the letters".
     property string prompt: ""
     // The rack being built (see Game::rackState).
     property var rack: ({ tiles: [], size: 9, canVowel: true, canConsonant: true, complete: false, hasVowelRule: true })
@@ -81,7 +81,7 @@ ColumnLayout {
         Text {
             Layout.fillWidth: true
             text: root.rack.hasVowelRule
-                  ? qsTr("Pick vowels and consonants, one tile at a time.")
+                  ? qsTr("Select vowels and consonants, one tile at a time.")
                   : qsTr("Deal the letters.")
             color: Theme.muted
             font.family: Theme.sans

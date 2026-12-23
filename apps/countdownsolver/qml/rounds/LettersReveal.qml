@@ -122,7 +122,7 @@ Item {
                 kicker: root.word === "" ? qsTr("No word")
                       : root.isBest ? qsTr("Best possible")
                       : root.counts ? qsTr("It counts")
-                      : qsTr("Doesn't count")
+                      : qsTr("Does not count")
                 value: String(root.points)
                 unit: root.points === 1 ? qsTr("point") : qsTr("points")
                 detail: root.word === "" ? qsTr("You did not enter a word.")
@@ -182,7 +182,7 @@ Item {
                 Text {
                     Layout.fillWidth: true
                     text: root.coaching && root.coaching.longest.length === 0
-                          ? qsTr("No word could be made from this rack.")
+                          ? qsTr("You cannot make a word from this rack.")
                           : qsTr("Longest: %n letter(s)", "", root.coaching ? root.coaching.maxLen : 0)
                     color: Theme.faint
                     font.family: Theme.sans

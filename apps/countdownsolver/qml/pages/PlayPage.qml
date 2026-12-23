@@ -292,7 +292,7 @@ Item {
                 Text {
                     Layout.fillWidth: true
                     text: root.rack.hasVowelRule
-                          ? qsTr("Pick vowels and consonants, one tile at a time.")
+                          ? qsTr("Select vowels and consonants, one tile at a time.")
                           : qsTr("Deal the letters.")
                     color: Theme.muted
                     font.family: Theme.sans

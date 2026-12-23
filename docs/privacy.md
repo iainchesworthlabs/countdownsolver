@@ -5,24 +5,24 @@ Last updated 12 December 2026.
 Countdown Solver collects nothing about you.
 
 - There are no accounts, no ads, no analytics, no crash reporting and no tracking.
-- The app does not send what you type, your scores or anything else anywhere. It works without a network.
-- It asks for no permission on iPhone and iPad. On Android it asks for one, vibration, which it uses for haptic feedback
-  and which gives it no access to anything.
-- Your settings, scores, streaks and any game in progress stay on your device, or in your browser for the web version.
-  The operating system's own backup (iCloud or Google backup) may include them, under your own account and settings.
-  The desktop app also keeps a log file on your computer, which stays there.
-- Settings has a button that erases the statistics and history. Removing the app removes the rest.
-- The share button sends what you see to the app you choose, only when you press it.
-- Links open in your browser only when you choose them.
-- The web version is a set of files your browser downloads from iainchesworthlabs.com. The server that delivers them may
-  keep ordinary access logs, as any web server does. This site is also served that way.
+- The app does not send what you type, your scores or other data. It operates without a network connection.
+- On iPhone and iPad, it asks for no permission. On Android, it uses one permission, for vibration. The app uses it for
+  haptic feedback, and it does not give the app access to your data.
+- Your settings, scores, streaks and a game that is not complete stay on your device. For the web version, they stay in your
+  browser. The backup of the operating system (iCloud or Google backup) can include them, with your own account and
+  settings. The desktop app also keeps a log file, which stays on your computer.
+- Settings has a button that erases the statistics and history. When you remove the app, you also remove the other data.
+- The share button sends what you see to the app that you select, only when you press it.
+- A link opens in your browser only when you select it.
+- The web version is a set of files that your browser downloads from iainchesworthlabs.com. The server that sends them can
+  keep usual access logs, as other web servers do. This website uses the same server.
 - On the App Store the privacy label reads "Data Not Collected". On Google Play the Data safety form says the app collects
   and shares no data. Both stores keep their own records of downloads, which we do not receive in a form that
   identifies you.
-- Because it collects nothing from anyone, including children, there is nothing to ask a parent to consent to.
+- The app collects no data from adults or from children. Thus, it does not ask a parent for consent.
 - The source is open: [github.com/iainchesworthlabs/countdownsolver](https://github.com/iainchesworthlabs/countdownsolver).
 
-If this changes, this page changes first, and the date above with it.
+If this changes, we will change this page and its date first.
 
 Questions: [support@iainchesworthlabs.com](mailto:support@iainchesworthlabs.com).
 

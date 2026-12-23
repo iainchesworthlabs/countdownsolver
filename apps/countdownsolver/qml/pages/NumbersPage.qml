@@ -505,9 +505,9 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
             text: root.numbers.length < 6
-                  ? qsTr("Choose %n more number(s), then set a target.", "", 6 - root.numbers.length)
+                  ? qsTr("Select %n more number(s), then set a target.", "", 6 - root.numbers.length)
                   : (root.target.length < 3
-                     ? qsTr("Enter a 3-digit target (100–999), then press Solve.")
+                     ? qsTr("Enter a target from 100 to 999, then press Solve.")
                      : (!root.targetIsValid()
                         ? qsTr("Target must be between 100 and 999.")
                         : qsTr("Press Solve to see the best result.")))

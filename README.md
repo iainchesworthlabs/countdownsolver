@@ -9,33 +9,32 @@
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-blue)](docs/architecture.md)
 [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
-A cross-platform desktop solver for the two puzzle games from the UK TV
-show **[Countdown](https://en.wikipedia.org/wiki/Countdown_(game_show))**:
+Countdown Solver is a free word and number puzzle game with a solver inside. It has the three round types of the UK
+television programme [Countdown](https://en.wikipedia.org/wiki/Countdown_(game_show)):
 
-- **Numbers** — given six numbers and a target (100–999), find an
-  arithmetic expression (`+ - x /`, each number at most once, only
-  positive whole intermediate results, exact division) that reaches or
-  gets closest to the target.
-- **Letters** — given nine letters, find the longest dictionary word(s)
-  that can be spelled from them.
+- **Numbers.** Use six numbers and `+ - x /` to make a target from 100 to 999.
+- **Letters.** Find the longest word that nine letters can make.
+- **Conundrum.** Find the one word that uses all nine scrambled letters.
 
-It'll also generate and solve the show's third game, the **Conundrum**
-(unscramble nine letters into one word).
+**Play** gives you a round with a timer. **Daily** is one set of rounds each day. **Host** is a board and a scoreboard for a
+game with friends. **Solve** shows all the solutions of a puzzle that you type.
+
+Countdown Solver is an unofficial app. It is not affiliated with or endorsed by the television programme Countdown, its
+broadcaster or its producers.
 
 ![Numbers page, solved](docs/assets/screenshots/numbers.png)
 
-More screenshots and the full docs live at
+More screenshots and the full documentation are at
 **[iainchesworthlabs.github.io/countdownsolver](https://iainchesworthlabs.github.io/countdownsolver/)**.
 
 ## Under the hood
 
-All game logic lives in a GUI-free library (`countdown::solver`); a thin
-**Qt 6 Quick (QML)** application provides the GUI, wired to the library
-through a small `Solver` backend (`apps/countdownsolver/solver.hpp`). See
+The game logic is in a library with no user interface, `countdown::solver`.
+The screens are a **Qt 6 Quick (QML)** app. They use the library through the
+`Solver` class (`apps/countdownsolver/solver.hpp`).
 [Architecture](https://iainchesworthlabs.github.io/countdownsolver/architecture/)
-for the modern C++23 features it leans on
-(`std::expected`, ranges, deducing `this`, and more) and how the source
-tree is laid out.
+tells you about the C++23 features that it uses and the layout of the source
+tree.
 
 ## Quick start
 
@@ -48,13 +47,12 @@ cmake --build --preset windows-msvc-debug
 ./build/windows-msvc-debug/bin/countdownsolver
 ```
 
-That needs a C++23 compiler, CMake 4+, Ninja, and Qt 6.12 — see
+You need a C++23 compiler, CMake 4 or newer, Ninja and Qt 6.12.
 [Getting started](https://iainchesworthlabs.github.io/countdownsolver/getting-started/)
-for the full requirements and every platform's preset. vcpkg comes from the
-organisation's fork and is checked out into `ICL_VCPKG_STORE` on the first
-configure.
+gives the full requirements and the presets for each platform. The first
+configure puts a checkout of the vcpkg fork in `ICL_VCPKG_STORE`.
 
-Just want the solver library and tests, no Qt/GUI?
+To build only the solver library and its tests, without Qt:
 
 ```sh
 cmake --preset linux-gcc-debug -DCOUNTDOWN_BUILD_APP=OFF
@@ -66,19 +64,19 @@ ctest --preset linux-gcc-debug
 
 | | |
 | --- | --- |
-| [How to play](https://iainchesworthlabs.github.io/countdownsolver/how-to-play/) | Each round explained, and what the results mean |
+| [How to play](https://iainchesworthlabs.github.io/countdownsolver/how-to-play/) | The rules of each round, and its results |
 | [Getting started](https://iainchesworthlabs.github.io/countdownsolver/getting-started/) | Requirements, cloning, first build |
-| [Building & packaging](https://iainchesworthlabs.github.io/countdownsolver/building/) | Every preset, sanitizers, `cpack` |
+| [Building & packaging](https://iainchesworthlabs.github.io/countdownsolver/building/) | All the presets, sanitizers, `cpack` |
 | [Testing & coverage](https://iainchesworthlabs.github.io/countdownsolver/testing/) | TDD, test layers, the coverage floors |
 | [Architecture](https://iainchesworthlabs.github.io/countdownsolver/architecture/) | C++23 highlights, source layout |
 | [Contributing](https://iainchesworthlabs.github.io/countdownsolver/CONTRIBUTING/) | Branching model, code style, PR process |
 
 ## Contributing
 
-Contributions are welcome — see
+To help with the project, read
 [CONTRIBUTING.md](https://iainchesworthlabs.github.io/countdownsolver/CONTRIBUTING/)
-for the branching model (`develop` for day-to-day work, `main` for
-releases only) and how PRs get reviewed. Please also read the
+first. It tells you about the branches (`develop` for daily work, `main` for
+releases only) and the review of pull requests. Also read the
 [Code of Conduct](https://iainchesworthlabs.github.io/countdownsolver/CODE_OF_CONDUCT/).
 
 ## License

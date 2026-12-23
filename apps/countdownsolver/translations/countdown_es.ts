@@ -82,7 +82,7 @@
     </message>
     <message>
         <location filename="../qml/solve/AllSolutions.qml" line="258"/>
-        <source>The solutions could not be worked out.</source>
+        <source>The solver cannot find the solutions.</source>
         <translation>No se pudieron calcular las soluciones.</translation>
     </message>
     <message>
@@ -105,7 +105,7 @@
     </message>
     <message>
         <location filename="../qml/solve/AllSolutions.qml" line="352"/>
-        <source>One of the numbers is already the closest; no working is needed.</source>
+        <source>One of the numbers is already the closest. No working is necessary.</source>
         <translation>Uno de los números ya es el más cercano; no hace falta procedimiento.</translation>
     </message>
     <message>
@@ -353,7 +353,7 @@
     </message>
     <message>
         <location filename="../qml/pages/DailyPage.qml" line="272"/>
-        <source>The Daily set could not be saved on this device.</source>
+        <source>The app cannot save the Daily set on this device.</source>
         <translation>No se pudo guardar el conjunto Diario en este dispositivo.</translation>
     </message>
     <message>
@@ -487,7 +487,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HomePage.qml" line="75"/>
-        <source>Same tiles for everyone. Today is waiting.</source>
+        <source>Same tiles for everyone. Today&apos;s set is ready.</source>
         <translation>Las mismas fichas para todos. Hoy te espera.</translation>
     </message>
     <message>
@@ -550,7 +550,7 @@
     <name>HostChooser</name>
     <message>
         <location filename="../qml/rounds/HostChooser.qml" line="84"/>
-        <source>Pick vowels and consonants, one tile at a time.</source>
+        <source>Select vowels and consonants, one tile at a time.</source>
         <translation>Elige vocales y consonantes, una ficha cada vez.</translation>
     </message>
     <message>
@@ -652,12 +652,12 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="312"/>
-        <source>%1 chooses the numbers</source>
+        <source>%1 selects the numbers</source>
         <translation>%1 elige los números</translation>
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="313"/>
-        <source>%1 chooses the letters</source>
+        <source>%1 selects the letters</source>
         <translation>%1 elige las letras</translation>
     </message>
     <message>
@@ -827,7 +827,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1009"/>
-        <source>The round could not be dealt.</source>
+        <source>The app cannot deal the round.</source>
         <translation>No se pudo repartir la ronda.</translation>
     </message>
     <message>
@@ -917,7 +917,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1283"/>
-        <source>From 2 to 8 players. They take turns, in this order, to choose the tiles.</source>
+        <source>From 2 to 8 players. They take turns, in this order, to select the tiles.</source>
         <translation>De 2 a 8 jugadores. Se turnan, en este orden, para elegir las fichas.</translation>
     </message>
     <message>
@@ -952,7 +952,7 @@
     </message>
     <message numerus="yes">
         <location filename="../qml/pages/HostPage.qml" line="1314"/>
-        <source>%n round(s), in the order you choose.</source>
+        <source>%n round(s), in the order you select.</source>
         <translation>
             <numerusform>%n ronda, en el orden que elijas.</numerusform>
             <numerusform>%n rondas, en el orden que elijas.</numerusform>
@@ -1143,7 +1143,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1705"/>
-        <source>Can&apos;t show it</source>
+        <source>Cannot show it</source>
         <translation>No puede mostrarla</translation>
     </message>
     <message>
@@ -1512,7 +1512,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/LettersReveal.qml" line="125"/>
-        <source>Doesn&apos;t count</source>
+        <source>Does not count</source>
         <translation>No cuenta</translation>
     </message>
     <message>
@@ -1547,7 +1547,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/LettersReveal.qml" line="185"/>
-        <source>No word could be made from this rack.</source>
+        <source>You cannot make a word from this rack.</source>
         <translation>No se pudo formar ninguna palabra con este atril.</translation>
     </message>
     <message numerus="yes">
@@ -1765,7 +1765,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="107"/>
-        <source>Tune the game and how it looks and sounds.</source>
+        <source>Change the game, its appearance and its sounds.</source>
         <translation>Ajusta el juego, su aspecto y sus sonidos.</translation>
     </message>
     <message>
@@ -1921,7 +1921,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersEntry.qml" line="797"/>
-        <source>Pick a number, an operator, then another number</source>
+        <source>Select a number, an operator, then a second number</source>
         <translation>Elige un número, un operador y luego otro número</translation>
     </message>
     <message>
@@ -1951,7 +1951,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersEntry.qml" line="844"/>
-        <source>Mark the chosen number as your answer</source>
+        <source>Mark the selected number as your answer</source>
         <translation>Marca el número elegido como tu respuesta</translation>
     </message>
     <message>
@@ -2021,7 +2021,7 @@
     </message>
     <message numerus="yes">
         <location filename="../qml/pages/NumbersPage.qml" line="508"/>
-        <source>Choose %n more number(s), then set a target.</source>
+        <source>Select %n more number(s), then set a target.</source>
         <translation>
             <numerusform>Elija %n número más y defina un objetivo.</numerusform>
             <numerusform>Elija %n números más y defina un objetivo.</numerusform>
@@ -2029,7 +2029,7 @@
     </message>
     <message>
         <location filename="../qml/pages/NumbersPage.qml" line="510"/>
-        <source>Enter a 3-digit target (100–999), then press Solve.</source>
+        <source>Enter a target from 100 to 999, then press Solve.</source>
         <translation>Introduzca un objetivo de 3 cifras (100–999) y pulse Resolver.</translation>
     </message>
     <message>
@@ -2160,7 +2160,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersReveal.qml" line="313"/>
-        <source>The best that could be done</source>
+        <source>The best possible answer</source>
         <translation>Lo mejor que se podía hacer</translation>
     </message>
     <message>
@@ -2170,7 +2170,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersReveal.qml" line="325"/>
-        <source>The best answer could not be worked out.</source>
+        <source>The solver cannot find the best answer.</source>
         <translation>No se pudo calcular la mejor respuesta.</translation>
     </message>
     <message>
@@ -2188,7 +2188,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersReveal.qml" line="366"/>
-        <source>One of the numbers is already the closest; no working is needed.</source>
+        <source>One of the numbers is already the closest. No working is necessary.</source>
         <translation>Uno de los números ya es el más cercano; no hace falta procedimiento.</translation>
     </message>
     <message>
@@ -2304,7 +2304,7 @@
     </message>
     <message>
         <location filename="../qml/pages/PlayPage.qml" line="295"/>
-        <source>Pick vowels and consonants, one tile at a time.</source>
+        <source>Select vowels and consonants, one tile at a time.</source>
         <translation>Elige vocales y consonantes, una ficha cada vez.</translation>
     </message>
     <message>
@@ -2539,7 +2539,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/RoundPlayer.qml" line="290"/>
-        <source>No clock. Take your time; press Done when you are ready.</source>
+        <source>No clock. Take your time. Press Done when you are ready.</source>
         <translation>Sin reloj. Tómate tu tiempo; pulsa Listo cuando estés preparado.</translation>
     </message>
 </context>
@@ -2753,7 +2753,7 @@
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="581"/>
-        <source>Cap the letters-game result list.</source>
+        <source>The maximum number of words that the letters game shows.</source>
         <translation>Limita la lista de resultados del juego de letras.</translation>
     </message>
     <message>
@@ -2768,7 +2768,7 @@
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="677"/>
-        <source>Swap the built-in dictionary for your custom words.txt list.</source>
+        <source>Use your custom words.txt list as the dictionary.</source>
         <translation>Sustituya el diccionario integrado por su propia lista words.txt.</translation>
     </message>
     <message>
@@ -2997,7 +2997,7 @@
     </message>
     <message numerus="yes">
         <location filename="../qml/solve/WordCheck.qml" line="31"/>
-        <source>It would score %n point(s).</source>
+        <source>It scores %n point(s).</source>
         <translation>
             <numerusform>Sumaría %n punto.</numerusform>
             <numerusform>Sumaría %n puntos.</numerusform>
@@ -3073,7 +3073,7 @@
     </message>
     <message>
         <location filename="../solver.cpp" line="584"/>
-        <source>Add a words.txt file to the config folder to enable a custom dictionary.</source>
+        <source>Add a words.txt file to the config folder to use a custom dictionary.</source>
         <translation>Añada un archivo words.txt a la carpeta de configuración para habilitar un diccionario personalizado.</translation>
     </message>
 </context>

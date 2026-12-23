@@ -581,7 +581,7 @@ QString Solver::fullDictionaryStatus() const {
         return tr(
             "A words.txt file was found in the config folder, but it contained no usable words.");
     }
-    return tr("Add a words.txt file to the config folder to enable a custom dictionary.");
+    return tr("Add a words.txt file to the config folder to use a custom dictionary.");
 }
 
 bool Solver::usingFullDictionary() const {

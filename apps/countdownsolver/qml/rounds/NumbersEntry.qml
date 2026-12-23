@@ -794,7 +794,7 @@ Item {
                         objectName: "emptyRow"
                         visible: root.steps.length === 0 && !root.pendingStarted
                         dashed_: true
-                        expression: qsTr("Pick a number, an operator, then another number")
+                        expression: qsTr("Select a number, an operator, then a second number")
                         Accessible.role: Accessible.StaticText
                         Accessible.name: expression
                     }
@@ -841,7 +841,7 @@ Item {
                     fontSize: 20
                     text: root.markShowsUnmark ? qsTr("Unmark") : qsTr("Mark answer")
                     Accessible.name: root.markShowsUnmark ? qsTr("Unmark the answer")
-                                                          : qsTr("Mark the chosen number as your answer")
+                                                          : qsTr("Mark the selected number as your answer")
                     enabled: root.inputEnabled && (root.lhsOnly || root.markedIndex >= 0)
                     onClicked: root.markPressed()
                 }

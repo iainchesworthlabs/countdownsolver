@@ -104,7 +104,7 @@ ApplicationWindow {
         { title: qsTr("Daily"),    sub: qsTr("The same tiles for everyone, once a day.") },
         { title: qsTr("Host"),     sub: qsTr("Game night for 2 to 8.") },
         { title: qsTr("Solve"),    sub: qsTr("Every answer, step by step.") },
-        { title: qsTr("Settings"), sub: qsTr("Tune the game and how it looks and sounds.") }
+        { title: qsTr("Settings"), sub: qsTr("Change the game, its appearance and its sounds.") }
     ]
     // Shared by the sidebar's NavItem repeater and the mobile BottomTabBar,
     // so the two navigation UIs can never drift out of sync.

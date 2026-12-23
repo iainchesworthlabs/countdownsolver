@@ -255,6 +255,10 @@ jobs:
       - name: Check toolchain versions
         run: python3 tools/ci/check_toolchain_versions.py
 
+      # The text of the app, the public pages and the App Store fields keep docs/writing-style.md.
+      - name: Check the writing rules
+        run: python3 tools/ci/check_ste.py
+
       # The release preflight and the identifier check have tests of their own.
       - name: Test the CI tools
         run: python3 -I -m unittest discover -s tools/ci -p 'test_*.py'

@@ -69,6 +69,7 @@ nav:
   - Changelog: changelog.md
   - Contributing: CONTRIBUTING.md
   - Translations: translations.md
+  - Writing style: writing-style.md
   - Code of conduct: CODE_OF_CONDUCT.md
   - Product:
       - Roadmap: roadmap.md

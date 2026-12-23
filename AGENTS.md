@@ -55,5 +55,6 @@ will also find it a short list of what the checks expect; [CONTRIBUTING](docs/CO
 | A new source file | The SPDX header, copied from an existing file |
 | Test labels, or coverage | `docs/testing.md`, and `tools/coverage-floors.json` (raise a floor when coverage rose) |
 | The Linux package files or their dependencies | `apps/countdownsolver/packaging/linux/Packaging.cmake`, and `docs/building.md` |
-| A string the user sees | `qsTr` or `tr`, then refresh the catalogues with the `update_translations` target ([translations](docs/translations.md)) |
+| A string the user sees | `qsTr` or `tr` in the [writing style](docs/writing-style.md), then refresh the catalogues with the `update_translations` target ([translations](docs/translations.md)) |
+| A public page (`PAGES` in the script) or the store text | `python3 tools/ci/check_ste.py`, which tests the [writing style](docs/writing-style.md) |
 | A language or a word list | `docs/translations.md` and `docs/how-to-play.md` |

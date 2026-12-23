@@ -1,28 +1,27 @@
 # Countdown Solver
 
-A cross-platform desktop app that solves the two puzzle games from the UK TV
-show **[Countdown](https://en.wikipedia.org/wiki/Countdown_(game_show))** —
-handy at home, or for double-checking a contestant's working:
+Countdown Solver is a free word and number puzzle game with a solver inside. It has the three round types of the UK
+television programme [Countdown](https://en.wikipedia.org/wiki/Countdown_(game_show)):
 
-- **Numbers** — pick six numbers and a target between 100 and 999, and the
-  solver finds an arithmetic expression (`+ - x /`, each number used at most
-  once, no fractions or negative numbers along the way) that hits the target
-  exactly, or gets as close as possible.
-- **Letters** — pick nine letters, and the solver finds every valid word
-  hiding in them, longest first.
+- **Numbers.** You have six numbers and a target from 100 to 999. Use `+ - x /` to make the target. Use each number one
+  time at most, without fractions or negative numbers.
+- **Letters.** You have nine letters. Find the longest word that they can make.
+- **Conundrum.** You have nine scrambled letters. Find the one word that uses all of them.
 
-There's a third game on the show, the **Conundrum** (unscramble nine letters
-into one word), which the app can generate and solve too.
+There are four modes:
+
+- **Play** gives you a round with a timer. Then the solver shows the best answer.
+- **Daily** is one set of five rounds each day. The tiles are the same for all players of the same language.
+- **Host** is a board and a scoreboard for 2 to 8 players in the same room.
+- **Solve** shows all the solutions of a puzzle that you type.
 
 ![Numbers page](assets/screenshots/numbers.png)
 
 ## Try it
 
-Grab a build from the project's
-[releases](https://github.com/iainchesworthlabs/countdownsolver/releases), or
-build it yourself — see [Getting started](getting-started.md). New to the
-app? [How to play](how-to-play.md) walks through each round and what the
-results mean.
+Get a build from the [releases](https://github.com/iainchesworthlabs/countdownsolver/releases) of the project, or build it
+yourself. [Getting started](getting-started.md) tells you how. [How to play](how-to-play.md) tells you about each round
+and its results.
 
 ## A tour of the app
 
@@ -40,11 +39,9 @@ results mean.
 
 ## Also on Android
 
-The same app runs natively on Android too — tablet and phone, portrait
-and landscape — with a bottom tab bar in place of the desktop sidebar on
-those smaller/narrower screens. (iOS targets the same breadth but is not
-published from a release — see
-[Building & packaging](building.md#supported-platforms).)
+The same app operates on Android phones and tablets, in portrait and in landscape. On a small screen, a bar at the bottom
+replaces the sidebar. The releases do not include an iOS build at this time. For more data, see
+[Building & packaging](building.md#supported-platforms).
 
 === "Tablet · landscape"
 
@@ -64,14 +61,12 @@ published from a release — see
 
 ## Under the hood
 
-All the game logic lives in a small, dependency-free C++23 library,
-`countdown::solver`, with no GUI or platform code in sight — it's unit
-tested on its own and could be dropped into a different frontend entirely.
-A thin Qt 6 Quick (QML) app sits on top for the GUI you see above. See
-[Architecture](architecture.md) for the tour.
+The game logic is in a small C++23 library, `countdown::solver`. The library has no user interface, no code for one
+platform and no dependencies, and it has its own unit tests. The screens are a Qt 6 Quick (QML) app that uses the library.
+[Architecture](architecture.md) gives the details.
 
 ## License
 
 CountdownSolver is free and open source under the
 [GPL-3.0-or-later](https://github.com/iainchesworthlabs/countdownsolver/blob/main/LICENSE)
-license. Contributions are welcome — see [Contributing](CONTRIBUTING.md).
+license. To help with the project, read [Contributing](CONTRIBUTING.md).
