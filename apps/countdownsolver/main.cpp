@@ -16,6 +16,7 @@
 
 #include <countdown/version.hpp>
 
+#include <QDir>
 #include <QFontDatabase>
 #include <QGuiApplication>
 #include <QIcon>
@@ -87,13 +88,18 @@ int main(int argc, char* argv[]) {
     // Barlow is Latin only. Cairo covers Arabic and Noto Sans Hebrew covers
     // Hebrew and Yiddish; Theme.qml switches to them by name when one of those
     // languages is active (see LanguageManager). Both are variable fonts with a
-    // weight axis. Japanese and Chinese use the system's fonts.
+    // weight axis. Japanese and Chinese use the system's fonts, except in the web
+    // version, which has none and carries its own in the fallback folder.
     for (const char* font :
          {"Barlow-Medium", "Barlow-SemiBold", "Barlow-Bold", "BarlowCondensed-Bold",
           "BarlowCondensed-BoldItalic", "BarlowCondensed-ExtraBold",
           "BarlowCondensed-ExtraBoldItalic", "Cairo", "NotoSansHebrew"}) {
         QFontDatabase::addApplicationFont(
             QStringLiteral(":/fonts/%1.ttf").arg(QLatin1String(font)));
+    }
+    const QDir fallback_fonts(QStringLiteral(":/fonts/fallback"));
+    for (const QString& font : fallback_fonts.entryList(QDir::Files)) {
+        QFontDatabase::addApplicationFont(fallback_fonts.filePath(font));
     }
 
     // Dictionary loading is deferred (see Solver::loadDictionaries below)

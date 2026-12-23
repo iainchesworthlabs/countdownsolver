@@ -180,7 +180,7 @@ if the upload complains.
 
 | Asset | Exact size | Notes |
 |---|---|---|
-| App icon | 1024 x 1024 px PNG, sRGB, no transparency, no rounded corners | Replaces `platform/ios/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png`. |
+| App icon | 1024 x 1024 px PNG, sRGB, no transparency, no rounded corners | Done: `platform/ios/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png`. |
 | iPhone screenshots | 1290 x 2796 px or 1320 x 2868 px (6.7" or 6.9"), portrait; 3 to 10 | Required. Apple scales them to smaller iPhones. Use one of the two sizes for all. **verify** the accepted sizes in App Store Connect. |
 | iPad screenshots | 2064 x 2752 px or 2048 x 2732 px (13"), portrait; 3 to 10 | Required, because the app runs on iPad. |
 | App preview video (optional) | iPhone 886 x 1920 px; iPad 1200 x 1600 px; 15 to 30 s, H.264 or ProRes, at most 30 fps, 500 MB | Up to 3 per size; shows the app only. |

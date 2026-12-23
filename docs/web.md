@@ -27,12 +27,12 @@ python3 -m http.server --directory build/wasm-release/site
 | Numbers solve, dealing a round, the reveal, building the Daily set | Run on the only thread, so the page does not respond until they finish (a moment, with a "working" state drawn first) |
 | Custom `words.txt` | Not available: a page has no folder that lasts |
 | Settings | Kept in the browser's storage |
-| Japanese and Chinese | No bundled font, and a browser gives Qt no system fonts, so the characters do not show |
+| Japanese and Chinese | A browser gives Qt no system fonts, so this version has its own: Noto Sans JP and Noto Sans SC, reduced to the characters in common use (`tools/build_cjk_fonts.py`). A rare character in a player's name can show as an empty box |
 
 ## Size
 
-The WebAssembly is about 12 MB compressed. It is stored as `.wasm.gz` and unpacked by the page, because
-the host does not compress a file that large.
+The WebAssembly is about 17 MB compressed, of which the Japanese and Chinese fonts are 1.4 MB. It is stored as
+`.wasm.gz` and unpacked by the page, because the host does not compress a file that large.
 
 ## Hosting
 

@@ -288,6 +288,9 @@ The Python tools of CI and the docs build are pinned with hashes in `requirement
 compiled from the `.in` file of the same name with `pip-compile --generate-hashes`; the
 command is at the top of the file. ClusterFuzzLite keeps its own beside its `Dockerfile`.
 
+`requirements/.python-version` tells Dependabot which Python to compile them with. Without it Dependabot uses its
+newest Python, which the pinned `lxml` has no wheel for, so the update fails.
+
 Dependabot (`.github/dependabot.yml`) watches the workflows, the vcpkg manifest, `requirements/`,
 `.clusterfuzzlite/` (pip and the `Dockerfile` base image). The `Android` job retries its build three
 times because Maven Central sometimes answers HTTP 429.

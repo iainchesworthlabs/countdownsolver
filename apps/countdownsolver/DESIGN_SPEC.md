@@ -218,7 +218,7 @@ In `qml/components/`. Each works on its own. A debug build shows them all in bot
 | `PadButton` | Number pad and keyboard key | `text`, `accent`, `mono`, `fontSize`; `clicked` |
 | `LinkButton` | Text link | `text`; `clicked` |
 | `Tile` | Number or letter tile | `label`, `kind` (`number`, `letter`, `made`), `mono`, `fontSize`, `interactive`, `pending`, `selected`, `placed`, `revealed`; `filled`, `tileState`; `clicked` |
-| `RoundTimer` | The Stack: one block per second | `duration` (30), `remaining` (set by the caller), `urgentFrom`, `criticalFrom`, `showCount`; `secondsLeft`, `phase` (`ready`, `running`, `urgent`, `finished`); `finished` |
+| `RoundTimer` | The Stack: one block per second | `duration` (30), `remaining` (set by the caller), `urgentFrom`, `criticalFrom`, `showCount`, `horizontal` (lies along the width, for a phone held upright); `secondsLeft`, `phase` (`ready`, `running`, `urgent`, `finished`); `finished` |
 | `ModeCard` | Home screen card for a mode | `heading`, `summary`, `tone` (`play`, `daily`, `host`, `solve`), `iconName`, `badgeText`, `headingSize`; children go above the heading; `clicked` |
 | `ResultBanner` | The verdict of a reveal | `kicker`, `value`, `unit`, `detail`, `tone` (`success`, `close`, `neutral`), `compact`; children go below; `land()` |
 | `Chip` | Word or tag | `text`, `detail`, `tone` (`neutral`, `best`, `accent`), `interactive`, `fontSize`; `clicked` |
@@ -255,3 +255,21 @@ The QML calls a `solver` context property; the exact return shapes are in [`solv
 - `randomRack()` / `randomConundrum()` → `string` (nine letters; `""` disables)
 
 A working step reads `"<hi> <op> <lo> = <result>"` with `op` one of `+ − × ÷` (U+2212, U+00D7, U+00F7).
+
+---
+
+## 10. App icon
+
+Three blocks of the round timer lean at the 8 degrees of the system. The top block is knocked off. The field is violet
+with a darker band; the blocks are lime, cream and coral, with ink outlines and hard shadows.
+
+[`resources/icon/app.svg`](resources/icon/app.svg) is the source. If you change it, make these files again:
+
+| File | Form |
+|---|---|
+| `resources/icon/app_256.png`, `docs/assets/favicon.png` | 256 px, round corners, transparent outside them |
+| `resources/icon/app.ico` | 16, 24, 32, 48, 64, 128 and 256 px |
+| `docs/assets/logo.svg` | The same drawing |
+| `platform/ios/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png` | 1024 px, square corners, no transparency (iOS rounds them) |
+
+Do not use a clock face or letter tiles in the icon: they recall the television programme.

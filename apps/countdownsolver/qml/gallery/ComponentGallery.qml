@@ -98,6 +98,8 @@ Rectangle {
             }
 
             Heading { text: "Round timer" }
+            RoundTimer { width: 360; horizontal: true; remaining: gallery.seconds }
+            RoundTimer { width: 360; horizontal: true; duration: 60; remaining: gallery.seconds }
             Row_ {
                 RoundTimer { height: 360; remaining: 30 }
                 RoundTimer { height: 360; remaining: gallery.seconds }

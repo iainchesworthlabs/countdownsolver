@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect x="0" y="0" width="256" height="256" rx="68" fill="#2f7d7b"/>
-  <text x="128" y="182" text-anchor="middle"
-        font-family="'IBM Plex Mono', 'Consolas', 'Courier New', monospace"
-        font-size="150" font-weight="700" fill="#ffffff">C</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" rx="229" fill="#5A2AD8"/>
+  <path d="M0 746 L1024 374 V795 A229 229 0 0 1 795 1024 H229 A229 229 0 0 1 0 795 Z" fill="#4A1FBA"/>
+  <path d="M201.6 743.5 L821.6 743.5 L798.4 908.5 L178.4 908.5 Z" fill="#180F2E" stroke="#180F2E" stroke-width="32" stroke-linejoin="miter"/>
+  <path d="M171.6 713.5 L791.6 713.5 L768.4 878.5 L148.4 878.5 Z" fill="#FF5A45" stroke="#180F2E" stroke-width="32" stroke-linejoin="miter"/>
+  <path d="M229.6 519.5 L849.6 519.5 L826.4 684.5 L206.4 684.5 Z" fill="#180F2E" stroke="#180F2E" stroke-width="32" stroke-linejoin="miter"/>
+  <path d="M199.6 489.5 L819.6 489.5 L796.4 654.5 L176.4 654.5 Z" fill="#FFF1DF" stroke="#180F2E" stroke-width="32" stroke-linejoin="miter"/>
+  <path d="M256.5 306.4 L849.4 125.1 L875.5 289.6 L282.6 470.9 Z" fill="#180F2E" stroke="#180F2E" stroke-width="32" stroke-linejoin="miter"/>
+  <path d="M226.5 276.4 L819.4 95.1 L845.5 259.6 L252.6 440.9 Z" fill="#CBF53C" stroke="#180F2E" stroke-width="32" stroke-linejoin="miter"/>
 </svg>

@@ -245,13 +245,27 @@ Item {
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
             }
-            PlayCard { Layout.fillWidth: true; Layout.preferredHeight: 240 }
-            DailyCard { Layout.fillWidth: true; Layout.preferredHeight: 270 }
+            // Each card has a usual height, and grows when its words need more (a long translation,
+            // or a script with tall lines).
+            PlayCard { Layout.fillWidth: true; Layout.preferredHeight: Math.max(240, implicitHeight) }
+            DailyCard { Layout.fillWidth: true; Layout.preferredHeight: Math.max(270, implicitHeight) }
             RowLayout {
+                id: lastRow
                 Layout.fillWidth: true
                 spacing: 18
-                HostCard { Layout.fillWidth: true; Layout.preferredWidth: 1; Layout.preferredHeight: 170 }
-                SolveCard { Layout.fillWidth: true; Layout.preferredWidth: 1; Layout.preferredHeight: 170 }
+                readonly property real cardHeight: Math.max(170, hostCard.implicitHeight, solveCard.implicitHeight)
+                HostCard {
+                    id: hostCard
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    Layout.preferredHeight: lastRow.cardHeight
+                }
+                SolveCard {
+                    id: solveCard
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    Layout.preferredHeight: lastRow.cardHeight
+                }
             }
         }
     }

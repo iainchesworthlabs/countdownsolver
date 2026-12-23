@@ -299,7 +299,8 @@ Item {
             ModeCard {
                 objectName: "dailyBanner"
                 Layout.fillWidth: true
-                Layout.preferredHeight: 230
+                // Grows when the words need more than the usual height.
+                Layout.preferredHeight: Math.max(230, implicitHeight)
                 // A banner, not a button.
                 focusPolicy: Qt.NoFocus
                 hoverEnabled: false
@@ -310,7 +311,7 @@ Item {
                          : qsTr("Same tiles for everyone. One try a day.")
                 tone: "daily"
                 badgeText: root.number > 0 ? "#" + root.number : ""
-                headingSize: 72
+                headingSize: 56
                 StreakBadge {
                     inverted: true
                     days: root.streak

@@ -26,6 +26,13 @@ precedence = "override"
 SPDX-FileCopyrightText = "2022 The Noto Project Authors (https://github.com/notofonts/hebrew)"
 SPDX-License-Identifier = "OFL-1.1"
 
+# Subsets made by tools/build_cjk_fonts.py.
+[[annotations]]
+path = ["apps/countdownsolver/resources/fonts/NotoSansJP-*", "apps/countdownsolver/resources/fonts/NotoSansSC-*"]
+precedence = "override"
+SPDX-FileCopyrightText = "2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'"
+SPDX-License-Identifier = "OFL-1.1"
+
 # A verbatim copy of the licence text that the licences dialog shows for Qt.
 [[annotations]]
 path = ["apps/countdownsolver/resources/licences/LGPL-3.0-only.txt"]

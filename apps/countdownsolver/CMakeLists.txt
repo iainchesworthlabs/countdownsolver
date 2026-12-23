@@ -4,7 +4,7 @@
 # countdownsolver - the Qt6 Quick (QML) GUI. All game logic lives in
 # countdown::solver; this target is presentation + platform glue only.
 # ---------------------------------------------------------------------------
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Quick Gui QuickControls2 LinguistTools)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Quick Gui QuickControls2 LinguistTools)
 
 # The numbers solve runs on a thread pool, except in the browser, where the
 # single-threaded Qt kit has no threads: a host would have to send cross-origin
@@ -13,7 +13,7 @@ if(EMSCRIPTEN)
     set(COUNTDOWN_ASYNC_SOURCE async/single_thread/solve_numbers_async.cpp async/single_thread/run_async.cpp)
     set(COUNTDOWN_ASYNC_LIBRARY "")
 else()
-    find_package(Qt6 6.5 REQUIRED COMPONENTS Concurrent)
+    find_package(Qt6 6.8 REQUIRED COMPONENTS Concurrent)
     set(COUNTDOWN_ASYNC_SOURCE async/threaded/solve_numbers_async.cpp async/threaded/run_async.cpp)
     set(COUNTDOWN_ASYNC_LIBRARY Qt6::Concurrent)
 endif()
@@ -611,6 +611,24 @@ qt_add_resources(countdownsolver "fonts"
         resources/fonts/Cairo.ttf
         resources/fonts/NotoSansHebrew.ttf)
 
+# A browser gives Qt no system fonts, so the web version carries its own for Japanese and Chinese
+# (tools/build_cjk_fonts.py). main() loads whatever is in this folder; LanguageManager says which of
+# the two comes first. Elsewhere the system's fonts draw both languages.
+if(EMSCRIPTEN)
+    qt_add_resources(countdownsolver "fallback_fonts"
+        PREFIX "/fonts/fallback"
+        BASE "resources/fonts"
+        FILES
+            resources/fonts/NotoSansJP-Subset.ttf
+            resources/fonts/NotoSansSC-Subset.ttf)
+    qt_add_resources(countdownsolver "fallback_font_licences"
+        PREFIX "/licences"
+        BASE "resources/fonts"
+        FILES
+            resources/fonts/NotoSansJP-OFL.txt
+            resources/fonts/NotoSansSC-OFL.txt)
+endif()
+
 target_link_libraries(countdownsolver
     PRIVATE
         $<LINK_LIBRARY:WHOLE_ARCHIVE,countdownsolver_core>
@@ -698,6 +716,7 @@ if(EMSCRIPTEN)
         WEB_DIR "${CMAKE_CURRENT_SOURCE_DIR}/web"
         TITLE "Countdown Solver"
         FILES
+            "${CMAKE_CURRENT_SOURCE_DIR}/resources/icon/app.svg" icon.svg
             "${PROJECT_SOURCE_DIR}/LICENSE" LICENSE.txt
             "${PROJECT_SOURCE_DIR}/LICENSES/LicenseRef-SCOWL.txt" word-list-licence.txt
             "${CMAKE_CURRENT_SOURCE_DIR}/web/notices.txt" notices.txt)

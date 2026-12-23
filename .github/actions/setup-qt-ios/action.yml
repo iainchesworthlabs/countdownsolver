@@ -26,7 +26,7 @@ runs:
     # Qt 6.12.1 splits the iOS kit into a device kit and two simulator kits. aqtinstall 3.3.0, the latest
     # release, cannot read that layout, so this uses the pinned commit.
     - name: Install Qt
-      uses: iainchesworthlabs/icl-common-infra/actions/setup-qt@2a5d8f888875ec2e09b32ccf6effc107be88160b # v0.1.44
+      uses: iainchesworthlabs/icl-common-infra/actions/setup-qt@454431c56308a036dc42b60c1c8fcb82c8a8c3fb # v0.1.45
       with:
         target: ios
         arch: ios_device
