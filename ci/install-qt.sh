@@ -9,7 +9,7 @@
 # Then configure with -DCMAKE_PREFIX_PATH=<OUTDIR>/<QtVersion>/<arch>.
 set -euo pipefail
 
-QT_VERSION="6.12.0"
+QT_VERSION="6.12.1"
 OUT_DIR="${1:-$HOME/Qt}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 

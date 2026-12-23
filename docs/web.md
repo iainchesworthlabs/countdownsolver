@@ -5,12 +5,12 @@ threaded one needs cross-origin isolation headers that the company site does not
 
 ## Build it
 
-You need Qt 6.12.0's `wasm_singlethread` and desktop kits, and Emscripten 5.0.5 (the one release that Qt
+You need Qt 6.12.1's `wasm_singlethread` and desktop kits, and Emscripten 5.0.5 (the one release that Qt
 kit accepts), activated so that `EMSDK` is set.
 
 ```sh
-export COUNTDOWN_QT_WASM_ROOT=<qt>/6.12.0/wasm_singlethread
-export ICL_QT_ROOT=<qt>/6.12.0/<desktop kit>
+export COUNTDOWN_QT_WASM_ROOT=<qt>/6.12.1/wasm_singlethread
+export ICL_QT_ROOT=<qt>/6.12.1/<desktop kit>
 cmake --preset wasm-release
 cmake --build --preset wasm-release
 python3 -m http.server --directory build/wasm-release/site

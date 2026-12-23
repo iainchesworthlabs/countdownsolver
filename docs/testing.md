@@ -82,7 +82,7 @@ A dedicated `linux-gcc-coverage` preset builds everything with
 `--coverage` (gcov) instrumentation:
 
 ```console
-$ cmake --preset linux-gcc-coverage -DCMAKE_PREFIX_PATH=<qt>/6.12.0/gcc_64
+$ cmake --preset linux-gcc-coverage -DCMAKE_PREFIX_PATH=<qt>/6.12.1/gcc_64
 $ cmake --build --preset linux-gcc-coverage
 $ QT_QPA_PLATFORM=offscreen ctest --preset linux-gcc-coverage
 $ gcovr --root . --filter 'libs/.*' --filter 'apps/.*' \

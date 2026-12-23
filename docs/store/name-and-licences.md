@@ -78,7 +78,7 @@ Each is a requirement from a store rule or a licence. Items 1 to 7 are in the ap
 | 3 | A link to support (`https://iainchesworthlabs.com/countdownsolver/support/`) in the same place. | Apple 1.5. |
 | 4 | Licence screen: copyright line and a "Show licence text" notice for each OFL font, not only a link. | OFL 1.1, condition 2. |
 | 5 | Licence screen: an entry for the app's own licence with the source link, and one for the own-work material (sounds, icon, word lists, translations). | GPL-3.0; completeness. |
-| 6 | Licence screen: the Qt entry with its copyright, licence text, source offer for 6.12.0 and the third-party components Qt bundles, worded to match the owner's Qt decision above. | LGPL-3.0 section 4. |
+| 6 | Licence screen: the Qt entry with its copyright, licence text, source offer for 6.12.1 and the third-party components Qt bundles, worded to match the owner's Qt decision above. | LGPL-3.0 section 4. |
 | 7 | The SCOWL and UK Advanced Cryptics Dictionary notice stays reachable from About in two taps. | The SCOWL licence. |
 | 8 | Settings and scores remain on the device and no network call is added. If a feature adds one, the privacy answers, the export compliance answer and the privacy manifest must change first. | Privacy and export answers on the store pages. |
 | 9 | Decide on the "Conundrum" name (above). | Spec; trademark risk. |

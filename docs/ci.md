@@ -20,7 +20,7 @@ The Qt version, with the other toolchain versions, is in
 `.github/toolchain-versions.json`. The install scripts here, and any version a
 workflow names itself (the compilers, CMake, Ninja, the NDK), must carry the same
 value: `tools/ci/check_toolchain_versions.py` checks this in CI (the `Toolchain
-pins` job) and fails when a value drifts. Qt is 6.12.0. The compiler floor is
+pins` job) and fails when a value drifts. Qt is 6.12.1. The compiler floor is
 GCC 16, Clang 23, MSVC toolset 14.51 and AppleClang 17.
 
 On Windows the Qt install uses `aqtsource`, a pinned commit of aqtinstall, in
@@ -49,7 +49,7 @@ Then configure the app build against it, e.g. on Windows:
 
 ```powershell
 cmake --preset windows-msvc-debug -DCOUNTDOWN_BUILD_APP=ON `
-  -DCMAKE_PREFIX_PATH=C:/Qt/6.12.0/msvc2022_64
+  -DCMAKE_PREFIX_PATH=C:/Qt/6.12.1/msvc2022_64
 cmake --build --preset windows-msvc-debug
 ```
 
@@ -57,11 +57,11 @@ cmake --build --preset windows-msvc-debug
 
 | Platform | Path |
 | --- | --- |
-| Windows (MSVC) | `<outdir>/6.12.0/msvc2022_64` |
-| Linux (GCC)    | `<outdir>/6.12.0/gcc_64` |
-| macOS          | `<outdir>/6.12.0/macos` |
-| Android (arm64-v8a) | `<outdir>/6.12.0/android_arm64_v8a` — also needs a **second**, desktop Qt install (`QT_HOST_PATH`) for cross-build host tools (`moc`, `qmlcachegen`, ...) |
-| iOS (device)   | `<outdir>/6.12.0/ios` — macOS/Xcode only |
+| Windows (MSVC) | `<outdir>/6.12.1/msvc2022_64` |
+| Linux (GCC)    | `<outdir>/6.12.1/gcc_64` |
+| macOS          | `<outdir>/6.12.1/macos` |
+| Android (arm64-v8a) | `<outdir>/6.12.1/android_arm64_v8a` — also needs a **second**, desktop Qt install (`QT_HOST_PATH`) for cross-build host tools (`moc`, `qmlcachegen`, ...) |
+| iOS (device)   | `<outdir>/6.12.1/ios` — macOS/Xcode only |
 
 ## Mobile CI jobs
 

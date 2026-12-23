@@ -10,7 +10,7 @@
 param([string]$OutDir = "C:\Qt")
 
 $ErrorActionPreference = "Stop"
-$QtVersion = "6.12.0"
+$QtVersion = "6.12.1"
 $Arch = "win64_msvc2022_64"
 # Qt 6.11 and later split the Windows repository per architecture, which the last
 # aqtinstall release on PyPI (3.3.0) cannot read; this is the commit CI installs from.
