@@ -2,8 +2,16 @@
 name: Install Qt for iOS
 description: >-
   Installs Qt's iOS device kit and the macOS desktop kit that supplies the host tools, at the versions in
-  .github/toolchain-versions.json, and exports QT_ROOT_DIR and QT_HOST_PATH for the iOS presets. The job must
-  have checked the repository out.
+  .github/toolchain-versions.json. The iOS presets read the two paths from QT_ROOT_DIR and QT_HOST_PATH. The job
+  must have checked the repository out.
+
+outputs:
+  root:
+    description: The iOS device kit, for QT_ROOT_DIR.
+    value: ${{ steps.kits.outputs.root }}
+  host:
+    description: The macOS desktop kit, for QT_HOST_PATH.
+    value: ${{ steps.kits.outputs.host }}
 
 runs:
   using: composite
@@ -25,7 +33,8 @@ runs:
         aqtsource: ${{ steps.pins.outputs.aqtsource }}
 
     # install-qt-action knows only a kit folder named "ios": for "ios_device" it does not set QT_HOST_PATH.
-    - name: Export the kit paths
+    - name: Find the two kits
+      id: kits
       shell: bash
       run: |
         set -euo pipefail
@@ -33,5 +42,5 @@ runs:
         for path in "$kits/ios_device/lib/cmake/Qt6/qt.toolchain.cmake" "$kits/macos/bin/qmake"; do
           [ -e "$path" ] || { echo "::error::The Qt install has no $path"; exit 1; }
         done
-        echo "QT_ROOT_DIR=$kits/ios_device" >> "$GITHUB_ENV"
-        echo "QT_HOST_PATH=$kits/macos" >> "$GITHUB_ENV"
+        echo "root=$kits/ios_device" >> "$GITHUB_OUTPUT"
+        echo "host=$kits/macos" >> "$GITHUB_OUTPUT"

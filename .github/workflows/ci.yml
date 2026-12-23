@@ -357,6 +357,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Qt (iOS kit)
+        id: qt
         uses: ./.github/actions/setup-qt-ios
 
       - name: Install CMake 4 + Ninja
@@ -366,6 +367,9 @@ jobs:
           ninjaVersion: "1.13.2"
 
       - name: Configure
+        env:
+          QT_ROOT_DIR: ${{ steps.qt.outputs.root }}
+          QT_HOST_PATH: ${{ steps.qt.outputs.host }}
         run: >
           cmake --preset ios-debug
           -DCMAKE_PREFIX_PATH=$QT_ROOT_DIR
