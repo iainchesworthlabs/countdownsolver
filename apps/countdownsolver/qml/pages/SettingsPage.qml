@@ -578,7 +578,7 @@ Item {
                                 ColumnLayout {
                                     Layout.fillWidth: true; spacing: 2
                                     Text { id: maxWordsLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Max words shown"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
-                                    Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Cap the letters-game result list."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
+                                    Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("The maximum number of words that the letters game shows."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
                                 }
                                 Rectangle {
                                     radius: Theme.radiusControl
@@ -674,7 +674,7 @@ Item {
                                 // Guarded against a null languageManager -
                                 // see Theme.qml's `sans` for why.
                                 text: (solver.dictionariesReady && solver.fullDictionaryAvailable())
-                                      ? qsTr("Swap the built-in dictionary for your custom words.txt list.")
+                                      ? qsTr("Use your custom words.txt list as the dictionary.")
                                       : (languageManager && languageManager.currentLanguage, solver.fullDictionaryStatus())
                                 color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall
                             }

@@ -162,7 +162,7 @@ TestCase {
         const page = begin("short", 3)
         compare(page.inGame, true)
         compare(page.chooserName, "Ann")
-        compare(findChild(page, "chooserPrompt").text, "Ann chooses the letters")
+        compare(findChild(page, "chooserPrompt").text, "Ann selects the letters")
         compare(page.scores.length, 3)
         compare(page.scores.join(","), "0,0,0")
     }
@@ -213,7 +213,7 @@ TestCase {
         // Skip to the numbers round.
         page.roundIndex = 2
         page.beginTurn()
-        compare(findChild(page, "chooserPrompt").text, "%1 chooses the numbers".arg(page.chooserName))
+        compare(findChild(page, "chooserPrompt").text, "%1 selects the numbers".arg(page.chooserName))
         click(page, "large_2")
         tryVerify(function () { return page.phase === "round" }, 10000)
         compare(page.round.type, "numbers")

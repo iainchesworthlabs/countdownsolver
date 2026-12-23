@@ -295,7 +295,7 @@ Item {
             objectName: "noClockNote"
             Layout.fillWidth: true
             visible: root.phase === "entry" && root.clockSeconds === 0
-            text: qsTr("No clock. Take your time; press Done when you are ready.")
+            text: qsTr("No clock. Take your time. Press Done when you are ready.")
             color: Theme.muted
             font.family: Theme.sans
             font.pixelSize: Theme.sizeSmall

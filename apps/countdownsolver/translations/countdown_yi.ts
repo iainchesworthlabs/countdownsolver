@@ -82,7 +82,7 @@
     </message>
     <message>
         <location filename="../qml/solve/AllSolutions.qml" line="258"/>
-        <source>The solutions could not be worked out.</source>
+        <source>The solver cannot find the solutions.</source>
         <translation>מען האָט נישט געקענט אויסרעכענען די לייזונגען.</translation>
     </message>
     <message>
@@ -105,7 +105,7 @@
     </message>
     <message>
         <location filename="../qml/solve/AllSolutions.qml" line="352"/>
-        <source>One of the numbers is already the closest; no working is needed.</source>
+        <source>One of the numbers is already the closest. No working is necessary.</source>
         <translation>איינע פֿון די נומערן איז שוין דער נאָענטסטער; מען דאַרף נישט קיין רעכענונג.</translation>
     </message>
     <message>
@@ -353,7 +353,7 @@
     </message>
     <message>
         <location filename="../qml/pages/DailyPage.qml" line="272"/>
-        <source>The Daily set could not be saved on this device.</source>
+        <source>The app cannot save the Daily set on this device.</source>
         <translation>דער טעגלעכער סעט האט נישט געקענט געשפּייכערט ווערן אויף דעם מכשיר.</translation>
     </message>
     <message>
@@ -487,7 +487,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HomePage.qml" line="75"/>
-        <source>Same tiles for everyone. Today is waiting.</source>
+        <source>Same tiles for everyone. Today&apos;s set is ready.</source>
         <translation>די זעלבע שטיינער פֿאַר אַלעמען. הײַנט וואַרט.</translation>
     </message>
     <message>
@@ -550,7 +550,7 @@
     <name>HostChooser</name>
     <message>
         <location filename="../qml/rounds/HostChooser.qml" line="84"/>
-        <source>Pick vowels and consonants, one tile at a time.</source>
+        <source>Select vowels and consonants, one tile at a time.</source>
         <translation>קלײַב װאָקאַלן און קאָנסאָנאַנטן, איין שטײן אַ מאָל.</translation>
     </message>
     <message>
@@ -652,12 +652,12 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="312"/>
-        <source>%1 chooses the numbers</source>
+        <source>%1 selects the numbers</source>
         <translation>%1 קלײַבט די נומערן</translation>
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="313"/>
-        <source>%1 chooses the letters</source>
+        <source>%1 selects the letters</source>
         <translation>%1 קלײַבט די אותיות</translation>
     </message>
     <message>
@@ -827,7 +827,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1009"/>
-        <source>The round could not be dealt.</source>
+        <source>The app cannot deal the round.</source>
         <translation>מען האָט נישט געקענט אויסטײלן די רונדע.</translation>
     </message>
     <message>
@@ -917,7 +917,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1283"/>
-        <source>From 2 to 8 players. They take turns, in this order, to choose the tiles.</source>
+        <source>From 2 to 8 players. They take turns, in this order, to select the tiles.</source>
         <translation>פֿון 2 ביז 8 שפּילער. זיי קלײַבן די שטײנער אָפּגעמענטלעך, אין דער סדר.</translation>
     </message>
     <message>
@@ -952,7 +952,7 @@
     </message>
     <message numerus="yes">
         <location filename="../qml/pages/HostPage.qml" line="1314"/>
-        <source>%n round(s), in the order you choose.</source>
+        <source>%n round(s), in the order you select.</source>
         <translation>
             <numerusform>%n רונדע, אין דער סדר װאָס דו קלײַבסט.</numerusform>
             <numerusform>%n רונדעס, אין דער סדר װאָס דו קלײַבסט.</numerusform>
@@ -1143,7 +1143,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1705"/>
-        <source>Can&apos;t show it</source>
+        <source>Cannot show it</source>
         <translation>קען עס נישט װײַזן</translation>
     </message>
     <message>
@@ -1512,7 +1512,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/LettersReveal.qml" line="125"/>
-        <source>Doesn&apos;t count</source>
+        <source>Does not count</source>
         <translation>צעלט נישט</translation>
     </message>
     <message>
@@ -1547,7 +1547,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/LettersReveal.qml" line="185"/>
-        <source>No word could be made from this rack.</source>
+        <source>You cannot make a word from this rack.</source>
         <translation>פֿון די אותיות לאָזט זיך נישט מאַכן קיין וואָרט.</translation>
     </message>
     <message numerus="yes">
@@ -1765,7 +1765,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="107"/>
-        <source>Tune the game and how it looks and sounds.</source>
+        <source>Change the game, its appearance and its sounds.</source>
         <translation>סטײַל דאָס שפּיל, ווי עס זעט אויס און קלינגט.</translation>
     </message>
     <message>
@@ -1921,7 +1921,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersEntry.qml" line="797"/>
-        <source>Pick a number, an operator, then another number</source>
+        <source>Select a number, an operator, then a second number</source>
         <translation>קלײַב אַ נומער, אַן אָפּעראַטאָר, דערנאָך נאָך אַ נומער</translation>
     </message>
     <message>
@@ -1951,7 +1951,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersEntry.qml" line="844"/>
-        <source>Mark the chosen number as your answer</source>
+        <source>Mark the selected number as your answer</source>
         <translation>מערק די אויסגעקליבענע נומער װי דײַן ענטפֿער</translation>
     </message>
     <message>
@@ -2021,7 +2021,7 @@
     </message>
     <message numerus="yes">
         <location filename="../qml/pages/NumbersPage.qml" line="508"/>
-        <source>Choose %n more number(s), then set a target.</source>
+        <source>Select %n more number(s), then set a target.</source>
         <translation>
             <numerusform>קלײַבט אויס נאָך %n נומער, און שטעלט אַ ציל.</numerusform>
             <numerusform>קלײַבט אויס נאָך %n נומערן, און שטעלט אַ ציל.</numerusform>
@@ -2029,7 +2029,7 @@
     </message>
     <message>
         <location filename="../qml/pages/NumbersPage.qml" line="510"/>
-        <source>Enter a 3-digit target (100–999), then press Solve.</source>
+        <source>Enter a target from 100 to 999, then press Solve.</source>
         <translation>גיט אַרײַן אַ ציל פֿון 3 ציפֿערן (100–999), און דריקט לייזן.</translation>
     </message>
     <message>
@@ -2160,7 +2160,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersReveal.qml" line="313"/>
-        <source>The best that could be done</source>
+        <source>The best possible answer</source>
         <translation>דאָס בעסטע װאָס מען האָט געקענט</translation>
     </message>
     <message>
@@ -2170,7 +2170,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersReveal.qml" line="325"/>
-        <source>The best answer could not be worked out.</source>
+        <source>The solver cannot find the best answer.</source>
         <translation>מען האָט נישט געקענט אויסרעכענען די בעסטע ענטפֿער.</translation>
     </message>
     <message>
@@ -2188,7 +2188,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersReveal.qml" line="366"/>
-        <source>One of the numbers is already the closest; no working is needed.</source>
+        <source>One of the numbers is already the closest. No working is necessary.</source>
         <translation>איינע פֿון די נומערן איז שוין דער נאָענטסטער; מען דאַרף נישט קיין רעכענונג.</translation>
     </message>
     <message>
@@ -2304,7 +2304,7 @@
     </message>
     <message>
         <location filename="../qml/pages/PlayPage.qml" line="295"/>
-        <source>Pick vowels and consonants, one tile at a time.</source>
+        <source>Select vowels and consonants, one tile at a time.</source>
         <translation>קלײַב װאָקאַלן און קאָנסאָנאַנטן, איין שטײן אַ מאָל.</translation>
     </message>
     <message>
@@ -2539,7 +2539,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/RoundPlayer.qml" line="290"/>
-        <source>No clock. Take your time; press Done when you are ready.</source>
+        <source>No clock. Take your time. Press Done when you are ready.</source>
         <translation>קיין זייגער נישטאָ. נעם דײַן צײַט; דריק פֿאַרטיק װען דו ביסט גרײט.</translation>
     </message>
 </context>
@@ -2753,7 +2753,7 @@
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="581"/>
-        <source>Cap the letters-game result list.</source>
+        <source>The maximum number of words that the letters game shows.</source>
         <translation>באַגרענעצט די רשימה פֿון רעזולטאַטן אין דעם אותיות-שפּיל.</translation>
     </message>
     <message>
@@ -2768,7 +2768,7 @@
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="677"/>
-        <source>Swap the built-in dictionary for your custom words.txt list.</source>
+        <source>Use your custom words.txt list as the dictionary.</source>
         <translation>בײַט אויס דעם אײַנגעבויטן ווערטערבוך מיט אײַער אייגענעם words.txt רשימה.</translation>
     </message>
     <message>
@@ -2997,7 +2997,7 @@
     </message>
     <message numerus="yes">
         <location filename="../qml/solve/WordCheck.qml" line="31"/>
-        <source>It would score %n point(s).</source>
+        <source>It scores %n point(s).</source>
         <translation>
             <numerusform>עס װאָלט געבן %n פּונקט.</numerusform>
             <numerusform>עס װאָלט געבן %n פּונקטן.</numerusform>
@@ -3073,7 +3073,7 @@
     </message>
     <message>
         <location filename="../solver.cpp" line="584"/>
-        <source>Add a words.txt file to the config folder to enable a custom dictionary.</source>
+        <source>Add a words.txt file to the config folder to use a custom dictionary.</source>
         <translation>לייגט צו אַ words.txt דאַטײ צום קאָנפֿיגוראַציע-מאַפּע צו אַקטיווירן אַ באַזונדער ווערטערבוך.</translation>
     </message>
 </context>

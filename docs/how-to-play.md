@@ -1,59 +1,7 @@
 # How to play
 
-The app opens on a home screen with a card for each mode: **Play**, **Daily**, **Host** and **Solve**.
-The navigation (the sidebar on a wide window, the tabs along the bottom of a phone) takes you back to
-it and on to Settings. Solve and the other modes are described below.
-
-## Host
-
-![The Host scoreboard](assets/screenshots/host-scoreboard.png)
-
-One device runs a game for 2 to 8 people in the same room; the players need nothing but paper. Mirror or cast
-the screen to a TV: nothing secret is ever on it before the reveal.
-
-1. **Set-up.** Enter the players' names (they default to Player 1, Player 2 and so on), choose **Short**
-   (letters, numbers, letters, conundrum), **Full** (the seven rounds of Play) or **Custom** (1 to 20 rounds in
-   any order). The clock and difficulty are the ones in Settings and on Play.
-2. **Turns.** The players take turns, in the order entered, to choose the tiles; the screen says whose turn it is.
-3. **A letters or numbers round.** The tiles and the clock are shown; the players work on paper. Then each
-   player's claim is entered, a word length or a number or "nothing", all before any is checked. Checking starts
-   with the best claim (the longest word, or the number nearest the target): its players show their answers (the
-   host types the word, or enters the working step by step), and checking stops at the first claim with a valid
-   answer. Every player with a valid answer at that claim scores its points; everyone else scores 0. Two numbers
-   equally far from the target count as the same claim.
-4. **A conundrum.** The clock runs while the scramble is shown. A player buzzes by pressing their name or their
-   number key (1 to 8); the clock stops and the host types the word they say. A correct word scores 10 and ends
-   the round; a wrong one puts that player out of the round and the clock resumes. The round ends when someone is
-   right, everyone is out, or time runs out.
-5. **House rules.** The host can accept a word the list does not have, and undo the last round's result.
-6. **The end.** Players are ranked, equal scores sharing a place; if first place is shared, "Play a deciding
-   conundrum" is offered. A game in progress is saved, and offered again the next time Host is opened. Host results
-   do not count towards your statistics.
-
-## Daily
-
-![The Daily result and share card](assets/screenshots/daily-result.png)
-
-One set a day, the same tiles for everyone playing in the same language, made on your device from the
-date (so no connection is needed). The new set arrives at your own midnight; the set's number is on the
-share card. Today's set is five rounds: letters, numbers (one large number), letters, numbers (two large
-numbers) and a conundrum, up to 66 points. Every round is at Normal difficulty. Until a language has a word
-list big enough for its own Daily, every language plays the English one.
-
-- **Start today's set**, then start each round when you are ready. The round's clock is the one in Settings
-  (30 or 60 seconds, or none). If you close the app during a round, the clock keeps running; when you come
-  back you have the time that is left, and if there is none, what you had entered is your answer.
-- **One attempt.** A date can be played once, and past dates cannot be played. Moving the device's date back
-  does not let you replay a completed date.
-- **Streak.** A date counts when all five rounds are submitted, whatever the score. The streak is the number
-  of consecutive completed dates ending today (or yesterday, if today's set is not finished yet). There are
-  no freezes or repairs.
-- **Result.** Your score, any round to review, the time until the next set, and a card to share: the set's
-  number, the language, your total, one mark for each round (a letter for its kind, and a full, half or empty
-  bar for full points, some points or none) and the streak. It is sent as text and as an image through the share
-  sheet on iPhone, iPad, Android and in browsers that have one (text only on Android and in the browser), and
-  copied to the clipboard on Windows, macOS and Linux. It never contains letters, numbers or words, or a name.
-  A 60-second or no-clock round is noted on it.
+The app opens on a home screen with a card for each mode: **Play**, **Daily**, **Host** and **Solve**. To go back to it,
+or to open Settings, use the sidebar on a wide window or the tabs at the bottom of a phone.
 
 ![Home screen](assets/screenshots/home.png)
 
@@ -61,162 +9,225 @@ list big enough for its own Daily, every language plays the English one.
 
 ![A Play round](assets/screenshots/play-round.png)
 
-![The coaching after a round](assets/screenshots/play-reveal.png)
+1. Select a **Difficulty**: Easy, Normal or Hard. The app remembers it.
+2. Select one round (numbers, letters or a conundrum) or **Full game**.
 
-Choose **Difficulty** (Easy, Normal or Hard; it is remembered), then either **one round** (numbers,
-letters or a conundrum) or **Full game**: letters, letters, numbers, letters, letters, numbers and a
-conundrum, out of 102 points (110 in French). Difficulty changes which rounds are dealt, never the rules,
-the clock or the scoring.
+The full game has seven rounds: letters, letters, numbers, letters, letters, numbers and a conundrum. The maximum score is
+102 points (110 in French). The difficulty changes the rounds that you get. It does not change the rules, the clock or the
+scores.
 
-- **Letters.** Pick "Vowel" or "Consonant" one tile at a time (a choice that would make a legal rack
-  impossible is greyed out), "Fill the rest" to draw the others, or "Deal for me" for a whole rack at the
-  chosen difficulty. Tap tiles, or type letters, to spell a word; Backspace removes a letter, Esc clears,
-  Enter is done. "Keep" sets a word aside while you look for a longer one. A word scores a point a letter,
-  double for using every tile.
-- **Numbers.** Choose how many large numbers (0 to 4, or random). Tap a number, an operator and a number to
-  make a step; or type a number, `+ - * /` (`x` also multiplies), another number and Enter. Every result must
-  be a positive whole number. Tap a result to mark it as your answer, otherwise the last result is. 10 points
-  for the target, 7 within 5, 5 within 10.
-- **Conundrum.** Spell the one word that uses every tile. Each try is checked as you enter it, and you may try as
-  often as the clock allows. 10 points.
+### Letters
 
-The clock (30 seconds, 60 seconds or none, in **Settings**) starts when the tiles are shown. The tiles are hidden and the
-clock pauses if the app goes to the background, and there is a pause button. When time is up what is on the
-line is your answer.
+- Select "Vowel" or "Consonant" for one tile at a time. The app stops a selection that makes a legal rack impossible.
+- "Fill the rest" draws the other tiles. "Deal for me" draws a full rack at your difficulty.
+- To spell a word, tap the tiles or type the letters. Backspace removes a letter, Esc clears the word and Enter completes it.
+- "Keep" holds a word while you look for a longer one.
+- You get one point for each letter. If you use all the tiles, you get two points for each letter.
 
-After each round you see your answer, whether it counts and why not if it does not, your points, the best
-possible answer, and how to get there; for numbers, one step at a time or all at once. The coaching never
-changes the score. After a game you see the total and can review any round. Leaving a game part way asks
-first, and the game is discarded.
+### Numbers
 
-**Solve** holds the three solver screens below, one screen per round, chosen with the switch at the top
-of the page. This section walks through each one: what to enter and how to read the result.
+- Select how many large numbers you want: 0 to 4, or random.
+- To make a step, tap a number, an operator and a second number.
+- You can also type a number, `+ - * /` (or `x` to multiply), a second number and Enter.
+- Each result must be a positive whole number.
+- To mark a result as your answer, tap it. If you do not mark one, your last result is your answer.
+- The target gives 10 points. A result that is 1 to 5 away gives 7 points, and 6 to 10 away gives 5 points.
 
-## Numbers
+### Conundrum
+
+- Find the one word that uses all the tiles. The app checks each try when you enter it.
+- You can try again until the time is up. A correct word gives 10 points.
+
+### The clock
+
+The clock is 30 seconds, 60 seconds or none. You set it in **Settings**. It starts when the app shows the tiles. When the
+time is up, the word or number that you made last is your answer.
+
+There is a pause button. If the app goes to the background, the clock stops and the app hides the tiles.
+
+### After a round
+
+![The result after a round](assets/screenshots/play-reveal.png)
+
+The app shows your answer, your points and the best possible answer. If your answer does not count, the app tells you why.
+For numbers, you can see the working one step at a time, or all of it. This help does not change your score.
+
+After a game, you see the total and can review each round. If you leave a game before its end, the app asks you first. Then it
+deletes that game.
+
+## Daily
+
+![The Daily result and share card](assets/screenshots/daily-result.png)
+
+There is one set each day. All players of the same language get the same tiles. Your device makes the set from the date, so
+you do not need a connection. The new set arrives at midnight on your device.
+
+The set has five rounds: letters, numbers (one large number), letters, numbers (two large numbers) and a conundrum. The
+maximum score is 66 points, and each round has Normal difficulty. If the word list of a language is too small for a Daily
+set, that language plays the English one.
+
+- **Start.** Select **Start today's set**, then start each round when you are ready. The clock is the one in Settings.
+- **If you close the app.** The clock of the round continues. When you come back, you have the time that is left. If no time
+  is left, your last entry is your answer.
+- **One try.** You can play each date one time only. You cannot play a date in the past. If you set the date of the device
+  back, you cannot play a completed date again.
+- **Streak.** The streak is the number of dates, one after the other, on which you completed all five rounds. The score does
+  not change it. If you did not complete the set of today, the streak ends yesterday.
+- **Result.** You see your score, the rounds and the time until the next set. You also get a card to share.
+
+The card shows the number of the set, the language, your total and your streak. It has one mark for each round, with a letter
+for the type of round. A full, half or empty bar shows full points, some points or no points. If you used 60 seconds or no
+clock, the card shows this. The card does not show letters, numbers of the puzzle, words or a name.
+
+On iPhone, iPad and Android, the share sheet opens. It also opens in a browser that has one. Android and browsers share the
+text only. On Windows, macOS and Linux, the app copies the result to the clipboard.
+
+## Host
+
+![The Host scoreboard](assets/screenshots/host-scoreboard.png)
+
+One device operates a game for 2 to 8 people in the same room. The players need only paper. You can show the screen on a TV,
+because it does not show an answer before the players give theirs.
+
+1. **Set up the game.** Enter the names of the players, or use Player 1, Player 2 and so on.
+2. **Select the rounds.** There are three types of game:
+    - **Short**: letters, numbers, letters and a conundrum.
+    - **Full**: the seven rounds of Play.
+    - **Custom**: 1 to 20 rounds, in the order that you select.
+3. **Select the tiles.** The players take turns, in the order of the list. The screen shows whose turn it is.
+4. **Play the rounds.** The rules are below.
+5. **See the results.** The app shows the place of each player. Players with equal scores share a place.
+
+The app uses the clock that you set in Settings and the difficulty that you set in Play. If two or more players share first
+place, you can play a deciding conundrum. The app saves a game that is not complete, and you can continue it when you open
+Host again. The results of Host do not change your statistics.
+
+### A letters or numbers round
+
+1. The players look at the tiles and work on paper until the time is up.
+2. Enter the claim of each player: a word length, a number or "nothing". Enter all the claims before you check an answer.
+3. The app starts with the best claim: the longest word, or the number nearest to the target.
+4. The players with that claim show their answers. Type the word, or enter the working step by step.
+5. If no answer is valid, the app continues with the next claim.
+
+The first claim that has a valid answer ends the round. Each player with a valid answer at that claim gets its points. The
+other players get 0. Two numbers that are equally far from the target are the same claim.
+
+### A conundrum round
+
+1. The clock operates while the players look at the letters.
+2. To buzz, press your name, or the number key of your place in the list (1 to 8). The clock stops.
+3. Say the word. The host types it.
+
+A correct word gives 10 points and ends the round. An incorrect word puts that player out of the round, and the clock
+continues. The round also ends when all the players are out or the time is up.
+
+### House rules
+
+The host can accept a word that the list does not have. The host can also undo the result of the last round.
+
+## Solve
+
+Solve has three screens: Numbers, Letters and Conundrum. Select one with the switch at the top of the page.
+
+### Numbers
 
 ![Numbers page](assets/screenshots/numbers.png)
 
-1. Fill the six selection tiles from the number pads: the accent-coloured
-   pad (25, 50, 75, 100) for the "large" numbers, and 1–10 for the
-   "small" ones — pick any mix, same as on the show.
-2. Enter a target between 100 and 999 on the keypad.
-3. The result card shows:
-   - The best value the solver reached, in large type.
-   - A badge next to it — filled accent if it's an **exact** match, or
-     "N away" if not (only shown when *flag inexact* is on in Settings;
-     otherwise it's shown quietly either way).
-   - Numbered **working steps**, one calculation per line (e.g.
-     `75 × 6 = 450`), building up to the final value. Each number from the
-     six tiles is used at most once, and every intermediate result stays a
-     positive whole number — same constraints as the TV show.
+1. Fill the six tiles from the number pads. The large numbers are 25, 50, 75 and 100. The small numbers are 1 to 10.
+2. Enter a target from 100 to 999.
+3. Press **Solve**.
 
-   - A **difficulty** rating (Easy, Normal or Hard, by how many steps the shortest
-     exact solution needs), or "No exact solution" if the tiles cannot make the
-     target.
-4. **Show every solution** lists every distinct way to reach the target (or, if it
-   cannot be reached, every way to reach the closest values), shortest first. Two
-   solutions are the same if they differ only in the order the same sum or product
-   is worked in. Open a solution to read its working one step at a time.
+If a tile or the target is empty, the card tells you what to enter. The result card shows:
 
-If a tile or the target is still empty, the card prompts you for what's
-missing instead of showing a result.
+- The best value that the solver found. A badge shows **Exact**, or how far the value is from the target.
+- The **working**, with one calculation on each line, for example `75 × 6 = 450`. The solver uses each tile one time at most.
+  Each result is a positive whole number.
+- A **difficulty** rating: Easy, Normal or Hard. It comes from the number of steps in the shortest exact solution. If the tiles
+  cannot make the target, it shows "No exact solution".
 
-## Letters
+**Show every solution** lists all the different ways to make the target, with the shortest first. If the target is not
+possible, it lists all the ways to make the closest values. Two solutions are the same if only the order of a sum or a product
+is different. Open a solution to read its working one step at a time.
+
+### Letters
 
 ![Letters page](assets/screenshots/letters.png)
 
-1. Fill the nine letter tiles using the on-screen keyboard (or your
-   keyboard) — any mix of vowels and consonants, same as the show.
-2. The result card shows:
-   - The **longest word(s)** found, as accent-coloured chips — there can
-     be more than one if several words tie for longest.
-   - Every other valid word, grouped by length (longest first) as outline
-     chips, with a "showing X of Y" count if the list is capped (see
-     *max results* in Settings below).
-   - A **difficulty** rating for the rack.
-3. **Check a word** tells you whether a particular word counts for the rack, and if not
-   why: it is too short, it needs a letter the rack does not have, or it is not in the
-   word list.
+1. Fill the nine tiles with the keyboard on the screen or your own keyboard.
+2. Press **Solve**.
 
-## Conundrum
+The result card shows:
+
+- The **longest word**, or more than one if some words have the same length.
+- The other valid words, in groups by length. If the list is longer than the maximum in Settings, the card shows how many
+  words you see.
+- A **difficulty** rating for the rack.
+
+**Check a word** tells you if a word counts for the rack. If it does not count, the app tells you why. The word is too short,
+it needs a letter that the rack does not have, or it is not in the word list.
+
+### Conundrum
 
 ![Conundrum page](assets/screenshots/conundrum.png)
 
-1. Nine scrambled letters are shown as tiles — use the `↻` button to
-   generate a new one, or type your own nine letters.
-2. The answer stays hidden, for a random conundrum as well, until you press
-   **Show the answer**: then a grid of accent tiles spells out the word that uses
-   every letter, with any other valid answers below it. A **difficulty** rating
-   (how much of the word is left recognisable in the scramble) is shown too.
+1. Press **Random conundrum** for nine scrambled letters, or type your own.
+2. Press **Solve** if you typed the letters.
+3. Press **Show the answer**.
+
+The app hides the answer until you ask for it. Then it shows the word that uses all the letters, and other valid answers below
+it. The **difficulty** rating shows how easy it is to recognise the word in the scrambled letters.
 
 ## Settings
 
 ![Settings page](assets/screenshots/settings.png)
 
-- **Appearance** — light, dark, or system (follows your OS setting).
-- **Game** — the round length for Play, Daily and Host (30 seconds, 60 seconds or no clock), and
-  **Reset statistics and history**, which asks first and clears only the statistics and the Daily history
-  (not your settings, your word list or a Host game in progress).
-- **Sound and haptics** — short sound effects (off until you turn them on) and,
-  on a phone, vibration (on until you turn it off).
-- **Solver** — minimum word length for Letters results, whether to flag
-  inexact Numbers results with the "N away" badge, and a max-results
-  slider to cap how many Letters words are shown.
-- **Dictionary** — switch between the bundled word list (about 140,000 words
-  in English) and your own `words.txt`. **Custom** is available once the app
-  has found that file; see
-  [Using your own word list](getting-started.md#using-your-own-word-list).
-- **About** — the version, a link to the source on GitHub, and **Third-party
-  licences** for the libraries, fonts and word list bundled with the app.
+- **Appearance**: light, dark or system. System uses the setting of your device.
+- **Sound and haptics**: short sound effects, which are off until you turn them on. On a phone there is also vibration, which
+  is on until you turn it off.
+- **Game**: the length of a round in Play, Daily and Host (30 seconds, 60 seconds or no clock).
+- **Reset statistics and history**: this asks you first. It erases only the statistics and the Daily history. It keeps your
+  settings, your word list and a Host game.
+- **Solver**: the minimum length of a word and the maximum number of words in the list. A switch sets if a badge shows how far
+  a result is from the target.
+- **Dictionary**: the word list of the app (approximately 140,000 words in English) or your own `words.txt`. **Custom** is
+  available when the app finds that file. [Using your own word list](getting-started.md#using-your-own-word-list) tells you how.
+- **About**: the version, a link to the source code, and **Third-party licences** for the libraries, fonts and word lists.
 
-The theme, minimum word length, *flag when no exact answer* switch, max-results
-slider, sound and haptics switches and display language are remembered between launches. The word list
-choice isn't — it starts on the bundled list each time.
+The app remembers your settings, but not the word list. Each time that you start the app, it uses its own list.
 
 ## Using the keyboard
 
-Everything in the app can be used without a mouse.
+You can use the full app without a mouse.
 
-- **Tab** and **Shift+Tab** move between buttons, pads, keys, switches, sliders
-  and links in reading order. The control that has the focus gets a teal
-  outline, set a little way off its edge. The outline only appears for
-  keyboard focus — clicking with the mouse doesn't draw it.
-- **Space** or **Enter** presses the outlined control: a button or key, a link,
-  a segment such as Light / Dark / System, or a switch.
-- To read a licence text in **Third-party licences**, press **Tab** until the
-  text is outlined, then scroll it with the arrow keys, **Page Up**,
-  **Page Down**, **Home** and **End**.
-- When no control is outlined, typing works as it always has. On Numbers,
-  digits fill the six tiles and then the target, **Space** or **Enter**
-  commits a typed number (and **Enter** solves once all six are set); on
-  Letters and Conundrum, letters fill the rack and **Enter** solves.
-  **Backspace** removes the last entry and **Esc** clears the board.
-- Screen readers announce each control by its on-screen label and kind —
-  button, tab, radio button, switch, slider or link — and read each tile as its
-  value, or "empty".
+- **Tab** and **Shift+Tab** move between the controls in reading order. The control that has the focus gets a teal outline.
+  When you click with a mouse, there is no outline.
+- **Space** or **Enter** presses the control that has the outline.
+- To read a text in **Third-party licences**, press **Tab** until the text has the outline. Then use the arrow keys,
+  **Page Up**, **Page Down**, **Home** and **End**.
+- In Solve, when no control has the outline, you can type your puzzle. Digits fill the six tiles and then the target. Letters
+  fill the rack.
+- **Space** or **Enter** completes a number that you typed. When the puzzle is complete, **Enter** solves it.
+- **Backspace** removes the last entry and **Esc** clears the board.
+
+A screen reader says the label and the type of each control. It reads each tile as its value, or as "empty".
 
 ## Languages
 
-Settings also has a language picker: **English**, plus **French, German,
-Spanish, Arabic, Hebrew, Yiddish, Japanese, and Simplified Chinese** — including
-right-to-left layout for Arabic and Hebrew, shown here with the display language
-set to Arabic:
+You can use the app in English, French, German, Spanish, Arabic, Hebrew, Yiddish, Japanese and Simplified Chinese. Arabic,
+Hebrew and Yiddish have a right-to-left layout. This picture shows Arabic:
 
-![Settings page in Arabic, showing the mirrored right-to-left layout](assets/screenshots/settings-arabic-rtl.png)
+![Settings page in Arabic, with the right-to-left layout](assets/screenshots/settings-arabic-rtl.png)
 
-Switching the display language changes the UI chrome (menus, buttons,
-Settings itself). For French, German, Spanish, Arabic, Hebrew and Yiddish it
-also changes gameplay: the Letters and Conundrum rounds solve against that
-language's own dictionary and alphabet rules (e.g. French draws a 10-letter
-rack instead of 9; German keeps *ä/ö/ü* distinct from *a/o/u*), not just the
-on-screen labels. Japanese and Simplified Chinese translate the interface
-only, and their Letters and Conundrum rounds use the English word list. The
-Numbers game is language-independent — it's arithmetic, not words.
+- **French, German, Spanish, Arabic, Hebrew and Yiddish** also change the game. The letters and conundrum rounds use the word
+  list and the alphabet rules of that language. For example, a French rack has 10 letters, and German keeps *ä*, *ö* and *ü*
+  different from *a*, *o* and *u*.
+- **Japanese and Simplified Chinese** change only the text of the app. The letters and conundrum rounds use the English word
+  list.
+- The numbers rounds are the same in all languages.
 
-The Japanese and Chinese text is drawn with a font from your system. Windows,
-macOS, Android and iOS have one; on Linux, install a CJK font (for example Noto
-Sans CJK) if the characters show as empty boxes.
+The app uses a font of your system for Japanese and Chinese. Windows, macOS, Android and iOS have one. On Linux, if you see
+empty boxes, install a CJK font, for example Noto Sans CJK.
 
-Numbers shown in the interface — the word count in the sidebar, for example —
-are formatted for the display language, not for your operating system's
-region: `140,425` in English, `140.425` in German.
+The app writes numbers in the style of the display language, not of the region of your system. For example, it writes `140,425`
+in English and `140.425` in German.

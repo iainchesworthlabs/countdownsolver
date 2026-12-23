@@ -257,7 +257,8 @@ runs on pull requests, merge-queue entries and pushes to `develop` and `main`.
   build unoptimised, and warnings such as `-Warray-bounds` appear only once the
   optimiser runs, so this leg is what catches a GCC 16 release-build break (the
   one fixed in #227 compiled everywhere else) before a release job does.
-- `Translations complete` and `Toolchain pins` always run.
+- `Translations complete` and `Toolchain pins` always run. `Toolchain pins` also runs the tests of the CI tools and
+  `tools/ci/check_ste.py`, which holds the public text to the [writing style](writing-style.md).
 - `CI Status` aggregates all of these. A failed or cancelled job fails it, and so
   does a skipped job that the plan asked for.
 

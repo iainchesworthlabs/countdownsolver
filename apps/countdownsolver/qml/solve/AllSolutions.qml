@@ -255,7 +255,7 @@ ColumnLayout {
         objectName: "allSolutionsFailed"
         Layout.fillWidth: true
         visible: root.failed
-        text: qsTr("The solutions could not be worked out.")
+        text: qsTr("The solver cannot find the solutions.")
         horizontalAlignment: Text.AlignLeft
         color: Theme.ink
         font.family: Theme.sans
@@ -349,7 +349,7 @@ ColumnLayout {
                         Text {
                             Layout.fillWidth: true
                             visible: entry.steps.length === 0
-                            text: qsTr("One of the numbers is already the closest; no working is needed.")
+                            text: qsTr("One of the numbers is already the closest. No working is necessary.")
                             horizontalAlignment: Text.AlignLeft
                             color: Theme.muted
                             font.family: Theme.sans

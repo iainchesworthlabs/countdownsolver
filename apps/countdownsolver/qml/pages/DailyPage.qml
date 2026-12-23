@@ -269,7 +269,7 @@ Item {
             const fresh = { date: root.today, number: result.number, language: result.language,
                             version: result.version, set: result.rounds, rounds: [] }
             if (!gameStore.saveDaily(fresh)) {
-                root.error = qsTr("The Daily set could not be saved on this device.")
+                root.error = qsTr("The app cannot save the Daily set on this device.")
                 root.phase = "intro"
                 return
             }

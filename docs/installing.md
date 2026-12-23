@@ -1,33 +1,27 @@
 # Installing
 
-Every [tagged release](https://github.com/iainchesworthlabs/countdownsolver/releases)
-publishes prebuilt packages for Windows, macOS, and Linux (see
-[Building & packaging](building.md#packaging)) plus Android. Each Release page
-also gets an **Install** section with a working link, generated automatically —
-this page explains what that link does and the steps around it.
+Each [release](https://github.com/iainchesworthlabs/countdownsolver/releases) has packages for Windows, macOS, Linux and
+Android. The **Install** section of the release page has the links. For the types of package, see
+[Building & packaging](building.md#packaging).
 
 ## Android
 
-1. Open the release's **Install** section (or its **Assets** list) and
-   download `CountdownSolver-<version>-android-arm64-v8a.apk`.
-2. Android blocks installs from outside Google Play by default. When you
-   open the downloaded file you'll be prompted to allow it — either via a
-   one-time "Install unknown apps" prompt, or in advance under
-   **Settings → Apps → Special app access → Install unknown apps**, choose
-   the app you downloaded with (browser or Files), and enable it.
-3. Open the `.apk` again and confirm the install prompt.
+1. Open the **Install** section of the release, or its **Assets** list.
+2. Download `CountdownSolver-<version>-android-arm64-v8a.apk`.
+3. Open the file.
+4. If Android asks, permit your browser or file app to install unknown apps.
+5. Open the `.apk` file again and accept the installation.
 
-The signed APK comes from `release.yml`'s `android-release` job — see
-[CI & dependencies](ci.md#signed-android-release-packaging) for how it's
-built and signed.
+Android blocks an app that does not come from Google Play until you give this permission. You can also give it in
+**Settings → Apps → Special app access → Install unknown apps**.
+
+[CI & dependencies](ci.md#signed-android-release-packaging) tells you how the project builds and signs the APK.
 
 ## iOS
 
-iOS is not published from a release. The app builds for iPhone and iPad in CI,
-and testing on devices will go through TestFlight to invited testers.
+The releases do not include an iOS build. Tests on iPhone and iPad will use TestFlight, by invitation.
 
 ## Verifying a download
 
-Every release lists checksums for its files, signs them with GPG, and carries build
-provenance attestations. [Security](SECURITY.md#verifying-a-release) says how to check a
-download.
+Each release has checksums of its files, a GPG signature and build provenance attestations.
+[Security](SECURITY.md#verifying-a-release) tells you how to check a download.
