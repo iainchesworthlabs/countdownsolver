@@ -1,6 +1,6 @@
-<!-- The source of the app icon. app_256.png, app.ico, docs/assets/logo.svg and docs/assets/favicon.png
-     are made from it. The iOS AppIcon-1024.png is the same drawing with square corners. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- The source of the app icon. app_256.png, app.ico, docs/assets/logo.svg and docs/assets/favicon.png
+       are made from it. The iOS AppIcon-1024.png is the same drawing with square corners. -->
   <rect width="1024" height="1024" rx="229" fill="#5A2AD8"/>
   <path d="M0 746 L1024 374 V795 A229 229 0 0 1 795 1024 H229 A229 229 0 0 1 0 795 Z" fill="#4A1FBA"/>
   <path d="M201.6 743.5 L821.6 743.5 L798.4 908.5 L178.4 908.5 Z" fill="#180F2E" stroke="#180F2E" stroke-width="32" stroke-linejoin="miter"/>
