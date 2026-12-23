@@ -34,7 +34,6 @@
   var T = EN;
 
   /* ---------- small helpers ---------- */
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function say(msg) { document.getElementById('live').textContent = msg; }

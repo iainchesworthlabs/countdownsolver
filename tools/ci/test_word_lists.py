@@ -13,9 +13,8 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
-import unittest
+import unittest.mock
 from pathlib import Path
-from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -105,7 +104,7 @@ class MainMany(unittest.TestCase):
             seen.update(files)
             return {self.out: "text"}
 
-        with mock.patch.object(lib, "write_or_check", return_value=0) as write:
+        with unittest.mock.patch.object(lib, "write_or_check", return_value=0) as write:
             code = lib.main_many("d", sources, build, ["--archive-dir", str(self.root), *flags])
         return code, seen, write
 

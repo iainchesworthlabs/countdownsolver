@@ -5,7 +5,6 @@
 #include <QDateTime>
 
 #include <algorithm>
-#include <cmath>
 #include <utility>
 
 namespace countdown::app {
@@ -45,7 +44,7 @@ void RoundClock::startAt(qint64 startedAtMs, int durationSeconds) {
     running_ = true;
     expired_ = false;
     seconds_left_ = length == 0 ? -1 : length + 1;  // so that update() announces the first value
-    remaining_ = -1;
+    remaining_hundredths_ = -100;
     elapsed_seconds_ = -1;
     emit expiredChanged();
     emit runningChanged();
@@ -108,9 +107,9 @@ void RoundClock::update(qint64 now) {
         return;
     }
     const qint64 left_ms = std::max<qint64>(static_cast<qint64>(duration_) * 1000 - elapsed, 0);
-    const double remaining = std::round(static_cast<double>(left_ms) / 10.0) / 100.0;
-    if (remaining != remaining_) {
-        remaining_ = remaining;
+    const qint64 remaining_hundredths = (left_ms + 5) / 10;
+    if (remaining_hundredths != remaining_hundredths_) {
+        remaining_hundredths_ = remaining_hundredths;
         emit remainingChanged();
     }
     const int seconds_left = static_cast<int>((left_ms + 999) / 1000);

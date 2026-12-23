@@ -95,6 +95,27 @@ void RoundClockTest::secondsLeftRoundsUp() {
     QVERIFY(clock.expired());
 }
 
+void RoundClockTest::remainingIsToAHundredth() {
+    RoundClock clock;
+    clock.start(30);
+    QCOMPARE(clock.remaining(), 30.0);
+    QSignalSpy changed(&clock, &RoundClock::remainingChanged);
+    g_now += 4;
+    clock.advance();  // 29.996 s still rounds to 30.00
+    QCOMPARE(clock.remaining(), 30.0);
+    QCOMPARE(changed.count(), 0);
+    g_now += 1;
+    clock.advance();  // 29.995 s rounds up
+    QCOMPARE(clock.remaining(), 30.0);
+    g_now += 1;
+    clock.advance();
+    QCOMPARE(clock.remaining(), 29.99);
+    QCOMPARE(changed.count(), 1);
+    g_now += 30'000;
+    clock.advance();
+    QCOMPARE(clock.remaining(), 0.0);
+}
+
 void RoundClockTest::warnsAtTenAndFive() {
     RoundClock clock;
     QSignalSpy warnings(&clock, &RoundClock::warning);
