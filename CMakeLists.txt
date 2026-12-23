@@ -27,7 +27,7 @@ if(NOT DEFINED COUNTDOWN_BUILD_TESTS OR COUNTDOWN_BUILD_TESTS)
 endif()
 
 project(CountdownSolver
-    VERSION 0.3.0
+    VERSION 1.0.0
     DESCRIPTION "A solver for the Countdown TV show numbers and letters games"
     HOMEPAGE_URL "https://github.com/iainchesworthlabs/countdownsolver"
     LANGUAGES CXX)
