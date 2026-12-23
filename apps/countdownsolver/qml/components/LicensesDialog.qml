@@ -95,7 +95,21 @@ Dialog {
             licenseUrl: "http://wordlist.aspell.net/scowl-readme/",
             notice: solver.wordListNotice()
         }
-    ].concat(solver.wordListLicences())
+    ].concat(fallbackFonts, solver.wordListLicences())
+
+    // The web version's fonts for Japanese and Chinese (tools/build_cjk_fonts.py). The other versions
+    // use the system's and have no licence file for them.
+    readonly property var fallbackFonts: [["Noto Sans JP", "NotoSansJP-OFL.txt"], ["Noto Sans SC", "NotoSansSC-OFL.txt"]]
+        .filter(font => solver.hasLicenceText(font[1]))
+        .map(font => ({
+            name: font[0],
+            version: "",
+            summary: "",
+            copyright: "Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'",
+            notice: solver.licenceText(font[1]),
+            licenseName: "SIL Open Font License, Version 1.1",
+            licenseUrl: "https://scripts.sil.org/OFL"
+        }))
 
     Overlay.modal: Rectangle { color: Qt.alpha(Theme.shadow, 0.65) }
 
@@ -154,6 +168,7 @@ Dialog {
                     }
                     Text {
                         Layout.fillWidth: true
+                        visible: text.length > 0
                         text: modelData.summary
                         color: Theme.muted; font.family: Theme.sans; font.pixelSize: 13
                         wrapMode: Text.WordWrap

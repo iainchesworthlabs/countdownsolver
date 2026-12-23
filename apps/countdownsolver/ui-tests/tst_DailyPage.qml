@@ -25,6 +25,7 @@ TestCase {
         gameStore.resetStatisticsAndHistory()
         preferences.clockSeconds = 30
         Metrics.formFactor = FormFactor.desktop
+        languageManager.setLanguage("en")
         madeSpy.clear()
         sharedSpy.clear()
     }
@@ -64,6 +65,23 @@ TestCase {
         const set = makeSet(day)
         saveDay(day, set, [round(18, 18, clock), round(10, 10, clock), round(7, 18, clock), round(0, 10, clock), round(10, 10, clock)])
         return set
+    }
+
+    function test_theBannerHoldsItsWordsInEveryLanguage() {
+        for (const language of languageManager.availableLanguages()) {
+            verify(languageManager.setLanguage(language.code))
+            for (const formFactor of [FormFactor.phonePortrait, FormFactor.desktop]) {
+                Metrics.formFactor = formFactor
+                const page = open(date, formFactor === FormFactor.desktop ? 1000 : 320, 700)
+                const banner = findChild(page, "dailyBanner")
+                const summary = findChild(banner, "modeSummary")
+                const bottom = summary.mapToItem(banner, 0, summary.height).y
+                verify(summary.height > 0)
+                verify(bottom <= banner.height - banner.bottomPadding + 1,
+                       language.code + ": " + bottom + " of " + banner.height)
+                page.destroy()
+            }
+        }
     }
 
     // ---- before the first set ----

@@ -202,13 +202,17 @@ Item {
         }
 
         // ---- entry ----
-        RowLayout {
+        // The timer stands beside the entry, or lies above it on a phone held upright.
+        GridLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
             visible: root.phase === "entry"
-            spacing: Theme.gap
+            columnSpacing: Theme.gap
+            rowSpacing: Theme.gap
 
             Item {
+                Layout.row: 1
+                Layout.column: 0
                 Layout.fillWidth: true
                 Layout.fillHeight: true
 
@@ -273,7 +277,11 @@ Item {
             RoundTimer {
                 objectName: "roundTimer"
                 visible: root.clockSeconds > 0
-                Layout.fillHeight: true
+                horizontal: Metrics.timerAbove
+                Layout.row: horizontal ? 0 : 1
+                Layout.column: horizontal ? 0 : 1
+                Layout.fillWidth: horizontal
+                Layout.fillHeight: !horizontal
                 Layout.preferredWidth: root.wide ? 72 : 56
                 duration: root.clockSeconds
                 remaining: clock.remaining

@@ -94,6 +94,12 @@ void DictionaryTest::licenceText_readsABundledLicenceAndNothingElse() {
         QVERIFY2(text.contains(QStringLiteral("SIL OPEN FONT LICENSE Version 1.1")), font);
     }
 
+    // The dialog asks first about a licence that only some versions carry.
+    QVERIFY(solver.hasLicenceText(QStringLiteral("Barlow-OFL.txt")));
+    QVERIFY(!solver.hasLicenceText(QStringLiteral("no-such-licence.txt")));
+    QVERIFY(!solver.hasLicenceText(QString()));
+    QVERIFY(!solver.hasLicenceText(QStringLiteral("../licences/Barlow-OFL.txt")));
+
     // A name that is not in the resource, or that is a path, gives nothing.
     QTest::ignoreMessage(QtCriticalMsg, QRegularExpression(QStringLiteral("failed to open")));
     QVERIFY(solver.licenceText(QStringLiteral("no-such-licence.txt")).isEmpty());

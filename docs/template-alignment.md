@@ -106,7 +106,7 @@ Each changes the user interface, the package contents or store behaviour, so eac
 | Area | Standard or the games | Here | What to do | Owner |
 |---|---|---|---|---|
 | Notices | Generated third-party notices, shipped in every package and shown in About (standard 7.5) | A hand-written licences dialog; most packages carry no licence files | `IclNotices`, then the About page | Yes |
-| CJK font | A bundled font for phones and the web (standard 7.4) | Falls back to system fonts | Bundle a subset; adds size | Yes |
+| CJK font | A bundled font for phones and the web (standard 7.4) | A bundled subset on the web; system fonts elsewhere | None | No |
 | Language choice | Walk the system's preferred languages (standard 7.2) | Takes one locale | Change behaviour | Yes |
 | Dictionary load | Off the UI thread (standard 7.6) | Runs on it | With the game work | Yes |
 | Android icon and version code | Adaptive icon; a version code that rises | Neither | Needed before Google Play | Artwork |
@@ -161,7 +161,8 @@ Found by reading; none has been tried with Emscripten.
 2. `src/app/solver.cpp` solves with `QtConcurrent::run` and CMake requires `Qt6::Concurrent`. The games use the
    single-threaded Qt kit, because threads need special headers from the host. CMake should pick a version without
    threads that still sends `numbersSolved`; a long solve would then block the page, so measure it.
-3. No Japanese or Chinese font is bundled, and a browser has no system fonts for Qt to fall back on.
+3. Done: the web version bundles a subset of Noto Sans JP and Noto Sans SC, because a browser has no system fonts for
+   Qt to fall back on.
 4. The install rules and `cmake/Packaging.cmake` exclude only Android and iOS, so a web build would take the Linux
    branch.
 5. A player's own `words.txt` is read from the configuration directory, which does not persist in a browser. The

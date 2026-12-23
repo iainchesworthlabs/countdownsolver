@@ -44,6 +44,36 @@ TestCase {
         compare(findChild(player, "roundTimer").duration, 30)
     }
 
+    // On a phone held upright the tiles get the whole width; turned, or on a larger screen, the timer
+    // stands beside them.
+    function test_theTimerLiesAboveTheTilesOnAPhoneHeldUpright() {
+        Metrics.formFactor = FormFactor.phonePortrait
+        const player = open({ width: 390, height: 700 })
+        const timer = findChild(player, "roundTimer")
+        const entry = player.entryItem
+        const top = item => item.mapToItem(player, 0, 0).y
+        const left = item => item.mapToItem(player, 0, 0).x
+        verify(timer.horizontal)
+        compare(timer.width, 390)
+        compare(entry.width, 390)
+        verify(top(entry) >= top(timer) + timer.height, "the entry is under the timer")
+
+        // Turned while the round runs.
+        Metrics.formFactor = FormFactor.phoneLandscape
+        player.width = 760
+        player.height = 340
+        tryVerify(function () { return left(timer) >= left(entry) + entry.width }, 1000, "beside it")
+        verify(!timer.horizontal)
+        compare(top(timer), top(entry))
+        compare(timer.height, entry.height)
+
+        // And back.
+        Metrics.formFactor = FormFactor.phonePortrait
+        player.width = 390
+        player.height = 700
+        tryVerify(function () { return entry.width === 390 && top(entry) >= top(timer) + timer.height }, 1000)
+    }
+
     function test_noClockMeansNoTimerAndTheClockCountsUp() {
         const player = open({ clockSeconds: 0 })
         verify(!findChild(player, "roundTimer").visible)

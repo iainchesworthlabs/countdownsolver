@@ -249,6 +249,32 @@ TestCase {
         verify(!page.clock.running, "the clock stopped")
     }
 
+    function test_onAPhoneHeldUprightTheTimerLiesAboveTheTiles() {
+        const page = begin("short", 2)
+        Metrics.formFactor = FormFactor.phonePortrait
+        page.width = 390
+        for (const [round, timerName, boardName] of [[lettersRound, "roundTimer", "roundBoard"],
+                                                     [conundrumRound, "conundrumTimer", "conundrumBoard"]]) {
+            if (round.type === "conundrum") page.startConundrumWith(round)
+            else page.startRoundWith(round)
+            const timer = findChild(page, timerName)
+            const board = findChild(page, boardName)
+            tryVerify(function () { return timer.visible && timer.width > 300 }, 1000, timerName)
+            verify(timer.horizontal)
+            verify(board.width > 340, boardName + " has the width: " + board.width)
+            verify(board.mapToItem(page, 0, 0).y >= timer.mapToItem(page, 0, timer.height).y, boardName)
+        }
+    }
+
+    function test_theTilesAreSizedForTheRoom() {
+        const page = begin("short", 2)
+        page.startRoundWith(numbersRound)
+        const board = findChild(page, "roundBoard")
+        tryVerify(function () { return board.tileSize > 100 }, 1000, "large on a wide screen")
+        const row = findChild(board, "tileRow")
+        verify(Math.abs(row.x + row.width / 2 - board.width / 2) <= 1, "in the middle")
+    }
+
     function test_withNoClockTheHostStopsTheRound() {
         preferences.clockSeconds = 0
         const page = begin("short", 2)
