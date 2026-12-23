@@ -698,6 +698,7 @@ if(EMSCRIPTEN)
         WEB_DIR "${CMAKE_CURRENT_SOURCE_DIR}/web"
         TITLE "Countdown Solver"
         FILES
+            "${CMAKE_CURRENT_SOURCE_DIR}/resources/icon/app.svg" icon.svg
             "${PROJECT_SOURCE_DIR}/LICENSE" LICENSE.txt
             "${PROJECT_SOURCE_DIR}/LICENSES/LicenseRef-SCOWL.txt" word-list-licence.txt
             "${CMAKE_CURRENT_SOURCE_DIR}/web/notices.txt" notices.txt)
