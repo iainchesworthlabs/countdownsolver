@@ -357,9 +357,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Qt (iOS kit)
-        uses: iainchesworthlabs/icl-common-infra/actions/setup-qt@2a5d8f888875ec2e09b32ccf6effc107be88160b # v0.1.44
-        with:
-          target: ios
+        uses: ./.github/actions/setup-qt-ios
 
       - name: Install CMake 4 + Ninja
         uses: lukka/get-cmake@f86dd60acae0d132056913e248bdabf0e0580b7a # v4.4.5

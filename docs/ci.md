@@ -23,10 +23,12 @@ value: `tools/ci/check_toolchain_versions.py` checks this in CI (the `Toolchain
 pins` job) and fails when a value drifts. Qt is 6.12.1. The compiler floor is
 GCC 16, Clang 23, MSVC toolset 14.51 and AppleClang 17.
 
-On Windows the Qt install uses `aqtsource`, a pinned commit of aqtinstall, in
-place of the PyPI release: Qt 6.11 and later split the Windows repository per
-architecture, which the last release (3.3.0) cannot read. `ci/install-qt.ps1`
-installs from the same commit. Linux and macOS keep the release, pinned with
+On Windows, and for the iOS kit, the Qt install uses `aqtsource`, a pinned commit
+of aqtinstall, in place of the PyPI release. Qt 6.11 and later split the Windows
+repository per architecture, and Qt 6.12.1 splits the iOS kit into a device kit and
+simulator kits. The last release (3.3.0) can read neither. `ci/install-qt.ps1`
+installs from the same commit, and `.github/actions/setup-qt-ios` installs the iOS
+device kit. Linux and macOS keep the release, pinned with
 hashes in `requirements/qt.txt`.
 
 The runners are `ubuntu-26.04`, `macos-26` and `windows-2025-vs2026`. The Android
@@ -61,7 +63,7 @@ cmake --build --preset windows-msvc-debug
 | Linux (GCC)    | `<outdir>/6.12.1/gcc_64` |
 | macOS          | `<outdir>/6.12.1/macos` |
 | Android (arm64-v8a) | `<outdir>/6.12.1/android_arm64_v8a` — also needs a **second**, desktop Qt install (`QT_HOST_PATH`) for cross-build host tools (`moc`, `qmlcachegen`, ...) |
-| iOS (device)   | `<outdir>/6.12.1/ios` — macOS/Xcode only |
+| iOS (device)   | `<outdir>/6.12.1/ios_device` — macOS/Xcode only |
 
 ## Mobile CI jobs
 

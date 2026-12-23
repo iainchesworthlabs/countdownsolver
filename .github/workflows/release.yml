@@ -627,9 +627,7 @@ jobs:
           ninjaVersion: "1.13.2"
 
       - name: Install Qt (iOS kit)
-        uses: iainchesworthlabs/icl-common-infra/actions/setup-qt@2a5d8f888875ec2e09b32ccf6effc107be88160b # v0.1.44
-        with:
-          target: ios
+        uses: ./.github/actions/setup-qt-ios
 
       # Signed for the application alone (apps/countdownsolver/CMakeLists.txt says why). CMake makes no
       # Xcode scheme unless asked, and `xcodebuild archive` takes only a scheme.
