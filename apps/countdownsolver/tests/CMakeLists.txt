@@ -11,7 +11,7 @@ if(COUNTDOWN_BUILD_APP)
     # they were created in; apps/countdownsolver's own find_package(Qt6 ...) call doesn't
     # make Qt6::Quick/Gui/QuickControls2 visible in this directory, so
     # every component either test target below needs is (re-)requested here.
-    find_package(Qt6 6.5 REQUIRED COMPONENTS Test QuickTest Quick Gui QuickControls2)
+    find_package(Qt6 6.8 REQUIRED COMPONENTS Test QuickTest Quick Gui QuickControls2)
 
     # qt_standard_project_setup() (called in apps/countdownsolver/CMakeLists.txt) sets
     # CMAKE_AUTOMOC ON as a directory-scoped variable, which only propagates

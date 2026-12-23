@@ -20,6 +20,7 @@ TestCase {
     function cleanup() {
         gameStore.resetStatisticsAndHistory()
         Metrics.formFactor = FormFactor.desktop
+        languageManager.setLanguage("en")
         requests.target = null
         requests.clear()
     }
@@ -156,6 +157,30 @@ TestCase {
         const widePlay = findChild(page, "playCard")
         verify(wideDaily.mapToItem(page, 0, 0).x >= widePlay.mapToItem(page, 0, 0).x + widePlay.width,
                "Daily is beside Play")
+    }
+
+    // The summary is the last line of a card: when it is inside, everything above it is too.
+    function test_everyCardHoldsItsWordsOnAPhoneInEveryLanguage() {
+        Metrics.formFactor = FormFactor.phonePortrait
+        for (const language of languageManager.availableLanguages()) {
+            verify(languageManager.setLanguage(language.code))
+            // Before the first set and after it: the two forms of the Daily summary.
+            for (const today of ["2026-12-12", "2027-02-10"]) {
+                for (const width of [320, 390]) {
+                    const page = open(today, width, 700)
+                    for (const name of ["playCard", "dailyCard", "hostCard", "solveCard"]) {
+                        const card = findChild(page, name)
+                        const summary = findChild(card, "modeSummary")
+                        const bottom = summary.mapToItem(card, 0, summary.height).y
+                        const where = [name, language.code, today, width].join(" ")
+                        verify(summary.height > 0, where)
+                        verify(bottom <= card.height - card.bottomPadding + 1,
+                               where + ": " + bottom + " of " + card.height)
+                    }
+                    page.destroy()
+                }
+            }
+        }
     }
 
     Component {

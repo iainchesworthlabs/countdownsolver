@@ -120,6 +120,9 @@ things wired up before it's selectable at all:
    in `apps/countdownsolver/CMakeLists.txt` and register it in `main.cpp`. Check that the
    font has every character of the translation and of the word list.
 
+When a Japanese or Chinese translation uses a new character that the web version's font does not have,
+`tools/ci/test_cjk_fonts.py` fails: run `python3 tools/build_cjk_fonts.py` and commit the fonts.
+
 That covers UI chrome. **Gameplay is a separate, bigger step** if you're
 adding a *new* language beyond the six already wired up (French, German,
 Spanish, Arabic, Hebrew, Yiddish — see

@@ -26,6 +26,10 @@ QtObject {
         : formFactor === FormFactor.phoneLandscape ? 2
         : -1
 
+    // On a phone held upright the round timer lies above the tiles, which need the whole width.
+    // Everywhere else it stands beside them.
+    readonly property bool timerAbove: formFactor === FormFactor.phonePortrait
+
     // compactIndex clamped to a valid array index (0) - for components that
     // only ever render on a mobile form factor (BottomTabBar/BottomTabButton/
     // ViewToggle/PageHeader/SegChip): they're still *instantiated* (just

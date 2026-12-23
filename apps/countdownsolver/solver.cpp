@@ -542,6 +542,11 @@ QString Solver::licenceText(const QString& fileName) const {
     return QString::fromUtf8(file.readAll());
 }
 
+bool Solver::hasLicenceText(const QString& fileName) const {
+    return !fileName.isEmpty() && !fileName.contains(u'/') && !fileName.contains(u'\\') &&
+           QFile::exists(QStringLiteral(":/licences/") + fileName);
+}
+
 QVariantMap Solver::readWordListLicence(const QString& path) {
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly)) {

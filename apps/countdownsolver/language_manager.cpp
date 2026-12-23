@@ -5,6 +5,8 @@
 #include "language_codes.hpp"
 #include "logging/logging.hpp"
 
+#include <QFileInfo>
+#include <QFontDatabase>
 #include <QLibraryInfo>
 #include <QLocale>
 #include <QSettings>
@@ -27,6 +29,23 @@ constexpr auto kSettingsKey = "language/code";
     return QLocale::languageToCode(system.language()) == code ? system : QLocale(code);
 }
 
+// Japanese and Chinese share characters that each draws in its own way, so the font of the
+// language in use has to come first. Only the web version bundles the two fonts (see main.cpp);
+// elsewhere the system chooses.
+void order_fallback_fonts(const QString& code) {
+    if (!QFileInfo::exists(QStringLiteral(":/fonts/fallback"))) {
+        return;
+    }
+    QStringList families{QStringLiteral("Noto Sans JP"), QStringLiteral("Noto Sans SC")};
+    if (code == QLatin1String("zh_CN")) {
+        families.move(0, 1);
+    }
+    for (const QChar::Script script :
+         {QChar::Script_Han, QChar::Script_Hiragana, QChar::Script_Katakana}) {
+        QFontDatabase::setApplicationFallbackFontFamilies(script, families);
+    }
+}
+
 }  // namespace
 
 LanguageManager::LanguageManager(QGuiApplication& app, QQmlEngine& engine, QObject* parent)
@@ -37,6 +56,7 @@ void LanguageManager::applyInitialLanguage() {
     const QString saved = settings.value(QLatin1String(kSettingsKey)).toString();
     const QString initial = is_supported(saved) ? saved : language_for_locale(QLocale::system());
 
+    order_fallback_fonts(initial);
     installTranslators(initial);
     app_.setLayoutDirection(QLocale(initial).textDirection());
     QLocale::setDefault(locale_for_language(initial));
@@ -65,6 +85,7 @@ bool LanguageManager::setLanguage(const QString& code) {
         return true;
     }
 
+    order_fallback_fonts(code);
     installTranslators(code);
     app_.setLayoutDirection(QLocale(code).textDirection());
     // Before retranslate(), for the same reason as current_language_ below:

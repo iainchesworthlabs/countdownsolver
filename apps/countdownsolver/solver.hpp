@@ -101,6 +101,8 @@ public:
     // The text of a licence bundled for the third-party licences display, by its file name in the
     // `:/licences` resource ("GPL-3.0-or-later.txt"). Empty if there is no such file.
     Q_INVOKABLE QString licenceText(const QString& fileName) const;
+    // Whether that resource has the file: some licences are only in the versions that need them.
+    Q_INVOKABLE bool hasLicenceText(const QString& fileName) const;
     // The licence entries of the bundled non-English word lists, one map each (name, version,
     // summary, copyright, licenseName, licenseUrl, notice), read from the
     // `words_<code>.json` file that tools/build_word_list_<code>.py writes beside each list.

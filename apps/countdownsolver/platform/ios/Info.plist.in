@@ -82,9 +82,11 @@
 	<string>${MACOSX_BUNDLE_COPYRIGHT}</string>
 
 	<!--
-	  All orientations, iPhone and iPad alike - the QML shell's FormFactor
-	  breakpoints (see qml/FormFactor.qml) key off window width/height, not
-	  device idiom or orientation, so there's nothing left to restrict here.
+	  Every orientation, except upside down on iPhone, where Apple advises against
+	  it. An iPad app that shares the screen has to accept all four. The QML
+	  shell's FormFactor breakpoints (see qml/FormFactor.qml) key off window
+	  width/height, not device idiom or orientation, so there's nothing else to
+	  restrict here.
 	  Dropping the earlier landscape-only lock also removes the reason for
 	  UIRequiresFullScreen: that key existed only to stop iPad Split
 	  View/Slide Over from placing the app in a portrait-shaped pane despite
@@ -95,7 +97,6 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>

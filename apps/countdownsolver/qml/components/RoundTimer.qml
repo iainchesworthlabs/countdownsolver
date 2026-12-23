@@ -8,6 +8,9 @@ import QtQuick.Shapes
 // away and leaves a dashed ghost. The last `urgentFrom` seconds are coral and
 // striped, so the danger does not rely on colour.
 //
+// With `horizontal` the stack lies on its side: the number box is at the start,
+// the slabs stand in a row after it, and they go from the far end.
+//
 // It only shows time: whoever owns the round sets `remaining`.
 Item {
     id: root
@@ -19,6 +22,8 @@ Item {
     property int criticalFrom: 5
     // The number box above the stack.
     property bool showCount: true
+    // Lie along the width instead of standing.
+    property bool horizontal: false
 
     readonly property int secondsLeft: Math.max(0, Math.min(duration, Math.ceil(remaining)))
     // "ready" | "running" | "urgent" | "finished"
@@ -35,8 +40,9 @@ Item {
                                                                    : Motion.thumpSlow
     // A spent slab is on its way off the stack.
     readonly property bool departing: flight.running
-    // How far the slabs lean: up toward the end side.
-    readonly property real shear: (Theme.mirrored ? 1 : -1) * Math.tan(5 * Math.PI / 180)
+    // How far the slabs lean: up toward the end side when they are stacked, and with their tops
+    // toward the end side when they stand in a row.
+    readonly property real shear: (Theme.mirrored ? 1 : -1) * Math.tan((horizontal ? Theme.lean : 5) * Math.PI / 180)
     // What was last announced to a screen reader.
     property string announcement: ""
 
@@ -49,8 +55,8 @@ Item {
     property int previousSeconds: 0
     property bool completed: false
 
-    implicitWidth: 52
-    implicitHeight: 360
+    implicitWidth: horizontal ? 360 : 52
+    implicitHeight: horizontal ? 52 : 360
 
     Accessible.role: Accessible.StaticText
     Accessible.name: spokenTime
@@ -131,13 +137,26 @@ Item {
         // "violet" | "lime" | "coral"
         property string zone: "violet"
         property bool raised: false
+        // The short side.
+        readonly property real thickness: root.horizontal ? width : height
 
-        // Slanted bars, kept inside the border so nothing needs clipping.
+        // Slanted bars, kept inside the border so nothing needs clipping. They follow each other
+        // along the long side.
         readonly property string stripes: {
             if (zone !== "coral") {
                 return ""
             }
             const edge = border.width
+            if (root.horizontal) {
+                const right = width - edge
+                const rise = Math.max(0, right - edge) * 0.47
+                let bars = ""
+                for (let y = edge + 3; y + 4 + rise <= height - edge; y += 11) {
+                    bars += "M" + edge + " " + (y + rise) + " L" + right + " " + y
+                          + " L" + right + " " + (y + 4) + " L" + edge + " " + (y + rise + 4) + " Z "
+                }
+                return bars
+            }
             const bottom = height - edge
             const slant = Math.max(0, bottom - edge) * 0.47
             let path = ""
@@ -151,8 +170,8 @@ Item {
         color: zone === "coral" ? Theme.coral : zone === "lime" ? Theme.lime : Theme.violet
         border.color: Theme.line
         // Thinner outlines on thin slabs, so the colour still shows.
-        border.width: height >= 12 ? (raised ? Theme.outline : Theme.outlineThin)
-                                   : (raised ? Theme.outlineThin : 1)
+        border.width: thickness >= 12 ? (raised ? Theme.outline : Theme.outlineThin)
+                                      : (raised ? Theme.outlineThin : 1)
         antialiasing: true
 
         Loader {
@@ -193,8 +212,9 @@ Item {
 
         readonly property bool hot: root.phase === "urgent" || root.phase === "finished"
 
-        width: root.width
-        height: 60
+        x: root.horizontal && Theme.mirrored ? root.width - width : 0
+        width: root.horizontal ? 60 : root.width
+        height: root.horizontal ? root.height : 60
         visible: root.showCount
         fill: hot ? Theme.coral : Theme.brightInk
         shadowColor: hot ? Theme.shadow : Theme.coral
@@ -205,7 +225,7 @@ Item {
             x: Theme.outline + 1
             y: root.phase === "finished" ? 0 : 4
             width: parent.width - 2 * x
-            height: root.phase === "finished" ? parent.height : 36
+            height: root.phase === "finished" ? parent.height : parent.height - 24
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             text: root.phase === "finished" ? qsTr("Time!") : String(root.secondsLeft)
@@ -221,7 +241,7 @@ Item {
         Text {
             Accessible.ignored: true
             x: Theme.outline + 1
-            y: 40
+            y: parent.height - 20
             width: parent.width - 2 * x
             visible: root.phase !== "finished"
             horizontalAlignment: Text.AlignHCenter
@@ -243,28 +263,50 @@ Item {
         id: stack
         objectName: "stack"
 
-        // One second's share of the height, and the slab drawn in it.
-        readonly property real pitch: height / Math.max(1, root.duration)
-        readonly property real slabHeight: Math.max(1, pitch - Math.min(3, pitch * 0.3))
+        // One second's share of the length, and the slab drawn in it.
+        readonly property real pitch: (root.horizontal ? width : height) / Math.max(1, root.duration)
+        readonly property real slabSize: Math.max(1, pitch - Math.min(3, pitch * 0.3))
         property real thumpScale: 1
 
-        // The margins leave room for the lean.
-        y: (root.showCount ? countBox.height + Theme.gap : 0) + 4
-        width: root.width
-        height: Math.max(0, root.height - y - 4)
+        // Room for the lean, and for the slab that juts out.
+        readonly property real margin: root.horizontal ? 6 : 4
+        // The number box's share, on the side it is on.
+        readonly property real boxRoom: !root.showCount ? 0
+            : (root.horizontal ? countBox.width : countBox.height) + Theme.gap
+
+        x: root.horizontal ? margin + (Theme.mirrored ? 0 : boxRoom) : 0
+        y: root.horizontal ? margin : boxRoom + margin
+        width: root.horizontal ? Math.max(0, root.width - boxRoom - 2 * margin) : root.width
+        height: Math.max(0, root.height - y - margin)
+
+        // Where the slab of a second starts along the length. Stacked, the last second is at the
+        // bottom; in a row, it is next to the number box.
+        function offsetOf(second) {
+            if (!root.horizontal) {
+                return (root.duration - second) * pitch
+            }
+            return Theme.mirrored ? width - (second - 1) * pitch - slabSize : (second - 1) * pitch
+        }
 
         transform: [
-            // y' = y + shear * (x - width / 2): the whole stack leans at once,
-            // about its middle.
+            // Stacked, y' = y + shear * (x - width / 2); in a row, x' = x + shear * (y - height / 2).
+            // The whole stack leans at once, about its middle.
             Matrix4x4 {
-                matrix: Qt.matrix4x4(1, 0, 0, 0,
-                                     root.shear, 1, 0, -root.shear * stack.width / 2,
-                                     0, 0, 1, 0,
-                                     0, 0, 0, 1)
+                matrix: root.horizontal
+                    ? Qt.matrix4x4(1, root.shear, 0, -root.shear * stack.height / 2,
+                                   0, 1, 0, 0,
+                                   0, 0, 1, 0,
+                                   0, 0, 0, 1)
+                    : Qt.matrix4x4(1, 0, 0, 0,
+                                   root.shear, 1, 0, -root.shear * stack.width / 2,
+                                   0, 0, 1, 0,
+                                   0, 0, 0, 1)
             },
             Scale {
                 origin.x: stack.width / 2
-                xScale: root.thumping ? stack.thumpScale : 1
+                origin.y: stack.height / 2
+                xScale: root.thumping && !root.horizontal ? stack.thumpScale : 1
+                yScale: root.thumping && root.horizontal ? stack.thumpScale : 1
             }
         ]
 
@@ -278,13 +320,16 @@ Item {
                 fillColor: "transparent"
                 PathSvg {
                     path: {
-                        const right = stack.width - 0.5
+                        const length = Math.max(0, stack.slabSize - 1)
                         let d = ""
                         for (let n = root.secondsLeft + 1; n <= root.duration; ++n) {
-                            const top = (root.duration - n) * stack.pitch + 0.5
-                            const bottom = top + Math.max(0, stack.slabHeight - 1)
-                            d += "M0.5 " + top + " L" + right + " " + top + " L" + right + " " + bottom
-                               + " L0.5 " + bottom + " Z "
+                            const start = stack.offsetOf(n) + 0.5
+                            const left = root.horizontal ? start : 0.5
+                            const right = root.horizontal ? start + length : stack.width - 0.5
+                            const top = root.horizontal ? 0.5 : start
+                            const bottom = root.horizontal ? stack.height - 0.5 : start + length
+                            d += "M" + left + " " + top + " L" + right + " " + top + " L" + right + " " + bottom
+                               + " L" + left + " " + bottom + " Z "
                         }
                         return d
                     }
@@ -292,8 +337,8 @@ Item {
             }
         }
 
-        // Top to bottom: the last second is at the bottom. The delegates last as
-        // long as the duration does; only their look follows the time.
+        // The first second to go comes first. The delegates last as long as the
+        // duration does; only their look follows the time.
         Repeater {
             id: slabRepeater
             objectName: "slabRepeater"
@@ -306,11 +351,14 @@ Item {
                 zone: root.zoneOf(second)
                 raised: second === root.secondsLeft
                 visible: !gone
-                // The top slab juts out toward the start side: "you are here".
-                width: raised ? stack.width * 1.06 : stack.width
-                x: raised ? (stack.width - width) / 2 + (Theme.mirrored ? 5 : -5) : 0
-                y: index * stack.pitch
-                height: stack.slabHeight
+                // The next slab to go juts out, toward the start side or upward: "you are here".
+                readonly property real jut: raised ? 1.06 : 1
+                width: root.horizontal ? stack.slabSize : stack.width * jut
+                height: root.horizontal ? stack.height * jut : stack.slabSize
+                x: root.horizontal ? stack.offsetOf(second)
+                   : raised ? (stack.width - width) / 2 + (Theme.mirrored ? 5 : -5) : 0
+                y: !root.horizontal ? stack.offsetOf(second)
+                   : raised ? (stack.height - height) / 2 - 3 : 0
             }
         }
 
@@ -319,14 +367,16 @@ Item {
             objectName: "departingSlab"
             readonly property int side: Theme.mirrored ? -1 : 1
             readonly property real p: root.flightProgress
+            // Where it was in the stack.
+            readonly property real start: stack.offsetOf(root.departedSecond)
 
             visible: root.departing && Motion.enabled
             zone: root.zoneOf(root.departedSecond)
-            width: stack.width
-            height: stack.slabHeight
-            // Kicked up and to the side, then falls.
-            x: side * 90 * p
-            y: (root.duration - root.departedSecond) * stack.pitch + 220 * p * p - 100 * p
+            width: root.horizontal ? stack.slabSize : stack.width
+            height: root.horizontal ? stack.height : stack.slabSize
+            // Kicked up and to the side, then falls. In a row it stays close, clear of the tiles.
+            x: (root.horizontal ? start + side * 24 * p : side * 90 * p)
+            y: (root.horizontal ? 60 * p * p - 40 * p : start + 220 * p * p - 100 * p)
             rotation: side * 80 * p
             opacity: p < 0.35 ? 1 : (1 - p) / 0.65
         }

@@ -1094,6 +1094,9 @@ Item {
         readonly property real tileSize: Math.max(30, Math.min(maxTile, Math.floor((width - (count - 1) * 8) / count)))
 
         spacing: Theme.gap
+        // Without this a layout grows no wider than its content, and the tiles, which are sized from
+        // the width, stay at their smallest.
+        Layout.maximumWidth: Number.POSITIVE_INFINITY
 
         Rectangle {
             visible: board.numbers
@@ -1439,13 +1442,17 @@ Item {
         }
 
         // ---- the round: tiles for the room, the clock running ----
-        RowLayout {
+        // The timer stands beside the tiles, or lies above them on a phone held upright.
+        GridLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
             visible: root.phase === "round"
-            spacing: Theme.gap
+            columnSpacing: Theme.gap
+            rowSpacing: Theme.gap
 
             Item {
+                Layout.row: 1
+                Layout.column: 0
                 Layout.fillWidth: true
                 Layout.fillHeight: true
 
@@ -1511,7 +1518,11 @@ Item {
             RoundTimer {
                 objectName: "roundTimer"
                 visible: root.clockSeconds > 0
-                Layout.fillHeight: true
+                horizontal: Metrics.timerAbove
+                Layout.row: horizontal ? 0 : 1
+                Layout.column: horizontal ? 0 : 1
+                Layout.fillWidth: horizontal
+                Layout.fillHeight: !horizontal
                 Layout.preferredWidth: root.wide ? 96 : 56
                 duration: root.clockSeconds
                 remaining: clock.remaining
@@ -1756,13 +1767,16 @@ Item {
         }
 
         // ---- the conundrum ----
-        RowLayout {
+        GridLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
             visible: root.phase === "conundrum"
-            spacing: Theme.gap
+            columnSpacing: Theme.gap
+            rowSpacing: Theme.gap
 
             Screen {
+                Layout.row: 1
+                Layout.column: 0
                 maxWidth: 1100
 
                 RoundBoard {
@@ -1870,7 +1884,11 @@ Item {
             RoundTimer {
                 objectName: "conundrumTimer"
                 visible: root.clockSeconds > 0
-                Layout.fillHeight: true
+                horizontal: Metrics.timerAbove
+                Layout.row: horizontal ? 0 : 1
+                Layout.column: horizontal ? 0 : 1
+                Layout.fillWidth: horizontal
+                Layout.fillHeight: !horizontal
                 Layout.preferredWidth: root.wide ? 96 : 56
                 duration: root.clockSeconds
                 remaining: clock.remaining

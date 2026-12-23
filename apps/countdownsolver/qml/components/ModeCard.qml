@@ -142,6 +142,7 @@ Button {
         }
 
         Text {
+            objectName: "modeSummary"
             visible: control.summary !== ""
             Layout.fillWidth: true
             Layout.minimumWidth: 0

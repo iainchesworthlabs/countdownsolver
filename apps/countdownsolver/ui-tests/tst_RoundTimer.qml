@@ -181,6 +181,44 @@ TestCase {
         compare(slabs(timer).filter(function (s) { return !s.gone }).length, 9)
     }
 
+    function test_lyingDownTheSlabsStandInARowAfterTheNumber() {
+        const timer = make({ horizontal: true, width: 300 })
+        compare(timer.implicitHeight, 52)
+        timer.remaining = 17
+        const all = slabs(timer)
+        const box = findChild(timer, "countBox")
+        const stack = findChild(timer, "stack")
+
+        compare(box.x, 0)
+        compare(box.height, timer.height)
+        verify(stack.x >= box.width)
+        verify(stack.x + stack.width <= timer.width)
+        // Second 1 is next to the number, second 30 at the far end, and they go from there.
+        compare(all[29].second, 1)
+        compare(all[29].x, 0)
+        verify(all[0].x > all[29].x)
+        verify(all[0].x + all[0].width <= stack.width)
+        compare(all.filter(function (s) { return !s.gone }).length, 17)
+        // The next to go stands out of the row.
+        const next = all[13]
+        verify(next.raised)
+        verify(next.y < 0 && next.height > stack.height)
+        verify(all[20].stripes.length > 0)  // not colour alone
+    }
+
+    function test_lyingDownItRunsTheOtherWayWhenMirrored() {
+        verify(languageManager.setLanguage("ar"))
+        tryCompare(Theme, "mirrored", true)
+        const timer = make({ horizontal: true, width: 300 })
+        const all = slabs(timer)
+        const box = findChild(timer, "countBox")
+        const stack = findChild(timer, "stack")
+        compare(box.x + box.width, timer.width)
+        verify(stack.x + stack.width <= box.x)
+        verify(all[29].x > all[0].x, "second 1 is next to the number")
+        verify(all[0].x >= 0)
+    }
+
     function test_theLeanFlipsWhenMirrored() {
         const timer = make()
         timer.remaining = 17
