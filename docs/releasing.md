@@ -45,7 +45,7 @@ check them.
     - register the App ID `com.iainchesworthlabs.countdownsolver` in the Apple developer portal;
     - make an App Store Connect distribution profile for it and store it as the repository secret
       `IOS_PROVISIONING_PROFILE_BASE64`;
-    - create the app record "ICL Countdown Solver" and an internal TestFlight group in App Store Connect;
+    - create the app record "Countdown Solver" and an internal TestFlight group in App Store Connect;
     - open the organisation secrets `IOS_DIST_CERT_P12_BASE64`, `IOS_DIST_CERT_PASSWORD`,
       `APPSTORE_API_KEY_ID`, `APPSTORE_API_ISSUER_ID` and `APPSTORE_API_PRIVATE_KEY` to the repository;
     - set the repository variable `SIGN_IOS_UPLOAD` to `true`.
