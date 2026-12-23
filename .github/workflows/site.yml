@@ -21,14 +21,14 @@ jobs:
     name: Check what the push to site changed
     permissions:
       contents: read
-    uses: iainchesworthlabs/icl-common-infra/.github/workflows/site-guard.yml@2a5d8f888875ec2e09b32ccf6effc107be88160b # v0.1.44
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/site-guard.yml@454431c56308a036dc42b60c1c8fcb82c8a8c3fb # v0.1.45
 
   pages:
     name: Build the pages
     needs: guard
     permissions:
       contents: read
-    uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs.yml@2a5d8f888875ec2e09b32ccf6effc107be88160b # v0.1.44
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs.yml@454431c56308a036dc42b60c1c8fcb82c8a8c3fb # v0.1.45
     with:
       site-artifact: site-pages
 
@@ -90,7 +90,7 @@ jobs:
       contents: read
       id-token: write
       pull-requests: write
-    uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs-deploy-aws.yml@2a5d8f888875ec2e09b32ccf6effc107be88160b # v0.1.44
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs-deploy-aws.yml@454431c56308a036dc42b60c1c8fcb82c8a8c3fb # v0.1.45
     with:
       prefix: countdownsolver
       production-ref: refs/heads/site
