@@ -8,10 +8,10 @@
 #include <string>
 
 TEST_CASE("semantic version is populated", "[version]") {
-    REQUIRE(countdown::version_major == 0);
-    REQUIRE(countdown::version_minor == 3);
+    REQUIRE(countdown::version_major == 1);
+    REQUIRE(countdown::version_minor == 0);
     REQUIRE(countdown::version_patch == 0);
-    REQUIRE(countdown::version_string == "0.3.0");
+    REQUIRE(countdown::version_string == "1.0.0");
 }
 
 TEST_CASE("git provenance is stamped", "[version]") {

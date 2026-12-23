@@ -71,8 +71,8 @@ have, without showing any value, and fails early when one is missing.
 
     ```sh
     git switch develop && git pull --ff-only
-    git tag v0.3.0-beta.5
-    git push origin v0.3.0-beta.5
+    git tag v1.0.0-beta.1
+    git push origin v1.0.0-beta.1
     ```
 
 4. The jobs in the `release` environment (Android, iOS and publish) run without an approval.
