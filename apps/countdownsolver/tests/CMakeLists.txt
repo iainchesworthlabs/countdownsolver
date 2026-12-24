@@ -226,8 +226,11 @@ if(COUNTDOWN_BUILD_APP)
         # well-known false-positive pattern for Qt/QtQuick binaries under
         # ASan. Real memory-safety checks (use-after-free, buffer overflows,
         # ...) stay on.
+        #
+        # QT_FORCE_STDERR_LOGGING=1: on Windows, QtTest writes its results to the debugger when
+        # there is no console, so a failed test showed no reason in the CI log.
         set_tests_properties(countdown_qml_tests_${page} PROPERTIES
             LABELS ui
-            ENVIRONMENT "QT_QPA_PLATFORM=offscreen;ASAN_OPTIONS=detect_leaks=0")
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FORCE_STDERR_LOGGING=1;ASAN_OPTIONS=detect_leaks=0")
     endforeach()
 endif()

@@ -6,6 +6,8 @@
 #include <QAccessible>
 #include <QCoreApplication>
 #include <QDebug>
+#include <QDir>
+#include <QFontDatabase>
 #include <QGuiApplication>
 #include <QLocale>
 #include <QMetaEnum>
@@ -112,6 +114,18 @@ Setup::Setup() {
 }
 
 void Setup::qmlEngineAvailable(QQmlEngine* engine) {
+    // The fonts that main() loads. Without them each system puts its own font in their place, and
+    // a test that measures text gives a different result on each platform.
+    const QDir fonts(QStringLiteral(QUICK_TEST_SOURCE_DIR "/../resources/fonts"));
+    for (const QString& font :
+         fonts.entryList({QStringLiteral("Barlow*.ttf"), QStringLiteral("Cairo.ttf"),
+                          QStringLiteral("NotoSansHebrew.ttf")},
+                         QDir::Files)) {
+        if (QFontDatabase::addApplicationFont(fonts.filePath(font)) < 0) {
+            qWarning() << "The tests cannot load the font" << font;
+        }
+    }
+
     // Every test process starts as English, wherever it runs. Without this the
     // first language is whatever the host's system locale maps to, and the
     // assertions that start from "en" would depend on the machine. (Done here,
