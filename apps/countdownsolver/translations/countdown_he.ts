@@ -1743,7 +1743,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="104"/>
-        <source>The same tiles for all players, one time each day.</source>
+        <source>The same tiles for all players, each day.</source>
         <translation>אותן אריחים לכולם, פעם ביום.</translation>
     </message>
     <message>
