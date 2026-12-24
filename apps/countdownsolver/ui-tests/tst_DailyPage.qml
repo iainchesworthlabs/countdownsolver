@@ -192,6 +192,69 @@ TestCase {
         compare(gameStore.statistics().letters.played, 1)
     }
 
+    // ---- another language ----
+
+    function test_anEnglishSetScoresEnglishWordsInEveryLanguage() {
+        const set = makeSet(date)
+        const rack = set.rounds[0].rack
+        madeSpy.clear()
+        const id = game.revealLetters(rack)
+        tryVerify(function () { return madeSpy.count > 0 && madeSpy.signalArguments[0][0] === id }, 20000)
+        const word = madeSpy.signalArguments[0][1].longest[0]
+        verify(languageManager.setLanguage("fr"))
+        saveDay(date, set, [{ submitted: true, clock: 30, startedAt: Date.now() - 50000,
+                              answer: { word: word, kept: "" } }])
+        const page = open()
+        verify(page.rounds[0].points > 0, word + " counts")
+        page.reviewIndex = 0
+        page.phase = "review"
+        const verdict = findChild(page, "verdict")
+        compare(verdict.value, String(page.rounds[0].points))
+    }
+
+    // ---- midnight ----
+
+    function test_aSetStartedBeforeMidnightCanBeFinishedAfterIt() {
+        const set = makeSet(date)
+        const now = Date.now() - 60000
+        const done = { submitted: true, points: 0, maxPoints: 10, clock: 30, startedAt: now, recorded: true,
+                       answer: { word: "", solved: false, steps: [], answer: 0 } }
+        saveDay(date, set, [done, done, done])
+        const page = open()
+        compare(page.roundIndex, 3)
+        page.todayOverride = "2027-02-11"
+        compare(page.today, date, "the date it started")
+        for (let i = 3; i < 5; ++i) {
+            mouseClick(findChild(page, "startRound"))
+            page.finishNow()
+            tryVerify(function () { return page.rounds[i] && page.rounds[i].points !== undefined }, 20000)
+            const next = findChild(page, "nextButton")
+            tryVerify(function () { return next.visible }, 5000)
+            next.clicked()
+            wait(50)
+        }
+        compare(page.phase, "result")
+        compare(page.today, date)
+        verify(gameStore.dailyRecord(date).completed)
+        page.checkDate()
+        compare(page.phase, "result", "the late result stays until the player leaves")
+        page.refresh()
+        compare(page.today, "2027-02-11")
+        compare(page.phase, "intro")
+    }
+
+    function test_midnightWhileTheSetIsMadeStartsNothing() {
+        const page = open()
+        page.startToday()
+        compare(page.phase, "dealing")
+        page.todayOverride = "2027-02-11"
+        tryVerify(function () { return page.pendingSet === 0 }, 20000)
+        compare(page.phase, "intro")
+        verify(!page.started)
+        compare(gameStore.dailyRecord(date).set, undefined)
+        compare(gameStore.dailyRecord("2027-02-11").set, undefined)
+    }
+
     // ---- the result ----
 
     function test_aCompletedDateShowsTheResultAndCannotBePlayedAgain() {

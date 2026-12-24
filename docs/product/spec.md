@@ -331,14 +331,14 @@ The interface stays in the nine current languages: English, French, German, Span
 and Simplified Chinese. One setting chooses both the interface and the word list, as today. Japanese and Simplified
 Chinese play letters rounds in English. Numbers rules are the same everywhere.
 
-Only the English list (about 140,000 words) is big enough for a game. The other six have 181 to 618 words, of which
-between 1 and 25 fill a rack. A list is **large enough** for Daily when it has at least 20,000 words, at least 2,000 of
-them of rack length, and a licence that allows store distribution. Play, Host and Solve use the language's own list
-whatever its size, say so when it is small, and relax difficulty when no round matches it.
+Seven languages have a list of their own, from about 46,500 words (Yiddish) to about 434,000 (Hebrew). A list is **large
+enough** for Daily when it has at least 20,000 words, at least 2,000 of them of rack length, and a licence that allows
+store distribution. Play, Host and Solve use the language's own list whatever its size, say so when it is small, and
+relax difficulty when no round matches it.
 
-At 1.0 every language therefore plays the English Daily. The English list is built from SCOWL, an openly licensed
-list ([word lists](https://github.com/iainchesworthlabs/countdownsolver/blob/develop/apps/countdownsolver/resources/dictionary/README.md)).
-It was put in place before Daily ships because replacing it later would change the sets.
+At 1.0 all seven lists are large enough, so each of these languages has its own Daily. Japanese and Simplified Chinese
+play the English one. The lists come from open sources ([word lists](https://github.com/iainchesworthlabs/countdownsolver/blob/develop/docs/word-lists.md)).
+They were put in place before Daily ships because replacing one later would change the sets.
 
 ## Platforms
 

@@ -14,6 +14,11 @@ Item {
 
     property var round: null
     property var answer: null
+    // The word list the round was made from ("" is the list in use). Only a Daily round names one.
+    readonly property string language: round && round.language ? String(round.language) : ""
+    // Words read in the direction of their own language, whatever the direction of the interface.
+    readonly property bool mirrorTiles: language === "" ? Theme.mirrored
+                                                        : ["ar", "he", "yi"].indexOf(language) >= 0
 
     // { valid, length, points, fault }, set when the reveal is made.
     property var check: ({ valid: false, length: 0, points: 0, fault: "" })
@@ -53,18 +58,18 @@ Item {
     function begin() {
         const rack = round && round.rack ? String(round.rack) : ""
         check = word === "" ? { valid: false, length: 0, points: 0, fault: "" }
-                            : game.checkWord(rack, word)
+                            : game.checkWord(rack, word, language)
         if (!_scoredEmitted) {
             _scoredEmitted = true
             scored({
                 type: "letters",
                 points: check.points,
-                maxPoints: game.maxPoints("letters"),
+                maxPoints: round && round.rackSize ? 2 * round.rackSize : game.maxPoints("letters"),
                 wordLength: check.valid ? check.length : 0,
                 exact: false
             })
         }
-        _requestId = game.revealLetters(rack)
+        _requestId = game.revealLetters(rack, language)
     }
 
     Component.onCompleted: begin()
@@ -134,6 +139,8 @@ Item {
             // The word as tiles.
             Flow {
                 objectName: "wordTiles"
+                LayoutMirroring.enabled: root.mirrorTiles
+                LayoutMirroring.childrenInherit: true
                 Layout.fillWidth: true
                 visible: root.word !== ""
                 spacing: 6
@@ -271,6 +278,8 @@ Item {
 
             FlatButton {
                 objectName: "openInSolve"
+                // Solve uses the list in use, which can lack the letters of a Daily round.
+                visible: (solver.dictionariesReady, game.solvesLanguage(root.language))
                 Layout.fillWidth: true
                 implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.actionButton.size, 46))
                 text: qsTr("Open in Solve")

@@ -14,6 +14,7 @@
 #include <QSettings>
 #include <QSignalSpy>
 #include <QTest>
+#include <QThreadPool>
 
 #include <memory>
 
@@ -21,6 +22,7 @@ using countdown::app::Game;
 using countdown::app::GameStore;
 using countdown::app::parse_iso_date;
 using countdown::app::RoundClock;
+using countdown::app::Solver;
 
 namespace {
 
@@ -689,7 +691,75 @@ void GameBackendTest::dailyUsesEnglishWhereTheListIsSmall() {
     Game game(solver_);
     QCOMPARE(game.dailyLanguage(), QStringLiteral("en"));
     QVERIFY(solver_.dictionaryHandle() != nullptr);
-    QVERIFY(solver_.englishDictionaryHandle() != nullptr);
+    QVERIFY(solver_.bundledDictionaryHandle("en") == solver_.bundledDictionaryHandle());
+}
+
+void GameBackendTest::aLanguageWithoutAListPlaysTheEnglishDaily_data() {
+    QTest::addColumn<QString>("language");
+    QTest::newRow("Japanese") << QStringLiteral("ja");
+    QTest::newRow("Simplified Chinese") << QStringLiteral("zh_CN");
+}
+
+void GameBackendTest::aLanguageWithoutAListPlaysTheEnglishDaily() {
+    QFETCH(QString, language);
+    Game english(solver_);
+    Solver other_solver;
+    other_solver.setLanguageCode(language);
+    Game other(other_solver);
+    QCOMPARE(other.dailyLanguage(), QStringLiteral("en"));
+    const QVariantMap expected = wait(english, english.makeDailySet("2027-03-04"));
+    const QVariantMap set = wait(other, other.makeDailySet("2027-03-04"));
+    QVERIFY(set.value("ok").toBool());
+    QCOMPARE(set.value("language").toString(), QStringLiteral("en"));
+    QCOMPARE(set.value("rounds"), expected.value("rounds"));
+}
+
+void GameBackendTest::dailyRoundsAreCheckedAgainstTheListTheyWereMadeFrom() {
+    // The set is made in Arabic, then the player changes the language to English.
+    Solver solver;
+    solver.setLanguageCode(QStringLiteral("ar"));
+    Game game(solver);
+    const QVariantList rounds =
+        wait(game, game.makeDailySet("2027-03-04")).value("rounds").toList();
+    QCOMPARE(rounds.size(), 5);
+    solver.setLanguageCode(QStringLiteral("en"));
+
+    const QVariantMap letters = rounds[0].toMap();
+    const QString language = letters.value("language").toString();
+    QCOMPARE(language, QStringLiteral("ar"));
+    const QString rack = letters.value("rack").toString();
+    const QStringList longest =
+        wait(game, game.revealLetters(rack, language)).value("longest").toStringList();
+    QVERIFY(!longest.isEmpty());
+    const QVariantMap checked = game.checkWord(rack, longest.first(), language);
+    QVERIFY(checked.value("valid").toBool());
+    QVERIFY(checked.value("points").toInt() > 0);
+    // The English list knows none of these letters.
+    QVERIFY(!game.checkWord(rack, longest.first()).value("valid").toBool());
+    const QVariantList tiles = letters.value("tiles").toList();
+    QCOMPARE(game.tileForTyped(tiles, {}, tiles.first().toString(), language), 0);
+
+    QVERIFY(!rounds[1].toMap().contains("language"));
+    const QVariantMap conundrum = rounds[4].toMap();
+    QCOMPARE(conundrum.value("language").toString(), language);
+    const QString scramble = conundrum.value("scramble").toString();
+    const QStringList answers =
+        wait(game, game.revealConundrum(scramble, language)).value("answers").toStringList();
+    QVERIFY(!answers.isEmpty());
+    QVERIFY(game.checkConundrum(scramble, answers.first(), language).value("correct").toBool());
+
+    QVERIFY(!game.solvesLanguage(language));
+    QVERIFY(game.solvesLanguage(QString()));
+    QVERIFY(game.solvesLanguage(QStringLiteral("en")));
+}
+
+void GameBackendTest::aDealCanOutliveTheGame() {
+    // The worker still builds the deck when the object that asked has gone.
+    for (int i = 0; i < 5; ++i) {
+        Game game(solver_);
+        QVERIFY(game.dealConundrum("normal") > 0);
+    }
+    QVERIFY(QThreadPool::globalInstance()->waitForDone(30000));
 }
 
 // --- ShareService ------------------------------------------------------------------------------

@@ -132,12 +132,16 @@ public:
 
     // The word lists as shared handles, for the game backend and its worker threads. The active
     // list is the custom one when that is switched on; the bundled one is the language's own list
-    // whatever the switch says; the English one is for Daily where the language's list is too
-    // small.
+    // whatever the switch says. With a language, it is that language's bundled list: for a Daily
+    // set made in another language than the one shown now.
     [[nodiscard]] std::shared_ptr<const letters::Dictionary> dictionaryHandle() const;
     [[nodiscard]] std::shared_ptr<const letters::Dictionary> bundledDictionaryHandle() const;
-    [[nodiscard]] std::shared_ptr<const letters::Dictionary> englishDictionaryHandle() const;
+    [[nodiscard]] std::shared_ptr<const letters::Dictionary> bundledDictionaryHandle(
+        const QString& language) const;
     [[nodiscard]] QString languageCode() const;
+    // The language of the bundled word list: English where the display language has no list of its
+    // own (Japanese and Simplified Chinese).
+    [[nodiscard]] QString wordListLanguage() const;
 
 signals:
     // Emitted once, from the main thread, when solveNumbersAsync()'s
@@ -163,8 +167,9 @@ private:
     SolveError full_error_ = SolveError::dictionary_not_found;
     // The bundled English list, loaded on first use when the language is not English (the Daily
     // set is English until another list is large enough).
-    mutable std::shared_ptr<const letters::Dictionary> english_dictionary_;
-    mutable std::mutex english_mutex_;
+    mutable std::shared_ptr<const letters::Dictionary> other_dictionary_;
+    mutable QString other_language_;
+    mutable std::mutex other_mutex_;
     bool using_full_dictionary_ = false;
     bool dictionaries_ready_ = false;
     QString language_code_ = QStringLiteral("en");

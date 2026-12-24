@@ -886,6 +886,8 @@ Item {
 
     // Back to the start: the offer to resume where a game is saved, otherwise the set-up.
     function resetToStart() {
+        // A deal still under way is dropped.
+        pendingDeal = 0
         clock.stop()
         pausedByHost = false
         const saved = gameStore ? gameStore.hostGame() : ({})
@@ -1006,7 +1008,7 @@ Item {
             }
             root.pendingDeal = 0
             if (!result.ok) {
-                root.error = result.error ? result.error : qsTr("The app cannot deal the round.")
+                root.error = qsTr("The app cannot deal the round.")
                 return
             }
             root.roundDealt(result)

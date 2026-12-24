@@ -212,8 +212,8 @@ void Solver::loadDictionaries() {
         full_error_ = full.error();
     }
     {
-        const std::scoped_lock lock(english_mutex_);
-        english_dictionary_.reset();
+        const std::scoped_lock lock(other_mutex_);
+        other_dictionary_.reset();
     }
     dictionaries_ready_ = true;
 
@@ -247,20 +247,31 @@ std::shared_ptr<const letters::Dictionary> Solver::bundledDictionaryHandle() con
     return default_dictionary_;
 }
 
-std::shared_ptr<const letters::Dictionary> Solver::englishDictionaryHandle() const {
-    if (language_code_ == QStringLiteral("en")) {
+std::shared_ptr<const letters::Dictionary> Solver::bundledDictionaryHandle(
+    const QString& language) const {
+    if (dictionary_resource_for_language(language) ==
+        dictionary_resource_for_language(language_code_)) {
         return default_dictionary_;
     }
-    const std::scoped_lock lock(english_mutex_);
-    if (!english_dictionary_) {
-        english_dictionary_ = std::make_shared<const letters::Dictionary>(load_default_dictionary(
-            dictionary_resource_for_language(QStringLiteral("en")), letters::english_alphabet()));
+    const std::scoped_lock lock(other_mutex_);
+    if (!other_dictionary_ || other_language_ != language) {
+        other_dictionary_ = std::make_shared<const letters::Dictionary>(load_default_dictionary(
+            dictionary_resource_for_language(language), alphabet_for_language(language)));
+        other_language_ = language;
     }
-    return english_dictionary_;
+    return other_dictionary_;
 }
 
 QString Solver::languageCode() const {
     return language_code_;
+}
+
+QString Solver::wordListLanguage() const {
+    const QString english = QStringLiteral("en");
+    return dictionary_resource_for_language(language_code_) ==
+                   dictionary_resource_for_language(english)
+               ? english
+               : language_code_;
 }
 
 QVariantMap Solver::solveNumbers(const QVariantList& numbers, int target) const {

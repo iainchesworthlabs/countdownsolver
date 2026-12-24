@@ -170,6 +170,16 @@ TestCase {
         compare(page.phase, "menu")
     }
 
+    function test_aDealThatFinishesAfterLeavingIsDropped() {
+        const page = open()
+        mouseClick(findChild(page, "one_conundrum"))
+        compare(page.phase, "dealing")
+        page.leave()
+        wait(1500)
+        compare(page.phase, "menu")
+        compare(page.round, null)
+    }
+
     function test_leavingAGameAsksFirst() {
         const page = open()
         mouseClick(findChild(page, "gameCard"))

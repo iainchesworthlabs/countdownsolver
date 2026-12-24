@@ -63,8 +63,8 @@ There is one set each day. All players of the same language get the same tiles. 
 you do not need a connection. The new set arrives at midnight on your device.
 
 The set has five rounds: letters, numbers (one large number), letters, numbers (two large numbers) and a conundrum. The
-maximum score is 66 points, and each round has Normal difficulty. If the word list of a language is too small for a Daily
-set, that language plays the English one.
+maximum score is 66 points (70 in French), and each round has Normal difficulty. If the word list of a language is too small
+for a Daily set, that language plays the English one.
 
 - **Start.** Select **Start today's set**, then start each round when you are ready. The clock is the one in Settings.
 - **If you close the app.** The clock of the round continues. When you come back, you have the time that is left. If no time
