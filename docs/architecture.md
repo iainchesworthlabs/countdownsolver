@@ -14,30 +14,12 @@ building blocks are in `qml/components/`, and a debug build shows every one of
 them in a gallery (`qml/gallery/`, Ctrl+Shift+G or the link at the bottom of
 Settings).
 
-```mermaid
-flowchart LR
-    subgraph GUI["Qt 6 Quick app — apps/countdownsolver/"]
-        QML["QML UI\nqml/pages, qml/components"]
-        Solver["Solver\nQObject facade"]
-        LangMgr["LanguageManager"]
-        Prefs["Preferences\ntheme, solver options"]
-        Platform["platform/{windows,macos,linux,android,ios}"]
-    end
-    subgraph LIB["countdown::solver — libs/solver/ (no GUI, no platform code)"]
-        Numbers["numbers::NumbersGame"]
-        Letters["letters::LettersGame"]
-        Conundrum["conundrum::ConundrumGame"]
-        Dict["letters::Dictionary"]
-    end
-    QML <--> Solver
-    QML <--> LangMgr
-    QML <--> Prefs
-    Solver --> Numbers
-    Solver --> Letters
-    Solver --> Conundrum
-    Letters --> Dict
-    Solver -. selected by CMake .-> Platform
-```
+| Part of the app (`apps/countdownsolver/`) | Uses |
+|---|---|
+| QML interface (`qml/pages`, `qml/components`) | `Solver`, `LanguageManager` and `Preferences` (theme, solver options), in both directions |
+| `Solver`, the QObject facade | `numbers::NumbersGame`, `letters::LettersGame` and `conundrum::ConundrumGame` of `countdown::solver`, and the code in `platform/<os>/` that CMake selects |
+
+In `countdown::solver`, `letters::LettersGame` uses `letters::Dictionary`.
 
 ## Layout
 

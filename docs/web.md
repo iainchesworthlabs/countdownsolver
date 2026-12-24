@@ -44,6 +44,11 @@ The site is `https://iainchesworthlabs.com/countdownsolver/`: these pages, with 
 | A change to pages between releases | `publish-site.yml` runs in `site-release` (no approval needed) and copies the files in `tools/docs/site_paths.json` to `site` |
 | The deploy itself | `site.yml`, on a push to `site`: it assumes this repository's role in the company's AWS account (no stored keys) |
 
+The pages have the header and the footer of the company site. `tools/docs/site-kit/v1/` is an exact copy of the company kit
+(`https://iainchesworthlabs.com/assets/v1/`), and `tools/docs/site_shell_hook.py` puts it into the MkDocs build. The build
+fails if a file of the copy does not match the kit's own checksums. To move to a newer kit, replace the whole folder. The
+kit's footer says that the site loads nothing from other sites, so do not add web fonts, remote scripts or remote pictures.
+
 The AWS roles (in `icl-site`), the `DOCS_*` secrets, the repository's OIDC subject claim and the `site-release`
 environment (no required reviewer) are set up. Two rulesets in `.github/rulesets/` are applied: `branch-names`, which
 allows the branch `site`, and `site-publish-only`, which lets only the release bot move it.
