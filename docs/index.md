@@ -19,7 +19,10 @@ There are four modes:
 
 ## Try it
 
-Get a build from the [releases](https://github.com/iainchesworthlabs/countdownsolver/releases) of the project, or build it
+[Play in your browser](https://iainchesworthlabs.com/countdownsolver/app/). You do not have to install the app or make an
+account.
+
+For a computer or an Android device, get a build from the [releases](https://github.com/iainchesworthlabs/countdownsolver/releases) of the project, or build it
 yourself. [Getting started](getting-started.md) tells you how. [How to play](how-to-play.md) tells you about each round
 and its results.
 
