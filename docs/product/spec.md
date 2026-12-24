@@ -145,9 +145,9 @@ All Daily rounds are Normal difficulty. The maximum is 66 (French 70).
 **The device's local calendar date.** The new set arrives at the player's own midnight, which is when people expect a
 day to change, and a streak cannot break because of a time zone offset. With UTC the set would change mid-afternoon or
 mid-morning in much of the world. The cost is that friends far apart can be on different sets for some hours; the set's
-number on the share card makes that visible.
+date on the share card makes that visible.
 
-Sets are numbered by date. #1 is the day 1.0 is released.
+A set is identified by its date. There is no set number and no first date.
 
 ### The same for everyone
 
@@ -187,7 +187,7 @@ midnight can be finished after it, and counts for the date it started.
 Offered as text, and as an image with the same content, through the system share sheet (clipboard where there is
 none). It contains:
 
-- "Countdown Solver Daily", the set number and date, and the language
+- "Countdown Solver Daily", the date of the set, and the language
 - the total out of the maximum
 - one mark per round showing its type and how well it went: full points, some points or none. The marks differ by
   shape, not only colour.
@@ -280,7 +280,7 @@ it.
 |---|---|
 | Settings | Theme, display language, clock, difficulty, sound, haptics, reduced motion, and the Solve settings |
 | Statistics | From Play and Daily, per round type: rounds played, total points, full-points rounds, longest word, exact numbers rounds |
-| Daily history | Per date: set number, language, generator version, each round's answer, points and clock setting |
+| Daily history | Per date: language, generator version, each round's answer, points and clock setting |
 | Streaks | Current and best (derived from the history) |
 | Game in progress | The Daily round under way; the Host game under way |
 | `words.txt` | The player's own word list, as today |
@@ -408,4 +408,4 @@ Settled by the owner on 2026-12-11.
 | 6 | May Daily be played on a 60-second or no clock? | Yes, marked on the share card. |
 | 7 | What is the fallback name? | "Sum & Spell", subject to checking the stores and trademark registers. |
 | 8 | Are generated numbers rounds always solvable exactly? | Yes. Solve still handles any input. |
-| 9 | What date is Daily #1? | The day 1.0 is released. |
+| 9 | How is a Daily set identified? | By its date, not by a number. |

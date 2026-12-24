@@ -109,7 +109,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/HostPage.qml" line="1218"/>
+        <location filename="../qml/pages/HostPage.qml" line="1225"/>
         <source>%n player(s), round %1 of %2.</source>
         <translation>
             <numerusform>%n player, round %1 of %2.</numerusform>
@@ -117,7 +117,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/HostPage.qml" line="1319"/>
+        <location filename="../qml/pages/HostPage.qml" line="1326"/>
         <source>%n round(s), in the sequence that you select.</source>
         <translation>
             <numerusform>%n round, in the sequence that you select.</numerusform>
@@ -125,7 +125,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/HostPage.qml" line="1630"/>
+        <location filename="../qml/pages/HostPage.qml" line="1637"/>
         <source>They said %n letter(s). Type the word they show.</source>
         <translation>
             <numerusform>They said %n letter. Type the word they show.</numerusform>
@@ -316,8 +316,8 @@
 <context>
     <name>ShareCard</name>
     <message numerus="yes">
-        <location filename="../qml/components/ShareCard.qml" line="52"/>
-        <location filename="../qml/components/ShareCard.qml" line="158"/>
+        <location filename="../qml/components/ShareCard.qml" line="51"/>
+        <location filename="../qml/components/ShareCard.qml" line="160"/>
         <source>%n day streak</source>
         <translation>
             <numerusform>%n day streak</numerusform>

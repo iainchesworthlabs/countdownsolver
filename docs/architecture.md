@@ -138,9 +138,8 @@ implementation (`platform/desktop/`) that puts the text and the image on the cli
 A header from the library that has a member called `slots` must be included before any Qt header
 (Qt's `slots` keyword macro breaks it); `game.cpp` does that and `game.hpp` only declares.
 
-Daily's first date is `daily::kFirstDate` in the library, a placeholder (2027-01-01) until the
-release date is known. Before it there is no set; in a debug build the `COUNTDOWN_TODAY` environment
-variable (`YYYY-MM-DD`) stands in for today's date.
+A Daily set is identified by its date: there is no set number and no first date. In a debug build the
+`COUNTDOWN_TODAY` environment variable (`YYYY-MM-DD`) stands in for today's date.
 
 ## Design decisions
 

@@ -25,12 +25,10 @@ Item {
     // A date to use for today, "YYYY-MM-DD", in place of the device's (for tests).
     property string todayOverride: ""
     property string today: ""
-    property int dailyNumber: 0
     property bool dailyDone: false
     property int streak: 0
     // The last seven dates, oldest first: { letter, state: "done" | "today" | "missed" }.
     property var week: []
-    property string firstDateText: ""
 
     function parseDate(text) {
         const parts = text.split("-")
@@ -44,11 +42,9 @@ Item {
 
     function refresh() {
         today = todayOverride !== "" ? todayOverride : game.today()
-        dailyNumber = game.dailyNumber(today)
         const completed = gameStore.completedDates()
         dailyDone = completed.indexOf(today) >= 0
         streak = gameStore.currentStreak(today)
-        firstDateText = parseDate(game.dailyFirstDate()).toLocaleDateString(Qt.locale(), Locale.LongFormat)
         const base = parseDate(today)
         const marks = []
         for (let back = 6; back >= 0; --back) {
@@ -70,8 +66,7 @@ Item {
     }
 
     readonly property string dailySummary:
-        dailyNumber === 0 ? qsTr("Starts on %1.").arg(firstDateText)
-        : dailyDone ? qsTr("Done for today. The next set comes at midnight.")
+        dailyDone ? qsTr("Done for today. The next set comes at midnight.")
         : qsTr("The same tiles for all players. Today's set is available.")
 
     // ---- the cards ----
@@ -115,7 +110,8 @@ Item {
         heading: qsTr("Daily")
         summary: root.dailySummary
         tone: "daily"
-        badgeText: root.dailyNumber > 0 ? "#" + root.dailyNumber : ""
+        //: A short date, day and month, as a Qt date format ("24 Dec").
+        badgeText: root.today === "" ? "" : root.parseDate(root.today).toLocaleDateString(Qt.locale(), qsTr("d MMM"))
         headingSize: root.wide ? 72 : 56
         onClicked: root.modeRequested("daily", "")
 

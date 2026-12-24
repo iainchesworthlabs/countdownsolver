@@ -104,7 +104,7 @@ TEST_CASE("budget: generate one round", "[budget]") {
 TEST_CASE("budget: generate a Daily set", "[budget]") {
     const Dictionary& dictionary = english();
     BENCHMARK("daily::make_set") {
-        return daily::make_set(daily::kFirstDate, "en", dictionary);
+        return daily::make_set(std::chrono::year{2027} / 1 / 1, "en", dictionary);
     };
 }
 

@@ -25,17 +25,11 @@ namespace countdown::daily {
 // difficulty thresholds or a bundled word list.
 inline constexpr int kGeneratorVersion = 1;
 
-// Set #1. To be the day 1.0 is released; until that is known this is a
-// placeholder.
-inline constexpr std::chrono::year_month_day kFirstDate{std::chrono::year{2027},
-                                                        std::chrono::January, std::chrono::day{1}};
-
 // The smallest word list that can have its own letters and conundrum rounds.
 inline constexpr std::size_t kMinimumWords = 20000;
 inline constexpr std::size_t kMinimumRackLengthWords = 2000;
 
 struct Set {
-    int number = 0;
     std::chrono::year_month_day date;
     std::string language;
     int generator_version = kGeneratorVersion;
@@ -46,10 +40,6 @@ struct Set {
     NumbersRound second_numbers;  // two large tiles
     ConundrumRound conundrum;
 };
-
-// The set's number: 1 on kFirstDate, counting by date.
-// SolveError::date_out_of_range before it, or for a date that does not exist.
-[[nodiscard]] Result<int> set_number(std::chrono::year_month_day date);
 
 // Whether a list is big enough for a language to have its own sets. (It must also
 // be licensed for distribution, which the list cannot say.) A language whose
@@ -65,7 +55,8 @@ struct Set {
 // The set for a date. `dictionary` is the bundled word list of `language`, never
 // a player's own.
 // SolveError::unsupported_version for a generator version this build does not
-// have, and the errors of set_number and the round generators.
+// have, SolveError::date_out_of_range for a date that does not exist, and the
+// errors of the round generators.
 [[nodiscard]] Result<Set> make_set(std::chrono::year_month_day date, std::string_view language,
                                    const letters::Dictionary& dictionary,
                                    int version = kGeneratorVersion,
