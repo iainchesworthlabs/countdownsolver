@@ -4,7 +4,8 @@ import QtQuick
 import QtTest
 import Countdown
 
-// The small display pieces: Chip (and AccentChip), ScoreBadge and StreakBadge.
+// The small display pieces: Chip (and AccentChip), ScoreBadge, StreakBadge
+// and the title of ShareCard.
 TestCase {
     id: testCase
     name: "Badges"
@@ -26,6 +27,7 @@ TestCase {
     }
     Component { id: scoreComponent; ScoreBadge { score: 7 } }
     Component { id: streakComponent; StreakBadge { days: 12; milestone: 14 } }
+    Component { id: shareComponent; ShareCard {} }
     Component { id: spyComponent; SignalSpy {} }
 
     function cleanup() {
@@ -175,6 +177,26 @@ TestCase {
         // The dashed block is the last step.
         if (data.goals > 0) {
             verify(blocks[blocks.length - 1].goal)
+        }
+    }
+
+    function test_theStreakLabelIsNotCutOffInAnyLanguage() {
+        for (const language of languageManager.availableLanguages()) {
+            const code = language.code
+            verify(languageManager.setLanguage(code))
+            const label = named(make(streakComponent), "streakLabel")[0]
+            verify(!label.truncated && label.contentWidth <= label.width + 0.5 && label.contentHeight <= label.height + 1,
+                   code + ": " + label.text + " " + label.contentWidth + "x" + label.contentHeight)
+        }
+    }
+
+    function test_theShareCardTitleIsNotCutOffInAnyLanguage() {
+        for (const language of languageManager.availableLanguages()) {
+            const code = language.code
+            verify(languageManager.setLanguage(code))
+            const title = named(make(shareComponent), "cardTitle")[0]
+            verify(!title.truncated && title.contentWidth <= title.width + 0.5 && title.contentHeight <= title.height + 1,
+                   code + ": " + title.text + " " + title.contentWidth + "x" + title.contentHeight)
         }
     }
 

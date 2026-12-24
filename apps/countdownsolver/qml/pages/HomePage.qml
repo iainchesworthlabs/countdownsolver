@@ -72,14 +72,14 @@ Item {
     readonly property string dailySummary:
         dailyNumber === 0 ? qsTr("Starts on %1.").arg(firstDateText)
         : dailyDone ? qsTr("Done for today. The next set comes at midnight.")
-        : qsTr("Same tiles for everyone. Today's set is ready.")
+        : qsTr("The same tiles for all players. Today's set is available.")
 
     // ---- the cards ----
 
     component PlayCard: ModeCard {
         objectName: "playCard"
         heading: qsTr("Play")
-        summary: qsTr("Quick rounds, then the solver coaches you.")
+        summary: qsTr("Short rounds. Then the solver helps you.")
         tone: "play"
         headingSize: root.wide ? 150 : 96
         onClicked: root.modeRequested("play", "")
@@ -175,7 +175,7 @@ Item {
     component HostCard: ModeCard {
         objectName: "hostCard"
         heading: qsTr("Host")
-        summary: qsTr("Game night for 2 to 8.")
+        summary: qsTr("A game for 2 to 8 players.")
         tone: "host"
         iconName: "host"
         headingSize: root.wide ? 64 : 48
@@ -185,7 +185,7 @@ Item {
     component SolveCard: ModeCard {
         objectName: "solveCard"
         heading: qsTr("Solve")
-        summary: qsTr("Every answer, step by step.")
+        summary: qsTr("All the answers, step by step.")
         tone: "solve"
         iconName: "solve"
         headingSize: root.wide ? 64 : 48

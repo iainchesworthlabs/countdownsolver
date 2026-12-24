@@ -25,7 +25,8 @@ Japanese and Simplified Chinese have a single plural form, so each plural messag
 `<numerusform>`. They translate the interface only: the Letters and Conundrum rounds stay on the
 English dictionary and alphabet (see below). A native speaker has not yet reviewed either file.
 
-English has no `.ts` file — it's the literal `qsTr()`/`tr()` source text.
+English is the literal `qsTr()`/`tr()` source text. `countdown_en.ts` holds only the strings with a count (`%n`), so that
+the app writes "1 point" and "2 points".
 `apps/countdownsolver/CMakeLists.txt`'s `qt_add_translations()` call wires these into
 the build: it scans every QML file already registered to the
 `countdownsolver_qml` target for translatable strings, plus `solver.cpp`

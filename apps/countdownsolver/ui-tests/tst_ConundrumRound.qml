@@ -214,10 +214,10 @@ TestCase {
         const entry = makeEntry()
         tapWord(entry, "tun")
         mouseClick(findChild(entry, "tryButton"))
-        compare(entry.message, "Use every letter")
+        compare(entry.message, "Use all the letters")
         compare(entry.tries, [], "a short line is not counted as a try")
         compare(entry.lineWord, "tun", "the line stays so the player can finish it")
-        compare(a11y.info(findAlert(entry)).name.indexOf("Use every letter"), 0)
+        compare(a11y.info(findAlert(entry)).name.indexOf("Use all the letters"), 0)
     }
 
     function test_enterTriesTheLine() {

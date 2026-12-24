@@ -43,18 +43,18 @@ Item {
         }
 
         Text {
+            objectName: "streakLabel"
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 10
             width: 72
             height: 48
             text: qsTr("day streak")
             color: badge.textColor
-            // Two short lines; a longer translation shrinks to fit them.
+            // Two short lines; a word that is too long shrinks to fit. No elide and no line limit:
+            // with them, Qt cuts the text off and does not shrink it.
             wrapMode: Text.WordWrap
-            maximumLineCount: 2
             fontSizeMode: Text.Fit
             minimumPixelSize: 11
-            elide: Text.ElideRight
             verticalAlignment: Text.AlignBottom
             lineHeight: 0.95
             font.family: Theme.heading

@@ -137,7 +137,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 visible: root.rack.hasVowelRule
-                text: qsTr("Fill the rest")
+                text: qsTr("Fill the other tiles")
                 onClicked: root.fillRest()
             }
             ArcadeButton {
@@ -159,7 +159,7 @@ ColumnLayout {
 
         Text {
             Layout.fillWidth: true
-            text: qsTr("How many large numbers (25, 50, 75, 100)? The rest are small.")
+            text: qsTr("How many large numbers (25, 50, 75, 100)? The others are small.")
             color: Theme.muted
             font.family: Theme.sans
             font.pixelSize: Theme.sizeBody

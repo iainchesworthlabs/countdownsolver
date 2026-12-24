@@ -176,7 +176,7 @@ TestCase {
                                "30 seconds", "60 seconds", "No clock",
                                "Reset statistics and history",
                                "3+", "4+", "5+",
-                               "Flag when no exact answer",
+                               "Show when there is no exact answer",
                                "Max words shown",
                                "Privacy policy ↗", "Support ↗",
                                "View on GitHub ↗", "Third-party licences"])
@@ -218,7 +218,7 @@ TestCase {
         verify(sw !== null)
         const info = a11y.info(sw)
         compare(info.role, "CheckBox")
-        compare(info.name, "Flag when no exact answer")
+        compare(info.name, "Show when there is no exact answer")
         compare(info.description, "Highlight the closest result in the numbers game.")
         compare(info.checked, true)
     }

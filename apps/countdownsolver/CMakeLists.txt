@@ -481,8 +481,12 @@ qt_add_executable(countdownsolver
 # extra wrapper target or attaches directly, so this isn't scoped to
 # if(IOS) - it's just a strictly better outcome everywhere.
 # ---------------------------------------------------------------------------
+#
+# countdown_en.ts holds only the strings with a count: "1 point", "2 points".
 qt_add_translations(countdownsolver_qml
     IMMEDIATE_CALL
+    PLURALS_TS_FILE
+        translations/countdown_en.ts
     TS_FILES
         translations/countdown_fr.ts
         translations/countdown_de.ts

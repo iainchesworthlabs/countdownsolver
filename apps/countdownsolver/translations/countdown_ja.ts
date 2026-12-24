@@ -12,7 +12,7 @@
     </message>
     <message numerus="yes">
         <location filename="../qml/solve/AllSolutions.qml" line="113"/>
-        <source>%n different way(s) to get as close as possible</source>
+        <source>%n different solution(s) for the closest value</source>
         <translation>
             <numerusform>最も近づく方法が%n通り</numerusform>
         </translation>
@@ -53,12 +53,12 @@
     </message>
     <message>
         <location filename="../qml/solve/AllSolutions.qml" line="228"/>
-        <source>Every closest solution</source>
+        <source>All the closest solutions</source>
         <translation>最も近い解をすべて</translation>
     </message>
     <message>
         <location filename="../qml/solve/AllSolutions.qml" line="229"/>
-        <source>Every solution</source>
+        <source>All the solutions</source>
         <translation>すべての解</translation>
     </message>
     <message>
@@ -68,12 +68,12 @@
     </message>
     <message>
         <location filename="../qml/solve/AllSolutions.qml" line="242"/>
-        <source>Show every solution</source>
+        <source>Show all the solutions</source>
         <translation>すべての解を見る</translation>
     </message>
     <message>
         <location filename="../qml/solve/AllSolutions.qml" line="251"/>
-        <source>Working out every solution</source>
+        <source>The solver finds all the solutions</source>
         <translation>すべての解を計算しています</translation>
     </message>
     <message>
@@ -100,7 +100,7 @@
     </message>
     <message>
         <location filename="../qml/solve/AllSolutions.qml" line="352"/>
-        <source>One of the numbers is already the closest. No working is necessary.</source>
+        <source>One of the numbers is the closest value. No working is necessary.</source>
         <translation>数のひとつがすでに最も近いので、計算は不要です。</translation>
     </message>
     <message>
@@ -123,7 +123,7 @@
     <name>ConundrumEntry</name>
     <message>
         <location filename="../qml/rounds/ConundrumEntry.qml" line="145"/>
-        <source>Use every letter</source>
+        <source>Use all the letters</source>
         <translation>すべての文字を使います</translation>
     </message>
     <message>
@@ -229,7 +229,7 @@
     </message>
     <message>
         <location filename="../qml/pages/ConundrumPage.qml" line="321"/>
-        <source>Also valid: %1</source>
+        <source>Also correct: %1</source>
         <translation>他の正解: %1</translation>
     </message>
     <message>
@@ -239,7 +239,7 @@
     </message>
     <message>
         <location filename="../qml/pages/ConundrumPage.qml" line="344"/>
-        <source>Press Solve to reveal the solution.</source>
+        <source>Press Solve to show the solution.</source>
         <translation>「解く」を押すと答えが表示されます。</translation>
     </message>
     <message>
@@ -284,7 +284,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/ConundrumReveal.qml" line="101"/>
-        <source>Looking for the answer…</source>
+        <source>The solver finds the answer…</source>
         <translation>答えを探しています…</translation>
     </message>
     <message>
@@ -367,12 +367,12 @@
     </message>
     <message>
         <location filename="../qml/pages/DailyPage.qml" line="335"/>
-        <source>Same tiles for everyone. One try a day.</source>
+        <source>The same tiles for all players. One try each day.</source>
         <translation>全員が同じタイルです。挑戦は1日1回です。</translation>
     </message>
     <message>
         <location filename="../qml/pages/DailyPage.qml" line="363"/>
-        <source>Five rounds: letters, numbers, letters, numbers and a conundrum, up to %1 points. Each round starts when you say so, and its clock keeps running if you close the app. Once started, today&apos;s set is played once.</source>
+        <source>Five rounds: letters, numbers, letters, numbers and a conundrum, up to %1 points. You start each round, and its clock continues if you close the app. You can play today&apos;s set one time only.</source>
         <translation>5つのラウンド(文字、数字、文字、数字、アナグラム)で、最大%1点です。各ラウンドはあなたが開始したときに始まり、アプリを閉じても時計は進み続けます。開始すると、今日のセットは1回だけ遊べます。</translation>
     </message>
     <message>
@@ -397,7 +397,7 @@
     </message>
     <message>
         <location filename="../qml/pages/DailyPage.qml" line="422"/>
-        <source>Making today&apos;s set…</source>
+        <source>The app makes today&apos;s set…</source>
         <translation>今日のセットを作成中…</translation>
     </message>
     <message>
@@ -437,7 +437,7 @@
     </message>
     <message>
         <location filename="../qml/pages/DailyPage.qml" line="501"/>
-        <source>Review a round</source>
+        <source>See a round again</source>
         <translation>ラウンドを振り返る</translation>
     </message>
     <message>
@@ -486,7 +486,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HomePage.qml" line="75"/>
-        <source>Same tiles for everyone. Today&apos;s set is ready.</source>
+        <source>The same tiles for all players. Today&apos;s set is available.</source>
         <translation>みんな同じタイル。今日のぶんが待っています。</translation>
     </message>
     <message>
@@ -496,7 +496,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HomePage.qml" line="82"/>
-        <source>Quick rounds, then the solver coaches you.</source>
+        <source>Short rounds. Then the solver helps you.</source>
         <translation>手早く遊んだあとは、ソルバーがコーチします。</translation>
     </message>
     <message>
@@ -526,7 +526,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HomePage.qml" line="178"/>
-        <source>Game night for 2 to 8.</source>
+        <source>A game for 2 to 8 players.</source>
         <translation>2〜8人で楽しむゲームナイト。</translation>
     </message>
     <message>
@@ -536,7 +536,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HomePage.qml" line="188"/>
-        <source>Every answer, step by step.</source>
+        <source>All the answers, step by step.</source>
         <translation>すべての答えを、ステップごとに。</translation>
     </message>
     <message>
@@ -574,7 +574,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/HostChooser.qml" line="140"/>
-        <source>Fill the rest</source>
+        <source>Fill the other tiles</source>
         <translation>残りを自動で配る</translation>
     </message>
     <message>
@@ -584,7 +584,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/HostChooser.qml" line="162"/>
-        <source>How many large numbers (25, 50, 75, 100)? The rest are small.</source>
+        <source>How many large numbers (25, 50, 75, 100)? The others are small.</source>
         <translation>大きい数(25、50、75、100)を何個にしますか？ 残りは小さい数です。</translation>
     </message>
     <message numerus="yes">
@@ -687,7 +687,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="530"/>
-        <source>%1, show your working to reach %2.</source>
+        <source>%1, show your working to get %2.</source>
         <translation>%1さん、%2に到達する計算を見せてください。</translation>
     </message>
     <message numerus="yes">
@@ -699,12 +699,12 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="540"/>
-        <source>Too short: a word needs at least 3 letters.</source>
+        <source>Too short: a word must have 3 letters or more.</source>
         <translation>短すぎます。単語は3文字以上必要です。</translation>
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="541"/>
-        <source>It uses a letter that is not on the rack, or one more than once.</source>
+        <source>It uses a letter that is not on the rack, or it uses a letter too many times.</source>
         <translation>手持ちにない文字、または同じ文字を余分に使っています。</translation>
     </message>
     <message>
@@ -719,7 +719,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="545"/>
-        <source>It does not count.</source>
+        <source>It is not correct.</source>
         <translation>無効です。</translation>
     </message>
     <message numerus="yes">
@@ -731,17 +731,17 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="604"/>
-        <source>%1&apos;s working does not reach %2.</source>
+        <source>%1&apos;s working does not give %2.</source>
         <translation>%1さんの計算は%2に届いていません。</translation>
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="612"/>
-        <source>%1&apos;s answer counts.</source>
+        <source>%1&apos;s answer is correct.</source>
         <translation>%1さんの答えは有効です。</translation>
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="613"/>
-        <source>%1&apos;s answer does not count.</source>
+        <source>%1&apos;s answer is not correct.</source>
         <translation>%1さんの答えは無効です。</translation>
     </message>
     <message numerus="yes">
@@ -753,7 +753,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="650"/>
-        <source>Nobody scores.</source>
+        <source>No player gets points.</source>
         <translation>誰も得点できません。</translation>
     </message>
     <message>
@@ -763,7 +763,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="660"/>
-        <source>Nobody solved it.</source>
+        <source>No player solved it.</source>
         <translation>誰も正解できませんでした。</translation>
     </message>
     <message>
@@ -773,7 +773,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="665"/>
-        <source>No answer counted.</source>
+        <source>No answer was correct.</source>
         <translation>有効な答えはありません。</translation>
     </message>
     <message>
@@ -783,7 +783,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="669"/>
-        <source>No word counted.</source>
+        <source>No word was correct.</source>
         <translation>有効な単語はありません。</translation>
     </message>
     <message>
@@ -808,7 +808,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="812"/>
-        <source>%1 share first place.</source>
+        <source>%1 share the first position.</source>
         <translation>%1が同率1位です。</translation>
     </message>
     <message numerus="yes">
@@ -861,7 +861,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1210"/>
-        <source>A game is in progress</source>
+        <source>There is a game to continue</source>
         <translation>ゲームが進行中です</translation>
     </message>
     <message numerus="yes">
@@ -873,7 +873,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1229"/>
-        <source>Resume the game</source>
+        <source>Continue the game</source>
         <translation>ゲームを再開</translation>
     </message>
     <message>
@@ -909,7 +909,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1288"/>
-        <source>From 2 to 8 players. They take turns, in this order, to select the tiles.</source>
+        <source>From 2 to 8 players. They select the tiles one after the other, in this sequence.</source>
         <translation>2〜8人。この順番で交代でタイルを選びます。</translation>
     </message>
     <message>
@@ -944,7 +944,7 @@
     </message>
     <message numerus="yes">
         <location filename="../qml/pages/HostPage.qml" line="1319"/>
-        <source>%n round(s), in the order you select.</source>
+        <source>%n round(s), in the sequence that you select.</source>
         <translation>
             <numerusform>%nラウンド、好きな順番で。</numerusform>
         </translation>
@@ -966,7 +966,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1362"/>
-        <source>From 1 to 20 rounds. Tap a round to take it out.</source>
+        <source>From 1 to 20 rounds. Tap a round to remove it.</source>
         <translation>1〜20ラウンド。ラウンドをタップすると削除します。</translation>
     </message>
     <message>
@@ -1028,7 +1028,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1475"/>
-        <source>No clock. Press Stop when the room is ready.</source>
+        <source>No clock. Press Stop when all the players are prepared.</source>
         <translation>時間制限なし。みんなの準備ができたら「ストップ」を押します。</translation>
     </message>
     <message>
@@ -1044,22 +1044,22 @@
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1512"/>
         <location filename="../qml/pages/HostPage.qml" line="1804"/>
-        <source>Resume</source>
+        <source>Continue</source>
         <translation>再開</translation>
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1540"/>
-        <source>What did everyone get?</source>
+        <source>What are the claims?</source>
         <translation>みなさんの結果は？</translation>
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1543"/>
-        <source>Enter the number each player says they reached (1 to 9999), or Nothing. Nothing is checked until every player has a claim.</source>
+        <source>Enter the number that each player claims (1 to 9999), or Nothing. You can check the answers when all the players have a claim.</source>
         <translation>各プレイヤーが到達したと言う数(1〜9999)を入力するか、「なし」を選びます。全員の申告がそろうまで何も確認されません。</translation>
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1544"/>
-        <source>Enter the length of the word each player says they have (3 to %1), or Nothing. Nothing is checked until every player has a claim.</source>
+        <source>Enter the length of the word that each player claims (3 to %1), or Nothing. You can check the answers when all the players have a claim.</source>
         <translation>各プレイヤーが持っていると言う単語の長さ(3〜%1)を入力するか、「なし」を選びます。全員の申告がそろうまで何も確認されません。</translation>
     </message>
     <message>
@@ -1070,7 +1070,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1582"/>
-        <source>%1: number reached</source>
+        <source>%1: number claimed</source>
         <translation>%1: 到達した数</translation>
     </message>
     <message>
@@ -1128,7 +1128,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1691"/>
-        <source>Accept anyway</source>
+        <source>Accept the answer</source>
         <translation>それでも認める</translation>
     </message>
     <message>
@@ -1193,7 +1193,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="1844"/>
-        <source>Never mind</source>
+        <source>Cancel</source>
         <translation>やめる</translation>
     </message>
     <message>
@@ -1253,7 +1253,7 @@
     </message>
     <message>
         <location filename="../qml/pages/HostPage.qml" line="2022"/>
-        <source>The game is saved. You can resume it from Host.</source>
+        <source>The game is saved. You can continue it from Host.</source>
         <translation>ゲームは保存されました。「ホスト」から再開できます。</translation>
     </message>
     <message>
@@ -1276,14 +1276,14 @@
     </message>
     <message numerus="yes">
         <location filename="../qml/rounds/HostScoreboard.qml" line="65"/>
-        <source>Place %1, %2, %n point(s), %3 this round</source>
+        <source>Position %1, %2, %n point(s), %3 this round</source>
         <translation>
             <numerusform>%1位、%2、%n点、今回%3</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../qml/rounds/HostScoreboard.qml" line="67"/>
-        <source>Place %1, %2, %n point(s)</source>
+        <source>Position %1, %2, %n point(s)</source>
         <translation>
             <numerusform>%1位、%2、%n点</numerusform>
         </translation>
@@ -1333,7 +1333,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/LettersEntry.qml" line="376"/>
-        <source>Set this word aside and keep looking</source>
+        <source>Keep this word and look for more</source>
         <translation>この単語をキープして探し続けます</translation>
     </message>
     <message>
@@ -1353,7 +1353,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/LettersEntry.qml" line="417"/>
-        <source>Which word do you want to submit?</source>
+        <source>Which word is your answer?</source>
         <translation>どの単語を提出しますか？</translation>
     </message>
     <message>
@@ -1409,7 +1409,7 @@
     </message>
     <message>
         <location filename="../qml/pages/LettersPage.qml" line="247"/>
-        <source>All valid words</source>
+        <source>All the correct words</source>
         <translation>すべての有効な単語</translation>
     </message>
     <message>
@@ -1456,12 +1456,12 @@
     <name>LettersReveal</name>
     <message>
         <location filename="../qml/rounds/LettersReveal.qml" line="46"/>
-        <source>Too short: a word needs at least 3 letters.</source>
+        <source>Too short: a word must have 3 letters or more.</source>
         <translation>短すぎます。単語は3文字以上必要です。</translation>
     </message>
     <message>
         <location filename="../qml/rounds/LettersReveal.qml" line="48"/>
-        <source>It uses a letter that is not on the rack, or one more than once.</source>
+        <source>It uses a letter that is not on the rack, or it uses a letter too many times.</source>
         <translation>手持ちにない文字、または同じ文字を余分に使っています。</translation>
     </message>
     <message>
@@ -1476,7 +1476,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/LettersReveal.qml" line="54"/>
-        <source>It does not count.</source>
+        <source>It is not correct.</source>
         <translation>無効です。</translation>
     </message>
     <message>
@@ -1496,7 +1496,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/LettersReveal.qml" line="130"/>
-        <source>Does not count</source>
+        <source>Not correct</source>
         <translation>無効</translation>
     </message>
     <message>
@@ -1526,7 +1526,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/LettersReveal.qml" line="174"/>
-        <source>Looking for the best words…</source>
+        <source>The solver finds the best words…</source>
         <translation>最良の単語を探しています…</translation>
     </message>
     <message>
@@ -1578,7 +1578,7 @@
     <name>LicensesDialog</name>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="35"/>
-        <source>This app&apos;s own code and original material: the sounds, the icon, the word list builders and the translations. Its source code is at the link below.</source>
+        <source>The code and material that we made for this app: the sounds, the icon, the word list builders and the translations. Its source code is at the link below.</source>
         <translation>このアプリ自身のコードとオリジナルの素材（効果音、アイコン、単語リストの作成ツール、翻訳）です。ソースコードは下のリンクにあります。</translation>
     </message>
     <message>
@@ -1603,17 +1603,17 @@
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="76"/>
-        <source>Bundled font providing Arabic script coverage for the Arabic display language.</source>
+        <source>The font for Arabic text, included in the app.</source>
         <translation>表示言語がアラビア語のときにアラビア文字を表示するための同梱フォント。</translation>
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="85"/>
-        <source>Bundled font providing Hebrew script coverage for the Hebrew and Yiddish display languages.</source>
+        <source>The font for Hebrew and Yiddish text, included in the app.</source>
         <translation>表示言語がヘブライ語とイディッシュ語のときにヘブライ文字を表示するための同梱フォント。</translation>
     </message>
     <message>
         <location filename="../qml/components/LicensesDialog.qml" line="92"/>
-        <source>The English word list, including words from the UK Advanced Cryptics Dictionary.</source>
+        <source>The English word list, with words from the UK Advanced Cryptics Dictionary.</source>
         <translation>英語の単語リスト。UK Advanced Cryptics Dictionary の単語を含みます。</translation>
     </message>
     <message>
@@ -1696,7 +1696,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="102"/>
-        <source>A word and numbers puzzle game, with a solver inside.</source>
+        <source>A word and number puzzle game that includes a solver.</source>
         <translation>ソルバーを内蔵した、言葉と数字のパズルゲーム。</translation>
     </message>
     <message>
@@ -1707,7 +1707,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="103"/>
-        <source>Quick rounds, then the solver coaches you.</source>
+        <source>Short rounds. Then the solver helps you.</source>
         <translation>手早く遊んだあとは、ソルバーがコーチします。</translation>
     </message>
     <message>
@@ -1718,7 +1718,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="104"/>
-        <source>The same tiles for everyone, once a day.</source>
+        <source>The same tiles for all players, each day.</source>
         <translation>毎日1回、みんな同じタイルで。</translation>
     </message>
     <message>
@@ -1729,7 +1729,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="105"/>
-        <source>Game night for 2 to 8.</source>
+        <source>A game for 2 to 8 players.</source>
         <translation>2〜8人で楽しむゲームナイト。</translation>
     </message>
     <message>
@@ -1740,7 +1740,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="106"/>
-        <source>Every answer, step by step.</source>
+        <source>All the answers, step by step.</source>
         <translation>すべての答えを、ステップごとに。</translation>
     </message>
     <message>
@@ -1793,12 +1793,12 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersEntry.qml" line="156"/>
-        <source>That does not divide exactly.</source>
+        <source>The result is not a whole number.</source>
         <translation>割り切れません。</translation>
     </message>
     <message>
         <location filename="../qml/rounds/NumbersEntry.qml" line="157"/>
-        <source>That number is too big.</source>
+        <source>That number is too large.</source>
         <translation>数が大きすぎます。</translation>
     </message>
     <message>
@@ -1895,7 +1895,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersEntry.qml" line="791"/>
-        <source>Step being made: %1</source>
+        <source>Current step: %1</source>
         <translation>入力中の手順: %1</translation>
     </message>
     <message>
@@ -1935,7 +1935,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersEntry.qml" line="855"/>
-        <source>Lock it in</source>
+        <source>Enter answer</source>
         <translation>確定</translation>
     </message>
 </context>
@@ -2040,12 +2040,12 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersReveal.qml" line="80"/>
-        <source>A step did not divide exactly.</source>
+        <source>The result of a step was not a whole number.</source>
         <translation>割り切れない手順があります。</translation>
     </message>
     <message>
         <location filename="../qml/rounds/NumbersReveal.qml" line="81"/>
-        <source>A step gave a number that was too big.</source>
+        <source>A step gave a number that was too large.</source>
         <translation>数が大きすぎる手順があります。</translation>
     </message>
     <message>
@@ -2055,7 +2055,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersReveal.qml" line="84"/>
-        <source>The working was not valid.</source>
+        <source>The working was not correct.</source>
         <translation>計算過程が正しくありません。</translation>
     </message>
     <message>
@@ -2075,7 +2075,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersReveal.qml" line="244"/>
-        <source>Working not valid</source>
+        <source>Working not correct</source>
         <translation>計算過程が無効</translation>
     </message>
     <message>
@@ -2122,7 +2122,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersReveal.qml" line="278"/>
-        <source>An answer that cannot be made from the numbers scores nothing.</source>
+        <source>If the numbers cannot make an answer, it scores 0 points.</source>
         <translation>数から作れない答えは0点です。</translation>
     </message>
     <message>
@@ -2142,7 +2142,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersReveal.qml" line="319"/>
-        <source>Working out the best answer</source>
+        <source>The solver finds the best answer</source>
         <translation>最良の答えを計算しています</translation>
     </message>
     <message>
@@ -2152,7 +2152,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersReveal.qml" line="339"/>
-        <source>The target can be made exactly.</source>
+        <source>The numbers can make the target.</source>
         <translation>目標ちょうどの数を作れます。</translation>
     </message>
     <message numerus="yes">
@@ -2164,7 +2164,7 @@
     </message>
     <message>
         <location filename="../qml/rounds/NumbersReveal.qml" line="366"/>
-        <source>One of the numbers is already the closest. No working is necessary.</source>
+        <source>One of the numbers is the closest value. No working is necessary.</source>
         <translation>数のひとつがすでに最も近いので、計算は不要です。</translation>
     </message>
     <message>
@@ -2191,7 +2191,7 @@
     </message>
     <message numerus="yes">
         <location filename="../qml/rounds/NumbersReveal.qml" line="403"/>
-        <source>%n different way(s) to get as close as possible</source>
+        <source>%n different solution(s) for the closest value</source>
         <translation>
             <numerusform>最も近づく方法が%n通り</numerusform>
         </translation>
@@ -2247,7 +2247,7 @@
     </message>
     <message>
         <location filename="../qml/pages/PlayPage.qml" line="199"/>
-        <source>Difficulty changes which rounds are dealt, never the rules, the clock or the scoring.</source>
+        <source>Difficulty changes the rounds that you get. It does not change the rules, the clock or the scores.</source>
         <translation>難易度で出題される問題が変わりますが、ルール、制限時間、採点は変わりません。</translation>
     </message>
     <message>
@@ -2308,7 +2308,7 @@
     </message>
     <message>
         <location filename="../qml/pages/PlayPage.qml" line="352"/>
-        <source>Fill the rest</source>
+        <source>Fill the other tiles</source>
         <translation>残りを自動で配る</translation>
     </message>
     <message>
@@ -2318,7 +2318,7 @@
     </message>
     <message>
         <location filename="../qml/pages/PlayPage.qml" line="374"/>
-        <source>How many large numbers (25, 50, 75, 100)? The rest are small.</source>
+        <source>How many large numbers (25, 50, 75, 100)? The others are small.</source>
         <translation>大きい数(25、50、75、100)を何個にしますか？ 残りは小さい数です。</translation>
     </message>
     <message numerus="yes">
@@ -2355,12 +2355,12 @@
     </message>
     <message>
         <location filename="../qml/pages/PlayPage.qml" line="441"/>
-        <source>Another</source>
+        <source>One more</source>
         <translation>もう1問</translation>
     </message>
     <message>
         <location filename="../qml/pages/PlayPage.qml" line="468"/>
-        <source>Game over</source>
+        <source>End of the game</source>
         <translation>ゲーム終了</translation>
     </message>
     <message>
@@ -2370,12 +2370,12 @@
     </message>
     <message>
         <location filename="../qml/pages/PlayPage.qml" line="474"/>
-        <source>Game over. %1 out of %2 points.</source>
+        <source>End of the game. %1 out of %2 points.</source>
         <translation>ゲーム終了。%2点中%1点。</translation>
     </message>
     <message>
         <location filename="../qml/pages/PlayPage.qml" line="477"/>
-        <source>Review a round</source>
+        <source>See a round again</source>
         <translation>ラウンドを振り返る</translation>
     </message>
     <message>
@@ -2405,7 +2405,7 @@
     </message>
     <message>
         <location filename="../qml/pages/PlayPage.qml" line="554"/>
-        <source>Your game so far will be lost.</source>
+        <source>The app will erase this game.</source>
         <translation>ここまでの進行は失われます。</translation>
     </message>
     <message>
@@ -2510,12 +2510,12 @@
     </message>
     <message>
         <location filename="../qml/rounds/RoundPlayer.qml" line="269"/>
-        <source>Resume</source>
+        <source>Continue</source>
         <translation>再開</translation>
     </message>
     <message>
         <location filename="../qml/rounds/RoundPlayer.qml" line="298"/>
-        <source>No clock. Take your time. Press Done when you are ready.</source>
+        <source>No clock. Press Done when you are prepared.</source>
         <translation>時間制限なし。ゆっくり考えて、準備ができたら「完了」を押してください。</translation>
     </message>
 </context>
@@ -2564,7 +2564,7 @@
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="140"/>
-        <source>Applies across the whole window.</source>
+        <source>Applies to the full window.</source>
         <translation>ウィンドウ全体に適用されます。</translation>
     </message>
     <message>
@@ -2604,7 +2604,7 @@
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="207"/>
-        <source>Changes menus, labels and messages across the app.</source>
+        <source>Changes the menus, labels and messages of the app.</source>
         <translation>アプリ全体のメニュー、ラベル、メッセージを切り替えます。</translation>
     </message>
     <message>
@@ -2634,7 +2634,7 @@
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="426"/>
-        <source>Vibrate for tiles, results and the timer.</source>
+        <source>Vibration for tiles, results and the timer.</source>
         <translation>タイル、結果、タイマーで振動します。</translation>
     </message>
     <message>
@@ -2649,7 +2649,7 @@
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="470"/>
-        <source>For Play, Daily and Host. Longer or no clock changes nothing else.</source>
+        <source>For Play, Daily and Host. This changes only the clock.</source>
         <translation>「プレイ」「デイリー」「ホスト」用です。時間を長くしたりなしにしても、ほかは変わりません。</translation>
     </message>
     <message>
@@ -2674,7 +2674,7 @@
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="490"/>
-        <source>Your rounds played, points, streaks and Daily results are kept only on this device.</source>
+        <source>The app keeps your rounds, points, streaks and Daily results only on this device.</source>
         <translation>プレイしたラウンド、得点、連続記録、デイリーの結果は、この端末にだけ保存されます。</translation>
     </message>
     <message>
@@ -2714,7 +2714,7 @@
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="547"/>
-        <source>Flag when no exact answer</source>
+        <source>Show when there is no exact answer</source>
         <translation>一致する答えがないときに表示</translation>
     </message>
     <message>
@@ -2809,7 +2809,7 @@
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="841"/>
-        <source>Your statistics, streaks and Daily results will be erased. Your settings are kept. This cannot be undone.</source>
+        <source>The app will erase your statistics, streaks and Daily results. It will keep your settings. You cannot undo this.</source>
         <translation>統計、連続記録、デイリーの結果が消去されます。設定はそのまま残ります。この操作は元に戻せません。</translation>
     </message>
     <message>
@@ -2896,7 +2896,7 @@
     <name>SolvePage</name>
     <message>
         <location filename="../qml/pages/SolvePage.qml" line="50"/>
-        <source>Kind of round</source>
+        <source>Type of round</source>
         <translation>ラウンドの種類</translation>
     </message>
     <message>
@@ -2964,7 +2964,7 @@
     </message>
     <message numerus="yes">
         <location filename="../qml/solve/WordCheck.qml" line="30"/>
-        <source>%1 counts. It has %n letter(s).</source>
+        <source>%1 is correct. It has %n letter(s).</source>
         <translation>
             <numerusform>%1は有効です。%n文字です。</numerusform>
         </translation>
@@ -2978,17 +2978,17 @@
     </message>
     <message>
         <location filename="../qml/solve/WordCheck.qml" line="33"/>
-        <source>%1 does not count. %2</source>
+        <source>%1 is not correct. %2</source>
         <translation>%1は無効です。%2</translation>
     </message>
     <message>
         <location filename="../qml/solve/WordCheck.qml" line="41"/>
-        <source>Too short: a word needs at least 3 letters.</source>
+        <source>Too short: a word must have 3 letters or more.</source>
         <translation>短すぎます。単語は3文字以上必要です。</translation>
     </message>
     <message>
         <location filename="../qml/solve/WordCheck.qml" line="43"/>
-        <source>It uses a letter that is not on the rack, or one more than once.</source>
+        <source>It uses a letter that is not on the rack, or it uses a letter too many times.</source>
         <translation>手持ちにない文字、または同じ文字を余分に使っています。</translation>
     </message>
     <message>
@@ -3003,7 +3003,7 @@
     </message>
     <message>
         <location filename="../qml/solve/WordCheck.qml" line="49"/>
-        <source>It does not count.</source>
+        <source>It is not correct.</source>
         <translation>無効です。</translation>
     </message>
     <message>

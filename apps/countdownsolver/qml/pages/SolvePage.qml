@@ -47,7 +47,7 @@ Item {
             Layout.leftMargin: Metrics.pick(Metrics.headerPadding.side, 24)
             Layout.rightMargin: Metrics.pick(Metrics.headerPadding.side, 24)
             stretch: Metrics.compactIndex >= 0
-            accessibleName: qsTr("Kind of round")
+            accessibleName: qsTr("Type of round")
             options: [qsTr("Numbers"), qsTr("Letters"), qsTr("Conundrum")]
             currentIndex: root.kind
             onActivated: index => root.show(index)

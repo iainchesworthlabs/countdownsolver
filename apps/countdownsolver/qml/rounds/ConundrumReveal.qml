@@ -98,7 +98,7 @@ Item {
                 Text {
                     objectName: "working"
                     Layout.fillWidth: true
-                    text: qsTr("Looking for the answer…")
+                    text: qsTr("The solver finds the answer…")
                     color: Theme.muted
                     font.family: Theme.sans
                     font.pixelSize: Theme.sizeBody

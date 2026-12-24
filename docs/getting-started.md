@@ -1,10 +1,10 @@
 # Getting started
 
-## What you'll need
+## Requirements
 
 - A **C++23** compiler: GCC 16+, Clang 23+, MSVC toolset 14.51+ (Visual Studio 2026) or AppleClang 17+.
 - **CMake 4.0+** and **Ninja**.
-- **Git** and **vcpkg**. vcpkg provides [Catch2](https://github.com/catchorg/Catch2)
+- **Git** and **vcpkg**. vcpkg supplies [Catch2](https://github.com/catchorg/Catch2)
   for the tests. `builtin-baseline` in `vcpkg.json` pins it to a commit of
   the fork [`iainchesworthlabs/vcpkg`](https://github.com/iainchesworthlabs/vcpkg).
   Set `ICL_VCPKG_STORE` to a directory that your checkouts can share. The first
@@ -17,7 +17,7 @@
   (Windows) or
   [`ci/install-qt.sh`](https://github.com/iainchesworthlabs/countdownsolver/blob/develop/ci/install-qt.sh)
   (Linux and macOS). The two scripts use [aqtinstall](https://github.com/miurahr/aqtinstall).
-  See [CI & dependencies](ci.md) for details.
+  See [CI & dependencies](ci.md).
 - **For Android builds only**: an Android SDK, the pinned version of the NDK
   and a Qt for Android kit.
 - **For iOS builds only**: macOS, Xcode and a Qt for iOS kit. For the two
@@ -31,19 +31,19 @@ git clone https://github.com/iainchesworthlabs/countdownsolver
 
 ## Select a vcpkg
 
-A configure that uses vcpkg selects the checkout in this order
+A configure that uses vcpkg selects the checkout in this sequence
 (`cmake/icl/IclVcpkgRoot.cmake`):
 
-1. `CMAKE_TOOLCHAIN_FILE`, if you pass one.
-2. `COUNTDOWN_VCPKG_ROOT`, a vcpkg checkout that you manage yourself.
+1. `CMAKE_TOOLCHAIN_FILE`, if you set it.
+2. `COUNTDOWN_VCPKG_ROOT`, your own vcpkg checkout.
 3. `COUNTDOWN_VCPKG_STORE`, or `ICL_VCPKG_STORE` if you did not set it. This
    directory has one checkout for each pinned commit. The first use makes it
    from a shared clone of the fork. Repositories that pin the same commit
    share it.
 4. `VCPKG_ROOT`, which CI sets.
 
-If you set none of these, a preset that needs vcpkg stops and lists the options. A
-configure with `-DCOUNTDOWN_BUILD_TESTS=OFF` does not need vcpkg.
+If you set none of these, a preset that uses vcpkg stops and shows the list of alternatives. A
+configure with `-DCOUNTDOWN_BUILD_TESTS=OFF` does not use vcpkg.
 
 ## Build and run
 
@@ -67,7 +67,7 @@ cmake --build --preset linux-gcc-debug
 ctest --preset linux-gcc-debug
 ```
 
-The first configure sets up vcpkg. You do not run `vcpkg install`.
+The first configure sets up vcpkg. It is not necessary to run `vcpkg install`.
 
 For all the presets, the sanitizers and `cpack`, see
 [Building & packaging](building.md). For the tests and the coverage floors,
@@ -81,7 +81,7 @@ your own list:
 1. Make a text file with one word on each line.
 2. Save it as `<config-dir>/words.txt`.
 3. Start the app again.
-4. In **Settings**, under **Dictionary**, select **Custom**.
+4. In **Settings**, go to **Dictionary** and select **Custom**.
 
 On a desktop, `<config-dir>` is:
 

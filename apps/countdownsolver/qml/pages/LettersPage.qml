@@ -244,7 +244,7 @@ Item {
         spacing: 10
         SectionLabel {
             Layout.fillWidth: true
-            text: qsTr("All valid words")
+            text: qsTr("All the correct words")
             horizontalAlignment: Text.AlignLeft
             wrapMode: Text.WordWrap
         }

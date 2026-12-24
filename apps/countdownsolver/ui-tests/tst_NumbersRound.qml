@@ -172,7 +172,7 @@ TestCase {
         operator(entry, "opDivide").clicked()          // 9 / 2 is not whole
         tap(entry, 4)
         compare(entry.steps.length, 0)
-        verify(findChild(entry, "noticeText").text.indexOf("exactly") >= 0,
+        verify(findChild(entry, "noticeText").text.indexOf("whole number") >= 0,
                "not whole: " + findChild(entry, "noticeText").text)
 
         tap(entry, 5)                                  // 9 / 1 = 9 is fine
@@ -352,7 +352,7 @@ TestCase {
     function test_doneButtonRequestsDone() {
         const entry = makeEntry()
         const done = findChild(entry, "doneButton")
-        compare(done.text, "Lock it in")
+        compare(done.text, "Enter answer")
         mouseClick(done)
         compare(doneSpy.count, 1)
     }
@@ -513,7 +513,7 @@ TestCase {
         compare(a11y.info(operator(entry, "opAdd")).role, "Button")
         compare(a11y.info(findChild(entry, "undoButton")).name, "Undo")
         compare(a11y.info(findChild(entry, "clearButton")).name, "Clear")
-        compare(a11y.info(findChild(entry, "doneButton")).name, "Lock it in")
+        compare(a11y.info(findChild(entry, "doneButton")).name, "Enter answer")
 
         for (const item of [tile(entry, 2), tile(entry, 6), operator(entry, "opAdd"),
                             operator(entry, "opDivide"), findChild(entry, "undoButton"),
@@ -556,7 +556,7 @@ TestCase {
             { tag: "no answer", steps: [], answer: 0, points: 0, exact: false,
               kicker: "No answer", tone: "neutral" },
             { tag: "unavailable number", steps: [[75, "*", 9], [999, "+", 1]], answer: 1000, points: 0,
-              exact: false, kicker: "Working not valid", tone: "neutral" }
+              exact: false, kicker: "Working not correct", tone: "neutral" }
         ]
     }
 

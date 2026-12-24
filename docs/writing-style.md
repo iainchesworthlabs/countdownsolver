@@ -48,12 +48,16 @@ paragraph length have no exceptions.
 STE lets a project have its own. These stay as they are, whether or not the dictionary has them.
 
 - Products and platforms: Countdown Solver, Iain Chesworth Labs, App Store, Google Play, iPhone, iPad, iOS, Android, Windows,
-  macOS, Linux, GitHub, iCloud, SCOWL.
-- The game: round, tile, rack, target, numbers, letters, conundrum, vowel, consonant, word list, dictionary, difficulty,
-  solution, working, clock, timer, score, scoreboard, point, streak, set, player, claim, tie, Play, Daily, Host, Solve.
-- The interface: button, tab, sidebar, theme, haptics, link, screen reader, settings.
-- Technical verbs: play, deal, solve, score, scramble, buzz, tap, press, type, enter, share, copy, undo, reset, download,
-  install, add, subtract, multiply, divide.
+  macOS, Linux, GitHub, iCloud, SCOWL, and the tools and libraries of the build.
+- The game: round, tile, rack, target, numbers, letters, conundrum, deciding conundrum, vowel, consonant, word list,
+  dictionary, difficulty, Easy, Normal, Hard, solution, exact solution, whole number, working, clock, timer, score, final
+  scores, scoreboard, point, streak, set, player, claim, tie, share card, Play, Daily, Host, Solve.
+- The interface: button, tab, sidebar, switch, key, outline, focus, label, theme, haptics, Reduce motion, link, file, folder,
+  screen reader, settings.
+- The project and the law: build, preset, branch, pull request, review, process, feature, release, security policy, support,
+  backup, log file, download, tracking, broadcaster, endorsed, affiliated.
+- Technical verbs: play, deal, solve, score, scramble, buzz, decide, tap, press, type, enter, check, mark, clear, share, copy,
+  save, load, undo, reset, leave, hide, download, build, run, add, subtract, multiply, divide.
 
 ## Other choices
 

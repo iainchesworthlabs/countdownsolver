@@ -114,7 +114,7 @@ Item {
         } else {
             phase = isGame ? "summary" : "menu"
             if (!isGame) {
-                // One round: "Another" has already started the next one, so this is only "home".
+                // One round: "One more" has already started the next one, so this is only "home".
                 goHome()
             }
         }
@@ -196,7 +196,7 @@ Item {
             }
             Text {
                 Layout.fillWidth: true
-                text: qsTr("Difficulty changes which rounds are dealt, never the rules, the clock or the scoring.")
+                text: qsTr("Difficulty changes the rounds that you get. It does not change the rules, the clock or the scores.")
                 color: Theme.muted
                 font.family: Theme.sans
                 font.pixelSize: Theme.sizeSmall
@@ -349,7 +349,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         visible: root.rack.hasVowelRule
-                        text: qsTr("Fill the rest")
+                        text: qsTr("Fill the other tiles")
                         onClicked: root.fillRack()
                     }
                     ArcadeButton {
@@ -371,7 +371,7 @@ Item {
 
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("How many large numbers (25, 50, 75, 100)? The rest are small.")
+                    text: qsTr("How many large numbers (25, 50, 75, 100)? The others are small.")
                     color: Theme.muted
                     font.family: Theme.sans
                     wrapMode: Text.WordWrap
@@ -438,7 +438,7 @@ Item {
             root.roundFinished(summary)
         }
         // A single round offers another of the same kind.
-        secondaryText: root.isGame ? "" : qsTr("Another")
+        secondaryText: root.isGame ? "" : qsTr("One more")
         onSecondaryRequested: root.start([root.currentKind], false)
         onNextRequested: root.next()
         onLeaveRequested: root.requestLeave()
@@ -465,16 +465,16 @@ Item {
             ResultBanner {
                 objectName: "gameBanner"
                 Layout.fillWidth: true
-                kicker: qsTr("Game over")
+                kicker: qsTr("End of the game")
                 value: String(root.total)
                 unit: qsTr("out of %1").arg(root.gameMaximum)
                 tone: root.total >= root.gameMaximum * 0.6 ? "success" : "neutral"
                 compact: !root.wide
                 Accessible.role: Accessible.StaticText
-                Accessible.name: qsTr("Game over. %1 out of %2 points.").arg(root.total).arg(root.gameMaximum)
+                Accessible.name: qsTr("End of the game. %1 out of %2 points.").arg(root.total).arg(root.gameMaximum)
             }
 
-            SectionLabel { text: qsTr("Review a round") }
+            SectionLabel { text: qsTr("See a round again") }
             Repeater {
                 model: root.finished
                 delegate: ArcadeButton {
@@ -551,7 +551,7 @@ Item {
         objectName: "leaveSheet"
         parent: root
         heading: qsTr("Leave this game?")
-        subheading: qsTr("Your game so far will be lost.")
+        subheading: qsTr("The app will erase this game.")
         closeText: qsTr("Keep playing")
         ArcadeButton {
             id: confirmLeave

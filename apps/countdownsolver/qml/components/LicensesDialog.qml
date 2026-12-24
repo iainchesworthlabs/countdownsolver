@@ -32,7 +32,7 @@ Dialog {
         {
             name: "Countdown Solver",
             version: "",
-            summary: qsTr("This app's own code and original material: the sounds, the icon, the word list builders and the translations. Its source code is at the link below."),
+            summary: qsTr("The code and material that we made for this app: the sounds, the icon, the word list builders and the translations. Its source code is at the link below."),
             copyright: "Copyright 2026 Iain Chesworth",
             licenseName: "GNU General Public License, version 3 or later",
             licenseUrl: "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -73,7 +73,7 @@ Dialog {
             version: "",
             copyright: "Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)",
             notice: solver.licenceText("Cairo-OFL.txt"),
-            summary: qsTr("Bundled font providing Arabic script coverage for the Arabic display language."),
+            summary: qsTr("The font for Arabic text, included in the app."),
             licenseName: "SIL Open Font License, Version 1.1",
             licenseUrl: "https://scripts.sil.org/OFL"
         },
@@ -82,14 +82,14 @@ Dialog {
             version: "",
             copyright: "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/hebrew)",
             notice: solver.licenceText("NotoSansHebrew-OFL.txt"),
-            summary: qsTr("Bundled font providing Hebrew script coverage for the Hebrew and Yiddish display languages."),
+            summary: qsTr("The font for Hebrew and Yiddish text, included in the app."),
             licenseName: "SIL Open Font License, Version 1.1",
             licenseUrl: "https://scripts.sil.org/OFL"
         },
         {
             name: "SCOWL",
             version: "2020.12.07",
-            summary: qsTr("The English word list, including words from the UK Advanced Cryptics Dictionary."),
+            summary: qsTr("The English word list, with words from the UK Advanced Cryptics Dictionary."),
             copyright: "Copyright 2000-2018 by Kevin Atkinson\nUK Advanced Cryptics Dictionary Copyright (c) J Ross Beresford 1993-2000. All Rights Reserved.",
             licenseName: "SCOWL and UKACD licences",
             licenseUrl: "http://wordlist.aspell.net/scowl-readme/",
