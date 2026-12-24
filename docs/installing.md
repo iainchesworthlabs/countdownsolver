@@ -9,10 +9,10 @@ Android. The **Install** section of the release page has the links. For the type
 1. Open the **Install** section of the release, or its **Assets** list.
 2. Download `CountdownSolver-<version>-android-arm64-v8a.apk`.
 3. Open the file.
-4. If Android asks, permit your browser or file app to install unknown apps.
+4. If Android shows a message, let your browser or file app install unknown apps.
 5. Open the `.apk` file again and accept the installation.
 
-Android blocks an app that does not come from Google Play until you give this permission. You can also give it in
+Android does not install an app from other sources than Google Play before you give this permission. You can also give it in
 **Settings → Apps → Special app access → Install unknown apps**.
 
 [CI & dependencies](ci.md#signed-android-release-packaging) tells you how the project builds and signs the APK.
@@ -21,7 +21,7 @@ Android blocks an app that does not come from Google Play until you give this pe
 
 The releases do not include an iOS build. Tests on iPhone and iPad will use TestFlight, by invitation.
 
-## Verifying a download
+## Check a download
 
 Each release has checksums of its files, a GPG signature and build provenance attestations.
 [Security](SECURITY.md#verifying-a-release) tells you how to check a download.

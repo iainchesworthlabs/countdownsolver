@@ -740,7 +740,7 @@ TestCase {
         compare(page.phase, "resume")
         compare(page.inGame, false)
         verify(findChild(page, "resumeGame").visible)
-        compare(findChild(page, "resumeGame").text, "Resume the game")
+        compare(findChild(page, "resumeGame").text, "Continue the game")
         compare(findChild(page, "startNew").text, "Start a new game")
         findChild(page, "resumeGame").clicked()
         compare(page.phase, "declare")
@@ -889,7 +889,7 @@ TestCase {
         wait(100)
         const row = findChild(findChild(page, "finalBoard"), "scoreRow0")
         verify(row !== null)
-        compare(a11y.info(row).name, "Place 1, Bob, 12 point(s)")
+        compare(a11y.info(row).name, "Position 1, Bob, 12 points")
     }
 
     function test_theScoreboardHasTwoColumnsOnAWideScreenAndOneOnAPhone() {

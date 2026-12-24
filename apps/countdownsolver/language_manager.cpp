@@ -115,19 +115,19 @@ void LanguageManager::installTranslators(const QString& code) {
     app_.removeTranslator(&qt_translator_);
     app_.removeTranslator(&app_translator_);
 
-    if (code == QLatin1String("en")) {
-        return;  // No translator needed - source strings are already English.
-    }
-
     // Qt 6 consolidated its own translation catalogs (formerly qtbase_xx,
-    // qtdeclarative_xx, ...) into a single qt_xx.qm per language.
-    if (qt_translator_.load(QLocale(code), QStringLiteral("qt"), QStringLiteral("_"),
-                            QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {
-        app_.installTranslator(&qt_translator_);
-    } else {
-        qCDebug(lcApp) << "installTranslators: no bundled Qt translation for" << code;
+    // qtdeclarative_xx, ...) into a single qt_xx.qm per language. Its source
+    // strings are already English.
+    if (code != QLatin1String("en")) {
+        if (qt_translator_.load(QLocale(code), QStringLiteral("qt"), QStringLiteral("_"),
+                                QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {
+            app_.installTranslator(&qt_translator_);
+        } else {
+            qCDebug(lcApp) << "installTranslators: no bundled Qt translation for" << code;
+        }
     }
 
+    // The English catalogue holds only the singular and plural of each count.
     if (app_translator_.load(QLocale(code), QStringLiteral("countdown"), QStringLiteral("_"),
                              QStringLiteral(":/i18n"))) {
         app_.installTranslator(&app_translator_);

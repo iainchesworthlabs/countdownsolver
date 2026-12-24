@@ -1,6 +1,6 @@
 # Countdown Solver
 
-Countdown Solver is a free word and number puzzle game with a solver inside. It has the three round types of the UK
+Countdown Solver is a free word and number puzzle game that includes a solver. It has the three round types of the UK
 television programme [Countdown](https://en.wikipedia.org/wiki/Countdown_(game_show)):
 
 - **Numbers.** You have six numbers and a target from 100 to 999. Use `+ - x /` to make the target. Use each number one
@@ -22,11 +22,12 @@ There are four modes:
 [Play in your browser](https://iainchesworthlabs.com/countdownsolver/app/). You do not have to install the app or make an
 account.
 
-For a computer or an Android device, get a build from the [releases](https://github.com/iainchesworthlabs/countdownsolver/releases) of the project, or build it
-yourself. [Getting started](getting-started.md) tells you how. [How to play](how-to-play.md) tells you about each round
-and its results.
+For a computer or an Android device, get a build from the
+[releases](https://github.com/iainchesworthlabs/countdownsolver/releases) of the project, or build it from the source.
+[Getting started](getting-started.md) tells you how. [How to play](how-to-play.md) tells you about each round and its
+results.
 
-## A tour of the app
+## The screens of the app
 
 === "Letters"
 
@@ -62,11 +63,11 @@ replaces the sidebar. The releases do not include an iOS build at this time. For
 
     ![Numbers page in the phone layout, portrait orientation](assets/screenshots/mobile-phone-portrait.png)
 
-## Under the hood
+## Technical information
 
 The game logic is in a small C++23 library, `countdown::solver`. The library has no user interface, no code for one
 platform and no dependencies, and it has its own unit tests. The screens are a Qt 6 Quick (QML) app that uses the library.
-[Architecture](architecture.md) gives the details.
+[Architecture](architecture.md) gives more data.
 
 ## License
 

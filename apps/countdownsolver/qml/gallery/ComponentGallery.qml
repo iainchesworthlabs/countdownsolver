@@ -71,7 +71,7 @@ Rectangle {
 
             Heading { text: "Buttons" }
             Row_ {
-                ArcadeButton { primary: true; text: "Lock it in"; iconName: "forward" }
+                ArcadeButton { primary: true; text: "Enter answer"; iconName: "forward" }
                 ArcadeButton { text: "Replay"; iconName: "shuffle" }
                 ArcadeButton { text: "Undo"; iconName: "back"; iconOnly: true }
                 ArcadeButton { primary: true; text: "Disabled"; enabled: false }

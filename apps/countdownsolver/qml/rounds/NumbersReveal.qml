@@ -77,11 +77,11 @@ Item {
         switch (fault) {
         case "numberNotAvailable": return qsTr("A step used a number that you did not have.")
         case "notPositive": return qsTr("A step gave a result that was not positive.")
-        case "notWhole": return qsTr("A step did not divide exactly.")
-        case "tooLarge": return qsTr("A step gave a number that was too big.")
+        case "notWhole": return qsTr("The result of a step was not a whole number.")
+        case "tooLarge": return qsTr("A step gave a number that was too large.")
         case "declaredNotAvailable": return qsTr("The answer was not one of the numbers you had.")
         }
-        return qsTr("The working was not valid.")
+        return qsTr("The working was not correct.")
     }
 
     // Scores the answer and asks for the coaching. Run again when the round or the answer changes.
@@ -241,7 +241,7 @@ Item {
                 kicker: !root.score ? ""
                         : !root.hasAnswer ? qsTr("No answer")
                         : root.exact ? qsTr("Spot on!")
-                        : !root.valid ? qsTr("Working not valid")
+                        : !root.valid ? qsTr("Working not correct")
                         : root.distance <= 5 ? qsTr("Very close")
                         : root.distance <= 10 ? qsTr("Close")
                         : qsTr("Not this time")
@@ -275,7 +275,7 @@ Item {
                 Layout.fillWidth: true
                 visible: root.score !== null && root.hasAnswer && !root.valid
                 text: root.score ? root.faultText(root.score.fault) + " "
-                                   + qsTr("An answer that cannot be made from the numbers scores nothing.")
+                                   + qsTr("If the numbers cannot make an answer, it scores 0 points.")
                                  : ""
                 horizontalAlignment: Text.AlignLeft
                 color: Theme.ink
@@ -316,7 +316,7 @@ Item {
                 Layout.alignment: Qt.AlignHCenter
                 visible: !root.settled && !root.coachingFailed
                 running: visible
-                Accessible.name: qsTr("Working out the best answer")
+                Accessible.name: qsTr("The solver finds the best answer")
             }
             Text {
                 objectName: "coachingFailedText"
@@ -336,7 +336,7 @@ Item {
                 visible: root.best !== null
                 text: !root.best ? ""
                       : "‎" + (root.best.exact
-                               ? qsTr("The target can be made exactly.")
+                               ? qsTr("The numbers can make the target.")
                                : qsTr("The closest that can be made is %1, which is %n away.", "",
                                       root.best.distance).arg(root.best.value))
                 horizontalAlignment: Text.AlignLeft
@@ -363,7 +363,7 @@ Item {
                 Text {
                     Layout.fillWidth: true
                     visible: !!root.best && root.best.steps.length === 0
-                    text: qsTr("One of the numbers is already the closest. No working is necessary.")
+                    text: qsTr("One of the numbers is the closest value. No working is necessary.")
                     horizontalAlignment: Text.AlignLeft
                     color: Theme.muted
                     font.family: Theme.sans
@@ -400,7 +400,7 @@ Item {
                 text: !root.counted ? ""
                       : root.counted.distance === 0
                         ? qsTr("%n different solution(s)", "", root.counted.total)
-                        : qsTr("%n different way(s) to get as close as possible", "", root.counted.total)
+                        : qsTr("%n different solution(s) for the closest value", "", root.counted.total)
                 horizontalAlignment: Text.AlignLeft
                 color: Theme.ink
                 font.family: Theme.sans

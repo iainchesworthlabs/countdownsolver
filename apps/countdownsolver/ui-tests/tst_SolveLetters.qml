@@ -83,7 +83,7 @@ TestCase {
         const verdict = findChild(page, "wordVerdict")
         verify(verdict.visible, "no verdict is shown")
         verify(verdict.text.indexOf(word.toUpperCase()) >= 0, "verdict: " + verdict.text)
-        verify(verdict.text.indexOf("counts") >= 0, "verdict: " + verdict.text)
+        verify(verdict.text.indexOf(" is correct.") >= 0, "verdict: " + verdict.text)
         verify(verdict.text.indexOf("does not count") < 0, "verdict: " + verdict.text)
     }
 
@@ -100,7 +100,7 @@ TestCase {
         compare(wc.check.valid, false)
         compare(wc.check.fault, "notOnRack")
         const text = findChild(page, "wordVerdict").text
-        verify(text.indexOf("does not count") >= 0, "verdict: " + text)
+        verify(text.indexOf("is not correct") >= 0, "verdict: " + text)
         verify(text.indexOf("not on the rack") >= 0, "verdict: " + text)
         verify(text.indexOf("CREATIONZ") >= 0, "verdict: " + text)
     }

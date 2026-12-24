@@ -1,25 +1,25 @@
 # Privacy
 
-Last updated 12 December 2026.
+Last updated 24 December 2026.
 
 Countdown Solver collects nothing about you.
 
 - There are no accounts, no ads, no analytics, no crash reporting and no tracking.
 - The app does not send what you type, your scores or other data. It operates without a network connection.
-- On iPhone and iPad, it asks for no permission. On Android, it uses one permission, for vibration. The app uses it for
+- On iPhone and iPad, it uses no permission. On Android, it uses one permission, for vibration. The app uses it for
   haptic feedback, and it does not give the app access to your data.
-- Your settings, scores, streaks and a game that is not complete stay on your device. For the web version, they stay in your
-  browser. The backup of the operating system (iCloud or Google backup) can include them, with your own account and
-  settings. The desktop app also keeps a log file, which stays on your computer.
+- Your settings, scores, streaks and a game that you did not complete stay on your device. For the web version, they
+  stay in your browser. The backup of the operating system (iCloud or Google backup) can include them, with your own
+  account and settings. The desktop app also keeps a log file, which stays on your computer.
 - Settings has a button that erases the statistics and history. When you remove the app, you also remove the other data.
 - The share button sends what you see to the app that you select, only when you press it.
 - A link opens in your browser only when you select it.
 - The web version is a set of files that your browser downloads from iainchesworthlabs.com. The server that sends them can
-  keep usual access logs, as other web servers do. This website uses the same server.
-- On the App Store the privacy label reads "Data Not Collected". On Google Play the Data safety form says the app collects
-  and shares no data. Both stores keep their own records of downloads, which we do not receive in a form that
-  identifies you.
-- The app collects no data from adults or from children. Thus, it does not ask a parent for consent.
+  keep usual access logs, the same as other web servers. This website uses the same server.
+- On the App Store the privacy label reads "Data Not Collected". On Google Play the Data safety section says that the
+  app collects and shares no data. The two stores keep their own records of downloads, which we do not receive with data
+  that identifies you.
+- The app collects no data from adults or from children. Thus, it does not tell a parent to give consent.
 - The source is open: [github.com/iainchesworthlabs/countdownsolver](https://github.com/iainchesworthlabs/countdownsolver).
 
 If this changes, we will change this page and its date first.

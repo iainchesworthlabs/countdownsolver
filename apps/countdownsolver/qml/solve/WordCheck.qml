@@ -27,10 +27,10 @@ ColumnLayout {
         }
         const shown = checkedWord.toUpperCase()
         if (check.valid) {
-            return qsTr("%1 counts. It has %n letter(s).", "", check.length).arg(shown) + " "
+            return qsTr("%1 is correct. It has %n letter(s).", "", check.length).arg(shown) + " "
                    + qsTr("It scores %n point(s).", "", check.points)
         }
-        return qsTr("%1 does not count. %2").arg(shown).arg(faultText(check.fault))
+        return qsTr("%1 is not correct. %2").arg(shown).arg(faultText(check.fault))
     }
 
     spacing: 10
@@ -38,15 +38,15 @@ ColumnLayout {
     function faultText(fault) {
         switch (fault) {
         case "tooShort":
-            return qsTr("Too short: a word needs at least 3 letters.")
+            return qsTr("Too short: a word must have 3 letters or more.")
         case "notOnRack":
-            return qsTr("It uses a letter that is not on the rack, or one more than once.")
+            return qsTr("It uses a letter that is not on the rack, or it uses a letter too many times.")
         case "notInWordList":
             return qsTr("It is not in the word list.")
         case "unrecognised":
             return qsTr("It has a character this language does not use.")
         }
-        return qsTr("It does not count.")
+        return qsTr("It is not correct.")
     }
 
     function submit() {

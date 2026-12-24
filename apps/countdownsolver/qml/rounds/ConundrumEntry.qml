@@ -29,7 +29,7 @@ Item {
     property var line: []
     property var tries: []
     property bool ended: false
-    // What the last try said ("Not it", "Use every letter"), or "".
+    // What the last try said ("Not it", "Use all the letters"), or "".
     property string message: ""
 
     readonly property string lineWord: wordOf(line)
@@ -142,7 +142,7 @@ Item {
         }
         if (checked.fault === "tooShort") {
             // Not a try yet: the line stays so the player can add the rest.
-            say(qsTr("Use every letter"))
+            say(qsTr("Use all the letters"))
             Feedback.play("reject")
             shake()
             return

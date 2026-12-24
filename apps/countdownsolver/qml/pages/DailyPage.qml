@@ -332,7 +332,7 @@ Item {
                 heading: qsTr("Daily")
                 summary: root.phase === "unavailable"
                          ? qsTr("Starts on %1.").arg(root.firstDateText)
-                         : qsTr("Same tiles for everyone. One try a day.")
+                         : qsTr("The same tiles for all players. One try each day.")
                 tone: "daily"
                 badgeText: root.number > 0 ? "#" + root.number : ""
                 headingSize: 56
@@ -360,7 +360,7 @@ Item {
                 spacing: Theme.gap
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("Five rounds: letters, numbers, letters, numbers and a conundrum, up to %1 points. Each round starts when you say so, and its clock keeps running if you close the app. Once started, today's set is played once.")
+                    text: qsTr("Five rounds: letters, numbers, letters, numbers and a conundrum, up to %1 points. You start each round, and its clock continues if you close the app. You can play today's set one time only.")
                           .arg((solver.dictionariesReady, 4 * game.rackSize() + 30))
                     color: Theme.muted
                     font.family: Theme.sans
@@ -419,7 +419,7 @@ Item {
                 BusyIndicator { running: root.phase === "dealing" }
                 Text {
                     objectName: "dailyDealing"
-                    text: qsTr("Making today's set…")
+                    text: qsTr("The app makes today's set…")
                     color: Theme.muted
                     font.family: Theme.sans
                 }
@@ -498,7 +498,7 @@ Item {
                 milestone: root.streak < 7 ? 7 : root.streak < 30 ? 30 : 0
             }
 
-            SectionLabel { text: qsTr("Review a round") }
+            SectionLabel { text: qsTr("See a round again") }
             Repeater {
                 model: root.rounds.length
                 delegate: ArcadeButton {

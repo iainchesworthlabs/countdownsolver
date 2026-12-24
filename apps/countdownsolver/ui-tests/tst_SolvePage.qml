@@ -39,7 +39,7 @@ TestCase {
     function test_theSwitchIsNamedAndFollowsTheKind() {
         const page = open()
         const kind = findChild(page, "solveKind")
-        compare(a11y.info(kind).name, "Kind of round")
+        compare(a11y.info(kind).name, "Type of round")
         compare(kind.options, ["Numbers", "Letters", "Conundrum"])
         kind.activated(2)
         compare(page.kind, 2)

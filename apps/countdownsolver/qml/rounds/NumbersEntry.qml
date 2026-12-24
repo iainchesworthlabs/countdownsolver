@@ -153,8 +153,8 @@ Item {
     function reasonFor(fault) {
         switch (fault) {
         case "notPositive": return qsTr("The result must be a positive number.")
-        case "notWhole": return qsTr("That does not divide exactly.")
-        case "tooLarge": return qsTr("That number is too big.")
+        case "notWhole": return qsTr("The result is not a whole number.")
+        case "tooLarge": return qsTr("That number is too large.")
         }
         return ""
     }
@@ -788,7 +788,7 @@ Item {
                                      + (root.buffer !== "" ? root.buffer : "?")
                         }
                         Accessible.role: Accessible.StaticText
-                        Accessible.name: qsTr("Step being made: %1").arg(expression)
+                        Accessible.name: qsTr("Current step: %1").arg(expression)
                     }
                     WorkingRow {
                         objectName: "emptyRow"
@@ -852,7 +852,7 @@ Item {
                 implicitHeight: Metrics.touchSize(Metrics.pick([68, 60, 44], 56))
                 fontSize: Metrics.pick([34, 30, 26], 30)
                 primary: true
-                text: qsTr("Lock it in")
+                text: qsTr("Enter answer")
                 enabled: root.inputEnabled
                 onClicked: root.doneRequested()
             }

@@ -9,7 +9,7 @@
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-blue)](docs/architecture.md)
 [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
-Countdown Solver is a free word and number puzzle game with a solver inside. It has the three round types of the UK
+Countdown Solver is a free word and number puzzle game that includes a solver. It has the three round types of the UK
 television programme [Countdown](https://en.wikipedia.org/wiki/Countdown_(game_show)):
 
 - **Numbers.** Use six numbers and `+ - x /` to make a target from 100 to 999.
@@ -27,7 +27,7 @@ broadcaster or its producers.
 More screenshots and the full documentation are at
 **[iainchesworthlabs.github.io/countdownsolver](https://iainchesworthlabs.github.io/countdownsolver/)**.
 
-## Under the hood
+## Technical information
 
 The game logic is in a library with no user interface, `countdown::solver`.
 The screens are a **Qt 6 Quick (QML)** app. They use the library through the
@@ -36,7 +36,7 @@ The screens are a **Qt 6 Quick (QML)** app. They use the library through the
 tells you about the C++23 features that it uses and the layout of the source
 tree.
 
-## Quick start
+## Build the app
 
 ```sh
 git clone https://github.com/iainchesworthlabs/countdownsolver
@@ -47,7 +47,7 @@ cmake --build --preset windows-msvc-debug
 ./build/windows-msvc-debug/bin/countdownsolver
 ```
 
-You need a C++23 compiler, CMake 4 or newer, Ninja and Qt 6.12.
+You must have a C++23 compiler, CMake 4 or newer, Ninja and Qt 6.12.
 [Getting started](https://iainchesworthlabs.github.io/countdownsolver/getting-started/)
 gives the full requirements and the presets for each platform. The first
 configure puts a checkout of the vcpkg fork in `ICL_VCPKG_STORE`.
