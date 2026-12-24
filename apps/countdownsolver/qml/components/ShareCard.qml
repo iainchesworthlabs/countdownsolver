@@ -75,6 +75,7 @@ Item {
             spacing: 8
 
             Text {
+                objectName: "cardTitle"
                 Layout.fillWidth: true
                 text: qsTr("Countdown Solver Daily")
                 color: Theme.violetInk
@@ -83,6 +84,8 @@ Item {
                 font.weight: Theme.headingWeight
                 font.italic: Theme.leanHeadings
                 font.capitalization: Font.AllUppercase
+                fontSizeMode: Text.HorizontalFit
+                minimumPixelSize: 14
                 horizontalAlignment: Text.AlignLeft
                 elide: Text.ElideRight
                 Accessible.ignored: true

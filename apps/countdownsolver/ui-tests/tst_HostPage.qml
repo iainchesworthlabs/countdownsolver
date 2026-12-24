@@ -103,6 +103,28 @@ TestCase {
         compare(page.nameCount, 2, "no fewer than two")
     }
 
+    function test_theRoundTitleIsNotCutOffOnAPhone() {
+        Metrics.formFactor = FormFactor.phonePortrait
+        for (const language of languageManager.availableLanguages()) {
+            const code = language.code
+            verify(languageManager.setLanguage(code))
+            const page = open(390, 800)
+            page.beginGame(["Ann", "Bob"], ["letters", "numbers", "conundrum"])
+            const title = findChild(page, "hostTitle")
+            // The clock is on, so Pause and Scores are both beside the title.
+            for (const round of [lettersRound, numbersRound, conundrumRound]) {
+                page.roundIndex = ["letters", "numbers", "conundrum"].indexOf(round.type)
+                page.startRoundWith(round)
+                wait(10)
+                verify(!title.truncated && title.contentWidth <= title.width + 0.5 && title.contentHeight <= title.height + 1,
+                       code + ": " + title.text + " " + title.contentWidth + "x" + title.contentHeight
+                       + " in " + title.width + "x" + title.height)
+            }
+            page.destroy()
+        }
+        languageManager.setLanguage("en")
+    }
+
     function test_aBlankNameFallsBackToItsDefault() {
         const page = open()
         page.setName(0, "Ann")

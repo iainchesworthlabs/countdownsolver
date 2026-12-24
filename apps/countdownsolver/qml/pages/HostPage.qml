@@ -1167,6 +1167,7 @@ Item {
                 objectName: "hostTitle"
                 Layout.fillWidth: true
                 Layout.minimumWidth: 0
+                Layout.preferredHeight: root.wide ? implicitHeight : Theme.touchTarget
                 text: root.titleText
                 color: Theme.ink
                 font.family: Theme.heading
@@ -1174,13 +1175,19 @@ Item {
                 font.weight: Theme.headingWeight
                 font.italic: Theme.leanHeadings
                 font.capitalization: Font.AllUppercase
-                elide: Text.ElideRight
+                // The round and its kind do not fit on one line of a phone beside the buttons.
+                wrapMode: Text.WordWrap
+                fontSizeMode: Text.Fit
+                minimumPixelSize: 12
+                verticalAlignment: Text.AlignVCenter
                 horizontalAlignment: Text.AlignLeft
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
             }
             ArcadeButton {
                 objectName: "scoresButton"
+                // Its label shrinks, so that a long translation leaves room for the title on a phone.
+                Layout.maximumWidth: root.wide ? Number.POSITIVE_INFINITY : 108
                 visible: root.inGame && root.phase !== "final"
                 text: qsTr("Scores")
                 onClicked: scoresSheet.open()
