@@ -63,7 +63,11 @@ Button {
         }
 
         RowLayout {
+            id: corner
             Layout.alignment: Qt.AlignRight
+            // The corner takes no height of its own on a card with something above its heading:
+            // that starts at the other side, so the two can share the space.
+            Layout.bottomMargin: extrasColumn.implicitHeight > 0 ? -implicitHeight - parent.spacing : 0
             spacing: 10
             visible: control.badgeText !== "" || control.iconName !== ""
 

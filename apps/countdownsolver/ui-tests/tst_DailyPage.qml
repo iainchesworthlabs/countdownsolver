@@ -282,6 +282,33 @@ TestCase {
         compare(page.phase, "result")
     }
 
+    function test_theResultGivesTheAnswerToTheConundrum() {
+        const set = completedDay(date)
+        const page = open()
+        compare(page.phase, "result")
+        tryVerify(function () { return page.conundrumAnswers.length > 0 }, 20000)
+        verify(findChild(page, "resultAnswers").visible)
+        const letters = word => String(word).toLowerCase().split("").sort().join("")
+        compare(letters(page.conundrumAnswers[0]), letters(set.rounds[4].scramble))
+    }
+
+    // Time runs out on a conundrum with no word entered; the player goes away and comes back.
+    function test_theAnswerStaysOnScreenUntilThePlayerGoesOn() {
+        const set = makeSet(date)
+        saveDay(date, set, [round(18, 18), round(10, 10), round(7, 18), round(0, 10),
+                            { startedAt: Date.now() - 100000, clock: 30, submitted: false }])
+        const page = open()
+        tryVerify(function () { return page.rounds[4].points !== undefined }, 20000)
+        const answers = findChild(page, "answers")
+        tryVerify(function () { return answers.visible }, 20000)
+        page.visible = false
+        page.visible = true
+        compare(page.phase, "round")
+        verify(findChild(page, "answers").visible)
+        mouseClick(findChild(page, "nextButton"))
+        compare(page.phase, "result")
+    }
+
     function test_theStreakCountsConsecutiveCompletedDates() {
         completedDay("2027-02-08")
         completedDay("2027-02-09")

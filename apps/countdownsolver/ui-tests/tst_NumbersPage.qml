@@ -46,6 +46,21 @@ TestCase {
         wait(10)
     }
 
+    // What a 6.3-inch iPhone leaves under the title and the two switches.
+    function test_theTargetAndItsKeysAreNotCutOffOnAPhone() {
+        Metrics.formFactor = FormFactor.phonePortrait
+        const page = createTemporaryObject(pageComponent, testCase, { width: 402, height: 524 })
+        verify(page !== null)
+        const keys = findChild(page, "targetKeys")
+        const solve = findChild(page, "solveButton")
+        // The row of Random game, Backspace and Clear is above Solve.
+        const actionsTop = solve.parent.mapToItem(page, 0, 0).y
+        tryVerify(function () { return keys.mapToItem(page, 0, keys.height).y + Theme.shadowControl <= actionsTop }, 2000,
+                  "the keys end at " + keys.mapToItem(page, 0, keys.height).y + ", the buttons start at " + actionsTop)
+        page.destroy()
+        wait(10)
+    }
+
     function test_initialState() {
         const page = createTemporaryObject(pageComponent, testCase)
         verify(page !== null)

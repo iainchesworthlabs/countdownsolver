@@ -1,0 +1,1 @@
+**The screens fit a phone better.** The home screen shows all four modes on a 6.3-inch iPhone, and you do not have to scroll. In Solve, the target and its keys are no longer cut off, and they have no box around them.

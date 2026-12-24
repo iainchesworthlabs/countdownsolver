@@ -98,6 +98,10 @@ Item {
         return { points: answer && answer.solved ? 10 : 0 }
     }
 
+    // The answers to the conundrum, for the result (empty until they arrive).
+    property var conundrumAnswers: []
+    property int _answersRequest: 0
+
     // Fills in the score of any round that was answered but not scored (the app was closed in
     // between), and the statistics with it.
     function settle() {
@@ -258,7 +262,16 @@ Item {
     }
 
     Component.onCompleted: refresh()
-    onVisibleChanged: if (visible) refresh(phase === "round")
+    // Coming back to a round that has ended, but whose answer is still on screen, leaves it there.
+    onVisibleChanged: if (visible && !(phase === "round" && player.phase === "reveal")) refresh(phase === "round")
+    // The result gives the answer to the conundrum, for a player who did not see it in the round.
+    onPhaseChanged: {
+        if (phase === "result") {
+            conundrumAnswers = []
+            const last = set[4]
+            _answersRequest = last ? game.revealConundrum(String(last.scramble), String(last.language || "")) : 0
+        }
+    }
     onTodayOverrideChanged: checkDate()
 
     Timer {
@@ -274,6 +287,11 @@ Item {
     Connections {
         target: game
         function onFinished(id, result) {
+            if (id === root._answersRequest) {
+                root._answersRequest = 0
+                root.conundrumAnswers = result.answers || []
+                return
+            }
             if (id !== root.pendingSet) {
                 return
             }
@@ -486,6 +504,27 @@ Item {
                 compact: true
                 Accessible.role: Accessible.StaticText
                 Accessible.name: qsTr("Daily %1. %2 out of %3 points.").arg(root.dateText(root.today)).arg(root.total).arg(root.maximum)
+            }
+
+            ColumnLayout {
+                objectName: "resultAnswers"
+                Layout.fillWidth: true
+                visible: root.conundrumAnswers.length > 0
+                spacing: 8
+                SectionLabel { text: qsTr("Answer to the conundrum") }
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 8
+                    Repeater {
+                        model: root.conundrumAnswers
+                        delegate: Chip {
+                            tone: "best"
+                            fontSize: 22
+                            implicitHeight: 44
+                            text: modelData
+                        }
+                    }
+                }
             }
 
             StreakBadge {
