@@ -93,22 +93,14 @@ TestCase {
         compare(sent(0), ["host", ""])
     }
 
-    function test_beforeTheFirstDailySetTheCardSaysWhenItStarts() {
-        const page = open("2026-12-12")
-        compare(page.dailyNumber, 0)
-        verify(page.dailySummary.indexOf("2027") >= 0)
-        compare(findChild(findChild(page, "dailyCard"), "modeBadge").text, "")
-    }
-
-    function test_dailyShowsTheSetNumberAndTheStreak() {
+    function test_dailyShowsTheDateAndTheStreak() {
         day("2027-02-07", true)
         day("2027-02-08", true)
         day("2027-02-09", true)
         const page = open("2027-02-10")
-        compare(page.dailyNumber, 41)
         compare(page.streak, 3)
         compare(page.dailyDone, false)
-        compare(findChild(findChild(page, "dailyCard"), "modeBadge").text, "#41")
+        compare(findChild(findChild(page, "dailyCard"), "modeBadge").text, "10 Feb")
         verify(page.dailySummary.indexOf("available") >= 0)
         compare(findChild(page, "streakDays").text, "3")
         compare(a11y.info(findChild(page, "dailyCard")).description, page.dailySummary)
@@ -164,21 +156,18 @@ TestCase {
         Metrics.formFactor = FormFactor.phonePortrait
         for (const language of languageManager.availableLanguages()) {
             verify(languageManager.setLanguage(language.code))
-            // Before the first set and after it: the two forms of the Daily summary.
-            for (const today of ["2026-12-12", "2027-02-10"]) {
-                for (const width of [320, 390]) {
-                    const page = open(today, width, 700)
-                    for (const name of ["playCard", "dailyCard", "hostCard", "solveCard"]) {
-                        const card = findChild(page, name)
-                        const summary = findChild(card, "modeSummary")
-                        const bottom = summary.mapToItem(card, 0, summary.height).y
-                        const where = [name, language.code, today, width].join(" ")
-                        verify(summary.height > 0, where)
-                        verify(bottom <= card.height - card.bottomPadding + 1,
-                               where + ": " + bottom + " of " + card.height)
-                    }
-                    page.destroy()
+            for (const width of [320, 390]) {
+                const page = open("2027-02-10", width, 700)
+                for (const name of ["playCard", "dailyCard", "hostCard", "solveCard"]) {
+                    const card = findChild(page, name)
+                    const summary = findChild(card, "modeSummary")
+                    const bottom = summary.mapToItem(card, 0, summary.height).y
+                    const where = [name, language.code, width].join(" ")
+                    verify(summary.height > 0, where)
+                    verify(bottom <= card.height - card.bottomPadding + 1,
+                           where + ": " + bottom + " of " + card.height)
                 }
+                page.destroy()
             }
         }
     }

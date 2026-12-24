@@ -169,13 +169,13 @@ A function from `(date, language, generator version)` to the five rounds in [The
   numbers rounds `<language>` is `-`.
 - A language without a large enough word list is passed as `en`.
 - All rounds are generated at Normal difficulty with E3, E4 and E5.
-- The set number is the days from the first Daily date, plus 1. The first date is one constant.
+- The date identifies the set. There is no set number and no first date.
 
 Accept when:
 
 - Golden files for at least 30 dates match on every CI platform, including WebAssembly once it builds.
 - Numbers rounds are identical across languages; letters rounds differ between languages with their own lists.
-- 29 February and year boundaries work; a date before the first returns an error.
+- 29 February and year boundaries work; a date that does not exist returns an error.
 - The golden files name the generator version and a checksum of the word list, so that a change to either fails the
   test until the version is raised.
 

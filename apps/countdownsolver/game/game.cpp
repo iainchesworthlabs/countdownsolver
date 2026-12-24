@@ -697,19 +697,6 @@ QString Game::today() const {
     return format_iso_date(to_chrono(QDate::currentDate()));
 }
 
-int Game::dailyNumber(const QString& date) const {
-    const auto parsed = parse_iso_date(date);
-    if (!parsed) {
-        return 0;
-    }
-    const auto number = daily::set_number(*parsed);
-    return number ? *number : 0;
-}
-
-QString Game::dailyFirstDate() const {
-    return format_iso_date(daily::kFirstDate);
-}
-
 QString Game::dailyLanguage() const {
     return daily::large_enough(*solver_.bundledDictionaryHandle()) ? solver_.wordListLanguage()
                                                                    : QStringLiteral("en");
@@ -750,7 +737,6 @@ int Game::makeDailySet(const QString& date) {
         add_word_round(conundrum_map(set->conundrum));
         QVariantMap result;
         result[QStringLiteral("ok")] = true;
-        result[QStringLiteral("number")] = set->number;
         result[QStringLiteral("date")] = format_iso_date(set->date);
         result[QStringLiteral("language")] = QString::fromStdString(set->language);
         result[QStringLiteral("version")] = set->generator_version;

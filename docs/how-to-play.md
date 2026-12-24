@@ -76,7 +76,7 @@ for a Daily set, that language plays the English one.
   not change it. If you did not complete the set of today, the streak is the number of dates to yesterday.
 - **Result.** You see your score, the rounds and the time until the next set. You also get a card to share.
 
-The card shows the number of the set, the language, your total and your streak. It has one mark for each round, with a letter
+The card shows the date of the set, the language, your total and your streak. It has one mark for each round, with a letter
 for the type of round. A full, half or empty bar shows full points, some points or no points. If you used 60 seconds or no
 clock, the card shows this. The card does not show letters, numbers of the puzzle, words or a name.
 

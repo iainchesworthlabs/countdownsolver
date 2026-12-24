@@ -49,7 +49,7 @@ QVariantMap day(const QString& date, int submitted) {
     for (int i = 0; i < 5; ++i) {
         rounds.push_back(QVariantMap{{"submitted", i < submitted}, {"points", 3}});
     }
-    return {{"date", date}, {"number", 7}, {"rounds", rounds}};
+    return {{"date", date}, {"version", 7}, {"rounds", rounds}};
 }
 
 }  // namespace
@@ -257,7 +257,7 @@ void GameStoreTest::dailyRecordRoundTrips() {
     }
     const GameStore again;
     const QVariantMap record = again.dailyRecord(QStringLiteral("2027-01-03"));
-    QCOMPARE(record.value("number").toInt(), 7);
+    QCOMPARE(record.value("version").toInt(), 7);
     QCOMPARE(record.value("rounds").toList().size(), 5);
     QCOMPARE(record.value("completed").toBool(), false);
     QVERIFY(again.dailyRecord(QStringLiteral("2027-01-04")).isEmpty());
@@ -663,8 +663,7 @@ void GameBackendTest::dailySetIsTheSameForTheSameDate() {
     QVERIFY2(first.value("ok").toBool(), qPrintable(first.value("error").toString()));
     const QVariantMap second = wait(game, game.makeDailySet("2027-03-04"));
     QCOMPARE(first.value("rounds"), second.value("rounds"));
-    QCOMPARE(first.value("number").toInt(), game.dailyNumber("2027-03-04"));
-    QCOMPARE(first.value("number").toInt(), 63);
+    QCOMPARE(first.value("date").toString(), QStringLiteral("2027-03-04"));
     const QVariantList rounds = first.value("rounds").toList();
     QCOMPARE(rounds.size(), 5);
     const QStringList types{"letters", "numbers", "letters", "numbers", "conundrum"};
@@ -675,13 +674,10 @@ void GameBackendTest::dailySetIsTheSameForTheSameDate() {
     QVERIFY(other.value("rounds") != first.value("rounds"));
 }
 
-void GameBackendTest::dailySetBeforeTheFirstDateFails() {
+void GameBackendTest::dailySetForADateThatDoesNotExistFails() {
     Game game(solver_);
-    const QVariantMap result = wait(game, game.makeDailySet("2026-12-31"));
+    const QVariantMap result = wait(game, game.makeDailySet("2027-02-29"));
     QVERIFY(!result.value("ok").toBool());
-    QCOMPARE(game.dailyNumber("2026-12-31"), 0);
-    QCOMPARE(game.dailyNumber("2027-01-01"), 1);
-    QCOMPARE(game.dailyFirstDate(), QStringLiteral("2027-01-01"));
     QVERIFY(!wait(game, game.makeDailySet("not a date")).value("ok").toBool());
 }
 
@@ -793,9 +789,9 @@ void ShareServiceTest::handsTextAndImageToTheDevice() {
     Shared log;
     countdown::app::ShareService service(std::make_unique<FakeShareDevice>(log, false));
     QSignalSpy spy(&service, &countdown::app::ShareService::shared);
-    service.share(QStringLiteral("Daily #7"), QStringLiteral("card.png"));
+    service.share(QStringLiteral("Daily"), QStringLiteral("card.png"));
     QCOMPARE(log.calls, 1);
-    QCOMPARE(log.text, QStringLiteral("Daily #7"));
+    QCOMPARE(log.text, QStringLiteral("Daily"));
     QCOMPARE(log.image, QStringLiteral("card.png"));
     QCOMPARE(spy.count(), 1);
 }

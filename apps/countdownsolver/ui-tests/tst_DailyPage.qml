@@ -57,7 +57,7 @@ TestCase {
 
     // A saved date with the rounds given (a list of round records).
     function saveDay(day, set, rounds) {
-        verify(gameStore.saveDaily({ date: day, number: game.dailyNumber(day), language: set.language,
+        verify(gameStore.saveDaily({ date: day, language: set.language,
                                      version: set.version, set: set.rounds, rounds: rounds }))
     }
 
@@ -84,21 +84,12 @@ TestCase {
         }
     }
 
-    // ---- before the first set ----
-
-    function test_beforeTheFirstSetThereIsNothingToStart() {
-        const page = open("2026-12-12")
-        compare(page.phase, "unavailable")
-        verify(!findChild(page, "startToday").visible)
-        verify(page.firstDateText.indexOf("27") >= 0, page.firstDateText)
-    }
-
     // ---- starting the date ----
 
     function test_aFreshDateOffersToStartAndMakesTheSet() {
         const page = open()
         compare(page.phase, "intro")
-        compare(page.number, 41)
+        compare(page.dayText(page.today), "10 Feb")
         const start = findChild(page, "startToday")
         verify(start.visible)
         compare(a11y.info(start).role, "Button")
@@ -108,7 +99,7 @@ TestCase {
         compare(page.phase, "intro")
         compare(page.set.length, 5)
         compare(page.record.language, "en")
-        compare(page.record.number, 41)
+        compare(page.record.date, date)
         compare(page.roundIndex, 0)
         verify(findChild(page, "startRound").visible)
         compare(findChild(page, "nextRoundKind").text, "Letters")
@@ -266,7 +257,7 @@ TestCase {
         verify(!findChild(page, "startToday").visible)
         const banner = findChild(page, "dailyResult")
         compare(banner.value, "45")
-        compare(a11y.info(banner).name, "Daily 41. 45 out of 66 points.")
+        compare(a11y.info(banner).name, "Daily " + page.dateText("2027-02-10") + ". 45 out of 66 points.")
         compare(page.streak, 1)
         // Opening it again, and with the device date moved back and forward, shows the same.
         page.refresh()
@@ -310,7 +301,7 @@ TestCase {
         compare(card.marks.map(function (m) { return m.kind + ":" + m.state }),
                 ["letters:full", "numbers:full", "letters:some", "numbers:none", "conundrum:full"])
         const text = card.shareText
-        verify(text.indexOf("Countdown Solver Daily #41") === 0, text)
+        verify(text.indexOf("Countdown Solver Daily · 2027-02-10 · EN") === 0, text)
         verify(text.indexOf("45/66") >= 0)
         verify(text.indexOf("A● #● A◐ #○ ?●") >= 0, text)
         verify(text.indexOf("https://iainchesworthlabs.com/countdownsolver/") >= 0)

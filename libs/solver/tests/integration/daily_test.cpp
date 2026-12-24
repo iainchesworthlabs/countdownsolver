@@ -73,9 +73,9 @@ const std::vector<year_month_day> kGoldenDates{
 }
 
 [[nodiscard]] std::string describe(const daily::Set& set) {
-    return std::format("{:04}-{:02}-{:02} #{} {} {} {} {} {}:{}", static_cast<int>(set.date.year()),
+    return std::format("{:04}-{:02}-{:02} {} {} {} {} {}:{}", static_cast<int>(set.date.year()),
                        static_cast<unsigned>(set.date.month()),
-                       static_cast<unsigned>(set.date.day()), set.number, set.first_letters.rack,
+                       static_cast<unsigned>(set.date.day()), set.first_letters.rack,
                        describe(set.first_numbers), set.second_letters.rack,
                        describe(set.second_numbers), set.conundrum.scramble, set.conundrum.answer);
 }
@@ -164,20 +164,9 @@ TEST_CASE("an English Daily set is Normal throughout, and shares its numbers wit
     CHECK(set->conundrum.scramble != other->conundrum.scramble);
 }
 
-TEST_CASE("sets are numbered by date from the first", "[daily]") {
-    CHECK(daily::set_number(daily::kFirstDate) == 1);
-    CHECK(daily::set_number(2027y / 1 / 2) == 2);
-    CHECK(daily::set_number(2027y / 12 / 31) == 365);
-    CHECK(daily::set_number(2028y / 1 / 1) == 366);
-    CHECK(daily::set_number(2028y / 2 / 29) == 425);
-    CHECK(daily::set_number(2028y / 3 / 1) == 426);
-    CHECK(daily::set_number(2029y / 1 / 1) == 732);
-}
-
-TEST_CASE("a date before the first, or that does not exist, is refused", "[daily]") {
-    CHECK(daily::set_number(2026y / 12 / 31).error() == SolveError::date_out_of_range);
-    CHECK(daily::set_number(2027y / 2 / 29).error() == SolveError::date_out_of_range);
-    CHECK(daily::make_set(2026y / 12 / 31, "en", tiny()).error() == SolveError::date_out_of_range);
+TEST_CASE("a date that does not exist is refused", "[daily]") {
+    CHECK(daily::make_set(2027y / 2 / 29, "en", tiny()).error() == SolveError::date_out_of_range);
+    CHECK(daily::make_set(2027y / 13 / 1, "en", tiny()).error() == SolveError::date_out_of_range);
 }
 
 TEST_CASE("an unknown generator version is refused", "[daily]") {

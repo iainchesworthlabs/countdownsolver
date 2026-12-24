@@ -36,7 +36,7 @@ TestCase {
             summary: "Same tiles for everyone."
             tone: "daily"
             iconName: "daily"
-            badgeText: "#212"
+            badgeText: "11 Dec"
             Text { objectName: "extra"; text: "12 day streak" }
         }
     }

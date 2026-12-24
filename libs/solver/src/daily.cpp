@@ -23,14 +23,6 @@ constexpr std::string_view kAnyLanguage = "-";
 
 }  // namespace
 
-Result<int> set_number(std::chrono::year_month_day date) {
-    using std::chrono::sys_days;
-    if (!date.ok() || date < kFirstDate) {
-        return std::unexpected(SolveError::date_out_of_range);
-    }
-    return static_cast<int>((sys_days{date} - sys_days{kFirstDate}).count()) + 1;
-}
-
 bool large_enough(const letters::Dictionary& dictionary) {
     return dictionary.size() >= kMinimumWords &&
            dictionary.words_of_length(dictionary.alphabet().rack_size).size() >=
@@ -50,9 +42,8 @@ Result<Set> make_set(std::chrono::year_month_day date, std::string_view language
     if (version != kGeneratorVersion) {
         return std::unexpected(SolveError::unsupported_version);
     }
-    const Result<int> number = set_number(date);
-    if (!number) {
-        return std::unexpected(number.error());
+    if (!date.ok()) {
+        return std::unexpected(SolveError::date_out_of_range);
     }
 
     const auto random_for = [&](std::string_view seed_language, int round) {
@@ -89,9 +80,8 @@ Result<Set> make_set(std::chrono::year_month_day date, std::string_view language
         return std::unexpected(conundrum.error());
     }
 
-    return Set{*number,        date,           std::string(language), version,
-               *first_letters, *first_numbers, *second_letters,       *second_numbers,
-               *conundrum};
+    return Set{date,           std::string(language), version,         *first_letters,
+               *first_numbers, *second_letters,       *second_numbers, *conundrum};
 }
 
 }  // namespace countdown::daily

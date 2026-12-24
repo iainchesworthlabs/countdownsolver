@@ -54,7 +54,7 @@ class Game : public QObject {
 
 public:
     // `debugBuild` lets the COUNTDOWN_TODAY environment variable stand in for today's date, so that
-    // Daily can be exercised before its first date and on any day.
+    // Daily can be exercised on any day.
     explicit Game(Solver& solver, bool debugBuild = false, QObject* parent = nullptr);
     ~Game() override;
 
@@ -139,9 +139,6 @@ public:
     // --- Daily -------------------------------------------------------------------------------
     // The player's local date as "YYYY-MM-DD".
     Q_INVOKABLE QString today() const;
-    // The set's number, or 0 before the first set (see countdown::daily::kFirstDate).
-    Q_INVOKABLE int dailyNumber(const QString& date) const;
-    Q_INVOKABLE QString dailyFirstDate() const;
     // { number, date, language, version, rounds: [five round maps] }. The language is the
     // language the sets are made in, which is English until the display language's list is large
     // enough. The letters and conundrum rounds carry it too, as `language`.

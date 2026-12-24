@@ -81,7 +81,7 @@ private slots:
     void revealNumbersFindsTheBestAnswer();
     void revealLettersGroupsWordsByLength();
     void dailySetIsTheSameForTheSameDate();
-    void dailySetBeforeTheFirstDateFails();
+    void dailySetForADateThatDoesNotExistFails();
     void dailyUsesEnglishWhereTheListIsSmall();
     void aLanguageWithoutAListPlaysTheEnglishDaily_data();
     void aLanguageWithoutAListPlaysTheEnglishDaily();

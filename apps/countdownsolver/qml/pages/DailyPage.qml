@@ -19,10 +19,9 @@ Item {
     // A date to use for today, "YYYY-MM-DD" (for the tests).
     property string todayOverride: ""
     property string today: ""
-    property int number: 0
     // The saved record for `today`, or {}.
     property var record: ({})
-    // "unavailable" (before the first set), "intro" (not started, or between rounds), "dealing",
+    // "intro" (not started, or between rounds), "dealing",
     // "round", "result", "review".
     property string phase: "intro"
     property int roundIndex: 0
@@ -35,7 +34,6 @@ Item {
     property int activeIndex: -1
     property string activeDate: ""
     property int streak: 0
-    property string firstDateText: ""
     property string untilNext: ""
     property bool copied: false
     // The set on screen was finished after its own midnight, so today's is waiting already.
@@ -79,6 +77,12 @@ Item {
     // The date as it is shown to the player, in full.
     function dateText(text) {
         return parseDate(text).toLocaleDateString(Qt.locale(), Locale.LongFormat)
+    }
+
+    // The day and month, short enough for a badge.
+    function dayText(text) {
+        //: A short date, day and month, as a Qt date format ("24 Dec").
+        return text === "" ? "" : parseDate(text).toLocaleDateString(Qt.locale(), qsTr("d MMM"))
     }
 
     // The points an answer earns, worked out again (for an answer saved before its score was).
@@ -151,15 +155,9 @@ Item {
             today = currentDate()
         }
         finishedLate = today !== currentDate()
-        number = game.dailyNumber(today)
-        firstDateText = dateText(game.dailyFirstDate())
         record = gameStore.dailyRecord(today)
         streak = gameStore.currentStreak(today)
         updateCountdown()
-        if (number === 0) {
-            phase = "unavailable"
-            return
-        }
         if (!started) {
             phase = "intro"
             return
@@ -290,7 +288,7 @@ Item {
                 root.refresh()
                 return
             }
-            const fresh = { date: root.today, number: result.number, language: result.language,
+            const fresh = { date: root.today, language: result.language,
                             version: result.version, set: result.rounds, rounds: [] }
             if (!gameStore.saveDaily(fresh)) {
                 root.error = qsTr("The app cannot save the Daily set on this device.")
@@ -307,7 +305,7 @@ Item {
     Flickable {
         id: introFlick
         anchors.fill: parent
-        visible: root.phase === "intro" || root.phase === "unavailable" || root.phase === "dealing"
+        visible: root.phase === "intro" || root.phase === "dealing"
         contentWidth: width
         contentHeight: introColumn.implicitHeight + 2 * root.sideMargin
         clip: true
@@ -330,11 +328,9 @@ Item {
                 hoverEnabled: false
                 Accessible.role: Accessible.StaticText
                 heading: qsTr("Daily")
-                summary: root.phase === "unavailable"
-                         ? qsTr("Starts on %1.").arg(root.firstDateText)
-                         : qsTr("The same tiles for all players. One try each day.")
+                summary: qsTr("The same tiles for all players. One try each day.")
                 tone: "daily"
-                badgeText: root.number > 0 ? "#" + root.number : ""
+                badgeText: root.dayText(root.today)
                 headingSize: 56
                 StreakBadge {
                     inverted: true
@@ -482,14 +478,14 @@ Item {
             ResultBanner {
                 objectName: "dailyResult"
                 Layout.fillWidth: true
-                kicker: qsTr("Daily #%1").arg(root.number)
+                kicker: qsTr("Daily · %1").arg(root.dayText(root.today))
                 value: String(root.total)
                 unit: qsTr("out of %1").arg(root.maximum)
                 detail: root.finishedLate ? "" : qsTr("Next set in %1.").arg(root.untilNext)
                 tone: root.total >= root.maximum * 0.6 ? "success" : "neutral"
                 compact: true
                 Accessible.role: Accessible.StaticText
-                Accessible.name: qsTr("Daily %1. %2 out of %3 points.").arg(root.number).arg(root.total).arg(root.maximum)
+                Accessible.name: qsTr("Daily %1. %2 out of %3 points.").arg(root.dateText(root.today)).arg(root.total).arg(root.maximum)
             }
 
             StreakBadge {
@@ -514,7 +510,6 @@ Item {
             ShareCard {
                 id: card
                 objectName: "shareCard"
-                number: root.number
                 dateText: root.today
                 language: (record.language || "en").toUpperCase()
                 total: root.total

@@ -137,7 +137,7 @@ Rectangle {
             Heading { text: "Mode cards" }
             Row_ {
                 ModeCard { width: 300; height: 220; tone: "play"; heading: "Play"; summary: "30 blocks. 30 seconds."; iconName: "play" }
-                ModeCard { width: 300; height: 220; tone: "daily"; heading: "Daily"; summary: "Same tiles for everyone."; iconName: "daily"; badgeText: "#212" }
+                ModeCard { width: 300; height: 220; tone: "daily"; heading: "Daily"; summary: "Same tiles for everyone."; iconName: "daily"; badgeText: "11 Dec" }
                 ModeCard { width: 180; height: 160; tone: "host"; heading: "Host"; summary: "Game night for 2 to 8"; iconName: "host" }
                 ModeCard { width: 180; height: 160; tone: "solve"; heading: "Solve"; summary: "Every answer, step by step"; iconName: "solve" }
             }
