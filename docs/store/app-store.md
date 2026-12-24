@@ -1,11 +1,11 @@
 # App Store listing
 
-Everything to paste into App Store Connect for the first release, with the reasons for each questionnaire answer. English only.
-Each block after a `store-field` comment follows the [writing style](../writing-style.md), and
-`python3 tools/ci/check_ste.py` checks its words and its length (`--counts` prints the lengths).
-Checked against Apple's pages on 2026-12-12; the lines marked **verify** are checked again on the day of submission, because
-Apple changes these forms often. Wording about what the app does follows the [product specification](../product/spec.md); read
-it against the finished build before pasting.
+Everything to paste into App Store Connect for the first release, with the reasons for each questionnaire answer.
+English only. Each block after a `store-field` comment follows the [writing style](../writing-style.md), and `python3
+tools/ci/check_ste.py` checks its words and its length (`--counts` prints the lengths). Checked against Apple's pages on
+2026-12-12; the lines marked **verify** are checked again on the day of submission, because Apple changes these forms
+often. Wording about what the app does follows the [product specification](../product/spec.md); read it against the
+finished build before pasting.
 
 | Item | Value |
 |---|---|
@@ -46,19 +46,19 @@ Play a timed numbers or letters round. Then see the best answer that the solver 
 
 <!-- store-field: description -->
 ```text
-Countdown Solver is a free word and number puzzle game with a solver inside. Play a round with a timer. Then see the best answer and how to make it.
+Countdown Solver is a free word and number puzzle game that includes a solver. Play a round with a timer. Then see the best answer and how to make it.
 
 PLAY
-Deal a round of numbers or letters, or a nine-letter conundrum. You have 30 seconds. When the time is up, the solver shows the best answer. It also shows how near your answer was, and each step of the calculation.
+Deal a round of numbers or letters, or a nine-letter conundrum. You have 30 seconds. When the time is up, the solver shows the best answer. It also shows how near your answer was, and each step of the working.
 
 DAILY
-There is one set of puzzles each day, and it is the same for all players. Your device makes the set from the date. Keep your streak and share your result with friends.
+There is one set of puzzles each day. All players of the same language get the same set. Your device makes the set from the date. Keep your streak and share your result with friends.
 
 HOST
 Use a tablet or a computer as the board for a game with friends. It deals the tiles, operates the timer, checks the answer of each player and keeps the scores.
 
 SOLVE
-Do you have a numbers puzzle or a rack of letters that you cannot solve? Type it in. The solver shows all the solutions, the steps and how difficult the puzzle is.
+Do you have a numbers puzzle or a rack of letters that you cannot solve? Type it. The solver shows all the solutions, the steps and the difficulty of the puzzle.
 
 FREE AND PRIVATE
 There are no ads, no accounts, no purchases and no tracking. The app collects no data and operates without a connection. Your settings and scores stay on your device.
@@ -130,15 +130,15 @@ private window before submitting. Guideline 5.1.1 also wants the privacy policy 
 
 <!-- store-field: review-notes -->
 ```text
-Countdown Solver is a free word and number puzzle game. It has no accounts, no ads, no purchases and no network access of its own. You do not need a login or a test account.
+Countdown Solver is a free word and number puzzle game. It has no accounts, no ads, no purchases and no network access of its own. A login or a test account is not necessary.
 
 The app has four modes:
 - Play: a round with a timer. Then the solver shows the best answer.
 - Daily: one set of rounds each day. The device makes the set from the date.
-- Host: a board and a scoreboard for a game with people in the same room.
+- Host: a board and a scoreboard for 2 to 8 players in the same room.
 - Solve: type a puzzle and read all the solutions.
 
-The app is unofficial and says so on its About screen. It uses no name, logo, music, clock design or image from any television programme. The English word list comes from SCOWL, an open list. To read its licence, open Settings, About, Third-party licences.
+The app is unofficial and says so on its About screen. It uses no name, logo, music, clock or image from a television programme. The English word list comes from SCOWL, an open list. To read its licence, open Settings, About, Third-party licences.
 ```
 
 ## Age rating
