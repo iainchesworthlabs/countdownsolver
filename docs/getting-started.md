@@ -52,7 +52,7 @@ configure with `-DCOUNTDOWN_BUILD_TESTS=OFF` does not need vcpkg.
 # Every preset states its build type explicitly: <toolchain>-debug or
 # <toolchain>-release, e.g. windows-msvc-debug, linux-gcc-release,
 # linux-clang-debug, macos-clang-release, windows-clang-debug.
-cmake --preset windows-msvc-debug -DCMAKE_PREFIX_PATH=<qt>/6.12.0/<arch>
+cmake --preset windows-msvc-debug -DCMAKE_PREFIX_PATH=<qt>/6.12.1/<arch>
 cmake --build --preset windows-msvc-debug
 
 # Run the app.

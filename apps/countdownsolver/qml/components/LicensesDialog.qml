@@ -24,7 +24,7 @@ Dialog {
     width: Math.min(560, (parent ? parent.width : 560) - 80)
     height: Math.min(460, (parent ? parent.height : 460) - 80)
 
-    // Where the source of the Qt release in use is kept: .../qt/6.12/6.12.0/single/
+    // Where the source of the Qt release in use is kept: .../qt/6.12/6.12.1/single/
     readonly property string qtSourceUrl: "https://download.qt.io/official_releases/qt/"
         + solver.qtVersion().split(".").slice(0, 2).join(".") + "/" + solver.qtVersion() + "/single/"
 

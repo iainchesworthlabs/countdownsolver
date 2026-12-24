@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: Install Qt for iOS
+description: >-
+  Installs Qt's iOS device kit and the macOS desktop kit that supplies the host tools, at the versions in
+  .github/toolchain-versions.json. The iOS presets read the two paths from QT_ROOT_DIR and QT_HOST_PATH. The job
+  must have checked the repository out.
+
+outputs:
+  root:
+    description: The iOS device kit, for QT_ROOT_DIR.
+    value: ${{ steps.kits.outputs.root }}
+  host:
+    description: The macOS desktop kit, for QT_HOST_PATH.
+    value: ${{ steps.kits.outputs.host }}
+
+runs:
+  using: composite
+  steps:
+    - name: Read the pinned versions
+      id: pins
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 -c "import json; print('aqtsource=' + json.load(open('.github/toolchain-versions.json'))['aqtsource'])" >> "$GITHUB_OUTPUT"
+
+    # Qt 6.12.1 splits the iOS kit into a device kit and two simulator kits. aqtinstall 3.3.0, the latest
+    # release, cannot read that layout, so this uses the pinned commit.
+    - name: Install Qt
+      uses: iainchesworthlabs/icl-common-infra/actions/setup-qt@454431c56308a036dc42b60c1c8fcb82c8a8c3fb # v0.1.45
+      with:
+        target: ios
+        arch: ios_device
+        aqtsource: ${{ steps.pins.outputs.aqtsource }}
+
+    # install-qt-action knows only a kit folder named "ios": for "ios_device" it does not set QT_HOST_PATH.
+    - name: Find the two kits
+      id: kits
+      shell: bash
+      run: |
+        set -euo pipefail
+        kits="$(cd "$QT_ROOT_DIR/.." && pwd)"
+        for path in "$kits/ios_device/lib/cmake/Qt6/qt.toolchain.cmake" "$kits/macos/bin/qmake"; do
+          [ -e "$path" ] || { echo "::error::The Qt install has no $path"; exit 1; }
+        done
+        echo "root=$kits/ios_device" >> "$GITHUB_OUTPUT"
+        echo "host=$kits/macos" >> "$GITHUB_OUTPUT"

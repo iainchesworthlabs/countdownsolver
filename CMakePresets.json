@@ -215,7 +215,7 @@
     {
       "name": "wasm-release",
       "displayName": "WebAssembly (single-threaded, Release)",
-      "description": "The app in a browser. Needs EMSDK (the Emscripten release the Qt kit was built with, 5.0.5 for Qt 6.12.0), COUNTDOWN_QT_WASM_ROOT (the wasm_singlethread kit) and ICL_QT_ROOT (the desktop kit of the same Qt version). The finished site is build/wasm-release/site.",
+      "description": "The app in a browser. Needs EMSDK (the Emscripten release the Qt kit was built with, 5.0.5 for Qt 6.12.1), COUNTDOWN_QT_WASM_ROOT (the wasm_singlethread kit) and ICL_QT_ROOT (the desktop kit of the same Qt version). The finished site is build/wasm-release/site.",
       "inherits": "base",
       "condition": {
         "type": "notEquals",
