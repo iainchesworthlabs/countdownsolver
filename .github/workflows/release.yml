@@ -159,7 +159,7 @@ jobs:
       - name: Install CMake 4 + Ninja
         uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
         with:
-          cmakeVersion: "4.3.4"
+          cmakeVersion: "4.5.1"
           ninjaVersion: "1.13.2"
 
       # The package is built on the 24.04 image so the binaries keep that
@@ -419,7 +419,7 @@ jobs:
       - name: Install CMake 4 + Ninja
         uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
         with:
-          cmakeVersion: "4.3.4"
+          cmakeVersion: "4.5.1"
           ninjaVersion: "1.13.2"
 
       - name: Decode release keystore
@@ -623,7 +623,7 @@ jobs:
       - name: Install CMake 4 + Ninja
         uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
         with:
-          cmakeVersion: "4.3.4"
+          cmakeVersion: "4.5.1"
           ninjaVersion: "1.13.2"
 
       - name: Install Qt (iOS kit)
