@@ -9,31 +9,30 @@ it against the finished build before pasting.
 
 | Item | Value |
 |---|---|
-| App record | "ICL Countdown Solver" (already chosen by the owner) |
+| App record | "Countdown Solver", Apple ID 6828324666, read on 2026-12-23 |
 | Bundle identifier | `com.iainchesworthlabs.countdownsolver` |
-| SKU | `countdownsolver` |
-| Primary language | English (U.K.) |
+| SKU | `com.iainchesworthlabs.countdownsolver` |
+| Primary language | English (Australia) |
 | Price | Free, no in-app purchases, no ads |
 | Devices | iPhone and iPad |
 
 ## Name, subtitle and text
 
-The name on the Home Screen stays "Countdown Solver" (`CFBundleDisplayName`). The App Store name must be unique across the
-store, which is why the record is "ICL Countdown Solver". If App Store Connect accepts plain "Countdown Solver", use that.
-See [name and licences](name-and-licences.md) for the risk in the word "Countdown".
+The name on the Home Screen stays "Countdown Solver" (`CFBundleDisplayName`). App Store Connect accepted the
+same name for the record. See [name and licences](name-and-licences.md) for the risk in the word "Countdown".
 
 **Name** (30 characters at most)
 
 <!-- store-field: name -->
 ```text
-ICL Countdown Solver
+Countdown Solver
 ```
 
 **Subtitle** (30)
 
 <!-- store-field: subtitle -->
 ```text
-Numbers, letters, daily play
+Number and word puzzles
 ```
 
 **Promotional text** (170; can be changed at any time without a new build)

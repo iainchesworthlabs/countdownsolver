@@ -38,8 +38,7 @@ Apple:
 - [ ] **Certificates, Identifiers and Profiles**: the App ID `com.iainchesworthlabs.countdownsolver` exists (Identifiers).
 - [ ] An App Store distribution provisioning profile for that App ID exists (Profiles). Already stored as the repository secret
   `IOS_PROVISIONING_PROFILE_BASE64` on 2026-10-29; renew it before it expires (the iOS job warns).
-- [ ] App Store Connect, **Apps**, **+**, New App: platform iOS; name "ICL Countdown Solver"; language English (U.K.); bundle ID
-  `com.iainchesworthlabs.countdownsolver`; SKU `countdownsolver`; user access Full Access.
+- [x] App Store Connect has the app record "Countdown Solver" ([its values](store/app-store.md)).
 - [ ] Under **TestFlight**, create an internal group and add the testers (up to 100 users of the team).
 
 Google:
