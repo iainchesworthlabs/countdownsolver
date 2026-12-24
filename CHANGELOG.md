@@ -14,6 +14,131 @@ same way v0.1.0-beta.1's entry below does.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-26
+
+### Added
+
+- **Daily: one set a day, the same for everyone.** Five rounds (letters, numbers, letters, numbers and a conundrum) made on your device from the date, with a streak of days completed, a result screen and a card to share. The date identifies the set, on the screen and on the card. Each round starts when you say so and its clock keeps running if you close the app. The result goes to the share sheet on phones and tablets and to the clipboard on computers, without any letters, numbers or words in it.
+
+- **A home screen with the four modes.** Opening the app now shows Play, Daily, Host and Solve as cards, with Settings beside them. Solve holds the Numbers, Letters and Conundrum solver screens that used to be the app's main navigation, unchanged. Play, Daily and Host open empty pages until their screens arrive in later updates.
+
+- **Host: a game night for 2 to 8 people on one device.** Enter the players' names, choose a short, full or custom game, and take turns choosing the tiles. Players work on paper and declare what they claim; the host checks each answer, best claim first, and only the best valid answer scores. Conundrums are a buzz-in, the scoreboard is laid out for a wide screen (cast or mirror it to a TV), and the host can accept a word the list does not have or undo a round. A game in progress is saved and can be resumed.
+
+- **Japanese and Simplified Chinese.** Settings offers both as display languages. They translate the interface only; the Letters and Conundrum rounds keep using the English word list. A native speaker has not yet reviewed the wording.
+
+- **Keyboard and screen-reader access.** Every control can be reached with Tab and pressed with Space or Enter, and the control that has keyboard focus shows a teal ring. Each control has a role and a name for screen readers, and empty tiles read as "Empty". Pressing Enter on a focused control now presses that control instead of committing the typed number or solving.
+
+- **Play: rounds against the clock, with coaching.** Choose a difficulty, then play one round of numbers, letters or a conundrum, or a full seven-round game. Each round has a 30-second clock (or 60 seconds, or none, in Settings), and afterwards the solver shows the best answer, how far off you were and how to get there. Rounds count towards your statistics.
+
+- **Reset statistics and history.** Settings can now clear the statistics and Daily history the game keeps on your device, after a confirmation. Your settings and custom word list are not touched.
+
+- **Settings are remembered.** The theme, the minimum word length, the "flag when there is no exact answer" switch and the maximum-results slider are restored when the app starts. The choice between the default and a custom word list is not: it still starts on the default.
+
+- **Sound and haptics.** Entering numbers and letters, mistakes and results now have short sound effects, and
+vibrate on phones. Each has its own switch in Settings: sound is off until you turn it on, vibration is on. The
+Android app now asks for the vibration permission, which Android grants without prompting.
+
+- **A web version.** Countdown Solver can be built to run in a browser. It has the same games and word lists; a custom `words.txt` is not available there, and Japanese and Chinese text needs a font the web version does not yet include.
+
+### Changed
+
+- **Android 16 target.** The Android app now targets API level 36, the level the CI build already compiles against and the one Google Play asks for on updates. From Android 15 on, an app that targets this level is drawn edge to edge, so the screen insets handled in the safe-area change now apply on Android too. The oldest supported version is still Android 9 (API 28).
+
+- **One application identifier.** Android, macOS and iOS builds now use com.iainchesworthlabs.countdownsolver. On Android a build with the new identifier installs beside an earlier one, as a different app, and starts with no saved settings. Settings on desktop are not affected.
+
+- **New Arabic word list.** The Arabic Letters and Conundrum rounds use a list built from Ayaspell, the Arabic spelling dictionary: about 352,000 words, up from 345. It is a spelling checker's list, so it holds many rare verb and noun forms, and its licence is shown under Settings, Third-party licences.
+
+- **A new app icon.** The icon shows the blocks of the round timer, with the top block knocked off. The browser version shows it in the tab.
+
+- **New controls.** Buttons, tiles, tabs and switches between options are outlined blocks that sink when pressed, and symbols such as backspace are drawn rather than typed, so they show on every device.
+
+- **A new look.** The app takes the Arcade design: warm paper and deep violet themes, square outlined surfaces, bright number tiles and new typefaces (Barlow, with Cairo for Arabic). Animation can be turned off by the operating system's reduced-motion preference.
+
+- **Redesigned screens.** The Numbers, Letters, Conundrum and Settings screens and the navigation are laid out in the new design: a large target, results that arrive as a verdict with its working below, and a side rail or bottom tabs with icons. Settings has a new "Reduce motion" switch.
+
+- **New English word list.** The English Letters and Conundrum rounds use a list built from SCOWL, an openly licensed list with British spellings: about 140,000 words, up from 122,000. It adds everyday words the old list lacked, such as "all", "eat" and "up", drops many obscure ones and leaves out racial slurs, so the answers for some racks differ from before.
+
+- **New French word list.** The French Letters and Conundrum rounds use a list built from Dicollecte, the French spelling dictionary: about 237,000 words, up from 618. It leaves out abbreviations and slurs, and its licence is shown under Settings, Third-party licences.
+
+- **The app now keeps the data the game modes need.** Round clocks, the Daily history and the statistics are saved on the device in their own versioned store, beside the existing settings, which are unchanged. Settings also remembers a round length (30 seconds, 60 seconds or no clock) and a difficulty, ready for the game modes.
+
+- **New German word list.** The German Letters and Conundrum rounds use a list built from enz/german-wordlist, a word list made for word games: about 211,000 words, up from 380. It leaves out names, abbreviations and slurs, and its licence is shown under Settings, Third-party licences.
+
+- **New Hebrew word list.** The Hebrew Letters and Conundrum rounds use a list built from Hspell, the Hebrew spell checker: about 434,000 word forms, up from 324. It follows the spelling before the Academy's 2017 rules (so it has אימא, not אמא), leaves out abbreviations, names and slurs, and its licence is shown under Settings, Third-party licences.
+
+- **An iPhone no longer turns the app upside down.** The app still turns to portrait and to both landscape positions. An
+iPad can use all four.
+
+- **The Linux packages carry their own Qt.** The .deb, .rpm and .tar.gz no longer need a Qt installed on the system, so they install on Ubuntu 24.04 and Debian 13, not only on systems that ship a recent Qt. They add a launcher in the application menu with an icon, and software-centre metadata.
+
+- **Numbers follow the app's language.** Numbers in the interface, such as the word count, use the display language's conventions instead of the operating system's: 122,160 in English, 122.160 in German, and Arabic-Indic digits in Arabic. The licences dialog is translated, and its title now reads "Third-party licences".
+
+- **The round timer is above the tiles on a phone.** When you hold a phone upright, the timer goes across the top of
+the round, and the tiles use the full width of the screen.
+
+- **Built with Qt 6.12.** Every platform now uses Qt 6.12 instead of 6.8.
+
+- **Releases are checksummed, signed and attested.** Each release carries SHA-512 sums with a GPG signature, a software bill of materials and build provenance, and `SECURITY.md` shows how to check them. Windows and macOS packages are named `-unsigned` until a signing certificate is in use.
+
+- **The text of the app and its pages is simpler.** Labels, messages, help, the website and the store text now use the
+writing rules and the approved words of ASD-STE100 Simplified Technical English, apart from the names of the game and
+the interface.
+
+- **Solve gains every solution, difficulty ratings and a word check.** The Numbers, Letters and Conundrum solver screens now live under Solve. Numbers can list every distinct solution, shortest first, and show any one's working a step at a time; each kind of round shows a difficulty rating; Letters can check a particular word and say why it does not count; and a conundrum's answer stays hidden until you ask for it, including a random one.
+
+- **New Spanish word list.** The Spanish Letters and Conundrum rounds use a list built from RLA-ES, the open Spanish spelling dictionary: about 269,000 words, up from 432. It leaves out abbreviations, verbs with pronouns attached (*hacerlo*) and slurs, and its licence is shown under Settings, Third-party licences.
+
+- **About says the app is unofficial, and links to the privacy and support pages.** Settings, About now states that Countdown Solver is not affiliated with the television programme, and has links to the privacy policy and the support page. The third-party licences screen now carries the licence text and copyright of each typeface, the app's own licence with a link to its source, and Qt's copyright, licence and a link to its source code.
+
+- **urllib3 2.8.0 for the Qt installer.** The pinned `urllib3` in the CI Qt installer requirements moves from 2.7.0 to 2.8.0, which fixes three advisories (CVE-2026-97687, CVE-2026-97688 and CVE-2026-97689). It is used only by the CI tooling that downloads Qt and does not ship in the app.
+
+- **New Yiddish word list.** The Yiddish Letters and Conundrum rounds use a list built from the YIVO Yiddish spell checker: about 46,500 words, up from 175. It follows the YIVO spelling, so words written in other spellings are not accepted, and its licence is shown under Settings, Third-party licences.
+
+### Removed
+
+- **The ad-hoc iOS install is withdrawn.** Releases no longer carry an iOS package or an install page. iOS testing will go through TestFlight.
+
+### Fixed
+
+- **Three labels are no longer cut off.** The Daily streak, the title of the Daily result card and the title of a Host
+round on a phone now fit their space in every language.
+
+- **The Daily card shows all of its text.** The last line of the card was cut off on the home screen of a phone and at
+the top of the Daily screen. The cards now grow to fit their text in every language.
+
+- **The Daily set uses its own word list.** The app checked Daily answers against the list in use, so correct answers could score no points if you had a custom word list, or if you changed the language after you started the set. The app now uses the bundled list that made the set. Japanese and Simplified Chinese now get the same set as English, and a set that you start before midnight can be finished after midnight.
+
+- **English counts read correctly.** The app writes "1 point" and "2 points", not "point(s)".
+
+- **The tiles of a Host round fill the screen.** The tiles stayed at their smallest size on every screen. They now use the
+full width.
+
+- **The app fills the iPhone screen.** The tab bar now runs to the bottom of the screen instead of stopping above the home indicator, and the content runs under the status bar while staying clear of it. Android gets the same, which its newer target level draws edge to edge anyway.
+
+- **The on-screen keyboard fits narrow screens.** In the Letters and Conundrum games the keys now narrow to fit the keyboard on a phone or a small tablet, so the right-hand keys (P, L and M, for example) are no longer cut off.
+
+- **Solve stays on screen in the Letters and Conundrum games on a phone.** Held upright, these screens now keep Random, Backspace, Clear and Solve below the letter tiles and the keyboard, which scroll when the window is short, so Solve no longer rolls off the bottom on a small phone. Switching between Input and Results no longer moves the card.
+
+- **Licence text from the keyboard.** In **Third-party licences**, **Tab** now reaches the word list's licence text, and the arrow keys, **Page Up**, **Page Down**, **Home** and **End** scroll it. The line under the dialog's title now says it covers fonts and data as well as libraries.
+
+- **Solve stays on screen in the Numbers game on a phone.** Held upright, the Numbers screen now keeps Random game, Backspace, Clear and Solve below the number and target cards, which scroll when the window is short, so Solve no longer rolls off the bottom. The cards sit closer together on a phone so that the whole screen fits on an iPhone 17.
+
+- **The app keeps clear of the status bar and the home indicator.** On an iPhone or iPad, and on an Android phone or tablet, the title is no longer drawn under the status bar or the notch, and the tab bar keeps its tabs above the home indicator while its background still reaches the bottom edge. A phone held sideways also keeps the content clear of the camera cut-out.
+
+- **The Settings page fits narrow screens.** On a phone or a small tablet the setting names and their descriptions wrap instead of running off the card, the controls no longer cover their labels (held sideways on a phone, and on an iPad mini), and the page lines up with the heading above it.
+
+- **The GitHub link in Settings.** "View on GitHub" now opens the repository at its current address, under the iainchesworthlabs organisation, instead of the address from before it moved.
+
+- **The web version shows Japanese and Chinese.** The characters did not show in a browser. The web version now has its
+own fonts for the two languages.
+
+- **Word lengths in other languages.** In French, German, Spanish, Arabic, Hebrew and Yiddish, the Letters screen counted every accented or non-Latin letter as two when it grouped words by length and picked the longest. A four-letter Arabic word was listed as an eight-letter one. Lengths now count letters, the same way the solver does.
+
+### Security
+
+- **The builds have more protection against memory errors.** The app is compiled with stack protection and other hardening
+options.
+
 ## [0.3.0-beta.4] - 2026-07-17
 
 v0.3.0-beta.3's device check confirmed the icon/label fix but not the
