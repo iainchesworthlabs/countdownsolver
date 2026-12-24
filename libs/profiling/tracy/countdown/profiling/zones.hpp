@@ -33,15 +33,6 @@
         }                                   \
     } while (false)
 
-/// A message whose text is put together as the app runs, from its characters and their number: for
-/// example the name of a screen. As with a zone, never what a person typed.
-#define COUNTDOWN_PROFILE_MESSAGE_TEXT(text, size) \
-    do {                                           \
-        if (TracyIsStarted) {                      \
-            TracyMessage(text, size);              \
-        }                                          \
-    } while (false)
-
 /// A message on the timeline, from a string literal: an event with no duration, such as "app: came
 /// to the front".
 #define COUNTDOWN_PROFILE_MESSAGE(text) \
