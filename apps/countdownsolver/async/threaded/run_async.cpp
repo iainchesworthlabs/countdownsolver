@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "async/run_async.hpp"
 
+#include <countdown/profiling/zones.hpp>
+
 #include <QFutureWatcher>
 #include <QtConcurrent/QtConcurrentRun>
 
@@ -17,7 +19,10 @@ void run_async(QObject* context, std::function<QVariantMap()> work,
                          done(watcher->result());
                          watcher->deleteLater();
                      });
-    watcher->setFuture(QtConcurrent::run(std::move(work)));
+    watcher->setFuture(QtConcurrent::run([work = std::move(work)] {
+        COUNTDOWN_PROFILE_ZONE("solver: work");
+        return work();
+    }));
 }
 
 }  // namespace countdown::app

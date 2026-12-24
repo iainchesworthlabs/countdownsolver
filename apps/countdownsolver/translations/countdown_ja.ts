@@ -1624,37 +1624,37 @@
         <translation>英語の単語リスト。UK Advanced Cryptics Dictionary の単語を含みます。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="128"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="139"/>
         <source>Third-party licences</source>
         <translation>サードパーティのライセンス</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="129"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="140"/>
         <source>Libraries, fonts and data bundled with Countdown Solver.</source>
         <translation>Countdown Solver に同梱されているライブラリ、フォント、データ。</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="197"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="208"/>
         <source>Source code ↗</source>
         <translation>ソースコード ↗</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="202"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="213"/>
         <source>Hide licence text</source>
         <translation>ライセンス本文を隠す</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="202"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="213"/>
         <source>Show licence text</source>
         <translation>ライセンス本文を表示</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="218"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="229"/>
         <source>%1 licence text</source>
         <translation>%1 のライセンス本文</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="285"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="296"/>
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
@@ -1959,71 +1959,71 @@
         <translation>目標</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="316"/>
-        <location filename="../qml/pages/NumbersPage.qml" line="316"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="317"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="317"/>
         <source>Random game</source>
         <translation>ランダムなゲーム</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="320"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="321"/>
         <source>Backspace</source>
         <translation>バックスペース</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="325"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="326"/>
         <source>Clear</source>
         <translation>クリア</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="335"/>
-        <location filename="../qml/pages/NumbersPage.qml" line="490"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="336"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="491"/>
         <source>Solving…</source>
         <translation>計算中…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="335"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="336"/>
         <source>Solve</source>
         <translation>解く</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="364"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="365"/>
         <source>Best result</source>
         <translation>最良の結果</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="374"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="375"/>
         <source>Exact</source>
         <translation>一致</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="374"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="375"/>
         <source>%1 away</source>
         <translation>差 %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="405"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="406"/>
         <source>Working</source>
         <translation>計算過程</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/NumbersPage.qml" line="512"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="513"/>
         <source>Select %n more number(s), then set a target.</source>
         <translation>
             <numerusform>あと%n個の数字を選んでから、目標を設定してください。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="514"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="515"/>
         <source>Enter a target from 100 to 999, then press Solve.</source>
         <translation>3桁の目標 (100–999) を入力して、「解く」を押してください。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="516"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="517"/>
         <source>Target must be between 100 and 999.</source>
         <translation>目標は100から999の間で指定してください。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="517"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="518"/>
         <source>Press Solve to see the best result.</source>
         <translation>「解く」を押すと最良の結果が表示されます。</translation>
     </message>
@@ -2560,272 +2560,272 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="124"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="130"/>
         <source>Appearance</source>
         <translation>外観</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="139"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="145"/>
         <source>Theme</source>
         <translation>テーマ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="140"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="146"/>
         <source>Applies to the full window.</source>
         <translation>ウィンドウ全体に適用されます。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="147"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="153"/>
         <source>Light</source>
         <translation>ライト</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="147"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="153"/>
         <source>Dark</source>
         <translation>ダーク</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="147"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="153"/>
         <source>System</source>
         <translation>システム</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="164"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="170"/>
         <source>Reduce motion</source>
         <translation>視差効果を減らす</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="165"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="171"/>
         <source>Turn off animations and effects.</source>
         <translation>アニメーションと効果をオフにします。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="195"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="201"/>
         <source>Language</source>
         <translation>言語</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="206"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="212"/>
         <source>Display language</source>
         <translation>表示言語</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="207"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="213"/>
         <source>Changes the menus, labels and messages of the app.</source>
         <translation>アプリ全体のメニュー、ラベル、メッセージを切り替えます。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="375"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="381"/>
         <source>Sound and haptics</source>
         <translation>サウンドと触覚</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="375"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="381"/>
         <source>Sound</source>
         <translation>サウンド</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="387"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="393"/>
         <source>Sound effects</source>
         <translation>効果音</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="388"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="394"/>
         <source>Short sounds for tiles, results and the timer.</source>
         <translation>タイル、結果、タイマーの短い効果音です。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="425"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="431"/>
         <source>Haptics</source>
         <translation>触覚フィードバック</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="426"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="432"/>
         <source>Vibration for tiles, results and the timer.</source>
         <translation>タイル、結果、タイマーで振動します。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="458"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="464"/>
         <source>Game</source>
         <translation>ゲーム</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="469"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
         <source>Round length</source>
         <translation>ラウンドの長さ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="470"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="476"/>
         <source>For Play, Daily and Host. This changes only the clock.</source>
         <translation>「プレイ」「デイリー」「ホスト」用です。時間を長くしたりなしにしても、ほかは変わりません。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="477"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="483"/>
         <source>30 seconds</source>
         <translation>30秒</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="477"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="483"/>
         <source>60 seconds</source>
         <translation>60秒</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="477"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="483"/>
         <source>No clock</source>
         <translation>時間制限なし</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="489"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="495"/>
         <source>Statistics and history</source>
         <translation>統計と履歴</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="490"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="496"/>
         <source>The app keeps your rounds, points, streaks and Daily results only on this device.</source>
         <translation>プレイしたラウンド、得点、連続記録、デイリーの結果は、この端末にだけ保存されます。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="495"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="501"/>
         <source>Reset statistics and history</source>
         <translation>統計と履歴をリセット</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="511"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="517"/>
         <source>Solver</source>
         <translation>ソルバー</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="523"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="529"/>
         <source>Minimum word length</source>
         <translation>単語の最小文字数</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="524"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="530"/>
         <source>Shortest words shown in the letters game.</source>
         <translation>文字ゲームで表示する最も短い単語の長さ。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="530"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="536"/>
         <source>3+</source>
         <translation>3以上</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="530"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="536"/>
         <source>4+</source>
         <translation>4以上</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="530"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="536"/>
         <source>5+</source>
         <translation>5以上</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="547"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="553"/>
         <source>Show when there is no exact answer</source>
         <translation>一致する答えがないときに表示</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="548"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="554"/>
         <source>Highlight the closest result in the numbers game.</source>
         <translation>数字ゲームで最も近い結果を強調表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="580"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="586"/>
         <source>Max words shown</source>
         <translation>表示する単語の最大数</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="581"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="587"/>
         <source>The maximum number of words that the letters game shows.</source>
         <translation>文字ゲームの結果リストの件数を制限します。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="649"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="655"/>
         <source>Dictionary</source>
         <translation>辞書</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="656"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="662"/>
         <source>Word list</source>
         <translation>単語リスト</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="677"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="683"/>
         <source>Use your custom words.txt list as the dictionary.</source>
         <translation>内蔵の辞書を、独自の words.txt リストに置き換えます。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="687"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="693"/>
         <source>Default</source>
         <translation>標準</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="687"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="693"/>
         <source>Custom</source>
         <translation>カスタム</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="712"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="718"/>
         <source>About</source>
         <translation>このアプリについて</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="743"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="750"/>
         <source>Countdown Solver is an unofficial app. It is not affiliated with or endorsed by the television programme Countdown, its broadcaster or its producers.</source>
         <translation>Countdown Solver は非公式のアプリです。テレビ番組「Countdown」、その放送局、制作者とは提携しておらず、承認も受けていません。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="759"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="766"/>
         <source>%1 words loaded</source>
         <translation>%1語を読み込み済み</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="760"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="767"/>
         <source>Loading…</source>
         <translation>読み込み中…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="779"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="788"/>
         <source>dirty</source>
         <translation>変更あり</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="797"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="806"/>
         <source>Privacy policy ↗</source>
         <translation>プライバシーポリシー ↗</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="804"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="813"/>
         <source>Support ↗</source>
         <translation>サポート ↗</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="811"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="820"/>
         <source>View on GitHub ↗</source>
         <translation>GitHub で見る ↗</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="818"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="827"/>
         <source>Third-party licences</source>
         <translation>サードパーティのライセンス</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="840"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="862"/>
         <source>Reset statistics and history?</source>
         <translation>統計と履歴をリセットしますか？</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="841"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="863"/>
         <source>The app will erase your statistics, streaks and Daily results. It will keep your settings. You cannot undo this.</source>
         <translation>統計、連続記録、デイリーの結果が消去されます。設定はそのまま残ります。この操作は元に戻せません。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="842"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="864"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="848"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="870"/>
         <source>Reset</source>
         <translation>リセット</translation>
     </message>
@@ -3042,17 +3042,17 @@
 <context>
     <name>countdown::app::Solver</name>
     <message>
-        <location filename="../solver.cpp" line="594"/>
+        <location filename="../solver.cpp" line="596"/>
         <source>A custom dictionary is available.</source>
         <translation>カスタム辞書を利用できます。</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="597"/>
+        <location filename="../solver.cpp" line="599"/>
         <source>A words.txt file was found in the config folder, but it contained no usable words.</source>
         <translation>設定フォルダーに words.txt が見つかりましたが、使える単語が含まれていませんでした。</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="600"/>
+        <location filename="../solver.cpp" line="602"/>
         <source>Add a words.txt file to the config folder to use a custom dictionary.</source>
         <translation>カスタム辞書を使うには、設定フォルダーに words.txt を追加してください。</translation>
     </message>

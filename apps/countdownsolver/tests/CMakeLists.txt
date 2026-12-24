@@ -47,6 +47,8 @@ if(COUNTDOWN_BUILD_APP)
         solver_logging_test.hpp
         preferences_test.cpp
         preferences_test.hpp
+        developer_test.cpp
+        developer_test.hpp
         feedback_test.cpp
         game_tests.cpp
         game_tests.hpp

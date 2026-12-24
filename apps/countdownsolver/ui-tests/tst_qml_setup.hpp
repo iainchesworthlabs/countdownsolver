@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "developer/developer_model.hpp"
 #include "game/game.hpp"
 #include "game/game_store.hpp"
 #include "game/round_clock.hpp"
@@ -86,6 +87,9 @@ private:
     countdown::app::Solver solver_;
     countdown::app::Game game_{solver_, true};
     std::optional<countdown::app::GameStore> game_store_;
+    // A profiler that opens no port, whatever the build has.
+    bool profiler_started_ = false;
+    std::optional<countdown::app::DeveloperModel> developer_;
     countdown::app::ShareService share_service_{nullptr};
 
     // Constructed lazily in qmlEngineAvailable() rather than as plain

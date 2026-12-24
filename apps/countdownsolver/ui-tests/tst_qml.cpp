@@ -142,6 +142,15 @@ void Setup::qmlEngineAvailable(QQmlEngine* engine) {
     engine->rootContext()->setContextProperty(QStringLiteral("game"), &game_);
     engine->rootContext()->setContextProperty(QStringLiteral("gameStore"), &*game_store_);
     engine->rootContext()->setContextProperty(QStringLiteral("shareService"), &share_service_);
+    developer_.emplace(countdown::app::Profiler{
+        .available = [] { return true; },
+        .start = [this] { profiler_started_ = true; },
+        .started = [this] { return profiler_started_; },
+        .connected = [] { return false; },
+        .wait_for_connection = [](std::chrono::milliseconds) { return false; },
+        .listen_again = [] {},
+        .addresses = [] { return QStringList{QStringLiteral("192.168.1.78")}; }});
+    engine->rootContext()->setContextProperty(QStringLiteral("developer"), &*developer_);
     qmlRegisterType<countdown::app::RoundClock>("Countdown", 1, 0, "RoundClock");
     engine->rootContext()->setContextProperty(QStringLiteral("appRestart"), &restart_);
     engine->rootContext()->setContextProperty(QStringLiteral("a11y"), &probe_);

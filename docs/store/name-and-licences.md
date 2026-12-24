@@ -41,6 +41,7 @@ and the specification allows it. The listings and screenshots may use it.
 | Fonts: Barlow, Barlow Condensed, Cairo, Noto Sans Hebrew | SIL Open Font Licence 1.1; texts in `resources/fonts/*-OFL.txt` | Allowed | The OFL asks that the copyright and licence travel with the font. The licence screen shows a name and a link only. See "What the app must add". |
 | Sounds (22 files) | Synthesised by `tools/build_sounds.py` from sine waves and noise; nothing sampled | Allowed | Provenance is clean. They must not imitate the programme's music or clock; none does. |
 | Haptics | Platform APIs | Allowed | No licence issue. |
+| Tracy 0.14.1, the profiler client (iPhone and iPad builds only) | BSD-3-Clause | Allowed | The notice must travel with the app. The licence screen shows it in the builds that have the client. |
 | Icon and images | Project-authored | Allowed | Package H makes the store icon; it must not resemble the programme's logo. |
 | vcpkg dependencies | None ship (Catch2 is test-only) | Allowed | |
 | Qt 6.12 (Core, Gui, Quick, QuickControls2, Concurrent) | LGPL-3.0 (and GPL-3.0, or commercial) | Android: allowed; iOS: **problem** | See below. |

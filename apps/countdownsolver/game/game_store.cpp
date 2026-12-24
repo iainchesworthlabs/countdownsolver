@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "game/game_store.hpp"
 
+#include <countdown/profiling/zones.hpp>
 #include <countdown/statistics.hpp>
 
 #include "logging/logging.hpp"
@@ -99,6 +100,7 @@ void GameStore::setAside(const char* key, const QByteArray& raw) const {
 }
 
 void GameStore::write(const char* key, const QVariant& value) const {
+    COUNTDOWN_PROFILE_ZONE("save: write");
     QSettings settings;
     if (value.metaType().id() == QMetaType::QVariantList) {
         settings.setValue(QLatin1String(key),

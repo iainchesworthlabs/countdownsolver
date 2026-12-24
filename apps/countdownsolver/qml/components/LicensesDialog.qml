@@ -95,7 +95,18 @@ Dialog {
             licenseUrl: "http://wordlist.aspell.net/scowl-readme/",
             notice: solver.wordListNotice()
         }
-    ].concat(fallbackFonts, solver.wordListLicences())
+    ].concat(profiler, fallbackFonts, solver.wordListLicences())
+
+    // The profiler client, in the builds that have it (docs/profiling.md).
+    readonly property var profiler: solver.hasLicenceText("Tracy.txt") ? [{
+        name: "Tracy",
+        version: "0.14.1",
+        summary: "",
+        copyright: "Copyright (c) 2017-2026, Bartosz Taudul",
+        notice: solver.licenceText("Tracy.txt"),
+        licenseName: "BSD 3-Clause License",
+        licenseUrl: "https://github.com/wolfpld/tracy/blob/v0.14.1/LICENSE"
+    }] : []
 
     // The web version's fonts for Japanese and Chinese (tools/build_cjk_fonts.py). The other versions
     // use the system's and have no licence file for them.
