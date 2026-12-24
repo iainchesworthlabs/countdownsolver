@@ -132,6 +132,8 @@ Item {
     }
 
     function leave() {
+        // A deal still under way is dropped.
+        pendingDeal = 0
         phase = "menu"
         finished = []
         round = null
@@ -145,7 +147,7 @@ Item {
             }
             root.pendingDeal = 0
             if (!result.ok) {
-                root.error = result.error
+                root.error = qsTr("The app cannot deal the round.")
                 root.phase = "menu"
                 return
             }

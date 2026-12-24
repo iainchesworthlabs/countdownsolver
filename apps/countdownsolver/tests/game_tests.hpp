@@ -83,6 +83,10 @@ private slots:
     void dailySetIsTheSameForTheSameDate();
     void dailySetBeforeTheFirstDateFails();
     void dailyUsesEnglishWhereTheListIsSmall();
+    void aLanguageWithoutAListPlaysTheEnglishDaily_data();
+    void aLanguageWithoutAListPlaysTheEnglishDaily();
+    void dailyRoundsAreCheckedAgainstTheListTheyWereMadeFrom();
+    void aDealCanOutliveTheGame();
     void everyDifficultyDeals();
     void numbersStepKnowsEveryOperator();
     void rackBuilderStartsItselfAndAnswersBeforeItBegins();

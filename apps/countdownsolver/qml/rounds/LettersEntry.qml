@@ -19,6 +19,11 @@ Item {
 
     readonly property var tiles: round && round.tiles ? round.tiles : []
     readonly property int rackSize: tiles.length
+    // The word list the round was made from ("" is the list in use). Only a Daily round names one.
+    readonly property string language: round && round.language ? String(round.language) : ""
+    // Words read in the direction of their own language, whatever the direction of the interface.
+    readonly property bool mirrorTiles: language === "" ? Theme.mirrored
+                                                        : ["ar", "he", "yi"].indexOf(language) >= 0
     // Indices into `tiles`, in the order the player picked them.
     property var line: []
     // A word set aside while the player keeps looking.
@@ -115,7 +120,7 @@ Item {
     }
 
     function typeLetter(text) {
-        const index = game.tileForTyped(tiles, line, text)
+        const index = game.tileForTyped(tiles, line, text, language)
         if (index < 0) {
             Feedback.play("reject")
             return
@@ -255,6 +260,8 @@ Item {
                 GridLayout {
                     id: lineGrid
                     objectName: "answerLine"
+                    LayoutMirroring.enabled: root.mirrorTiles
+                    LayoutMirroring.childrenInherit: true
                     Layout.alignment: Qt.AlignHCenter
                     columns: root.columns
                     columnSpacing: root.gap
@@ -325,6 +332,8 @@ Item {
 
                 GridLayout {
                     objectName: "rack"
+                    LayoutMirroring.enabled: root.mirrorTiles
+                    LayoutMirroring.childrenInherit: true
                     Layout.alignment: Qt.AlignHCenter
                     columns: root.columns
                     columnSpacing: root.gap

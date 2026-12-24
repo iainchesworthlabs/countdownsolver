@@ -38,6 +38,7 @@ TestCase {
     function cleanup() {
         Metrics.formFactor = FormFactor.desktop
         Motion.reduceSetting = false
+        languageManager.setLanguage("en")
         for (const spy of [readySpy, doneSpy, changedSpy, solveSpy]) {
             spy.target = null
             spy.clear()
@@ -110,6 +111,33 @@ TestCase {
 
     function answerIsInTheWordList() {
         return game.checkConundrum(round.scramble, "adventure").correct
+    }
+
+    // ---- an English Daily round in another language -----------------------------------------
+
+    function test_anEnglishRoundIsCheckedInEnglishWhateverTheLanguage() {
+        if (!answerIsInTheWordList()) skip("ADVENTURE is not in the word list")
+        verify(languageManager.setLanguage("ar"))
+        const english = Object.assign({ language: "en" }, round)
+        const entry = makeEntry({ round: english })
+        entry.LayoutMirroring.enabled = true
+        entry.LayoutMirroring.childrenInherit = true
+        waitForRendering(entry)
+        verify(scrambleTile(entry, 0).x < scrambleTile(entry, 1).x, "English letters read left to right")
+        verify(lineTile(entry, 0).x < lineTile(entry, 1).x, "and so does the answer")
+        keyClick("a")
+        compare(entry.lineWord, "a", "a typed letter finds its tile")
+        entry.clearLine()
+        tapWord(entry, "adventure")
+        entry.tryIt()
+        compare(readySpy.count, 1)
+        compare(readySpy.signalArguments[0][0].solved, true)
+
+        const reveal = createTemporaryObject(revealComponent, testCase,
+                                             { round: english, answer: { solved: true, words: ["adventure"] } })
+        tryVerify(function () { return reveal.settled }, 10000)
+        verify(Array.from(reveal.answers).indexOf("adventure") >= 0)
+        verify(!findChild(reveal, "openInSolve").visible, "Solve has no English letters here")
     }
 
     // ---- entry: spelling ------------------------------------------------------------------

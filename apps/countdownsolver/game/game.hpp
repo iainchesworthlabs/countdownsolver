@@ -82,14 +82,19 @@ public:
     // --- Checking and scoring ----------------------------------------------------------------
     // { valid, length, points, fault } where fault is "", "unrecognised", "tooShort", "notOnRack"
     // or "notInWordList".
-    Q_INVOKABLE QVariantMap checkWord(const QString& rack, const QString& word) const;
+    //
+    // `language` here and in the reveals names the bundled list to use: a Daily round carries it
+    // (see makeDailySet). Empty is the list in use, which can be the player's own.
+    Q_INVOKABLE QVariantMap checkWord(const QString& rack, const QString& word,
+                                      const QString& language = {}) const;
     // The index of the first tile in `tiles` not in `used` whose letter is `typed` once both are
     // folded, or -1: how a typed letter finds its tile (with or without accents where the language
     // folds them).
     Q_INVOKABLE int tileForTyped(const QVariantList& tiles, const QVariantList& used,
-                                 const QString& typed) const;
+                                 const QString& typed, const QString& language = {}) const;
     // { correct, fault }
-    Q_INVOKABLE QVariantMap checkConundrum(const QString& scramble, const QString& word) const;
+    Q_INVOKABLE QVariantMap checkConundrum(const QString& scramble, const QString& word,
+                                           const QString& language = {}) const;
     // One step of working. `op` is + - × ÷ (also x * /). { ok, result, fault } where fault is "",
     // "notPositive", "notWhole" or "tooLarge".
     Q_INVOKABLE QVariantMap numbersStep(int lhs, const QString& op, int rhs) const;
@@ -103,13 +108,13 @@ public:
     // --- Revealing ---------------------------------------------------------------------------
     // The longest words and how many words there are of each length. Finished with
     // { longest: [..], maxLen, groups: [{ len, count, words: [..] }] }, longest group first.
-    Q_INVOKABLE int revealLetters(const QString& rack);
+    Q_INVOKABLE int revealLetters(const QString& rack, const QString& language = {});
     // The best answer to a numbers round: { value, distance, exact, steps: ["75 × 9 = 675", ..] }.
     Q_INVOKABLE int revealNumbers(const QVariantList& tiles, int target);
     // How many different ways reach the target (or the closest value): { total, distance }.
     Q_INVOKABLE int countSolutions(const QVariantList& tiles, int target);
     // Every answer to a conundrum, as the dictionary has them: { answers: [..] }.
-    Q_INVOKABLE int revealConundrum(const QString& scramble);
+    Q_INVOKABLE int revealConundrum(const QString& scramble, const QString& language = {});
 
     // --- Solve ---------------------------------------------------------------------------------
     // Every distinct way to reach `target` with `tiles` (or, if it cannot be reached, the closest
@@ -139,9 +144,11 @@ public:
     Q_INVOKABLE QString dailyFirstDate() const;
     // { number, date, language, version, rounds: [five round maps] }. The language is the
     // language the sets are made in, which is English until the display language's list is large
-    // enough.
+    // enough. The letters and conundrum rounds carry it too, as `language`.
     Q_INVOKABLE int makeDailySet(const QString& date);
     Q_INVOKABLE QString dailyLanguage() const;
+    // Whether Solve, which uses the list in use, can take a round made in `language`.
+    Q_INVOKABLE bool solvesLanguage(const QString& language) const;
 
 signals:
     void finished(int id, const QVariantMap& result);
@@ -149,8 +156,8 @@ signals:
 
 private:
     [[nodiscard]] int submit(std::function<QVariantMap()> work);
-    [[nodiscard]] std::shared_ptr<const ConundrumDeck> deckFor(
-        const std::shared_ptr<const letters::Dictionary>& dictionary) const;
+    [[nodiscard]] std::shared_ptr<const letters::Dictionary> dictionaryFor(
+        const QString& language) const;
 
     Solver& solver_;
     bool debug_build_;
@@ -159,10 +166,17 @@ private:
     std::unique_ptr<letters::RackBuilder> builder_;
     std::unique_ptr<Random> builder_random_;
 
-    // Building a deck reads the whole word list, so the last one is kept.
-    mutable std::mutex deck_mutex_;
-    mutable std::shared_ptr<const letters::Dictionary> deck_dictionary_;
-    mutable std::shared_ptr<const ConundrumDeck> deck_;
+    // Building a deck reads the whole word list, so the last one is kept. Shared with the worker
+    // threads, which can outlive this object.
+    struct DeckCache {
+        [[nodiscard]] std::shared_ptr<const ConundrumDeck> deckFor(
+            const std::shared_ptr<const letters::Dictionary>& dictionary);
+
+        std::mutex mutex;
+        std::shared_ptr<const letters::Dictionary> dictionary;
+        std::shared_ptr<const ConundrumDeck> deck;
+    };
+    std::shared_ptr<DeckCache> decks_ = std::make_shared<DeckCache>();
 };
 
 }  // namespace countdown::app

@@ -31,8 +31,8 @@ FILE` uses a copy you downloaded already. `--check` writes nothing and fails if 
 release produces. `COUNTDOWN_CHECK_WORD_LISTS=1 python3 -I -m unittest discover -s tools/ci -p 'test_word_lists.py'`
 runs `--check` for every tool; the rest of that test needs no network and runs in CI.
 
-Changing a list changes the game's answers, and the date-seeded Daily letters rounds use the English list for every
-language, so the English list does not change.
+Changing a list changes the game's answers and the future Daily sets of that language. For how such a change takes
+effect, see [the specification](product/spec.md).
 
 ## Audit, 12 December 2026
 

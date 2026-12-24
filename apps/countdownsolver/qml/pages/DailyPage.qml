@@ -38,6 +38,8 @@ Item {
     property string firstDateText: ""
     property string untilNext: ""
     property bool copied: false
+    // The set on screen was finished after its own midnight, so today's is waiting already.
+    property bool finishedLate: false
 
     readonly property var kinds: ["letters", "numbers", "letters", "numbers", "conundrum"]
     readonly property bool inRound: phase === "round"
@@ -82,7 +84,7 @@ Item {
     // The points an answer earns, worked out again (for an answer saved before its score was).
     function pointsFor(round, answer) {
         if (round.type === "letters") {
-            return answer && answer.word ? game.checkWord(round.rack, answer.word) : { points: 0, length: 0 }
+            return answer && answer.word ? game.checkWord(round.rack, answer.word, round.language || "") : { points: 0, length: 0 }
         }
         if (round.type === "numbers") {
             const s = answer ? game.scoreNumbers(round.tiles, round.target, answer.steps || [], answer.answer || 0)
@@ -138,8 +140,17 @@ Item {
         return -1
     }
 
-    function refresh() {
-        today = todayOverride !== "" ? todayOverride : game.today()
+    function currentDate() {
+        return todayOverride !== "" ? todayOverride : game.today()
+    }
+
+    // Reads the date and what is saved for it. With `stay`, a set that has been started keeps its
+    // date: one started before midnight can be finished after it.
+    function refresh(stay) {
+        if (!stay || !started) {
+            today = currentDate()
+        }
+        finishedLate = today !== currentDate()
         number = game.dailyNumber(today)
         firstDateText = dateText(game.dailyFirstDate())
         record = gameStore.dailyRecord(today)
@@ -167,6 +178,18 @@ Item {
         } else {
             phase = "intro"
         }
+    }
+
+    // At midnight the new set replaces what is on screen, but not a set that is being played, the
+    // review of one, or the result of one that was finished late.
+    function checkDate() {
+        if (today === currentDate() || phase === "round" || phase === "review") {
+            return
+        }
+        if ((phase === "intro" && started) || (phase === "result" && finishedLate)) {
+            return
+        }
+        refresh()
     }
 
     function updateCountdown() {
@@ -237,8 +260,8 @@ Item {
     }
 
     Component.onCompleted: refresh()
-    onVisibleChanged: if (visible) refresh()
-    onTodayOverrideChanged: refresh()
+    onVisibleChanged: if (visible) refresh(phase === "round")
+    onTodayOverrideChanged: checkDate()
 
     Timer {
         interval: 30000
@@ -246,11 +269,7 @@ Item {
         running: root.visible
         onTriggered: {
             root.updateCountdown()
-            // Midnight passed while the result was showing: the new set is waiting.
-            if (root.today !== (root.todayOverride !== "" ? root.todayOverride : game.today())
-                    && root.phase !== "round") {
-                root.refresh()
-            }
+            root.checkDate()
         }
     }
 
@@ -262,8 +281,13 @@ Item {
             }
             root.pendingSet = 0
             if (!result.ok) {
-                root.error = result.error
+                root.error = qsTr("The app cannot deal the round.")
                 root.phase = "intro"
+                return
+            }
+            if (result.date !== root.today) {
+                // Midnight passed while the set was being made. Nobody has seen it.
+                root.refresh()
                 return
             }
             const fresh = { date: root.today, number: result.number, language: result.language,
@@ -336,7 +360,8 @@ Item {
                 spacing: Theme.gap
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("Five rounds: letters, numbers, letters, numbers and a conundrum, up to %1 points. Each round starts when you say so, and its clock keeps running if you close the app. Once started, today's set is played once.").arg(66)
+                    text: qsTr("Five rounds: letters, numbers, letters, numbers and a conundrum, up to %1 points. Each round starts when you say so, and its clock keeps running if you close the app. Once started, today's set is played once.")
+                          .arg((solver.dictionariesReady, 4 * game.rackSize() + 30))
                     color: Theme.muted
                     font.family: Theme.sans
                     wrapMode: Text.WordWrap
@@ -431,7 +456,7 @@ Item {
             root.updateRound(root.roundIndex, fields)
             root.streak = gameStore.currentStreak(root.today)
         }
-        onNextRequested: root.refresh()
+        onNextRequested: root.refresh(true)
         // Leaving only steps away from the screen: the clock keeps running.
         onLeaveRequested: root.goHome()
         onOpenInSolve: request => root.openInSolve(request)
@@ -460,7 +485,7 @@ Item {
                 kicker: qsTr("Daily #%1").arg(root.number)
                 value: String(root.total)
                 unit: qsTr("out of %1").arg(root.maximum)
-                detail: qsTr("Next set in %1.").arg(root.untilNext)
+                detail: root.finishedLate ? "" : qsTr("Next set in %1.").arg(root.untilNext)
                 tone: root.total >= root.maximum * 0.6 ? "success" : "neutral"
                 compact: true
                 Accessible.role: Accessible.StaticText

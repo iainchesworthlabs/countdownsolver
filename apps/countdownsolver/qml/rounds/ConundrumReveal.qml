@@ -13,6 +13,8 @@ Item {
 
     property var round: null
     property var answer: null
+    // The word list the round was made from ("" is the list in use). Only a Daily round names one.
+    readonly property string language: round && round.language ? String(round.language) : ""
 
     // Every answer the dictionary has, once it arrives (null until then).
     property var answers: null
@@ -35,7 +37,7 @@ Item {
             wordLength: 0,
             exact: false
         })
-        _requestId = game.revealConundrum(round && round.scramble ? String(round.scramble) : "")
+        _requestId = game.revealConundrum(round && round.scramble ? String(round.scramble) : "", language)
     }
 
     // The listed tries, for the tests.
@@ -168,6 +170,8 @@ Item {
 
             FlatButton {
                 objectName: "openInSolve"
+                // Solve uses the list in use, which can lack the letters of a Daily round.
+                visible: (solver.dictionariesReady, game.solvesLanguage(root.language))
                 Layout.fillWidth: true
                 implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.actionButton.size, 46))
                 text: qsTr("Open in Solve")

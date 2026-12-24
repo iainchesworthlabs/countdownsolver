@@ -21,6 +21,11 @@ Item {
     readonly property var tiles: round && round.tiles ? round.tiles : []
     readonly property string scramble: round && round.scramble ? round.scramble : ""
     readonly property int tileCount: tiles.length
+    // The word list the round was made from ("" is the list in use). Only a Daily round names one.
+    readonly property string language: round && round.language ? String(round.language) : ""
+    // Words read in the direction of their own language, whatever the direction of the interface.
+    readonly property bool mirrorTiles: language === "" ? Theme.mirrored
+                                                        : ["ar", "he", "yi"].indexOf(language) >= 0
     property var line: []
     property var tries: []
     property bool ended: false
@@ -111,7 +116,7 @@ Item {
     }
 
     function typeLetter(text) {
-        const index = game.tileForTyped(tiles, line, text)
+        const index = game.tileForTyped(tiles, line, text, language)
         if (index < 0) {
             Feedback.play("reject")
             return
@@ -125,7 +130,7 @@ Item {
             return
         }
         const word = lineWord
-        const checked = game.checkConundrum(scramble, word)
+        const checked = game.checkConundrum(scramble, word, language)
         if (checked.correct) {
             tries = tries.concat([word])
             ended = true
@@ -269,6 +274,8 @@ Item {
                 GridLayout {
                     id: lineGrid
                     objectName: "answerLine"
+                    LayoutMirroring.enabled: root.mirrorTiles
+                    LayoutMirroring.childrenInherit: true
                     Layout.alignment: Qt.AlignHCenter
                     columns: root.columns
                     columnSpacing: root.gap
@@ -339,6 +346,8 @@ Item {
 
                 GridLayout {
                     objectName: "scramble"
+                    LayoutMirroring.enabled: root.mirrorTiles
+                    LayoutMirroring.childrenInherit: true
                     Layout.alignment: Qt.AlignHCenter
                     columns: root.columns
                     columnSpacing: root.gap

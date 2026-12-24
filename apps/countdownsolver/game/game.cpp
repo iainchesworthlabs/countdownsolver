@@ -254,14 +254,21 @@ int Game::submit(std::function<QVariantMap()> work) {
     return id;
 }
 
-std::shared_ptr<const ConundrumDeck> Game::deckFor(
-    const std::shared_ptr<const letters::Dictionary>& dictionary) const {
-    const std::scoped_lock lock(deck_mutex_);
-    if (deck_dictionary_ != dictionary || !deck_) {
-        deck_ = std::make_shared<const ConundrumDeck>(*dictionary);
-        deck_dictionary_ = dictionary;
+std::shared_ptr<const ConundrumDeck> Game::DeckCache::deckFor(
+    const std::shared_ptr<const letters::Dictionary>& wanted) {
+    const std::scoped_lock lock(mutex);
+    if (dictionary != wanted || !deck) {
+        deck = std::make_shared<const ConundrumDeck>(*wanted);
+        dictionary = wanted;
     }
-    return deck_;
+    return deck;
+}
+
+std::shared_ptr<const letters::Dictionary> Game::dictionaryFor(const QString& language) const {
+    if (language.isEmpty()) {
+        return solver_.dictionaryHandle();
+    }
+    return solver_.bundledDictionaryHandle(language);
 }
 
 int Game::rackSize() const {
@@ -307,9 +314,9 @@ int Game::dealConundrum(const QString& difficulty) {
     const auto dictionary = solver_.dictionaryHandle();
     const Difficulty wanted = parse_difficulty(difficulty);
     const std::uint64_t seed = fresh_seed();
-    return submit([this, dictionary, wanted, seed] {
+    return submit([decks = decks_, dictionary, wanted, seed] {
         Random random{seed};
-        const auto round = deckFor(dictionary)->deal(random, wanted);
+        const auto round = decks->deckFor(dictionary)->deal(random, wanted);
         return round ? conundrum_map(*round) : failure(round.error());
     });
 }
@@ -364,8 +371,9 @@ QVariantMap Game::rackRound() const {
 
 // --- Checking and scoring --------------------------------------------------------------------
 
-QVariantMap Game::checkWord(const QString& rack, const QString& word) const {
-    const auto dictionary = solver_.dictionaryHandle();
+QVariantMap Game::checkWord(const QString& rack, const QString& word,
+                            const QString& language) const {
+    const auto dictionary = dictionaryFor(language);
     const auto checked =
         letters::check_word(*dictionary, rack.toLower().toStdString(), word.toLower().toStdString(),
                             scoring::kMinimumWordLength);
@@ -378,9 +386,10 @@ QVariantMap Game::checkWord(const QString& rack, const QString& word) const {
     return result;
 }
 
-int Game::tileForTyped(const QVariantList& tiles, const QVariantList& used,
-                       const QString& typed) const {
-    const auto& alphabet = solver_.dictionaryHandle()->alphabet();
+int Game::tileForTyped(const QVariantList& tiles, const QVariantList& used, const QString& typed,
+                       const QString& language) const {
+    const auto dictionary = dictionaryFor(language);
+    const auto& alphabet = dictionary->alphabet();
     const auto folded = [&alphabet](const QString& text) {
         std::vector<int> indices_out;
         for (const char32_t codepoint : letters::decode_utf8(text.toLower().toStdString())) {
@@ -405,10 +414,10 @@ int Game::tileForTyped(const QVariantList& tiles, const QVariantList& used,
     return -1;
 }
 
-QVariantMap Game::checkConundrum(const QString& scramble, const QString& word) const {
-    const auto checked =
-        conundrum::check_answer(*solver_.dictionaryHandle(), scramble.toLower().toStdString(),
-                                word.toLower().toStdString());
+QVariantMap Game::checkConundrum(const QString& scramble, const QString& word,
+                                 const QString& language) const {
+    const auto checked = conundrum::check_answer(
+        *dictionaryFor(language), scramble.toLower().toStdString(), word.toLower().toStdString());
     QVariantMap result;
     result[QStringLiteral("correct")] = checked.has_value();
     result[QStringLiteral("fault")] = checked ? QString{} : fault_name(checked.error());
@@ -472,8 +481,8 @@ QVariantMap Game::scoreNumbers(const QVariantList& tiles, int target, const QVar
 
 // --- Revealing -------------------------------------------------------------------------------
 
-int Game::revealLetters(const QString& rack) {
-    const auto dictionary = solver_.dictionaryHandle();
+int Game::revealLetters(const QString& rack, const QString& language) {
+    const auto dictionary = dictionaryFor(language);
     const std::string letters = rack.toLower().toStdString();
     return submit([dictionary, letters] {
         const auto matches = dictionary->find_matches(letters, scoring::kMinimumWordLength);
@@ -572,8 +581,8 @@ int Game::countSolutions(const QVariantList& tiles, int target) {
     });
 }
 
-int Game::revealConundrum(const QString& scramble) {
-    const auto dictionary = solver_.dictionaryHandle();
+int Game::revealConundrum(const QString& scramble, const QString& language) {
+    const auto dictionary = dictionaryFor(language);
     const std::string letters = scramble.toLower().toStdString();
     return submit([dictionary, letters] {
         QStringList answers;
@@ -702,18 +711,20 @@ QString Game::dailyFirstDate() const {
 }
 
 QString Game::dailyLanguage() const {
-    return daily::large_enough(*solver_.bundledDictionaryHandle()) ? solver_.languageCode()
+    return daily::large_enough(*solver_.bundledDictionaryHandle()) ? solver_.wordListLanguage()
                                                                    : QStringLiteral("en");
+}
+
+bool Game::solvesLanguage(const QString& language) const {
+    return language.isEmpty() || language == solver_.wordListLanguage();
 }
 
 int Game::makeDailySet(const QString& date) {
     const auto parsed = parse_iso_date(date);
-    const bool own = daily::large_enough(*solver_.bundledDictionaryHandle());
     // Never the player's own word list, and the English list where the language's is too small.
-    const auto dictionary =
-        own ? solver_.bundledDictionaryHandle() : solver_.englishDictionaryHandle();
-    const std::string language =
-        (own ? solver_.languageCode() : QStringLiteral("en")).toStdString();
+    const QString language_code = dailyLanguage();
+    const auto dictionary = dictionaryFor(language_code);
+    const std::string language = language_code.toStdString();
     return submit([parsed, dictionary, language] {
         if (!parsed) {
             return failure(SolveError::date_out_of_range);
@@ -724,13 +735,19 @@ int Game::makeDailySet(const QString& date) {
         }
         const std::size_t rack_size = dictionary->alphabet().rack_size;
         QVariantList rounds;
-        rounds.push_back(
+        // The list a round was made from is the list it is checked against, whatever the display
+        // language is by then.
+        const auto add_word_round = [&rounds, &set](QVariantMap round) {
+            round[QStringLiteral("language")] = QString::fromStdString(set->language);
+            rounds.push_back(round);
+        };
+        add_word_round(
             letters_map(set->first_letters.rack, set->first_letters.difficulty, rack_size));
         rounds.push_back(numbers_map(set->first_numbers));
-        rounds.push_back(
+        add_word_round(
             letters_map(set->second_letters.rack, set->second_letters.difficulty, rack_size));
         rounds.push_back(numbers_map(set->second_numbers));
-        rounds.push_back(conundrum_map(set->conundrum));
+        add_word_round(conundrum_map(set->conundrum));
         QVariantMap result;
         result[QStringLiteral("ok")] = true;
         result[QStringLiteral("number")] = set->number;
