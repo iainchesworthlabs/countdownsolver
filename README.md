@@ -24,6 +24,9 @@ broadcaster or its producers.
 
 ![Numbers page, solved](docs/assets/screenshots/numbers.png)
 
+[Play in your browser](https://iainchesworthlabs.com/countdownsolver/app/), or
+[get the app for iPhone and iPad from the App Store](https://apps.apple.com/app/id6828324666).
+
 More screenshots and the full documentation are at
 **[iainchesworthlabs.com/countdownsolver](https://iainchesworthlabs.com/countdownsolver/)**.
 

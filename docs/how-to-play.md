@@ -1,5 +1,7 @@
 # How to play
 
+You can play in a [browser](https://iainchesworthlabs.com/countdownsolver/app/) or [install the app](installing.md).
+
 The app opens on a home screen with a card for each mode: **Play**, **Daily**, **Host** and **Solve**. To go back to it,
 or to open Settings, use the sidebar on a wide window or the tabs at the bottom of a phone.
 
