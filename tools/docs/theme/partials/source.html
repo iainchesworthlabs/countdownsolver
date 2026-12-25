@@ -1,0 +1,12 @@
+{#- SPDX-FileCopyrightText: 2026 Iain Chesworth
+    SPDX-License-Identifier: GPL-3.0-or-later
+    The repository link of MkDocs Material without data-md-component="source". With it, the theme's script gets the
+    number of stars from api.github.com, and the site loads nothing from other sites. -#}
+<a href="{{ config.repo_url }}" title="{{ lang.t('source') }}" class="md-source">
+  <div class="md-source__icon md-icon">
+    {% include ".icons/" ~ (config.theme.icon.repo or "fontawesome/brands/git-alt") ~ ".svg" %}
+  </div>
+  <div class="md-source__repository">
+    {{ config.repo_name }}
+  </div>
+</a>

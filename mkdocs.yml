@@ -1,6 +1,6 @@
 site_name: Countdown Solver
 site_description: A cross-platform solver for the Numbers, Letters, and Conundrum games from Countdown.
-site_url: https://iainchesworthlabs.github.io/countdownsolver/
+site_url: https://iainchesworthlabs.com/countdownsolver/
 repo_url: https://github.com/iainchesworthlabs/countdownsolver
 repo_name: iainchesworthlabs/countdownsolver
 edit_uri: edit/develop/docs/
@@ -10,8 +10,15 @@ edit_uri: edit/develop/docs/
 exclude_docs: |
   /design/directions/**/*.md
 
+hooks:
+  - tools/docs/site_shell_hook.py
+
 theme:
   name: material
+  # The company header and footer (tools/docs/site_shell_hook.py).
+  custom_dir: tools/docs/theme
+  # No web font: the site loads nothing from other sites.
+  font: false
   logo: assets/logo.svg
   favicon: assets/favicon.png
   palette:
@@ -42,11 +49,8 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.highlight
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+  # No Mermaid diagrams: the theme gets the Mermaid script from unpkg.com, and the site loads nothing from other sites.
+  - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
   - pymdownx.snippets:

@@ -3,6 +3,7 @@
   "paths": [
     "docs/**",
     "mkdocs.yml",
-    "requirements/docs.txt"
+    "requirements/docs.txt",
+    "tools/docs/**"
   ]
 }
