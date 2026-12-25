@@ -4,7 +4,7 @@
                ".github/labels.json", ".github/rulesets/**", ".github/actionlint.yaml",
                "tools/preprocessor-allowlist.txt", "tools/preprocessor-exclude.txt",
                ".github/workflows/docs.yml", ".github/workflows/cache-hygiene.yml", ".github/workflows/scorecard.yml",
-               ".github/workflows/osv-scanner.yml", ".github/workflows/zizmor.yml",
+               ".github/workflows/osv-scanner.yml", ".github/workflows/zizmor.yml", ".github/workflows/strip-footers.yml",
                ".github/workflows/cflite_*.yml", ".github/workflows/wasm-build.yml", ".github/workflows/site.yml", ".github/workflows/publish-site.yml", "tools/docs/**", ".github/actions/web-build/**",
                ".github/workflows/codeql.yml", ".github/workflows/dependabot-auto-merge.yml",
                "requirements/docs.*", "requirements/.python-version", "REUSE.toml", ".editorconfig", ".gitattributes", ".git-blame-ignore-revs", "LICENSES/**", "AGENTS.md"],
