@@ -343,138 +343,143 @@
         <translation>d MMM</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="197"/>
+        <location filename="../qml/pages/DailyPage.qml" line="201"/>
         <source>%1 h %2 min</source>
         <translation>%1 ש %2 מינ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="244"/>
+        <location filename="../qml/pages/DailyPage.qml" line="248"/>
         <source>60 s</source>
         <translation>60 סעק</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="245"/>
+        <location filename="../qml/pages/DailyPage.qml" line="249"/>
         <source>no clock</source>
         <translation>אָן זייגער</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="282"/>
+        <location filename="../qml/pages/DailyPage.qml" line="300"/>
         <source>The app cannot deal the round.</source>
         <translation>מען האָט נישט געקענט אויסטײלן די רונדע.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="294"/>
+        <location filename="../qml/pages/DailyPage.qml" line="312"/>
         <source>The app cannot save the Daily set on this device.</source>
         <translation>דער טעגלעכער סעט האט נישט געקענט געשפּייכערט ווערן אויף דעם מכשיר.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="330"/>
+        <location filename="../qml/pages/DailyPage.qml" line="348"/>
         <source>Daily</source>
         <translation>טעגלעך</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="331"/>
+        <location filename="../qml/pages/DailyPage.qml" line="349"/>
         <source>The same tiles for all players. One try each day.</source>
         <translation>די זעלבע טיילן פֿאַר אַלעמען. איין פּרואוו אַ טאָג.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="359"/>
+        <location filename="../qml/pages/DailyPage.qml" line="377"/>
         <source>Five rounds: letters, numbers, letters, numbers and a conundrum, up to %1 points. You start each round, and its clock continues if you close the app. You can play today&apos;s set one time only.</source>
         <translation>פֿינף רונדעס: אותיות, נומערן, אותיות, נומערן און אַ רעטעניש, ביז %1 פּונקטן. יעדע רונדע הייבט זיך אָן ווען דו זאָגסט, און איר זייגער גייט ווײַטער אויב דו מאַכסט צו די אַפּ. נאָכן אָנהייבן ווערט הײַנטיקער סעט געשפּילט איין מאָל.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="370"/>
+        <location filename="../qml/pages/DailyPage.qml" line="388"/>
         <source>Start today&apos;s set</source>
         <translation>הייב אָן הײַנטיקן סעט</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="388"/>
+        <location filename="../qml/pages/DailyPage.qml" line="406"/>
         <source>Round %1 of 5</source>
         <translation>רונדע %1 פֿון 5</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="406"/>
+        <location filename="../qml/pages/DailyPage.qml" line="424"/>
         <source>Start the clock</source>
         <translation>שטעל אָן דעם זייגער</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="406"/>
+        <location filename="../qml/pages/DailyPage.qml" line="424"/>
         <source>Start</source>
         <translation>הייב אָן</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="418"/>
+        <location filename="../qml/pages/DailyPage.qml" line="436"/>
         <source>The app makes today&apos;s set…</source>
         <translation>מאַך הײַנטיקן סעט…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="440"/>
+        <location filename="../qml/pages/DailyPage.qml" line="458"/>
         <source>Daily · %1 of 5 · %2</source>
         <translation>טעגלעך · %1 פֿון 5 · %2</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="441"/>
+        <location filename="../qml/pages/DailyPage.qml" line="459"/>
         <source>Next round</source>
         <translation>די קומענדיקע רונדע</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="441"/>
+        <location filename="../qml/pages/DailyPage.qml" line="459"/>
         <source>See the result</source>
         <translation>זע דעם רעזולטאַט</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="481"/>
+        <location filename="../qml/pages/DailyPage.qml" line="499"/>
         <source>Daily · %1</source>
         <translation>טעגלעך · %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="483"/>
+        <location filename="../qml/pages/DailyPage.qml" line="501"/>
         <source>out of %1</source>
         <translation>פֿון %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="484"/>
+        <location filename="../qml/pages/DailyPage.qml" line="502"/>
         <source>Next set in %1.</source>
         <translation>דער קומענדיקער סעט אין %1.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="488"/>
+        <location filename="../qml/pages/DailyPage.qml" line="506"/>
         <source>Daily %1. %2 out of %3 points.</source>
         <translation>טעגלעך %1. %2 פֿון %3 פּונקטן.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="497"/>
+        <location filename="../qml/pages/DailyPage.qml" line="514"/>
+        <source>Answer to the conundrum</source>
+        <translation>ענטפֿער אויפֿן רעטעניש</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DailyPage.qml" line="536"/>
         <source>See a round again</source>
         <translation>איבערקוקן אַ רונדע</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="503"/>
+        <location filename="../qml/pages/DailyPage.qml" line="542"/>
         <source>%1. %2 · %3 points</source>
         <translation>%1. %2 · %3 פּונקטן</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="509"/>
-        <location filename="../qml/pages/DailyPage.qml" line="525"/>
+        <location filename="../qml/pages/DailyPage.qml" line="548"/>
+        <location filename="../qml/pages/DailyPage.qml" line="564"/>
         <source>Share</source>
         <translation>טיילן</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="525"/>
+        <location filename="../qml/pages/DailyPage.qml" line="564"/>
         <source>Copied</source>
         <translation>קאָפּירט</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="525"/>
+        <location filename="../qml/pages/DailyPage.qml" line="564"/>
         <source>Copy result</source>
         <translation>קאָפּירן דעם רעזולטאַט</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="532"/>
+        <location filename="../qml/pages/DailyPage.qml" line="571"/>
         <source>Home</source>
         <translation>היים</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DailyPage.qml" line="549"/>
+        <location filename="../qml/pages/DailyPage.qml" line="588"/>
         <source>Back to the result</source>
         <translation>צוריק צום רעזולטאַט</translation>
     </message>
@@ -528,27 +533,27 @@
         <translation>d MMM</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="173"/>
+        <location filename="../qml/pages/HomePage.qml" line="175"/>
         <source>Host</source>
         <translation>גאַסטגעבער</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="174"/>
+        <location filename="../qml/pages/HomePage.qml" line="176"/>
         <source>A game for 2 to 8 players.</source>
         <translation>שפּיל־נאַכט פֿאַר 2 ביז 8.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="183"/>
+        <location filename="../qml/pages/HomePage.qml" line="185"/>
         <source>Solve</source>
         <translation>לייזן</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="184"/>
+        <location filename="../qml/pages/HomePage.qml" line="186"/>
         <source>All the answers, step by step.</source>
         <translation>יעדע ענטפער, שריט פֿאַר שריט.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="232"/>
+        <location filename="../qml/pages/HomePage.qml" line="242"/>
         <source>Countdown Solver</source>
         <translation>Countdown לייזער</translation>
     </message>
@@ -1644,37 +1649,37 @@
         <translation>די ענגלישע ווערטער־ליסטע, אַרײַנגערעכנט ווערטער פֿון UK Advanced Cryptics Dictionary.</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="128"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="139"/>
         <source>Third-party licences</source>
         <translation>דריטע-פּאַרטײ ליצענזן</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="129"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="140"/>
         <source>Libraries, fonts and data bundled with Countdown Solver.</source>
         <translation>ביבליאָטעקן, שריפֿטן און דאַטן וואָס זענען אײַנגעשלאָסן אין Countdown Solver.</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="197"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="208"/>
         <source>Source code ↗</source>
         <translation>מקור־קאָד ↗</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="202"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="213"/>
         <source>Hide licence text</source>
         <translation>באַהאַלטן דעם ליצענץ־טעקסט</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="202"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="213"/>
         <source>Show licence text</source>
         <translation>ווײַזן דעם ליצענץ־טעקסט</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="218"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="229"/>
         <source>%1 licence text</source>
         <translation>ליצענץ־טעקסט פֿון %1</translation>
     </message>
     <message>
-        <location filename="../qml/components/LicensesDialog.qml" line="285"/>
+        <location filename="../qml/components/LicensesDialog.qml" line="296"/>
         <source>Close</source>
         <translation>פֿאַרמאַכן</translation>
     </message>
@@ -1970,64 +1975,64 @@
 <context>
     <name>NumbersPage</name>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="184"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="188"/>
         <source>Your six numbers</source>
         <translation>אײַערע זעקס נומערן</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="258"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="261"/>
         <source>Target</source>
         <translation>ציל</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="312"/>
-        <location filename="../qml/pages/NumbersPage.qml" line="312"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="317"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="317"/>
         <source>Random game</source>
         <translation>צופֿעליקער שפּיל</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="316"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="321"/>
         <source>Backspace</source>
         <translation>אויסמעקן צוריק</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="321"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="326"/>
         <source>Clear</source>
         <translation>אויסמעקן</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="331"/>
-        <location filename="../qml/pages/NumbersPage.qml" line="486"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="336"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="491"/>
         <source>Solving…</source>
         <translation>לייזט…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="331"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="336"/>
         <source>Solve</source>
         <translation>לייזן</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="360"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="365"/>
         <source>Best result</source>
         <translation>בעסטער רעזולטאַט</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="370"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="375"/>
         <source>Exact</source>
         <translation>פּינקטלעך</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="370"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="375"/>
         <source>%1 away</source>
         <translation>%1 אַוועק</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="401"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="406"/>
         <source>Working</source>
         <translation>רעכענונג</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/NumbersPage.qml" line="508"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="513"/>
         <source>Select %n more number(s), then set a target.</source>
         <translation>
             <numerusform>קלײַבט אויס נאָך %n נומער, און שטעלט אַ ציל.</numerusform>
@@ -2035,17 +2040,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="510"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="515"/>
         <source>Enter a target from 100 to 999, then press Solve.</source>
         <translation>גיט אַרײַן אַ ציל פֿון 3 ציפֿערן (100–999), און דריקט לייזן.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="512"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="517"/>
         <source>Target must be between 100 and 999.</source>
         <translation>דער ציל מוז זײַן צווישן 100 און 999.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NumbersPage.qml" line="513"/>
+        <location filename="../qml/pages/NumbersPage.qml" line="518"/>
         <source>Press Solve to see the best result.</source>
         <translation>דריקט לייזן צו זען דעם בעסטן רעזולטאַט.</translation>
     </message>
@@ -2589,272 +2594,272 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="124"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="130"/>
         <source>Appearance</source>
         <translation>אויסזען</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="139"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="145"/>
         <source>Theme</source>
         <translation>טעמע</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="140"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="146"/>
         <source>Applies to the full window.</source>
         <translation>גילט פֿאַרן גאַנצן פֿענצטער.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="147"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="153"/>
         <source>Light</source>
         <translation>ליכטיק</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="147"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="153"/>
         <source>Dark</source>
         <translation>טונקל</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="147"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="153"/>
         <source>System</source>
         <translation>סיסטעם</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="164"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="170"/>
         <source>Reduce motion</source>
         <translation>ווייניקער באַוועגונג</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="165"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="171"/>
         <source>Turn off animations and effects.</source>
         <translation>לעשט אויס אַנימאַציעס און עפֿעקטן.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="195"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="201"/>
         <source>Language</source>
         <translation>שפראך</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="206"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="212"/>
         <source>Display language</source>
         <translation>אויסשטעל-שפראך</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="207"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="213"/>
         <source>Changes the menus, labels and messages of the app.</source>
         <translation>טוישט מעניוען, תוויות און מעלדונגען איבער דער גאנצער אפּליקאציע.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="375"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="381"/>
         <source>Sound and haptics</source>
         <translation>קלאַנג און וויבראַציע</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="375"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="381"/>
         <source>Sound</source>
         <translation>קלאַנג</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="387"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="393"/>
         <source>Sound effects</source>
         <translation>קלאַנג־עפֿעקטן</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="388"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="394"/>
         <source>Short sounds for tiles, results and the timer.</source>
         <translation>קורצע קלאַנגען פֿאַר די שטיינדלעך, רעזולטאַטן און דעם זייגער.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="425"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="431"/>
         <source>Haptics</source>
         <translation>וויבראַציע</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="426"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="432"/>
         <source>Vibration for tiles, results and the timer.</source>
         <translation>וויברירן פֿאַר די שטיינדלעך, רעזולטאַטן און דעם זייגער.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="458"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="464"/>
         <source>Game</source>
         <translation>שפּיל</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="469"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
         <source>Round length</source>
         <translation>לענג פֿון רונדע</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="470"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="476"/>
         <source>For Play, Daily and Host. This changes only the clock.</source>
         <translation>פֿאַר שפּילן, טעגלעך און גאַסטגעבער. אַ לענגערער זייגער אָדער קיין זייגער ענדערט גאָרנישט אַנדערש.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="477"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="483"/>
         <source>30 seconds</source>
         <translation>30 סעקונדעס</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="477"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="483"/>
         <source>60 seconds</source>
         <translation>60 סעקונדעס</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="477"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="483"/>
         <source>No clock</source>
         <translation>קיין זייגער</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="489"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="495"/>
         <source>Statistics and history</source>
         <translation>סטאַטיסטיק און היסטאָריע</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="490"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="496"/>
         <source>The app keeps your rounds, points, streaks and Daily results only on this device.</source>
         <translation>דײַנע געשפּילטע ראָונדן, פּונקטן, סעריעס און טעגלעכע רעזולטאַטן װערן געהאַלטן נאָר אױף דעם דאָזיקן מכשיר.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="495"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="501"/>
         <source>Reset statistics and history</source>
         <translation>צוריקשטעלן סטאַטיסטיק און היסטאָריע</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="511"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="517"/>
         <source>Solver</source>
         <translation>לייזער</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="523"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="529"/>
         <source>Minimum word length</source>
         <translation>מינימאַלע וואָרט-לענג</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="524"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="530"/>
         <source>Shortest words shown in the letters game.</source>
         <translation>קירצסטע ווערטער וואָס ווערן געוויזן אין דעם אותיות-שפּיל.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="530"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="536"/>
         <source>3+</source>
         <translation>3+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="530"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="536"/>
         <source>4+</source>
         <translation>4+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="530"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="536"/>
         <source>5+</source>
         <translation>5+</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="547"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="553"/>
         <source>Show when there is no exact answer</source>
         <translation>באַצייכנט ווען עס פֿעלט אַ פּינקטלעכע ענטפֿער</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="548"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="554"/>
         <source>Highlight the closest result in the numbers game.</source>
         <translation>הייבט אַרויס דעם נעענטסטן רעזולטאַט אין דעם נומערן-שפּיל.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="580"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="586"/>
         <source>Max words shown</source>
         <translation>מאַקסימום ווערטער וואָס ווערן געוויזן</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="581"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="587"/>
         <source>The maximum number of words that the letters game shows.</source>
         <translation>באַגרענעצט די רשימה פֿון רעזולטאַטן אין דעם אותיות-שפּיל.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="649"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="655"/>
         <source>Dictionary</source>
         <translation>ווערטערבוך</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="656"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="662"/>
         <source>Word list</source>
         <translation>רשימת ווערטער</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="677"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="683"/>
         <source>Use your custom words.txt list as the dictionary.</source>
         <translation>בײַט אויס דעם אײַנגעבויטן ווערטערבוך מיט אײַער אייגענעם words.txt רשימה.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="687"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="693"/>
         <source>Default</source>
         <translation>פֿאַרויסבאַשטימט</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="687"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="693"/>
         <source>Custom</source>
         <translation>באַזונדער</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="712"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="718"/>
         <source>About</source>
         <translation>וועגן</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="743"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="750"/>
         <source>Countdown Solver is an unofficial app. It is not affiliated with or endorsed by the television programme Countdown, its broadcaster or its producers.</source>
         <translation>Countdown Solver איז אַן אומאָפֿיציעלע אַפּ. זי איז נישט פֿאַרבונדן מיט דער טעלעוויזיע־פּראָגראַם Countdown, מיט איר בראָדקאַסטער אָדער מיט אירע פּראָדוצירער, און זיי האָבן זי נישט באַשטעטיקט.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="759"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="766"/>
         <source>%1 words loaded</source>
         <translation>%1 ווערטער אַרײַנגעלאָדן</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="760"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="767"/>
         <source>Loading…</source>
         <translation>לאָדט…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="779"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="788"/>
         <source>dirty</source>
         <translation>נישט אָפּגעהיט</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="797"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="806"/>
         <source>Privacy policy ↗</source>
         <translation>פּריוואַטקייט־פּאָליטיק ↗</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="804"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="813"/>
         <source>Support ↗</source>
         <translation>הילף ↗</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="811"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="820"/>
         <source>View on GitHub ↗</source>
         <translation>זען אויף GitHub ↗</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="818"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="827"/>
         <source>Third-party licences</source>
         <translation>דריטע-פּאַרטײ ליצענזן</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="840"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="862"/>
         <source>Reset statistics and history?</source>
         <translation>צוריקשטעלן סטאַטיסטיק און היסטאָריע?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="841"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="863"/>
         <source>The app will erase your statistics, streaks and Daily results. It will keep your settings. You cannot undo this.</source>
         <translation>דײַנע סטאַטיסטיק, סעריעס און טעגלעכע רעזולטאַטן װעלן אויסגעמעקט װערן. דײַנע סעטינגס בלײַבן. מען קען דאָס נישט אומקערן.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="842"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="864"/>
         <source>Cancel</source>
         <translation>אָפּבאַטלען</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="848"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="870"/>
         <source>Reset</source>
         <translation>צוריקשטעלן</translation>
     </message>
@@ -3074,17 +3079,17 @@
 <context>
     <name>countdown::app::Solver</name>
     <message>
-        <location filename="../solver.cpp" line="594"/>
+        <location filename="../solver.cpp" line="596"/>
         <source>A custom dictionary is available.</source>
         <translation>אַ באַזונדער ווערטערבוך איז פֿאַראַן.</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="597"/>
+        <location filename="../solver.cpp" line="599"/>
         <source>A words.txt file was found in the config folder, but it contained no usable words.</source>
         <translation>אַ words.txt דאַטײ איז געפֿונען געוואָרן אין דעם קאָנפֿיגוראַציע-מאַפּע, אָבער זי האָט נישט אַנטהאַלטן קיין ניצלעכע ווערטער.</translation>
     </message>
     <message>
-        <location filename="../solver.cpp" line="600"/>
+        <location filename="../solver.cpp" line="602"/>
         <source>Add a words.txt file to the config folder to use a custom dictionary.</source>
         <translation>לייגט צו אַ words.txt דאַטײ צום קאָנפֿיגוראַציע-מאַפּע צו אַקטיווירן אַ באַזונדער ווערטערבוך.</translation>
     </message>

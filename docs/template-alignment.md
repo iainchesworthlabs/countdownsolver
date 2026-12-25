@@ -86,7 +86,7 @@ These differ from the template, and the standard allows it. They are not gaps.
 | Performance budgets | Benchmarks compared in CI (standard 6.5) | Built, not compared | Later | Medium | No | - |
 | Fuzzing | libFuzzer jobs with seed and regression corpora (standard 6.6) | ClusterFuzzLite, no corpora | Add corpora; keeping ClusterFuzzLite needs the standard to allow it | Low | Yes | - |
 | Portable library rules | No exceptions or RTTI, include check (standard 3.1) | `src/lib` is free of GUI and platform code but not checked | Decide whether `src/lib` is declared portable | Medium | Yes | - |
-| Tracy | On in Debug (standard 8) | Absent | New dependency | Medium | Yes | - |
+| Tracy | On in Debug (standard 8) | In the iOS builds, off until a person starts it ([profiling](profiling.md)) | On in Debug needs builds without sanitizers | Medium | Yes | - |
 
 ### Documentation and community files
 

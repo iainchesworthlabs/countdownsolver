@@ -72,12 +72,18 @@
 	<true/>
 	<!--
 	  App Store Connect asks, for every build, whether the app uses encryption that
-	  is not exempt. The app's own code makes no network connection (its links open
-	  in the system browser) and has no cryptography, so the answer is no; declaring
+	  is not exempt. The app's own code has no cryptography: its links open in the
+	  system browser, and the profiler (docs/profiling.md) does not encrypt, so the answer is no; declaring
 	  it here spares the question on each TestFlight upload.
 	-->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<!--
+	  The one usage text. Tracy's profiler (docs/profiling.md) listens on the local
+	  network, only after a switch on the hidden Developer card is turned on.
+	-->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Profiling lets the developer's computer on this network read timings and data about this device. Nothing goes to the internet. The app operates the same without it.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>${MACOSX_BUNDLE_COPYRIGHT}</string>
 

@@ -358,4 +358,41 @@ TestCase {
         compare(preferences.clockSeconds, 60, "the settings stay")
         preferences.clockSeconds = 30
     }
+
+    // ---- the Developer card ----
+
+    function test_fiveTapsOnTheVersionShowTheDeveloperCard() {
+        const page = createTemporaryObject(pageComponent, testCase, { width: 900, height: 700 })
+        verify(page !== null)
+        for (let i = 0; i < 5; ++i) {
+            compare(findChild(page, "developerCard"), null, "after " + i + " taps")
+            page.versionTaps += 1
+        }
+        const card = findChild(page, "developerCard")
+        verify(card !== null)
+        compare(findChild(card, "profilingStatus").text, "Off.")
+
+        const profiling = findChild(card, "profilingSwitch")
+        profiling.toggle()
+        profiling.clicked()
+        verify(developer.profilingOn)
+        verify(profiling.checked)
+        verify(findChild(card, "profilingStatus").text.indexOf("192.168.1.78") > 0)
+
+        // While it is on, the card needs no taps.
+        const later = createTemporaryObject(pageComponent, testCase, { width: 900, height: 700 })
+        verify(findChild(later, "developerCard") !== null)
+
+        profiling.toggle()
+        profiling.clicked()
+        verify(!developer.profilingOn)
+        verify(!profiling.checked)
+
+        const wait = findChild(card, "launchWaitSwitch")
+        wait.toggle()
+        wait.clicked()
+        verify(developer.waitNextLaunch)
+        developer.waitNextLaunch = false
+        verify(!wait.checked)
+    }
 }

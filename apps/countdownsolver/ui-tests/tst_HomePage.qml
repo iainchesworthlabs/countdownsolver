@@ -172,6 +172,19 @@ TestCase {
         }
     }
 
+    // What a 6.3-inch iPhone leaves for the screen, between its status bar and the tab bar.
+    function test_aPhoneShowsEveryCardWithoutScrolling() {
+        Metrics.formFactor = FormFactor.phonePortrait
+        const page = open("2027-02-10", 402, 712)
+        for (const name of ["wordmark", "playCard", "dailyCard", "hostCard", "solveCard"]) {
+            const item = findChild(page, name)
+            const top = item.mapToItem(page, 0, 0).y
+            verify(top >= 0, name + " starts at " + top)
+            verify(top + item.height + Theme.shadowPanel <= page.height,
+                   name + " ends at " + (top + item.height) + " of " + page.height)
+        }
+    }
+
     Component {
         id: mirroredHome
         Item {

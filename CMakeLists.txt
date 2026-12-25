@@ -70,6 +70,8 @@ include(IclWarnings)
 include(IclHardening)
 include(Sanitizers)
 include(IclCoverage)
+include(TracyClient)
+include(IclTracy)
 
 # ---------------------------------------------------------------------------
 # Options
@@ -85,6 +87,7 @@ option(COUNTDOWN_STATIC_LIBSTDCXX
 # ---------------------------------------------------------------------------
 # The library holds ALL of the game logic and is completely GUI-free.
 add_subdirectory(libs/solver)
+add_subdirectory(libs/profiling)
 
 # The application is a thin Qt6 GUI layer over the library.
 if(COUNTDOWN_BUILD_APP)

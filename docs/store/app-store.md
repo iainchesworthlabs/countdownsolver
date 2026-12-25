@@ -138,6 +138,8 @@ The app has four modes:
 - Host: a board and a scoreboard for 2 to 8 players in the same room.
 - Solve: type a puzzle and read all the solutions.
 
+The app has a profiler for its developers, and it is off. To see it, open Settings and tap the version five times. If you set Profiling to on, iOS asks to use the local network, because the profiler sends timings to a computer on the same network. It does not use the internet. The app operates the same without this permission.
+
 The app is unofficial and says so on its About screen. It uses no name, logo, music, clock or image from a television programme. The English word list comes from SCOWL, an open list. To read its licence, open Settings, About, Third-party licences.
 ```
 
@@ -158,7 +160,7 @@ gives **4+**.
 | In-app controls: parental controls, age assurance | No | |
 | Unrestricted web access | No | Links open in the system browser only when chosen. |
 | User-generated content, messaging, chat | No | |
-| Capabilities: location, shared location, dating | No | The app asks for no permission. |
+| Capabilities: location, shared location, dating | No | The app uses no location. |
 
 **verify** Apple added two descriptors, Shared Location and Dating and Relationships, on 16 November 2026, to be answered by
 12 January 2027. Answer No to both.
@@ -169,14 +171,16 @@ Answer **"No, we do not collect data from this app"**. The label then reads "Dat
 
 Reasons: the app has no accounts, analytics, advertising, crash reporting or server and makes no network request of its own.
 Settings and scores stay in the app's storage on the device. Sharing a Daily result uses the system share sheet and sends what
-the player sees to where they choose, which is not collection by the developer. Apple's "tracking" answer is also no.
+the player sees to where they choose, which is not collection by the developer. The profiler (see [profiling](../profiling.md)) is off until a person starts it, and
+sends timings only to a computer on the same network. Apple's "tracking" answer is also no.
 
 A Privacy Policy URL is still required (above).
 
 ## Export compliance
 
 `ITSAppUsesNonExemptEncryption` is `false` in `Info.plist`, so App Store Connect does not ask on each build. The reasoning:
-the app's own code has no cryptography and makes no network connection. Any encryption in the operating system's libraries
+the app's own code has no cryptography, and its only network connection is the profiler's, on the local network and not
+encrypted. Any encryption in the operating system's libraries
 is exempt. No French declaration or Encryption Registration is needed. If a later version adds a network feature, review
 this before shipping it.
 

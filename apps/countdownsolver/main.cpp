@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "developer/developer_model.hpp"
+#include "developer/frame_profiler.hpp"
 #include "feedback/feedback_controller.hpp"
 #include "game/game.hpp"
 #include "game/game_store.hpp"
@@ -14,6 +16,7 @@
 #include "platform/feedback_device.hpp"
 #include "platform/platform.hpp"
 
+#include <countdown/profiling/zones.hpp>
 #include <countdown/version.hpp>
 
 #include <QDir>
@@ -79,6 +82,9 @@ int main(int argc, char* argv[]) {
     QGuiApplication app(argc, argv);
     QGuiApplication::setApplicationVersion(version_qstring());
 
+    // Before anything worth measuring. Does nothing unless a switch on the Developer card is on.
+    countdown::app::start_profiler_at_launch(countdown::app::program_profiler());
+
     // The typefaces Theme.qml names, bundled rather than assumed to be
     // installed (on Android and most other machines they are not). Barlow and
     // Barlow Condensed are static weights that register under their own family
@@ -139,6 +145,14 @@ int main(int argc, char* argv[]) {
     countdown::app::ShareService share_service(countdown::platform::make_share_device());
     qmlRegisterType<countdown::app::RoundClock>("Countdown", 1, 0, "RoundClock");
 
+    countdown::app::DeveloperModel developer(countdown::app::program_profiler());
+    QObject::connect(&app, &QGuiApplication::applicationStateChanged, &developer,
+                     [&developer](Qt::ApplicationState state) {
+                         if (state == Qt::ApplicationActive) {
+                             developer.cameBack();
+                         }
+                     });
+
     // Plays the sounds and haptics, as far as those preferences allow.
     countdown::app::FeedbackController feedback_player(preferences,
                                                        countdown::platform::make_feedback_device());
@@ -160,6 +174,7 @@ int main(int argc, char* argv[]) {
     engine->rootContext()->setContextProperty(QStringLiteral("languageManager"), &language_manager);
     engine->rootContext()->setContextProperty(QStringLiteral("preferences"), &preferences);
     engine->rootContext()->setContextProperty(QStringLiteral("feedbackPlayer"), &feedback_player);
+    engine->rootContext()->setContextProperty(QStringLiteral("developer"), &developer);
     // True in a debug build only (apps/countdownsolver/CMakeLists.txt): Main.qml then offers
     // the component gallery.
     engine->rootContext()->setContextProperty(QStringLiteral("debugBuild"),
@@ -180,7 +195,10 @@ int main(int argc, char* argv[]) {
         },
         Qt::QueuedConnection);
 
-    engine->loadFromModule("Countdown", "Main");
+    {
+        COUNTDOWN_PROFILE_ZONE("app: load qml");
+        engine->loadFromModule("Countdown", "Main");
+    }
 
     // QQuickWindow::setIcon() has no QML-facing equivalent (unlike QWindow,
     // QQuickWindow never grew an `icon` property - see QTBUG-31601), so the
@@ -191,6 +209,7 @@ int main(int argc, char* argv[]) {
     // platform, including the ones without an embeddable exe icon resource.
     if (!engine->rootObjects().isEmpty()) {
         if (auto* window = qobject_cast<QQuickWindow*>(engine->rootObjects().constFirst())) {
+            countdown::app::profile_frames(*window);
             window->setIcon(QIcon(QStringLiteral(":/icon/app_256.png")));
         }
     }

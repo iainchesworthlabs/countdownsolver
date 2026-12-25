@@ -8,6 +8,7 @@
 #include <countdown/conundrum/conundrum_game.hpp>
 #include <countdown/error.hpp>
 #include <countdown/numbers/numbers_game.hpp>
+#include <countdown/profiling/zones.hpp>
 #include <countdown/version.hpp>
 
 #include <QChar>
@@ -198,6 +199,7 @@ void Solver::setLanguageCode(const QString& code) {
 }
 
 void Solver::loadDictionaries() {
+    COUNTDOWN_PROFILE_ZONE("words: load");
     const letters::Alphabet& alphabet = alphabet_for_language(language_code_);
     // Replaced, not modified: a worker thread that took a handle before this keeps the list it was
     // given until it finishes.

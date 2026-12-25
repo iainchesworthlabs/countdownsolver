@@ -112,10 +112,12 @@ Item {
         tone: "daily"
         //: A short date, day and month, as a Qt date format ("24 Dec").
         badgeText: root.today === "" ? "" : root.parseDate(root.today).toLocaleDateString(Qt.locale(), qsTr("d MMM"))
-        headingSize: root.wide ? 72 : 56
+        headingSize: root.wide ? 72 : 48
         onClicked: root.modeRequested("daily", "")
 
         StreakBadge {
+            // Over the empty top of the count's line.
+            Layout.topMargin: root.wide ? 0 : -14
             inverted: true
             days: root.streak
             milestone: root.streak < 7 ? 7 : root.streak < 30 ? 30 : 0
@@ -224,9 +226,17 @@ Item {
     Component {
         id: portraitLayout
         ColumnLayout {
-            spacing: 18
+            id: portrait
+            // The height that shows without scrolling. The cards close up to fit in it, down to
+            // what their words need.
+            property real room: 0
+            readonly property real least: wordmark.implicitHeight + 3 * spacing
+                                          + playCard.implicitHeight + dailyCard.implicitHeight + lastRow.least
+            height: Math.max(least, Math.min(implicitHeight, room))
+            spacing: 12
             // The navigation rail carries the name on a wide window; here it is the heading.
             Text {
+                id: wordmark
                 objectName: "wordmark"
                 Layout.fillWidth: true
                 text: qsTr("Countdown Solver")
@@ -243,24 +253,39 @@ Item {
             }
             // Each card has a usual height, and grows when its words need more (a long translation,
             // or a script with tall lines).
-            PlayCard { Layout.fillWidth: true; Layout.preferredHeight: Math.max(240, implicitHeight) }
-            DailyCard { Layout.fillWidth: true; Layout.preferredHeight: Math.max(270, implicitHeight) }
+            PlayCard {
+                id: playCard
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.minimumHeight: implicitHeight
+                Layout.preferredHeight: Math.max(240, implicitHeight)
+            }
+            DailyCard {
+                id: dailyCard
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.minimumHeight: implicitHeight
+                Layout.preferredHeight: Math.max(270, implicitHeight)
+            }
             RowLayout {
                 id: lastRow
+                readonly property real least: Math.max(hostCard.implicitHeight, solveCard.implicitHeight)
                 Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.minimumHeight: least
+                Layout.preferredHeight: Math.max(170, least)
                 spacing: 18
-                readonly property real cardHeight: Math.max(170, hostCard.implicitHeight, solveCard.implicitHeight)
                 HostCard {
                     id: hostCard
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    Layout.preferredHeight: lastRow.cardHeight
+                    Layout.fillHeight: true
                 }
                 SolveCard {
                     id: solveCard
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    Layout.preferredHeight: lastRow.cardHeight
+                    Layout.fillHeight: true
                 }
             }
         }
@@ -270,7 +295,7 @@ Item {
         id: flick
         anchors.fill: parent
         contentWidth: width
-        contentHeight: Math.max(content.implicitHeight + 2 * root.sideMargin, height)
+        contentHeight: Math.max(content.y + content.implicitHeight + root.shadowRoom + 8, height)
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
@@ -280,8 +305,9 @@ Item {
             x: root.sideMargin
             y: root.wide ? 8 : 12
             width: flick.width - 2 * root.sideMargin - root.shadowRoom
-            height: Math.max(implicitHeight, flick.height - 2 * root.sideMargin - y)
-            implicitHeight: root.wide ? 560 : (portraitLoader.item ? portraitLoader.item.implicitHeight : 0)
+            height: Math.max(implicitHeight, room)
+            readonly property real room: flick.height - y - root.shadowRoom - 8
+            implicitHeight: root.wide ? 560 : (portraitLoader.item ? portraitLoader.item.height : 0)
 
             Loader {
                 active: root.wide
@@ -293,6 +319,7 @@ Item {
                 active: !root.wide
                 width: parent.width
                 sourceComponent: portraitLayout
+                onLoaded: item.room = Qt.binding(() => content.room)
             }
         }
     }

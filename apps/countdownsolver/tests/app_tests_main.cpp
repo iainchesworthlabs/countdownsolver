@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "solver.hpp"
 
+#include "developer_test.hpp"
 #include "feedback_test.hpp"
 #include "game_tests.hpp"
 #include "language_codes_test.hpp"
@@ -84,6 +85,10 @@ int main(int argc, char* argv[]) {
     }
     {
         GameBackendTest test(solver);
+        status |= QTest::qExec(&test, argc, argv);
+    }
+    {
+        DeveloperTest test;
         status |= QTest::qExec(&test, argc, argv);
     }
     {

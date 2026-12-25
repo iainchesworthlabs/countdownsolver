@@ -34,6 +34,12 @@ Item {
     // Set by Main.qml in a debug build: shows the way into the component gallery.
     property bool galleryAvailable: false
     signal galleryRequested()
+    // Five taps on the version show the Developer card, until the page is made again. It stays
+    // while the profiler is on.
+    property int versionTaps: 0
+    readonly property var developerModel: typeof developer !== "undefined" ? developer : null
+    readonly property bool developerShown: versionTaps >= 5
+        || (developerModel !== null && developerModel.profilingOn)
 
     // Room inside the scrolling area, which clips, for the cards' hard shadows
     // (on either side: they flip in right-to-left).
@@ -716,6 +722,7 @@ Item {
                         Layout.fillWidth: true
                         spacing: 4
                         readonly property var versionLines: solver.versionDetails().split("\n")
+                        TapHandler { onTapped: root.versionTaps += 1 }
                         Text {
                             Layout.fillWidth: true
                             text: aboutText.versionLines[0] || ""
@@ -763,6 +770,8 @@ Item {
                         RowLayout {
                             spacing: 6
                             Text {
+                                objectName: "shortVersion"
+                                TapHandler { onTapped: root.versionTaps += 1 }
                                 text: "v" + solver.shortVersion()
                                 color: Theme.faint; font.family: Theme.mono; font.pixelSize: Theme.sizeSmall
                             }
@@ -824,6 +833,19 @@ Item {
                         text: "Component gallery"
                         onClicked: root.galleryRequested()
                     }
+                }
+            }
+
+            Loader {
+                Layout.fillWidth: true
+                Layout.columnSpan: Metrics.formFactor === FormFactor.phoneLandscape ? 2 : 1
+                visible: active
+                active: root.developerShown
+                sourceComponent: DeveloperCard {
+                    objectName: "developerCard"
+                    pad: root.cardPad
+                    model: root.developerModel
+                    switchComponent: Component { ArcadeSwitch {} }
                 }
             }
 

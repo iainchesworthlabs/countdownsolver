@@ -267,6 +267,8 @@ ApplicationWindow {
                     }
                     Text {
                         Layout.fillWidth: true
+                        // Solve needs the height on a phone held upright.
+                        visible: !(formFactor === FormFactor.phonePortrait && win.showViewToggle)
                         text: win.pages[win.currentIndex].sub; color: Theme.muted; font.family: Theme.sans
                         font.pixelSize: Metrics.compactIndex < 0 ? 14 : Metrics.headerSubtitle.font[Metrics.compactIndex]
                         lineHeight: Theme.rtlScript ? 0.85 : 1.0
