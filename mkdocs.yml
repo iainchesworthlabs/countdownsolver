@@ -70,6 +70,7 @@ nav:
   - Word lists: word-lists.md
   - Testing & coverage: testing.md
   - Architecture: architecture.md
+  - Profiling: profiling.md
   - Changelog: changelog.md
   - Contributing: CONTRIBUTING.md
   - Translations: translations.md

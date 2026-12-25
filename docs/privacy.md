@@ -1,12 +1,12 @@
 # Privacy
 
-Last updated 24 December 2026.
+Last updated 25 December 2026.
 
 Countdown Solver collects nothing about you.
 
 - There are no accounts, no ads, no analytics, no crash reporting and no tracking.
 - The app does not send what you type, your scores or other data. It operates without a network connection.
-- On iPhone and iPad, it uses no permission. On Android, it uses one permission, for vibration. The app uses it for
+- On iPhone and iPad, it uses no permission unless you start the profiler (see below). On Android, it uses one permission, for vibration. The app uses it for
   haptic feedback, and it does not give the app access to your data.
 - Your settings, scores, streaks and a game that you did not complete stay on your device. For the web version, they
   stay in your browser. The backup of the operating system (iCloud or Google backup) can include them, with your own
@@ -20,6 +20,11 @@ Countdown Solver collects nothing about you.
   app collects and shares no data. The two stores keep their own records of downloads, which we do not receive with data
   that identifies you.
 - The app collects no data from adults or from children. Thus, it does not tell a parent to give consent.
+- On iPhone and iPad, the app has a profiler for its developers. It is off. It starts only if you tap the version in
+  Settings five times and set Profiling to on. Then, iOS asks if the app can use your local network. While the profiler is
+  on, the app announces itself on that network. A computer on the network can then read how much time the parts of the app
+  use. It can also read the processor, the memory, the system version, the device name and the user name. The profiler
+  does not send what you type, your scores or your settings. It does not use the internet.
 - The source is open: [github.com/iainchesworthlabs/countdownsolver](https://github.com/iainchesworthlabs/countdownsolver).
 
 If this changes, we will change this page and its date first.

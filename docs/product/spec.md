@@ -362,7 +362,9 @@ Countdown Solver collects no data. It has no accounts, ads, purchases, analytics
 permissions, and makes no network requests of its own. Links open in the browser only when the player chooses them.
 Sharing sends what the player sees, to where they choose. Logs stay on the device. The web version is served by an
 ordinary web host, which sees the visitor's address as any website does. Store answers: Apple "Data Not Collected";
-Google Play, no data collected or shared. A leaderboard, if added, would be the one exception and would be described as
+Google Play, no data collected or shared. The iPhone and iPad builds have a profiler, off until a person starts it on the
+hidden Developer card (see [profiling](../profiling.md)); it needs the local network permission and does not use the
+internet. A leaderboard, if added, would be the one exception and would be described as
 such.
 
 ## The name and trademarks
