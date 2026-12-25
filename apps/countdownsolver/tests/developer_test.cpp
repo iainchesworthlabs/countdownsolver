@@ -165,12 +165,15 @@ void DeveloperTest::aBuildWithoutTheProfilerHasNothingToSwitch() {
     QCOMPARE(profiler.starts, 0);
 }
 
-// Nothing here calls profiling::start(), which would open a port on the machine that runs the
-// tests.
+// Calls profiling::start() only in a build without Tracy, where it does nothing. With Tracy it
+// would open a port on the machine that runs the tests.
 void DeveloperTest::theProgramsOwnProfilerIsNotRunning() {
     const DeveloperModel model(countdown::app::program_profiler());
     QCOMPARE(model.profilingAvailable(), countdown::profiling::available());
     QCOMPARE(model.profilingStatus(), QStringLiteral("off"));
+    if (!countdown::profiling::available()) {
+        countdown::profiling::start();
+    }
     countdown::profiling::listen_again();
     QVERIFY(!countdown::profiling::connected());
     QVERIFY(!countdown::profiling::wait_for_connection(std::chrono::seconds{30}));
