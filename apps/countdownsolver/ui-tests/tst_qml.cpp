@@ -6,6 +6,8 @@
 #include <QAccessible>
 #include <QCoreApplication>
 #include <QDebug>
+#include <QDir>
+#include <QFontDatabase>
 #include <QGuiApplication>
 #include <QLocale>
 #include <QMetaEnum>
@@ -112,6 +114,18 @@ Setup::Setup() {
 }
 
 void Setup::qmlEngineAvailable(QQmlEngine* engine) {
+    // The fonts that main() loads. Without them each system puts its own font in their place, and
+    // a test that measures text gives a different result on each platform.
+    const QDir fonts(QStringLiteral(QUICK_TEST_SOURCE_DIR "/../resources/fonts"));
+    for (const QString& font :
+         fonts.entryList({QStringLiteral("Barlow*.ttf"), QStringLiteral("Cairo.ttf"),
+                          QStringLiteral("NotoSansHebrew.ttf")},
+                         QDir::Files)) {
+        if (QFontDatabase::addApplicationFont(fonts.filePath(font)) < 0) {
+            qWarning() << "The tests cannot load the font" << font;
+        }
+    }
+
     // Every test process starts as English, wherever it runs. Without this the
     // first language is whatever the host's system locale maps to, and the
     // assertions that start from "en" would depend on the machine. (Done here,
@@ -128,6 +142,15 @@ void Setup::qmlEngineAvailable(QQmlEngine* engine) {
     engine->rootContext()->setContextProperty(QStringLiteral("game"), &game_);
     engine->rootContext()->setContextProperty(QStringLiteral("gameStore"), &*game_store_);
     engine->rootContext()->setContextProperty(QStringLiteral("shareService"), &share_service_);
+    developer_.emplace(countdown::app::Profiler{
+        .available = [] { return true; },
+        .start = [this] { profiler_started_ = true; },
+        .started = [this] { return profiler_started_; },
+        .connected = [] { return false; },
+        .wait_for_connection = [](std::chrono::milliseconds) { return false; },
+        .listen_again = [] {},
+        .addresses = [] { return QStringList{QStringLiteral("192.168.1.78")}; }});
+    engine->rootContext()->setContextProperty(QStringLiteral("developer"), &*developer_);
     qmlRegisterType<countdown::app::RoundClock>("Countdown", 1, 0, "RoundClock");
     engine->rootContext()->setContextProperty(QStringLiteral("appRestart"), &restart_);
     engine->rootContext()->setContextProperty(QStringLiteral("a11y"), &probe_);

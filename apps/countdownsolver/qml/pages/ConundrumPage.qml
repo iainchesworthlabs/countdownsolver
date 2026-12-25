@@ -318,7 +318,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
             visible: root.answerShown && root.result && root.result.answers && root.result.answers.length > 1
-            text: qsTr("Also valid: %1").arg(root.result && root.result.answers ? root.result.answers.slice(1).join(", ").toUpperCase() : "")
+            text: qsTr("Also correct: %1").arg(root.result && root.result.answers ? root.result.answers.slice(1).join(", ").toUpperCase() : "")
             color: Theme.ink; font.family: Theme.sans
             font.pixelSize: Theme.sizeBody; font.weight: Font.Bold
         }
@@ -341,7 +341,7 @@ Item {
             text: (root.letters.length < (solver.dictionariesReady, solver.rackSize()))
                   ? qsTr("Enter all %1 letters, then press Solve.").arg(solver.rackSize())
                   : (root.result === null
-                     ? qsTr("Press Solve to reveal the solution.")
+                     ? qsTr("Press Solve to show the solution.")
                      : qsTr("No single word in the list uses these letters."))
             color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeBody
         }

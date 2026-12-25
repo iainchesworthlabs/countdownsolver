@@ -11,6 +11,7 @@ on:
       - "docs/**"
       - "mkdocs.yml"
       - "requirements/docs.txt"
+      - "tools/docs/**"
   workflow_dispatch:
 
 concurrency:

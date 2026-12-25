@@ -527,7 +527,7 @@ Item {
             workLoader.active = false
         }
         say(round.type === "numbers"
-            ? qsTr("%1, show your working to reach %2.").arg(nameOf(p)).arg(claimValues[p])
+            ? qsTr("%1, show your working to get %2.").arg(nameOf(p)).arg(claimValues[p])
             : qsTr("%1, show your word of %n letter(s).", "", claimValues[p]).arg(nameOf(p)))
     }
 
@@ -537,12 +537,12 @@ Item {
 
     function faultText(fault) {
         switch (fault) {
-        case "tooShort": return qsTr("Too short: a word needs at least 3 letters.")
-        case "notOnRack": return qsTr("It uses a letter that is not on the rack, or one more than once.")
+        case "tooShort": return qsTr("Too short: a word must have 3 letters or more.")
+        case "notOnRack": return qsTr("It uses a letter that is not on the rack, or it uses a letter too many times.")
         case "notInWordList": return qsTr("It is not in the word list.")
         case "unrecognised": return qsTr("It has a character this language does not use.")
         }
-        return qsTr("It does not count.")
+        return qsTr("It is not correct.")
     }
 
     // The host typed the word the player shows (letters).
@@ -601,7 +601,7 @@ Item {
             markShown(p, "valid", { steps: steps, answer: value })
         } else {
             markShown(p, "invalid", null,
-                      qsTr("%1's working does not reach %2.").arg(nameOf(p)).arg(claimValues[p]))
+                      qsTr("%1's working does not give %2.").arg(nameOf(p)).arg(claimValues[p]))
         }
     }
 
@@ -609,8 +609,8 @@ Item {
         shown = replaced(shown, p, state)
         shownAnswers = replaced(shownAnswers, p, answer)
         checkNote = note ? note : ""
-        say(state === "valid" ? qsTr("%1's answer counts.").arg(nameOf(p))
-                              : qsTr("%1's answer does not count.").arg(nameOf(p)))
+        say(state === "valid" ? qsTr("%1's answer is correct.").arg(nameOf(p))
+                              : qsTr("%1's answer is not correct.").arg(nameOf(p)))
         Feedback.play(state === "valid" ? "exact" : "reject")
         if (showPos + 1 < toShow.length) {
             showPos += 1
@@ -647,7 +647,7 @@ Item {
         for (let i = 0; i < players.length; ++i) {
             if (points[i] > 0) parts.push(qsTr("%1 scores %n point(s)", "", points[i]).arg(players[i]))
         }
-        return parts.length > 0 ? parts.join(". ") + "." : qsTr("Nobody scores.")
+        return parts.length > 0 ? parts.join(". ") + "." : qsTr("No player gets points.")
     }
 
     // The round is over: add its points, show the standings.
@@ -657,16 +657,16 @@ Item {
         history = history.concat([{ kind: round.type, points: points }])
         if (round.type === "conundrum") {
             bestAnswer = { solved: winner >= 0, words: tries.map(t => t.word) }
-            revealNote = winner >= 0 ? qsTr("%1 solved it.").arg(nameOf(winner)) : qsTr("Nobody solved it.")
+            revealNote = winner >= 0 ? qsTr("%1 solved it.").arg(nameOf(winner)) : qsTr("No player solved it.")
         } else {
             bestAnswer = pickBestAnswer()
             if (round.type === "numbers") {
                 revealNote = bestAnswer.answer > 0 ? qsTr("Best answer shown: %1.").arg(bestAnswer.answer)
-                                                   : qsTr("No answer counted.")
+                                                   : qsTr("No answer was correct.")
             } else {
                 revealNote = bestAnswer.word && bestAnswer.word !== ""
                              ? qsTr("Best word shown: %1.").arg(String(bestAnswer.word).toUpperCase())
-                             : qsTr("No word counted.")
+                             : qsTr("No word was correct.")
             }
         }
         revealEntries = standings(true)
@@ -809,7 +809,7 @@ Item {
         if (gameStore) gameStore.clearHostGame()
         const lead = ranking.filter(e => e.place === 1)
         say(lead.length > 1
-            ? qsTr("%1 share first place.").arg(lead.map(e => e.name).join(", "))
+            ? qsTr("%1 share the first position.").arg(lead.map(e => e.name).join(", "))
             : qsTr("%1 wins with %n point(s).", "", lead[0].score).arg(lead[0].name))
     }
 
@@ -1167,6 +1167,7 @@ Item {
                 objectName: "hostTitle"
                 Layout.fillWidth: true
                 Layout.minimumWidth: 0
+                Layout.preferredHeight: root.wide ? implicitHeight : Theme.touchTarget
                 text: root.titleText
                 color: Theme.ink
                 font.family: Theme.heading
@@ -1174,13 +1175,19 @@ Item {
                 font.weight: Theme.headingWeight
                 font.italic: Theme.leanHeadings
                 font.capitalization: Font.AllUppercase
-                elide: Text.ElideRight
+                // The round and its kind do not fit on one line of a phone beside the buttons.
+                wrapMode: Text.WordWrap
+                fontSizeMode: Text.Fit
+                minimumPixelSize: 12
+                verticalAlignment: Text.AlignVCenter
                 horizontalAlignment: Text.AlignLeft
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
             }
             ArcadeButton {
                 objectName: "scoresButton"
+                // Its label shrinks, so that a long translation leaves room for the title on a phone.
+                Layout.maximumWidth: root.wide ? Number.POSITIVE_INFINITY : 108
                 visible: root.inGame && root.phase !== "final"
                 text: qsTr("Scores")
                 onClicked: scoresSheet.open()
@@ -1207,7 +1214,7 @@ Item {
                 width: Math.min(parent.width - 2 * Theme.focusRingOutset, 560)
                 spacing: Theme.gap
                 Heading {
-                    text: qsTr("A game is in progress")
+                    text: qsTr("There is a game to continue")
                     horizontalAlignment: Text.AlignHCenter
                 }
                 Note {
@@ -1226,7 +1233,7 @@ Item {
                     objectName: "resumeGame"
                     Layout.fillWidth: true
                     primary: true
-                    text: qsTr("Resume the game")
+                    text: qsTr("Continue the game")
                     onClicked: root.resumeGame()
                 }
                 ArcadeButton {
@@ -1285,7 +1292,7 @@ Item {
                 onClicked: root.addPlayer()
             }
             Note {
-                text: qsTr("From 2 to 8 players. They take turns, in this order, to select the tiles.")
+                text: qsTr("From 2 to 8 players. They select the tiles one after the other, in this sequence.")
                 font.pixelSize: Theme.sizeSmall
             }
 
@@ -1316,7 +1323,7 @@ Item {
                       ? qsTr("Four rounds: letters, numbers, letters and a conundrum.")
                       : root.gameKind === "full"
                         ? qsTr("Seven rounds: letters, letters, numbers, letters, letters, numbers and a conundrum.")
-                        : qsTr("%n round(s), in the order you select.", "", root.customPlan.length)
+                        : qsTr("%n round(s), in the sequence that you select.", "", root.customPlan.length)
             }
 
             ColumnLayout {
@@ -1359,7 +1366,7 @@ Item {
                     }
                 }
                 Note {
-                    text: qsTr("From 1 to 20 rounds. Tap a round to take it out.")
+                    text: qsTr("From 1 to 20 rounds. Tap a round to remove it.")
                     font.pixelSize: Theme.sizeSmall
                 }
             }
@@ -1472,7 +1479,7 @@ Item {
                     Note {
                         objectName: "noClockNote"
                         visible: root.clockSeconds === 0
-                        text: qsTr("No clock. Press Stop when the room is ready.")
+                        text: qsTr("No clock. Press Stop when all the players are prepared.")
                         horizontalAlignment: Text.AlignHCenter
                     }
                     ArcadeButton {
@@ -1509,7 +1516,7 @@ Item {
                         ArcadeButton {
                             objectName: "resumeButton"
                             primary: true
-                            text: qsTr("Resume")
+                            text: qsTr("Continue")
                             Layout.alignment: Qt.AlignHCenter
                             onClicked: root.pausedByHost = false
                         }
@@ -1537,11 +1544,11 @@ Item {
             maxWidth: 900
             visible: root.phase === "declare"
 
-            Heading { text: qsTr("What did everyone get?") }
+            Heading { text: qsTr("What are the claims?") }
             Note {
                 text: root.round && root.round.type === "numbers"
-                      ? qsTr("Enter the number each player says they reached (1 to 9999), or Nothing. Nothing is checked until every player has a claim.")
-                      : qsTr("Enter the length of the word each player says they have (3 to %1), or Nothing. Nothing is checked until every player has a claim.").arg(root.claimMax)
+                      ? qsTr("Enter the number that each player claims (1 to 9999), or Nothing. You can check the answers when all the players have a claim.")
+                      : qsTr("Enter the length of the word that each player claims (3 to %1), or Nothing. You can check the answers when all the players have a claim.").arg(root.claimMax)
             }
             RoundBoard {
                 Layout.fillWidth: true
@@ -1579,7 +1586,7 @@ Item {
                         validator: IntValidator { bottom: 0; top: 9999 }
                         horizontalAlignment: Text.AlignHCenter
                         Accessible.name: root.round && root.round.type === "numbers"
-                                         ? qsTr("%1: number reached").arg(root.players[index])
+                                         ? qsTr("%1: number claimed").arg(root.players[index])
                                          : qsTr("%1: letters in the word").arg(root.players[index])
                         onTextEdited: root.editClaim(index, text)
                         onAccepted: {
@@ -1688,7 +1695,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         visible: root.canAccept
-                        text: qsTr("Accept anyway")
+                        text: qsTr("Accept the answer")
                         onClicked: root.acceptAnyway()
                     }
                 }
@@ -1801,7 +1808,7 @@ Item {
                     Layout.alignment: Qt.AlignHCenter
                     visible: root.pausedByHost && root.phase === "conundrum"
                     primary: true
-                    text: qsTr("Resume")
+                    text: qsTr("Continue")
                     onClicked: root.pausedByHost = false
                 }
 
@@ -1841,7 +1848,7 @@ Item {
                             objectName: "cancelBuzz"
                             Layout.fillWidth: true
                             Layout.preferredWidth: 1
-                            text: qsTr("Never mind")
+                            text: qsTr("Cancel")
                             onClicked: root.cancelBuzz()
                         }
                     }
@@ -2019,7 +2026,7 @@ Item {
         objectName: "leaveSheet"
         parent: root
         heading: qsTr("Leave this game?")
-        subheading: qsTr("The game is saved. You can resume it from Host.")
+        subheading: qsTr("The game is saved. You can continue it from Host.")
         closeText: qsTr("Keep playing")
         ArcadeButton {
             id: confirmLeave

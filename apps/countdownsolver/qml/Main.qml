@@ -99,11 +99,11 @@ ApplicationWindow {
     readonly property int solveIndex: 4
     readonly property int settingsIndex: 5
     readonly property var pages: [
-        { title: qsTr("Countdown Solver"), sub: qsTr("A word and numbers puzzle game, with a solver inside.") },
-        { title: qsTr("Play"),     sub: qsTr("Quick rounds, then the solver coaches you.") },
-        { title: qsTr("Daily"),    sub: qsTr("The same tiles for everyone, once a day.") },
-        { title: qsTr("Host"),     sub: qsTr("Game night for 2 to 8.") },
-        { title: qsTr("Solve"),    sub: qsTr("Every answer, step by step.") },
+        { title: qsTr("Countdown Solver"), sub: qsTr("A word and number puzzle game that includes a solver.") },
+        { title: qsTr("Play"),     sub: qsTr("Short rounds. Then the solver helps you.") },
+        { title: qsTr("Daily"),    sub: qsTr("The same tiles for all players, each day.") },
+        { title: qsTr("Host"),     sub: qsTr("A game for 2 to 8 players.") },
+        { title: qsTr("Solve"),    sub: qsTr("All the answers, step by step.") },
         { title: qsTr("Settings"), sub: qsTr("Change the game, its appearance and its sounds.") }
     ]
     // Shared by the sidebar's NavItem repeater and the mobile BottomTabBar,
@@ -267,6 +267,8 @@ ApplicationWindow {
                     }
                     Text {
                         Layout.fillWidth: true
+                        // Solve needs the height on a phone held upright.
+                        visible: !(formFactor === FormFactor.phonePortrait && win.showViewToggle)
                         text: win.pages[win.currentIndex].sub; color: Theme.muted; font.family: Theme.sans
                         font.pixelSize: Metrics.compactIndex < 0 ? 14 : Metrics.headerSubtitle.font[Metrics.compactIndex]
                         lineHeight: Theme.rtlScript ? 0.85 : 1.0

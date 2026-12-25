@@ -137,7 +137,7 @@ jobs:
       - name: Install CMake 4 + Ninja
         uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
         with:
-          cmakeVersion: "4.3.4"
+          cmakeVersion: "4.5.1"
           ninjaVersion: "1.13.2"
 
       # GCC 16 provides libstdc++ 16 for both the GCC job and (as the standard
@@ -325,7 +325,7 @@ jobs:
       - name: Install CMake 4 + Ninja
         uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
         with:
-          cmakeVersion: "4.3.4"
+          cmakeVersion: "4.5.1"
           ninjaVersion: "1.13.2"
 
       - name: Configure
@@ -390,7 +390,7 @@ jobs:
       - name: Install CMake 4 + Ninja
         uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
         with:
-          cmakeVersion: "4.3.4"
+          cmakeVersion: "4.5.1"
           ninjaVersion: "1.13.2"
 
       - name: Configure
@@ -425,7 +425,7 @@ jobs:
       - name: Install CMake 4 + Ninja
         uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
         with:
-          cmakeVersion: "4.3.4"
+          cmakeVersion: "4.5.1"
           ninjaVersion: "1.13.2"
 
       - name: Install GCC 16 (Linux)

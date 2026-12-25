@@ -141,6 +141,17 @@ else()
     set(COUNTDOWN_SHARE_SOURCE platform/desktop/share_desktop.cpp)
 endif()
 
+# The Developer card's profiler (docs/profiling.md). The device's addresses need Qt Network, which
+# only a build with Tracy asks for.
+if(ICL_ENABLE_TRACY)
+    find_package(Qt6 6.8 REQUIRED COMPONENTS Network)
+    set(COUNTDOWN_ADDRESSES_SOURCE developer/tracy/device_addresses.cpp)
+    set(COUNTDOWN_ADDRESSES_LIBRARY Qt6::Network)
+else()
+    set(COUNTDOWN_ADDRESSES_SOURCE developer/none/device_addresses.cpp)
+    set(COUNTDOWN_ADDRESSES_LIBRARY "")
+endif()
+
 set(COUNTDOWN_FEEDBACK_LIBRARIES "")
 if(EMSCRIPTEN)
     set(COUNTDOWN_FEEDBACK_SOURCES platform/wasm/feedback_wasm.cpp)
@@ -184,6 +195,10 @@ qt_add_library(countdownsolver_core STATIC
     game/round_clock.cpp
     game/round_clock.hpp
     async/run_async.hpp
+    developer/developer_model.cpp
+    developer/developer_model.hpp
+    developer/device_addresses.hpp
+    ${COUNTDOWN_ADDRESSES_SOURCE}
     language_codes.cpp
     language_codes.hpp
     platform/platform.hpp
@@ -203,11 +218,13 @@ target_include_directories(countdownsolver_core PUBLIC "${CMAKE_CURRENT_SOURCE_D
 target_link_libraries(countdownsolver_core
     PUBLIC
         countdown::solver
+        countdown::profiling
         Qt6::Core
         Qt6::Gui
         ${COUNTDOWN_ASYNC_LIBRARY}
     PRIVATE
         ${COUNTDOWN_FEEDBACK_LIBRARIES}
+        ${COUNTDOWN_ADDRESSES_LIBRARY}
         icl::warnings
         $<$<NOT:$<CONFIG:Debug>>:icl::hardening>
         countdown::sanitizers
@@ -301,6 +318,14 @@ qt_add_resources(countdownsolver_core "licences"
         "${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts/BarlowCondensed-OFL.txt"
         "${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts/Cairo-OFL.txt"
         "${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts/NotoSansHebrew-OFL.txt")
+# Only a build with the profiler has its licence, and the dialog lists what the build has.
+if(ICL_ENABLE_TRACY)
+    set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/resources/licences/Tracy.txt"
+        PROPERTIES QT_RESOURCE_ALIAS "Tracy.txt")
+    qt_add_resources(countdownsolver_core "tracy_licence"
+        PREFIX "/licences"
+        FILES "${CMAKE_CURRENT_SOURCE_DIR}/resources/licences/Tracy.txt")
+endif()
 
 # ---------------------------------------------------------------------------
 # countdownsolver_qml - the "Countdown" QML module (Main shell, Theme/AppState
@@ -388,6 +413,7 @@ qt_add_qml_module(countdownsolver_qml
         qml/rounds/ConundrumEntry.qml
         qml/rounds/ConundrumReveal.qml
         qml/components/ShareCard.qml
+        qml/components/DeveloperCard.qml
         qml/solve/RatingChip.qml
         qml/solve/AllSolutions.qml
         qml/solve/WordCheck.qml
@@ -429,6 +455,8 @@ endif()
 
 qt_add_executable(countdownsolver
     main.cpp
+    developer/frame_profiler.cpp
+    developer/frame_profiler.hpp
     language_manager.cpp
     language_manager.hpp
     ${COUNTDOWN_SOLVER_ICON_SOURCE})
@@ -481,8 +509,12 @@ qt_add_executable(countdownsolver
 # extra wrapper target or attaches directly, so this isn't scoped to
 # if(IOS) - it's just a strictly better outcome everywhere.
 # ---------------------------------------------------------------------------
+#
+# countdown_en.ts holds only the strings with a count: "1 point", "2 points".
 qt_add_translations(countdownsolver_qml
     IMMEDIATE_CALL
+    PLURALS_TS_FILE
+        translations/countdown_en.ts
     TS_FILES
         translations/countdown_fr.ts
         translations/countdown_de.ts

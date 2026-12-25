@@ -24,7 +24,7 @@ Item {
     property bool pausable: true
     property string title: ""
     property string nextText: qsTr("Next")
-    // A second choice beside Next in the reveal (Play's "Another"); empty for none.
+    // A second choice beside Next in the reveal (Play's "One more"); empty for none.
     property string secondaryText: ""
     // What an earlier run of this round left (see edited), to carry on from.
     property var restoreSnapshot: null
@@ -266,7 +266,7 @@ Item {
                         ArcadeButton {
                             objectName: "resumeButton"
                             primary: true
-                            text: qsTr("Resume")
+                            text: qsTr("Continue")
                             Layout.alignment: Qt.AlignHCenter
                             onClicked: root.pausedByPlayer = false
                         }
@@ -295,7 +295,7 @@ Item {
             objectName: "noClockNote"
             Layout.fillWidth: true
             visible: root.phase === "entry" && root.clockSeconds === 0
-            text: qsTr("No clock. Take your time. Press Done when you are ready.")
+            text: qsTr("No clock. Press Done when you are prepared.")
             color: Theme.muted
             font.family: Theme.sans
             font.pixelSize: Theme.sizeSmall

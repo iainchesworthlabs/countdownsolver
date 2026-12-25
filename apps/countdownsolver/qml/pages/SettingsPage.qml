@@ -34,6 +34,12 @@ Item {
     // Set by Main.qml in a debug build: shows the way into the component gallery.
     property bool galleryAvailable: false
     signal galleryRequested()
+    // Five taps on the version show the Developer card, until the page is made again. It stays
+    // while the profiler is on.
+    property int versionTaps: 0
+    readonly property var developerModel: typeof developer !== "undefined" ? developer : null
+    readonly property bool developerShown: versionTaps >= 5
+        || (developerModel !== null && developerModel.profilingOn)
 
     // Room inside the scrolling area, which clips, for the cards' hard shadows
     // (on either side: they flip in right-to-left).
@@ -137,7 +143,7 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true; spacing: 2
                                 Text { id: themeLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Theme"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
-                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Applies across the whole window."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
+                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Applies to the full window."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
                             }
                             SegControl {
                                 id: themeSeg
@@ -204,7 +210,7 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true; spacing: 2
                                 Text { id: langLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Display language"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
-                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Changes menus, labels and messages across the app."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
+                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Changes the menus, labels and messages of the app."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
                             }
                             ComboBox {
                                 id: langCombo
@@ -423,7 +429,7 @@ Item {
                                     ColumnLayout {
                                         Layout.fillWidth: true; spacing: 2
                                         Text { id: hapticsLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Haptics"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
-                                        Text { id: hapticsHint; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Vibrate for tiles, results and the timer."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
+                                        Text { id: hapticsHint; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Vibration for tiles, results and the timer."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
                                     }
                                     ArcadeSwitch {
                                         objectName: "hapticsSwitch"
@@ -467,7 +473,7 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true; spacing: 2
                                 Text { id: clockLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Round length"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
-                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("For Play, Daily and Host. Longer or no clock changes nothing else."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
+                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("For Play, Daily and Host. This changes only the clock."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
                             }
                             SegControl {
                                 id: clockSeg
@@ -487,7 +493,7 @@ Item {
                         Layout.fillWidth: true
                         spacing: 8
                         Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Statistics and history"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
-                        Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Your rounds played, points, streaks and Daily results are kept only on this device."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
+                        Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("The app keeps your rounds, points, streaks and Daily results only on this device."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
                         ArcadeButton {
                             id: resetButton
                             objectName: "resetButton"
@@ -544,7 +550,7 @@ Item {
                             rowSpacing: 8; columnSpacing: 16
                             ColumnLayout {
                                 Layout.fillWidth: true; spacing: 2
-                                Text { id: flagLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Flag when no exact answer"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
+                                Text { id: flagLabel; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Show when there is no exact answer"); color: Theme.ink; font.family: Theme.sans; font.pixelSize: Theme.sizeBody; font.weight: Font.Bold }
                                 Text { id: flagHint; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: qsTr("Highlight the closest result in the numbers game."); color: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeSmall }
                             }
                             ArcadeSwitch {
@@ -716,6 +722,7 @@ Item {
                         Layout.fillWidth: true
                         spacing: 4
                         readonly property var versionLines: solver.versionDetails().split("\n")
+                        TapHandler { onTapped: root.versionTaps += 1 }
                         Text {
                             Layout.fillWidth: true
                             text: aboutText.versionLines[0] || ""
@@ -763,6 +770,8 @@ Item {
                         RowLayout {
                             spacing: 6
                             Text {
+                                objectName: "shortVersion"
+                                TapHandler { onTapped: root.versionTaps += 1 }
                                 text: "v" + solver.shortVersion()
                                 color: Theme.faint; font.family: Theme.mono; font.pixelSize: Theme.sizeSmall
                             }
@@ -827,6 +836,19 @@ Item {
                 }
             }
 
+            Loader {
+                Layout.fillWidth: true
+                Layout.columnSpan: Metrics.formFactor === FormFactor.phoneLandscape ? 2 : 1
+                visible: active
+                active: root.developerShown
+                sourceComponent: DeveloperCard {
+                    objectName: "developerCard"
+                    pad: root.cardPad
+                    model: root.developerModel
+                    switchComponent: Component { ArcadeSwitch {} }
+                }
+            }
+
             LicensesDialog { id: licensesDialogInstance }
 
             Item { Layout.preferredHeight: 4; Layout.columnSpan: Metrics.formFactor === FormFactor.phoneLandscape ? 2 : 1 }
@@ -838,7 +860,7 @@ Item {
         objectName: "resetSheet"
         parent: root
         heading: qsTr("Reset statistics and history?")
-        subheading: qsTr("Your statistics, streaks and Daily results will be erased. Your settings are kept. This cannot be undone.")
+        subheading: qsTr("The app will erase your statistics, streaks and Daily results. It will keep your settings. You cannot undo this.")
         closeText: qsTr("Cancel")
         ArcadeButton {
             id: confirmReset

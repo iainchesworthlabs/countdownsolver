@@ -8,15 +8,18 @@ import QtQuick
 Rectangle {
     id: card
     property int cornerRadius: Theme.radiusCard
-    color: Theme.panel
+    // Off: only the content shows, with no panel, border or shadow.
+    property bool framed: true
+    color: framed ? Theme.panel : "transparent"
     border.color: Theme.line
-    border.width: Theme.outline
+    border.width: framed ? Theme.outline : 0
     radius: cornerRadius
 
     // Behind the card (negative z). x, not anchors: Theme.mirrored decides
     // which side it falls, and LayoutMirroring must not flip it back.
     Rectangle {
         objectName: "cardShadow"
+        visible: card.framed
         z: -1
         x: Theme.mirrored ? -Theme.shadowControl : Theme.shadowControl
         y: Theme.shadowControl

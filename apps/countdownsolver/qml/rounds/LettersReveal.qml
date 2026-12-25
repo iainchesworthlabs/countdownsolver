@@ -43,15 +43,15 @@ Item {
     function faultText(fault) {
         switch (fault) {
         case "tooShort":
-            return qsTr("Too short: a word needs at least 3 letters.")
+            return qsTr("Too short: a word must have 3 letters or more.")
         case "notOnRack":
-            return qsTr("It uses a letter that is not on the rack, or one more than once.")
+            return qsTr("It uses a letter that is not on the rack, or it uses a letter too many times.")
         case "notInWordList":
             return qsTr("It is not in the word list.")
         case "unrecognised":
             return qsTr("It has a character this language does not use.")
         default:
-            return qsTr("It does not count.")
+            return qsTr("It is not correct.")
         }
     }
 
@@ -127,7 +127,7 @@ Item {
                 kicker: root.word === "" ? qsTr("No word")
                       : root.isBest ? qsTr("Best possible")
                       : root.counts ? qsTr("It counts")
-                      : qsTr("Does not count")
+                      : qsTr("Not correct")
                 value: String(root.points)
                 unit: root.points === 1 ? qsTr("point") : qsTr("points")
                 detail: root.word === "" ? qsTr("You did not enter a word.")
@@ -171,7 +171,7 @@ Item {
                 Text {
                     objectName: "working"
                     Layout.fillWidth: true
-                    text: qsTr("Looking for the best words…")
+                    text: qsTr("The solver finds the best words…")
                     color: Theme.muted
                     font.family: Theme.sans
                     font.pixelSize: Theme.sizeBody

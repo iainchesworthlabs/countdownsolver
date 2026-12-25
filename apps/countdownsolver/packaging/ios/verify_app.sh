@@ -71,6 +71,7 @@ key() { /usr/libexec/PlistBuddy -c "Print :$1" "$plist" 2>/dev/null || true; }
 for usage in NSCameraUsageDescription NSMicrophoneUsageDescription NSLocationWhenInUseUsageDescription NSPhotoLibraryUsageDescription; do
   [ -z "$(key $usage)" ] || fail "Info.plist has $usage: the app asks for no permission"
 done
+[ -n "$(key NSLocalNetworkUsageDescription)" ] || fail "Info.plist has no NSLocalNetworkUsageDescription: iOS would refuse the profiler (docs/profiling.md)"
 [ "$(key CFBundleIconName)" = "AppIcon" ] || fail "CFBundleIconName is '$(key CFBundleIconName)'"
 [ -n "$(key UILaunchScreen)" ] || fail "Info.plist has no UILaunchScreen (iOS would run the program in a legacy window)"
 [ "$(key DTPlatformName)" = "iphoneos" ] || fail "DTPlatformName is '$(key DTPlatformName)'; this is not a device build"
@@ -81,7 +82,7 @@ if [ -n "$version" ]; then
 fi
 [ "$(key ITSAppUsesNonExemptEncryption)" = "false" ] || fail "ITSAppUsesNonExemptEncryption is '$(key ITSAppUsesNonExemptEncryption)': TestFlight would ask about encryption for every build"
 [ -n "$(key CFBundleVersion)" ] || fail "Info.plist has no CFBundleVersion (the build number)"
-echo "    Info.plist: identifier, executable, version $(key CFBundleShortVersionString) build $(key CFBundleVersion), icon, launch screen, no permission text, iOS $(key MinimumOSVersion) or later"
+echo "    Info.plist: identifier, executable, version $(key CFBundleShortVersionString) build $(key CFBundleVersion), icon, launch screen, no permission text but the local network, iOS $(key MinimumOSVersion) or later"
 
 for required in \
     "$app/countdownsolver" \

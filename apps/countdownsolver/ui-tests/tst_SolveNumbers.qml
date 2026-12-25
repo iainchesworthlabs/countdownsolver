@@ -4,7 +4,7 @@ import QtQuick
 import QtTest
 import Countdown
 
-// Solve, numbers: the difficulty rating, "Every solution" (loaded on request, shortest first) and
+// Solve, numbers: the difficulty rating, "All the solutions" (loaded on request, shortest first) and
 // the working of one solution a step at a time. Real calls to `game`, which are asynchronous.
 TestCase {
     id: testCase
@@ -58,7 +58,7 @@ TestCase {
         const all = findChild(page, "allSolutions")
         verify(all !== null, "no allSolutions component")
         const button = findChild(page, "showAllSolutionsButton")
-        verify(button !== null, "no Show every solution button")
+        verify(button !== null, "no Show all the solutions button")
         button.clicked()
         tryVerify(function () { return all.found !== null }, 30000, "the solutions did not arrive")
         return all
@@ -116,7 +116,7 @@ TestCase {
         compare(all.found, null)
         compare(findChild(page, "solutionList").visible, false, "the list shows before it is asked for")
         compare(findChild(page, "showAllSolutionsButton").visible, true)
-        compare(findChild(page, "allSolutionsTitle").text, "Every solution")
+        compare(findChild(page, "allSolutionsTitle").text, "All the solutions")
     }
 
     function test_everySolutionLoadsShortestFirstAndCountsThem() {
@@ -161,7 +161,7 @@ TestCase {
         compare(all.exact, false)
         verify(all.found.distance > 0, "distance was " + all.found.distance)
         verify(all.solutions.length > 0)
-        compare(findChild(page, "allSolutionsTitle").text, "Every closest solution")
+        compare(findChild(page, "allSolutionsTitle").text, "All the closest solutions")
         verify(findChild(page, "solutionsDistance").visible, "the distance is not shown")
         verify(findChild(page, "solutionCount").text.indexOf("close") >= 0,
                "count text: " + findChild(page, "solutionCount").text)
@@ -258,9 +258,9 @@ TestCase {
     function test_namesRolesAndSizes() {
         const page = solved(tiles, 106)
         const button = findChild(page, "showAllSolutionsButton")
-        compare(a11y.info(button).name, "Show every solution")
+        compare(a11y.info(button).name, "Show all the solutions")
         compare(a11y.info(button).role, "Button")
-        verify(button.height >= 44, "Show every solution is " + button.height + " high")
+        verify(button.height >= 44, "Show all the solutions is " + button.height + " high")
 
         const all = loadAll(page)
         const header = findChild(page, "solutionHeader0")
@@ -314,7 +314,7 @@ TestCase {
         verify(chip !== null, "no rating chip")
         tryVerify(function () { return chip.settled }, 30000, "the rating did not arrive")
         const button = findChild(page, "showAllSolutionsButton")
-        verify(button !== null, "no Show every solution button")
+        verify(button !== null, "no Show all the solutions button")
 
         for (const item of [chip, button]) {
             const at = item.mapToItem(page, 0, 0)

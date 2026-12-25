@@ -1,1 +1,0 @@
-**New controls.** Buttons, tiles, tabs and switches between options are outlined blocks that sink when pressed, and symbols such as backspace are drawn rather than typed, so they show on every device.

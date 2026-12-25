@@ -373,7 +373,7 @@ Item {
                     Layout.fillWidth: true
                     implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.actionButton.size, 46))
                     text: qsTr("Keep")
-                    Accessible.description: qsTr("Set this word aside and keep looking")
+                    Accessible.description: qsTr("Keep this word and look for more")
                     enabled: root.editable && root.line.length > 0
                     onClicked: root.keepWord()
                 }
@@ -414,7 +414,7 @@ Item {
 
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("Which word do you want to submit?")
+                    text: qsTr("Which word is your answer?")
                     wrapMode: Text.WordWrap
                     color: Theme.ink
                     font.family: Theme.sans

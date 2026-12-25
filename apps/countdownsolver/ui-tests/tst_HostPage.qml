@@ -103,6 +103,28 @@ TestCase {
         compare(page.nameCount, 2, "no fewer than two")
     }
 
+    function test_theRoundTitleIsNotCutOffOnAPhone() {
+        Metrics.formFactor = FormFactor.phonePortrait
+        for (const language of languageManager.availableLanguages()) {
+            const code = language.code
+            verify(languageManager.setLanguage(code))
+            const page = open(390, 800)
+            page.beginGame(["Ann", "Bob"], ["letters", "numbers", "conundrum"])
+            const title = findChild(page, "hostTitle")
+            // The clock is on, so Pause and Scores are both beside the title.
+            for (const round of [lettersRound, numbersRound, conundrumRound]) {
+                page.roundIndex = ["letters", "numbers", "conundrum"].indexOf(round.type)
+                page.startRoundWith(round)
+                wait(10)
+                verify(!title.truncated && title.contentWidth <= title.width + 0.5 && title.contentHeight <= title.height + 1,
+                       code + ": " + title.text + " " + title.contentWidth + "x" + title.contentHeight
+                       + " in " + title.width + "x" + title.height)
+            }
+            page.destroy()
+        }
+        languageManager.setLanguage("en")
+    }
+
     function test_aBlankNameFallsBackToItsDefault() {
         const page = open()
         page.setName(0, "Ann")
@@ -740,7 +762,7 @@ TestCase {
         compare(page.phase, "resume")
         compare(page.inGame, false)
         verify(findChild(page, "resumeGame").visible)
-        compare(findChild(page, "resumeGame").text, "Resume the game")
+        compare(findChild(page, "resumeGame").text, "Continue the game")
         compare(findChild(page, "startNew").text, "Start a new game")
         findChild(page, "resumeGame").clicked()
         compare(page.phase, "declare")
@@ -889,7 +911,7 @@ TestCase {
         wait(100)
         const row = findChild(findChild(page, "finalBoard"), "scoreRow0")
         verify(row !== null)
-        compare(a11y.info(row).name, "Place 1, Bob, 12 point(s)")
+        compare(a11y.info(row).name, "Position 1, Bob, 12 points")
     }
 
     function test_theScoreboardHasTwoColumnsOnAWideScreenAndOneOnAPhone() {

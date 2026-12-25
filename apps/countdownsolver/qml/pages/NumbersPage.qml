@@ -175,11 +175,15 @@ Item {
     component NumbersTileCard: Card {
         Layout.fillWidth: true
         cornerRadius: Metrics.compactIndex < 0 ? Theme.radiusCard : Metrics.cardRadius.value[Metrics.compactIndex]
-        implicitHeight: selCol.implicitHeight + (Metrics.compactIndex < 0 ? 18 : Metrics.cardPadding.value[Metrics.compactIndex]) * 2
+        // A phone held upright has no room for the box around the tiles.
+        readonly property bool bare: Metrics.formFactor === FormFactor.phonePortrait
+        readonly property int inset: bare ? 0 : Metrics.compactIndex < 0 ? 18 : Metrics.cardPadding.value[Metrics.compactIndex]
+        framed: !bare
+        implicitHeight: selCol.implicitHeight + inset * 2
         ColumnLayout {
             id: selCol
             anchors.fill: parent
-            anchors.margins: Metrics.compactIndex < 0 ? 18 : Metrics.cardPadding.value[Metrics.compactIndex]
+            anchors.margins: parent.inset
             spacing: Metrics.pick(Metrics.cardSpacing.inner, 12)
             SectionLabel { text: qsTr("Your six numbers") }
             RowLayout {
@@ -231,67 +235,68 @@ Item {
         }
     }
 
-    component TargetCard: Card {
+    component TargetCard: ColumnLayout {
+        id: targetCard
+        // The most the target field and its keys can use; the field gives way first.
+        property real room: Infinity
+        readonly property real usualFieldHeight: Metrics.pick([112, 76, 44], Theme.rtlScript ? 68 : 84)
         Layout.fillWidth: true
-        cornerRadius: Metrics.compactIndex < 0 ? Theme.radiusCard : Metrics.cardRadius.value[Metrics.compactIndex]
-        readonly property int inset: root.shortWindow ? 8 : (Metrics.compactIndex < 0 ? 18 : Metrics.cardPadding.value[Metrics.compactIndex])
-        implicitHeight: tgtCol.implicitHeight + inset * 2
-        ColumnLayout {
-            id: tgtCol
-            anchors.fill: parent
-            anchors.margins: parent.inset
-            spacing: root.shortWindow ? 8 : Metrics.pick(Metrics.cardSpacing.inner, 14)
-            // The violet target field: huge numerals with an ink drop shadow.
-            ArcadeSurface {
-                id: targetField
-                Layout.fillWidth: true
-                Layout.preferredHeight: Metrics.pick([112, 76, 44], Theme.rtlScript ? 68 : 84)
-                fill: Theme.violet
+        spacing: root.shortWindow ? 8 : Metrics.pick(Metrics.cardSpacing.inner, 14)
+        // The violet target field: huge numerals with an ink drop shadow.
+        ArcadeSurface {
+            id: targetField
+            Layout.fillWidth: true
+            Layout.preferredHeight: Math.max(Math.min(44, targetCard.usualFieldHeight),
+                                             Math.min(targetCard.usualFieldHeight,
+                                                      targetCard.room - targetCard.spacing - targetKeys.implicitHeight))
+            fill: Theme.violet
 
-                SectionLabel {
-                    anchors.left: parent.left
-                    anchors.top: parent.top
-                    anchors.leftMargin: 12
-                    anchors.topMargin: root.shortWindow ? 4 : 8
-                    width: Math.min(implicitWidth, parent.width * 0.3)
-                    elide: Text.ElideRight
-                    text: qsTr("Target")
-                    color: Theme.violetInk
-                }
+            SectionLabel {
+                anchors.left: parent.left
+                anchors.top: parent.top
+                anchors.leftMargin: 12
+                anchors.topMargin: root.shortWindow ? 4 : 8
+                width: Math.min(implicitWidth, parent.width * 0.3)
+                elide: Text.ElideRight
+                text: qsTr("Target")
+                color: Theme.violetInk
+            }
+            Text {
+                id: targetText
+                anchors.centerIn: parent
+                text: root.target
+                color: Theme.violetInk
+                font.family: Theme.display
+                font.pixelSize: Math.min(Metrics.pick([104, 70, 42], Theme.rtlScript ? 66 : 80),
+                                         targetField.height * 0.95)
+                font.weight: Font.Bold
+                font.italic: true
+                font.letterSpacing: Metrics.pick(Metrics.targetDisplay.letterSpacing, 3)
+
                 Text {
-                    id: targetText
-                    anchors.centerIn: parent
-                    text: root.target
-                    color: Theme.violetInk
-                    font.family: Theme.display
-                    font.pixelSize: Metrics.pick([104, 70, 42], Theme.rtlScript ? 66 : 80)
-                    font.weight: Font.Bold
-                    font.italic: true
-                    font.letterSpacing: Metrics.pick(Metrics.targetDisplay.letterSpacing, 3)
-
-                    Text {
-                        z: -1
-                        x: Theme.mirrored ? -Theme.shadowControl : Theme.shadowControl
-                        y: Theme.shadowControl
-                        text: targetText.text
-                        font: targetText.font
-                        color: Theme.brightInk
-                        Accessible.ignored: true
-                    }
+                    z: -1
+                    x: Theme.mirrored ? -Theme.shadowControl : Theme.shadowControl
+                    y: Theme.shadowControl
+                    text: targetText.text
+                    font: targetText.font
+                    color: Theme.brightInk
+                    Accessible.ignored: true
                 }
             }
-            GridLayout {
-                Layout.fillWidth: true
-                columns: 10; columnSpacing: 6; rowSpacing: 6
-                Repeater {
-                    model: [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
-                    delegate: PadButton {
-                        Layout.fillWidth: true
-                        implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.targetKey.size, 38))
-                        fontSize: Metrics.pick([28, 22, 20], 20)
-                        text: String(modelData)
-                        onClicked: root.targetDigit(String(modelData))
-                    }
+        }
+        GridLayout {
+            id: targetKeys
+            objectName: "targetKeys"
+            Layout.fillWidth: true
+            columns: 10; columnSpacing: 6; rowSpacing: 6
+            Repeater {
+                model: [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
+                delegate: PadButton {
+                    Layout.fillWidth: true
+                    implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.targetKey.size, 38))
+                    fontSize: Metrics.pick([28, 22, 20], 20)
+                    text: String(modelData)
+                    onClicked: root.targetDigit(String(modelData))
                 }
             }
         }
@@ -578,6 +583,7 @@ Item {
             // cards.
             ColumnLayout {
                 anchors.fill: parent
+                id: inputPane
                 spacing: 0
                 visible: root.view === "input"
 
@@ -605,12 +611,17 @@ Item {
                         y: Theme.focusRingOutset
                         width: parent.width - 2 * Theme.focusRingOutset
                         spacing: Metrics.cardSpacing.outer[Metrics.compactIndex]
-                        NumbersTileCard {}
-                        TargetCard {}
+                        NumbersTileCard { id: tileCard }
+                        TargetCard {
+                            room: inputPane.height - actions.implicitHeight
+                                  - 2 * Metrics.headerPadding.bottom[Metrics.compactIndex]
+                                  - Theme.focusRingOutset - tileCard.implicitHeight - parent.spacing
+                        }
                     }
                 }
 
                 ActionButtons {
+                    id: actions
                     Layout.fillWidth: true
                     Layout.leftMargin: Metrics.headerPadding.side[Metrics.compactIndex]
                     Layout.rightMargin: Metrics.headerPadding.side[Metrics.compactIndex]

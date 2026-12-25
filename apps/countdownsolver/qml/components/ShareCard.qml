@@ -12,7 +12,6 @@ import QtQuick.Layouts
 Item {
     id: card
 
-    property int number: 0
     property string dateText: ""
     // The language the set was made in, as a short code ("EN").
     property string language: ""
@@ -46,7 +45,7 @@ Item {
     }
 
     readonly property string shareText: {
-        const lines = [qsTr("Countdown Solver Daily #%1 · %2 · %3").arg(number).arg(dateText).arg(language),
+        const lines = [qsTr("Countdown Solver Daily · %1 · %2").arg(dateText).arg(language),
                        qsTr("%1/%2").arg(total).arg(maximum),
                        markLine]
         if (streak > 0) lines.push(qsTr("%n day streak", "", streak))
@@ -75,6 +74,7 @@ Item {
             spacing: 8
 
             Text {
+                objectName: "cardTitle"
                 Layout.fillWidth: true
                 text: qsTr("Countdown Solver Daily")
                 color: Theme.violetInk
@@ -83,13 +83,15 @@ Item {
                 font.weight: Theme.headingWeight
                 font.italic: Theme.leanHeadings
                 font.capitalization: Font.AllUppercase
+                fontSizeMode: Text.HorizontalFit
+                minimumPixelSize: 14
                 horizontalAlignment: Text.AlignLeft
                 elide: Text.ElideRight
                 Accessible.ignored: true
             }
             Text {
                 Layout.fillWidth: true
-                text: "#" + card.number + " · " + card.dateText + " · " + card.language
+                text: card.dateText + " · " + card.language
                 color: Theme.violetInk
                 font.family: Theme.sans
                 font.pixelSize: Theme.sizeSmall

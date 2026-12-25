@@ -5,7 +5,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // Every distinct solution to a numbers round (or every closest one), shortest first. Nothing is
-// worked out until the person asks ("Show every solution"). Each solution is a row that opens to
+// worked out until the person asks ("Show all the solutions"). Each solution is a row that opens to
 // its working, one step at a time ("Next step") or all at once ("Show all"). One is open at a
 // time. The list is cleared whenever the tiles or the target change, or `active` goes false.
 ColumnLayout {
@@ -110,7 +110,7 @@ ColumnLayout {
     readonly property string summaryText: !found ? ""
         : (found.distance === 0
            ? qsTr("%n different solution(s)", "", total)
-           : qsTr("%n different way(s) to get as close as possible", "", total))
+           : qsTr("%n different solution(s) for the closest value", "", total))
 
     // ---- look ---------------------------------------------------------------------------------
 
@@ -225,8 +225,8 @@ ColumnLayout {
     SectionLabel {
         objectName: "allSolutionsTitle"
         Layout.fillWidth: true
-        text: root.found && root.found.distance !== 0 ? qsTr("Every closest solution")
-                                                       : qsTr("Every solution")
+        text: root.found && root.found.distance !== 0 ? qsTr("All the closest solutions")
+                                                       : qsTr("All the solutions")
         horizontalAlignment: Text.AlignLeft
         wrapMode: Text.WordWrap
         Accessible.role: Accessible.Heading
@@ -239,7 +239,7 @@ ColumnLayout {
         implicitHeight: Metrics.touchSize(Metrics.pick(Metrics.actionButton.size, 44))
         fontSize: 20
         visible: !root.requested || root.failed
-        text: root.failed ? qsTr("Try again") : qsTr("Show every solution")
+        text: root.failed ? qsTr("Try again") : qsTr("Show all the solutions")
         onClicked: root.load()
     }
 
@@ -248,7 +248,7 @@ ColumnLayout {
         Layout.alignment: Qt.AlignHCenter
         visible: root.busy
         running: visible
-        Accessible.name: qsTr("Working out every solution")
+        Accessible.name: qsTr("The solver finds all the solutions")
     }
 
     Text {
@@ -349,7 +349,7 @@ ColumnLayout {
                         Text {
                             Layout.fillWidth: true
                             visible: entry.steps.length === 0
-                            text: qsTr("One of the numbers is already the closest. No working is necessary.")
+                            text: qsTr("One of the numbers is the closest value. No working is necessary.")
                             horizontalAlignment: Text.AlignLeft
                             color: Theme.muted
                             font.family: Theme.sans

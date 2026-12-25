@@ -25,12 +25,10 @@ Item {
     // A date to use for today, "YYYY-MM-DD", in place of the device's (for tests).
     property string todayOverride: ""
     property string today: ""
-    property int dailyNumber: 0
     property bool dailyDone: false
     property int streak: 0
     // The last seven dates, oldest first: { letter, state: "done" | "today" | "missed" }.
     property var week: []
-    property string firstDateText: ""
 
     function parseDate(text) {
         const parts = text.split("-")
@@ -44,11 +42,9 @@ Item {
 
     function refresh() {
         today = todayOverride !== "" ? todayOverride : game.today()
-        dailyNumber = game.dailyNumber(today)
         const completed = gameStore.completedDates()
         dailyDone = completed.indexOf(today) >= 0
         streak = gameStore.currentStreak(today)
-        firstDateText = parseDate(game.dailyFirstDate()).toLocaleDateString(Qt.locale(), Locale.LongFormat)
         const base = parseDate(today)
         const marks = []
         for (let back = 6; back >= 0; --back) {
@@ -70,16 +66,15 @@ Item {
     }
 
     readonly property string dailySummary:
-        dailyNumber === 0 ? qsTr("Starts on %1.").arg(firstDateText)
-        : dailyDone ? qsTr("Done for today. The next set comes at midnight.")
-        : qsTr("Same tiles for everyone. Today's set is ready.")
+        dailyDone ? qsTr("Done for today. The next set comes at midnight.")
+        : qsTr("The same tiles for all players. Today's set is available.")
 
     // ---- the cards ----
 
     component PlayCard: ModeCard {
         objectName: "playCard"
         heading: qsTr("Play")
-        summary: qsTr("Quick rounds, then the solver coaches you.")
+        summary: qsTr("Short rounds. Then the solver helps you.")
         tone: "play"
         headingSize: root.wide ? 150 : 96
         onClicked: root.modeRequested("play", "")
@@ -115,11 +110,14 @@ Item {
         heading: qsTr("Daily")
         summary: root.dailySummary
         tone: "daily"
-        badgeText: root.dailyNumber > 0 ? "#" + root.dailyNumber : ""
-        headingSize: root.wide ? 72 : 56
+        //: A short date, day and month, as a Qt date format ("24 Dec").
+        badgeText: root.today === "" ? "" : root.parseDate(root.today).toLocaleDateString(Qt.locale(), qsTr("d MMM"))
+        headingSize: root.wide ? 72 : 48
         onClicked: root.modeRequested("daily", "")
 
         StreakBadge {
+            // Over the empty top of the count's line.
+            Layout.topMargin: root.wide ? 0 : -14
             inverted: true
             days: root.streak
             milestone: root.streak < 7 ? 7 : root.streak < 30 ? 30 : 0
@@ -175,7 +173,7 @@ Item {
     component HostCard: ModeCard {
         objectName: "hostCard"
         heading: qsTr("Host")
-        summary: qsTr("Game night for 2 to 8.")
+        summary: qsTr("A game for 2 to 8 players.")
         tone: "host"
         iconName: "host"
         headingSize: root.wide ? 64 : 48
@@ -185,7 +183,7 @@ Item {
     component SolveCard: ModeCard {
         objectName: "solveCard"
         heading: qsTr("Solve")
-        summary: qsTr("Every answer, step by step.")
+        summary: qsTr("All the answers, step by step.")
         tone: "solve"
         iconName: "solve"
         headingSize: root.wide ? 64 : 48
@@ -228,9 +226,17 @@ Item {
     Component {
         id: portraitLayout
         ColumnLayout {
-            spacing: 18
+            id: portrait
+            // The height that shows without scrolling. The cards close up to fit in it, down to
+            // what their words need.
+            property real room: 0
+            readonly property real least: wordmark.implicitHeight + 3 * spacing
+                                          + playCard.implicitHeight + dailyCard.implicitHeight + lastRow.least
+            height: Math.max(least, Math.min(implicitHeight, room))
+            spacing: 12
             // The navigation rail carries the name on a wide window; here it is the heading.
             Text {
+                id: wordmark
                 objectName: "wordmark"
                 Layout.fillWidth: true
                 text: qsTr("Countdown Solver")
@@ -247,24 +253,39 @@ Item {
             }
             // Each card has a usual height, and grows when its words need more (a long translation,
             // or a script with tall lines).
-            PlayCard { Layout.fillWidth: true; Layout.preferredHeight: Math.max(240, implicitHeight) }
-            DailyCard { Layout.fillWidth: true; Layout.preferredHeight: Math.max(270, implicitHeight) }
+            PlayCard {
+                id: playCard
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.minimumHeight: implicitHeight
+                Layout.preferredHeight: Math.max(240, implicitHeight)
+            }
+            DailyCard {
+                id: dailyCard
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.minimumHeight: implicitHeight
+                Layout.preferredHeight: Math.max(270, implicitHeight)
+            }
             RowLayout {
                 id: lastRow
+                readonly property real least: Math.max(hostCard.implicitHeight, solveCard.implicitHeight)
                 Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.minimumHeight: least
+                Layout.preferredHeight: Math.max(170, least)
                 spacing: 18
-                readonly property real cardHeight: Math.max(170, hostCard.implicitHeight, solveCard.implicitHeight)
                 HostCard {
                     id: hostCard
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    Layout.preferredHeight: lastRow.cardHeight
+                    Layout.fillHeight: true
                 }
                 SolveCard {
                     id: solveCard
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    Layout.preferredHeight: lastRow.cardHeight
+                    Layout.fillHeight: true
                 }
             }
         }
@@ -274,7 +295,7 @@ Item {
         id: flick
         anchors.fill: parent
         contentWidth: width
-        contentHeight: Math.max(content.implicitHeight + 2 * root.sideMargin, height)
+        contentHeight: Math.max(content.y + content.implicitHeight + root.shadowRoom + 8, height)
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
@@ -284,8 +305,9 @@ Item {
             x: root.sideMargin
             y: root.wide ? 8 : 12
             width: flick.width - 2 * root.sideMargin - root.shadowRoom
-            height: Math.max(implicitHeight, flick.height - 2 * root.sideMargin - y)
-            implicitHeight: root.wide ? 560 : (portraitLoader.item ? portraitLoader.item.implicitHeight : 0)
+            height: Math.max(implicitHeight, room)
+            readonly property real room: flick.height - y - root.shadowRoom - 8
+            implicitHeight: root.wide ? 560 : (portraitLoader.item ? portraitLoader.item.height : 0)
 
             Loader {
                 active: root.wide
@@ -297,6 +319,7 @@ Item {
                 active: !root.wide
                 width: parent.width
                 sourceComponent: portraitLayout
+                onLoaded: item.room = Qt.binding(() => content.room)
             }
         }
     }

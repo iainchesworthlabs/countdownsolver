@@ -62,9 +62,9 @@ Item {
 
                 Accessible.role: Accessible.ListItem
                 Accessible.name: (entry.delta >= 0
-                                  ? qsTr("Place %1, %2, %n point(s), %3 this round", "", entry.score)
+                                  ? qsTr("Position %1, %2, %n point(s), %3 this round", "", entry.score)
                                         .arg(entry.place).arg(entry.name).arg(entry.delta)
-                                  : qsTr("Place %1, %2, %n point(s)", "", entry.score)
+                                  : qsTr("Position %1, %2, %n point(s)", "", entry.score)
                                         .arg(entry.place).arg(entry.name))
 
                 ArcadeSurface {

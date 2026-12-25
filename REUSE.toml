@@ -40,6 +40,20 @@ precedence = "override"
 SPDX-FileCopyrightText = "2007 Free Software Foundation, Inc."
 SPDX-License-Identifier = "LGPL-3.0-only"
 
+# The licence text of the profiler client, which the licences dialog shows.
+[[annotations]]
+path = ["apps/countdownsolver/resources/licences/Tracy.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2017-2026 Bartosz Taudul"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# The changes to the profiler client (cmake/TracyClient.cmake).
+[[annotations]]
+path = ["cmake/tracy/*.patch"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2017-2026 Bartosz Taudul", "2026 Iain Chesworth"]
+SPDX-License-Identifier = "BSD-3-Clause"
+
 # The word lists other than the English one keep the project's licence. Where each came
 # from is in apps/countdownsolver/resources/dictionary/README.md.
 [[annotations]]
