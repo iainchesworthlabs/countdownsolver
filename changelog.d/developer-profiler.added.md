@@ -1,1 +1,0 @@
-**A profiler for developers, on iPhone and iPad.** Tap the version in Settings five times to show the Developer card. The profiler is off until you set it to on. Then Tracy, on a computer on the same network, can read timings from the app.

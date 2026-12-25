@@ -1,1 +1,0 @@
-**A web version.** Countdown Solver can be built to run in a browser. It has the same games and word lists; a custom `words.txt` is not available there, and Japanese and Chinese text needs a font the web version does not yet include.

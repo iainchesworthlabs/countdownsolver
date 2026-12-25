@@ -1,1 +1,0 @@
-**New German word list.** The German Letters and Conundrum rounds use a list built from enz/german-wordlist, a word list made for word games: about 211,000 words, up from 380. It leaves out names, abbreviations and slurs, and its licence is shown under Settings, Third-party licences.
