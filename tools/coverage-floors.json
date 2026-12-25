@@ -9,7 +9,7 @@
       "branch": 91
     },
     "apps/countdownsolver": {
-      "line": 93,
+      "line": 92,
       "branch": 85
     },
     "libs/profiling": {}
