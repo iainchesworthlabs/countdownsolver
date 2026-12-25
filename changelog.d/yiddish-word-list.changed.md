@@ -1,1 +1,0 @@
-**New Yiddish word list.** The Yiddish Letters and Conundrum rounds use a list built from the YIVO Yiddish spell checker: about 46,500 words, up from 175. It follows the YIVO spelling, so words written in other spellings are not accepted, and its licence is shown under Settings, Third-party licences.

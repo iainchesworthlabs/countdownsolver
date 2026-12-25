@@ -112,7 +112,7 @@ Play Console:
 
 ## 6. Submission
 
-- [ ] **[agent]** A release pull request (`chore/release-1.0.0`) assembles `CHANGELOG.md` and raises the coverage floors
+- [ ] **[agent]** A release pull request (`chore/release-1-0-0`) assembles `CHANGELOG.md` and raises the coverage floors
   ([releasing](releasing.md#making-a-final-release)).
 - [ ] **[owner]** Merge it, then push the tag `v1.0.0` from `develop` and approve the run.
 - [ ] **[automation]** The release is published on GitHub and `main` moves to the tag; the site branch moves, so the privacy
