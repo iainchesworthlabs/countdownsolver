@@ -1,0 +1,22 @@
+{#- SPDX-FileCopyrightText: 2026 Iain Chesworth
+    SPDX-License-Identifier: GPL-3.0-or-later
+    The company header above the header of MkDocs Material, and the company footer below its footer
+    (tools/docs/site_shell_hook.py). The family palettes come from the company site and colour the Products menu. -#}
+{% extends "base.html" %}
+{% block styles %}
+{{ super() }}
+<link rel="stylesheet" href="{{ 'assets/icl-shell.css' | url }}">
+{% for family in ["audio", "test-equipment", "games", "house"] %}
+<link rel="stylesheet" href="/{{ family }}/theme.css">
+{% endfor %}
+<link rel="stylesheet" href="{{ 'theme.css' | url }}">
+<link rel="stylesheet" href="{{ 'assets/site.css' | url }}">
+{% endblock %}
+{% block header %}
+{% include "icl-kit/header.html" %}
+{{ super() }}
+{% endblock %}
+{% block footer %}
+{{ super() }}
+{% include "icl-kit/footer.html" %}
+{% endblock %}

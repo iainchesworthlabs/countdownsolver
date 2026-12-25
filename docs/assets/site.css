@@ -1,0 +1,34 @@
+/* MkDocs Material and the company header and footer on one page. The palette is theme.css. The rules of the header and
+   the footer are assets/icl-shell.css, which tools/docs/site_shell_hook.py writes. */
+
+/* The company colours follow the light and dark switch of the page, not only the device. */
+[data-md-color-scheme="default"] { color-scheme: light; }
+[data-md-color-scheme="slate"] { color-scheme: dark; }
+
+[data-md-color-scheme][data-md-color-primary] {
+  --md-primary-fg-color: var(--app-primary);
+  --md-primary-fg-color--light: var(--app-primary);
+  --md-primary-fg-color--dark: var(--app-primary);
+  --md-primary-bg-color: var(--app-on-primary);
+  --md-primary-bg-color--light: var(--app-on-primary);
+  --md-accent-fg-color: var(--app-link);
+  --md-typeset-a-color: var(--app-link);
+}
+
+/* System fonts, as on the company site: a web font is a request to a different site. */
+body {
+  --md-text-font: var(--icl-font);
+  --md-code-font: var(--icl-font-mono);
+}
+
+/* What the header and the footer take from the base rules of icl.css. */
+.icl-header, .icl-footer { color: var(--icl-fg); font-family: var(--icl-font); line-height: 1.6; }
+.icl-header { font-size: var(--icl-step-0); }
+.icl-header h2, .icl-footer h2 { font-weight: 720; line-height: 1.15; }
+.icl-footer a { text-decoration: underline; text-underline-offset: 0.18em; }
+.icl-header :focus-visible, .icl-footer :focus-visible { outline: 3px solid var(--app-link); outline-offset: 3px; }
+
+/* The header of the documentation stays at the top when the page moves, so the company header does not. It is below the
+   search and the menu drawer of a phone (z-index 4 and more), and above them only while the Products menu is open. */
+.icl-header--next { position: relative; z-index: 3; }
+.icl-header--next:has(.icl-menu[open]) { z-index: 20; }
