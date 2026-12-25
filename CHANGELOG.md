@@ -14,7 +14,7 @@ same way v0.1.0-beta.1's entry below does.
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-26
+## [1.0.0] - 2026-12-25
 
 ### Added
 
