@@ -135,7 +135,7 @@ jobs:
       # require CMake 4. get-cmake installs a matching CMake 4 and Ninja on
       # every OS.
       - name: Install CMake 4 + Ninja
-        uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
+        uses: lukka/get-cmake@bfa51c43844b33e09e8759b33b95d6b66f879944 # v4.5.2
         with:
           cmakeVersion: "4.5.1"
           ninjaVersion: "1.13.2"
@@ -323,7 +323,7 @@ jobs:
         run: echo "COUNTDOWN_QT_ANDROID_ROOT=$QT_ROOT_DIR" >> "$GITHUB_ENV"
 
       - name: Install CMake 4 + Ninja
-        uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
+        uses: lukka/get-cmake@bfa51c43844b33e09e8759b33b95d6b66f879944 # v4.5.2
         with:
           cmakeVersion: "4.5.1"
           ninjaVersion: "1.13.2"
@@ -388,7 +388,7 @@ jobs:
         uses: ./.github/actions/setup-qt-ios
 
       - name: Install CMake 4 + Ninja
-        uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
+        uses: lukka/get-cmake@bfa51c43844b33e09e8759b33b95d6b66f879944 # v4.5.2
         with:
           cmakeVersion: "4.5.1"
           ninjaVersion: "1.13.2"
@@ -423,7 +423,7 @@ jobs:
         uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@454431c56308a036dc42b60c1c8fcb82c8a8c3fb # v0.1.45
 
       - name: Install CMake 4 + Ninja
-        uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
+        uses: lukka/get-cmake@bfa51c43844b33e09e8759b33b95d6b66f879944 # v4.5.2
         with:
           cmakeVersion: "4.5.1"
           ninjaVersion: "1.13.2"
