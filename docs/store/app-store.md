@@ -10,6 +10,7 @@ finished build before pasting.
 | Item | Value |
 |---|---|
 | App record | "Countdown Solver", Apple ID 6828324666, read on 2026-12-23 |
+| Store page | <https://apps.apple.com/app/id6828324666>, version 1.0.0 on sale since 2026-12-29 |
 | Bundle identifier | `com.iainchesworthlabs.countdownsolver` |
 | SKU | `com.iainchesworthlabs.countdownsolver` |
 | Primary language | English (Australia) |

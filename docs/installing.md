@@ -17,9 +17,9 @@ Android does not install an app from other sources than Google Play before you g
 
 [CI & dependencies](ci.md#signed-android-release-packaging) tells you how the project builds and signs the APK.
 
-## iOS
+## iPhone and iPad
 
-The releases do not include an iOS build. Tests on iPhone and iPad will use TestFlight, by invitation.
+[Get the app from the App Store](https://apps.apple.com/app/id6828324666). It is free. The releases do not include an iOS build.
 
 ## Check a download
 

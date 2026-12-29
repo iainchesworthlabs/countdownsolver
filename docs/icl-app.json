@@ -4,12 +4,12 @@
   "family": "games",
   "summary": "An unofficial, free word and number puzzle game that includes a solver. No accounts and no ads.",
   "tags": [
+    "iPhone and iPad",
     "Web",
-    "Windows",
-    "macOS",
+    "Windows and macOS",
     "Linux"
   ],
-  "status": "coming-soon",
+  "status": "available",
   "icon": "assets/favicon.png",
   "order": 110
 }
