@@ -43,11 +43,10 @@ results.
 
     ![Settings page](assets/screenshots/settings.png)
 
-## Also on Android
+## Phones and tablets
 
-The same app operates on Android phones and tablets, in portrait and in landscape. On a small screen, a bar at the bottom
-replaces the sidebar. The releases do not include an iOS build at this time. For more data, see
-[Building & packaging](building.md#supported-platforms).
+The same app operates on iPhone, iPad, and Android phones and tablets, in portrait and in landscape. On a small screen, a
+bar at the bottom replaces the sidebar. [Installing](installing.md) tells you how to get the app.
 
 === "Tablet · landscape"
 

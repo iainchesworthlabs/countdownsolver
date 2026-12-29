@@ -93,7 +93,7 @@ cmake --build --preset ios-debug
 
 `cpack` doesn't apply to either target — `cmake/Packaging.cmake` skips CPack
 entirely for `ANDROID`/`IOS` configures. Real packaging is
-[Qt's `androiddeployqt`](https://doc.qt.io/qt-6/androiddeployqt.html)
+[Qt's `androiddeployqt`](https://doc.qt.io/qt-6/android-deploy-qt-tool.html)
 (APK/AAB) and Xcode archive + `xcodebuild -exportArchive` (IPA),
 respectively — see the `android-release` job in the
 [release workflow](https://github.com/iainchesworthlabs/countdownsolver/blob/develop/.github/workflows/release.yml)

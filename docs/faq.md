@@ -21,8 +21,8 @@ because it reads the file only when it starts. See
 
 **Is there an Android or iOS download?**
 For Android, each [release](https://github.com/iainchesworthlabs/countdownsolver/releases) from `v0.2.0-beta.1` has a
-signed APK and AAB for tablets and phones. The releases do not include an iOS build. Tests on iPhone and iPad will use
-TestFlight. See [Building & packaging → Supported platforms](building.md#supported-platforms).
+signed APK and AAB for tablets and phones. For iPhone and iPad, get the app from the
+[App Store](https://apps.apple.com/app/id6828324666). See [Installing](installing.md) for each platform.
 
 **The CI check "Translations complete" or "Check translations are up to date" shows an error on my pull request.**
 You changed or added a string but did not update the `.ts` files, or a translation has the mark "unfinished". See

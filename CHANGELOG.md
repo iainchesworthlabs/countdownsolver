@@ -225,7 +225,7 @@ still-open item, called out below.
   tappable straight from a phone's browser on the Release page, no manual
   URL construction needed. The iOS link only ever works on a device whose
   UDID is already registered in the signing provisioning profile.
-- **A new [Installing](https://iainchesworth.github.io/CountdownSolver/installing/)
+- **A new [Installing](https://iainchesworthlabs.com/countdownsolver/installing/)
   docs page**, covering both mobile install flows end-to-end: the Android
   "install unknown apps" permission, the iOS ad-hoc/UDID-registration
   constraint, the OTA-manifest mechanics, and how to verify a download's
