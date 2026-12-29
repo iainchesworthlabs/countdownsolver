@@ -1,6 +1,6 @@
 {
   "repository": {
-    "description": "A cross-platform desktop solver for Countdown's Numbers, Letters, and Conundrum puzzles",
+    "description": "A free word and number puzzle game with a solver, for iPhone, iPad, the web and desktop",
     "homepage": "https://iainchesworthlabs.com/countdownsolver/",
     "has_issues": true,
     "has_wiki": false,
