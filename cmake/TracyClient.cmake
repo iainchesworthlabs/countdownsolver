@@ -28,6 +28,8 @@ foreach(_option IN ITEMS ENABLE ON_DEMAND MANUAL_LIFETIME DELAYED_INIT NO_CRASH_
 endforeach()
 set(TRACY_ONLY_LOCALHOST OFF CACHE BOOL "Tracy client option (cmake/TracyClient.cmake)" FORCE)
 set(TRACY_STATIC ON CACHE BOOL "Tracy client option (cmake/TracyClient.cmake)" FORCE)
+# Without this, a connected profiler can read any file that the app can open and that is older than the app.
+set(TRACY_NO_CODE_TRANSFER ON CACHE BOOL "Tracy client option (cmake/TracyClient.cmake)" FORCE)
 
 find_package(Git REQUIRED)
 include(FetchContent)
