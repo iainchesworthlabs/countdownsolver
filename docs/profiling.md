@@ -59,3 +59,10 @@ one atomic load.
 | `developer/frame_profiler.cpp` | each frame of the window, `render: sync ms`, `render: render ms` |
 
 Tracy does not see inside QML: the QML Profiler of Qt Creator does.
+
+## Moving to a new Tracy version
+
+1. In `cmake/TracyClient.cmake`, change the version in the URL and the SHA-512 hash.
+2. Make `cmake/tracy/listen-again.patch` again from the new source. Configuring fails if the patch does not apply.
+3. Change the version in `LicensesDialog.qml` (two places), on this page and in `docs/store/name-and-licences.md`.
+4. Build with `-DICL_ENABLE_TRACY=ON`, and connect with the same version of Tracy.
