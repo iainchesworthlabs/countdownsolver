@@ -18,7 +18,8 @@ The profiler never starts by itself, in TestFlight or in the App Store. The swit
 
 ## Connecting
 
-1. Use Tracy 0.14.1, the version in `cmake/TracyClient.cmake`. Other versions refuse the connection.
+1. Use Tracy 0.15.1, the version in `cmake/TracyClient.cmake`. Other versions refuse the connection.
+   Version 1.0.0 of the app needs Tracy 0.14.1.
 2. Put the computer and the device on the same network.
 3. Set **Profiling** to on. The first time, iOS asks to allow the local network. Allow it.
 4. In Tracy, type the address that the card shows, and connect. Tracy's own list of clients does not show an iPhone: that
@@ -58,3 +59,10 @@ one atomic load.
 | `developer/frame_profiler.cpp` | each frame of the window, `render: sync ms`, `render: render ms` |
 
 Tracy does not see inside QML: the QML Profiler of Qt Creator does.
+
+## Moving to a new Tracy version
+
+1. In `cmake/TracyClient.cmake`, change the version in the URL and the SHA-512 hash.
+2. Make `cmake/tracy/listen-again.patch` again from the new source. Configuring fails if the patch does not apply.
+3. Change the version in `LicensesDialog.qml` (two places), on this page and in `docs/store/name-and-licences.md`.
+4. Build with `-DICL_ENABLE_TRACY=ON`, and connect with the same version of Tracy.

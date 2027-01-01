@@ -100,12 +100,12 @@ Dialog {
     // The profiler client, in the builds that have it (docs/profiling.md).
     readonly property var profiler: solver.hasLicenceText("Tracy.txt") ? [{
         name: "Tracy",
-        version: "0.14.1",
+        version: "0.15.1",
         summary: "",
         copyright: "Copyright (c) 2017-2026, Bartosz Taudul",
         notice: solver.licenceText("Tracy.txt"),
         licenseName: "BSD 3-Clause License",
-        licenseUrl: "https://github.com/wolfpld/tracy/blob/v0.14.1/LICENSE"
+        licenseUrl: "https://github.com/wolfpld/tracy/blob/v0.15.1/LICENSE"
     }] : []
 
     // The web version's fonts for Japanese and Chinese (tools/build_cjk_fonts.py). The other versions
