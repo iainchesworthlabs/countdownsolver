@@ -18,7 +18,8 @@ The profiler never starts by itself, in TestFlight or in the App Store. The swit
 
 ## Connecting
 
-1. Use Tracy 0.14.1, the version in `cmake/TracyClient.cmake`. Other versions refuse the connection.
+1. Use Tracy 0.15.1, the version in `cmake/TracyClient.cmake`. Other versions refuse the connection.
+   Version 1.0.0 of the app needs Tracy 0.14.1.
 2. Put the computer and the device on the same network.
 3. Set **Profiling** to on. The first time, iOS asks to allow the local network. Allow it.
 4. In Tracy, type the address that the card shows, and connect. Tracy's own list of clients does not show an iPhone: that
