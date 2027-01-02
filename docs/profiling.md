@@ -32,6 +32,10 @@ on. They see zone names, timings and what Tracy says about the device: the proce
 the device and user names where the system gives them. A zone never holds what a person typed. The
 [privacy page](privacy.md) says this too: keep the two the same.
 
+In version 1.0.0 they can also read files. Tracy answers a request for a source file with any file that the app can open,
+that is older than the app's executable and that is smaller than 256 KB. Later builds set `TRACY_NO_CODE_TRANSFER` in
+`cmake/TracyClient.cmake`, which removes this. In return, Tracy cannot show the machine code of a function.
+
 To try it on a computer, configure a Release build with `-DICL_ENABLE_TRACY=ON`. Tracy does not work with the sanitizers of
 the Debug builds.
 
