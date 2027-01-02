@@ -1,76 +1,39 @@
-# Roadmap: from solver to game
+# Roadmap
 
-Countdown Solver today is a utility: type in a round, read the answer. This roadmap turns it into a free
-puzzle game with the solver as its engine, ships it to the stores and the web, and brings the repository in
-line with the Iain Chesworth Labs templates.
+Countdown Solver 1.0.0 is on the [App Store](https://apps.apple.com/app/id6828324666) for iPhone and iPad, on the
+[web](https://iainchesworthlabs.com/countdownsolver/app/), and in the
+[releases](https://github.com/iainchesworthlabs/countdownsolver/releases) for Windows, macOS and Linux. It is a free
+puzzle game with the solver as its engine. [How to play](how-to-play.md) describes it, and the
+[changelog](changelog.md) lists what each release changed.
 
-## Decisions made (owner, 2026-12-11)
+This page says what comes next. Nothing here has a date.
+
+## After 1.0
+
+| Work | State |
+|---|---|
+| **Android on Google Play** | The largest item. The releases already have a signed `.apk` ([Installing](installing.md#android)). What is left is the developer account, the listing, the upload set-up and, for a personal account, a closed test. The [release checklist](release-checklist.md) has the steps. |
+| **Checked translations** | The app has nine languages. Native speakers still have to read the translations. Yiddish is first, because it has had no native check. |
+| **Store pages in more languages** | The App Store page is in English only. Each new language waits for a native speaker to read its text. |
+| **Screenshots for new iPhone sizes** | Apple asks for a further set from April 2027. |
+| **Signed desktop downloads** | The Windows and macOS packages are not signed by the platform yet, so their names end in `-unsigned`. Each file has a GPG signature ([Security](SECURITY.md#verifying-a-release)). |
+
+Leaderboards are possible later. The [specification](product/spec.md#leaderboard-optional-after-10) says what they would
+need, and [what 1.0 leaves out](product/spec.md#not-in-10).
+
+## Decisions that stay
 
 | Topic | Decision |
 |---|---|
-| Concept | Four modes in one app: **Play** (timed rounds, then the solver coaches), **Daily** (one seeded set per day), **Host** (runs a game night for people in the room), **Solve** (the present solver, made deeper). |
-| Name | Stays "Countdown Solver". The app uses no show branding, clock likeness, music or imagery, and says it is unofficial. A fallback name is kept ready in case a store objects. |
-| Shipping | App Store and Google Play; WebAssembly on the app's page at iainchesworthlabs.com; Windows, macOS and Linux as direct downloads (no desktop stores). |
-| Design | Three mocked directions first; the owner picks one before any app code changes. |
+| Concept | Four modes in one app: **Play**, **Daily**, **Host** and **Solve**. |
+| Name | "Countdown Solver". The app uses no show branding, clock likeness, music or imagery, and says it is unofficial. |
+| Shipping | App Store, then Google Play; the web version at iainchesworthlabs.com; Windows, macOS and Linux as direct downloads (no desktop stores). |
+| Design | The Arcade direction, one of the [three that were mocked up](design/directions/index.html). |
 | Price | Free. No ads, no accounts, no server of our own. |
-
-## The product in one paragraph
-
-Open the app and play. **Play** deals a numbers, letters or conundrum round, runs a 30-second clock, takes
-your answer, and then shows what the solver found: the best answer, how far off you were, and how to get
-there. **Daily** is the same set of rounds for everyone on a given date, generated from the date so it needs
-no server, with a streak and a result card to share. **Host** turns a tablet, laptop or TV into the game
-board for a room: it draws the tiles, runs the clock, checks each player's answer and keeps score. **Solve**
-is what the app does now, with every solution, a difficulty rating and step-by-step working.
-
-## Phases
-
-Each work package is one session (Sonnet), which uses subagents for its parallel parts and delivers pull
-requests against `develop`. The owner merges. Packages in the same phase do not touch the same files.
-
-### Phase 0: foundations (start now, in parallel)
-
-| # | Package | Delivers |
-|---|---|---|
-| A | Product specification | `docs/product/spec.md`: modes, rules, scoring, daily seed, saved data, accessibility, languages, platform matrix, non-goals. Lands this roadmap too. |
-| B | Design directions | Three clickable mock-ups in `docs/design/directions/` and a comparison page. No app code. |
-| C | Template alignment | A gap analysis against `icl-cpp-template`, `.github`, `icl-common-infra` and Heart Boom Maths, then the behaviour-neutral changes as small pull requests. |
-
-### Phase 1: engine and web (after C merges and A is approved)
-
-| # | Package | Delivers |
-|---|---|---|
-| D | WebAssembly and site | A wasm preset and CI build, `publish-site.yml`, `docs/icl-app.json`, and the page published the way the other games publish theirs. |
-| E | Game engine | In the solver library, with tests: round generation, answer checking, scoring, the date-seeded daily set, difficulty rating, all solutions. No Qt. |
-
-### Phase 2: the new app (after the design is chosen and E merges)
-
-| # | Package | Delivers |
-|---|---|---|
-| F | Design system | The chosen direction as tokens and components in QML: type, colour, tiles, clock, motion, sound, haptics, phone-first layouts. |
-| G | Modes | The Play, Daily, Host and Solve screens, saved statistics and streaks, share card, translations refreshed. |
-
-### Phase 3: assets, stores, release
-
-| # | Package | Delivers |
-|---|---|---|
-| H | Assets | Icon, launch screen, store screenshots for every device size, feature graphic, site imagery, preview video. |
-| I | Store readiness | Privacy and support pages, age ratings, listing text (`docs/store/`), App Store and Play upload in `release.yml`, production signing for desktop downloads. |
-| J | 1.0 | Beta on devices, fixes, the final tag. |
-
-## Owner gates
-
-1. Approve the product specification (after A).
-2. Choose a design direction (after B).
-3. Settle the word-list licences for store distribution (before I).
-4. Store accounts, secrets, rulesets and repository settings (during C, D and I; agents list what is needed
-   and do not change them).
-5. Push the release tags.
 
 ## Risks
 
-- **The name.** A store may refuse an app named after a television show. Mitigation: original look and
-  sound, an "unofficial" line in the listing and the app, and a fallback name decided in advance.
-- **Word-list licences.** Not yet confirmed for store distribution in every language.
-- **Qt on WebAssembly.** Download size and the on-screen keyboard need checking early in D.
-- **Translations.** Eight languages; new text needs review, and Yiddish has no native check yet.
+- **The name.** A store or a rights holder may object to an app named after a television show.
+  [Name and licences](store/name-and-licences.md#the-name) has the findings. The search of the trademark registers is
+  still to do.
+- **Translations.** An error can stay unseen until a native speaker reads the text.

@@ -173,7 +173,8 @@ Answer **"No, we do not collect data from this app"**. The label then reads "Dat
 Reasons: the app has no accounts, analytics, advertising, crash reporting or server and makes no network request of its own.
 Settings and scores stay in the app's storage on the device. Sharing a Daily result uses the system share sheet and sends what
 the player sees to where they choose, which is not collection by the developer. The profiler (see [profiling](../profiling.md)) is off until a person starts it, and
-sends timings only to a computer on the same network. Apple's "tracking" answer is also no.
+sends timings only to a computer on the same network. In version 1.0.0 that computer can also read some files of the app
+([privacy page](../privacy.md)). Nothing goes to the developer in either case, so the answer does not change. Apple's "tracking" answer is also no.
 
 A Privacy Policy URL is still required (above).
 

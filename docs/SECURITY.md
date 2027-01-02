@@ -2,8 +2,8 @@
 
 ## Supported versions
 
-CountdownSolver is pre-1.0. Security fixes land on `develop` and ship in the next
-release; only the latest release is supported.
+Only the latest release is supported. Security fixes land on `develop` and ship in the next
+release.
 
 ## Reporting a vulnerability
 
