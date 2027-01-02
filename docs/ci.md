@@ -162,8 +162,9 @@ was confirmed via real CI runs, not locally):
   shipped with.
 - **`ios-build` (unsigned compile) is verified**: it's passed real Xcode
   CI runs repeatedly since the fixes below landed.
-- **iOS goes to TestFlight only.** The `ios` job of `release.yml` uploads there when
-  `SIGN_IOS_UPLOAD` is `true`; no IPA is attached to a release.
+- **iOS goes to App Store Connect only.** The `ios` job of `release.yml` uploads there when
+  `SIGN_IOS_UPLOAD` is `true`, for TestFlight and for an App Store version. Version 1.0.0 on the App Store came from
+  this job. No IPA is attached to a release.
 
 ### iOS build fixes (all confirmed via real Xcode CI runs)
 

@@ -1,13 +1,13 @@
 # Installing
 
 Each [release](https://github.com/iainchesworthlabs/countdownsolver/releases) has packages for Windows, macOS, Linux and
-Android. The **Install** section of the release page has the links. For the types of package, see
+Android. The **Assets** list of the release page has the files. For the types of package, see
 [Building & packaging](building.md#packaging).
 
 ## Android
 
-1. Open the **Install** section of the release, or its **Assets** list.
-2. Download `CountdownSolver-<version>-android-arm64-v8a.apk`.
+1. Open the **Assets** list of the release.
+2. Download `CountdownSolver-android-arm64-v8a.apk`.
 3. Open the file.
 4. If Android shows a message, let your browser or file app install unknown apps.
 5. Open the `.apk` file again and accept the installation.

@@ -13,6 +13,9 @@ comparing `develop` with:
   [`snapandspell`](https://github.com/iainchesworthlabs/snapandspell) (`e2babf0`);
 - the organisation's default community files in [`.github`](https://github.com/iainchesworthlabs/.github).
 
+The tables are a record of that day. Version 1.0.0 has since closed some of the gaps, such as the iOS privacy manifest,
+the store listings and the source of the English word list.
+
 An earlier pass, recorded in [the migration plan](https://github.com/iainchesworthlabs/countdownsolver/blob/develop/docs/migration.md),
 already moved the project into the organisation: branch model, rulesets, merge queue, shared CI jobs, release
 workflow, licensing and the vcpkg fork. What follows is what is left.

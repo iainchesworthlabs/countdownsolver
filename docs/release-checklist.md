@@ -1,13 +1,13 @@
-# Release checklist: from today to 1.0
+# Release checklist for 1.0
 
-Every step between the present state and the 1.0 release, in order. Each is marked:
+Every step of the 1.0 release, in order. Each is marked:
 
 - **[automation]**: a workflow does it, no one needs to act.
 - **[agent]**: an agent (or any contributor) does it in a pull request.
 - **[owner]**: only the owner can, because it needs an account, a secret, a setting or a decision. Each has the exact
   names and clicks, so it can be followed without other context.
 
-Version 1.0.0 is on the App Store, on the web and in the GitHub releases since 2026-12-29. The open boxes are for Google
+Version 1.0.0 is in the GitHub releases and on the web since 2026-12-25, and on the App Store since 2026-12-29. The open boxes are for Google
 Play, which follows after 1.0, and for later work.
 
 Tick a box in the pull request that finishes the step. Last reviewed 2026-12-12 for the stores' rules; the stores change

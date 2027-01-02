@@ -74,7 +74,7 @@ Each is a requirement from a store rule or a licence. Items 1 to 7 are in the ap
 
 | # | Requirement | Where it comes from |
 |---|---|---|
-| 1 | The "unofficial, not affiliated" statement on the About screen, in `qsTr`, with the wording in the [specification](../product/spec.md#the-name-and-trademarks) once the owner signs off on it. It is in the privacy page and the listings today but **not in the app**. | The spec; Apple 5.2 and 2.3; the roadmap. |
+| 1 | The "unofficial, not affiliated" statement on the About screen, in `qsTr`, with the wording in the [specification](../product/spec.md#the-name-and-trademarks). It is in the app, on the privacy page and in the listings. | The spec; Apple 5.2 and 2.3; the roadmap. |
 | 2 | A link to the privacy policy inside the app (Settings, About): `https://iainchesworthlabs.com/countdownsolver/privacy/`. | Apple guideline 5.1.1(i). |
 | 3 | A link to support (`https://iainchesworthlabs.com/countdownsolver/support/`) in the same place. | Apple 1.5. |
 | 4 | Licence screen: copyright line and a "Show licence text" notice for each OFL font, not only a link. | OFL 1.1, condition 2. |

@@ -1,7 +1,7 @@
 # Product specification
 
-Status: draft for the owner's approval; the [open questions](#decisions) are settled. It describes the app the [roadmap](../roadmap.md) leads to, not the app
-released today ([How to play](../how-to-play.md) describes that one). The library work it needs is listed in
+Status: version 1.0.0 is the first release of this specification. [How to play](../how-to-play.md) describes the app for its
+players, and the [roadmap](../roadmap.md) says what comes next. The library work it needed is listed in
 [Engine requirements](engine-requirements.md). It says what the app does, not what it looks like.
 
 ## The pitch
@@ -15,7 +15,7 @@ ads, no accounts, no data collected, and it works offline.
 
 - People who like word and arithmetic puzzles and want a few minutes of play with feedback.
 - Families, classes and friends who want one device to run a game for the room.
-- People checking a round they saw or played elsewhere. This is who the app serves today, and Solve keeps serving them.
+- People checking a round they saw or played elsewhere. Solve is for them.
 
 ## The three round types
 
@@ -344,7 +344,7 @@ They were put in place before Daily ships because replacing one later would chan
 
 | | iOS and iPadOS | Android | Web | Windows | macOS | Linux |
 |---|---|---|---|---|---|---|
-| Delivery | App Store | Google Play | iainchesworthlabs.com | Direct download | Direct download | Direct download |
+| Delivery | App Store | APK in the GitHub releases; Google Play after 1.0 | iainchesworthlabs.com | Direct download | Direct download | Direct download |
 | Main input | Touch, keyboard | Touch, keyboard | Both | Keyboard, mouse | Keyboard, mouse | Keyboard, mouse |
 | Window | Full screen, both orientations | Full screen, both orientations | Browser window | Resizable | Resizable | Resizable |
 | Share | Share sheet | Share sheet | Share sheet, else clipboard | Clipboard | Share sheet or clipboard | Clipboard |
@@ -404,7 +404,7 @@ Settled by the owner on 2026-12-11.
 |---|---|---|
 | 1 | Does Daily change at local midnight or at UTC midnight? | Local. See [Which date](#which-date). |
 | 2 | Are leaderboards in 1.0? | No. They may be added later; without them the privacy answer is simply "no data". |
-| 3 | The non-English word lists are too small for a game. What ships in 1.0? | Daily letters rounds in English everywhere, other modes as today. A language gets its own Daily when an openly licensed list is large enough. |
+| 3 | The non-English word lists are too small for a game. What ships in 1.0? | Daily letters rounds in English everywhere, other modes as today. A language gets its own Daily when an openly licensed list is large enough. By 1.0 all seven lists were ([languages](#languages)). |
 | 4 | Can the English list be distributed in the stores? | Yes. It is now built from SCOWL, an openly licensed list. |
 | 5 | In Host, does only the best answer score, or every valid answer? | Only the best. It makes declaring matter. |
 | 6 | May Daily be played on a 60-second or no clock? | Yes, marked on the share card. |
