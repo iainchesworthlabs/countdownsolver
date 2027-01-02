@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated 25 December 2026.
+Last updated 2 January 2027.
 
 Countdown Solver collects nothing about you.
 
@@ -25,6 +25,10 @@ Countdown Solver collects nothing about you.
   on, the app announces itself on that network. A computer on the network can then read how much time the parts of the app
   use. It can also read the processor, the memory, the system version, the device name and the user name. The profiler
   does not send what you type, your scores or your settings. It does not use the internet.
+- Version 1.0.0 on iPhone and iPad has an error in the profiler. While the profiler is on, a computer that connects to it
+  can also read some files. These are files that the app can open and that are older than the app. They can include your
+  saved scores and settings, but not your photos or the files of other apps. If you did not set Profiling to on, this
+  error has no effect. The next version corrects it. Until then, use the profiler only on a network that you trust.
 - The source is open: [github.com/iainchesworthlabs/countdownsolver](https://github.com/iainchesworthlabs/countdownsolver).
 
 If this changes, we will change this page and its date first.
